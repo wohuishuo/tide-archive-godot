@@ -32,3 +32,7 @@ XDG_DATA_HOME="$tide_test_dir" godot --headless --script res://tests/smoke.gd
 ```
 
 场景图为本项目生成，音效由程序合成。Noto CJK 修改子集使用 SIL Open Font License。 [字体许可证](art/FONT_LICENSE.txt)
+
+## 参考资料
+
+用户提供的规则书、微信需求转录和接手说明见 [参考资料与交接](references/README.md)。
