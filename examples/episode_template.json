@@ -1,0 +1,37 @@
+{
+  "id": "episode_template",
+  "title": "分支剧本模板",
+  "entry": "entry",
+  "characters": [],
+  "scenes": [
+    {
+      "id": "entry",
+      "title": "第一场景",
+      "text": "{{name}}（{{role}}）进入第一场景。请在这里填入原创或自有文本。",
+      "personalize": true,
+      "art": "archive",
+      "event": true,
+      "choices": [
+        {"label": "检定后继续", "to": "confirmed", "check": {"skill": "observe", "dc": 50, "fail": "pending"}},
+        {"label": "结束本次调查", "to": "pending"}
+      ]
+    },
+    {
+      "id": "confirmed",
+      "title": "已核验",
+      "text": "请在这里填入检定成功时的结局。",
+      "ending": "成功",
+      "choices": []
+    },
+    {
+      "id": "pending",
+      "title": "待核验",
+      "text": "请在这里填入未核验时的结局。",
+      "ending": "待复核",
+      "choices": []
+    }
+  ],
+  "events": [
+    {"id": "focus", "title": "临时调整", "text": "理智暂时下降。", "sanity": -2}
+  ]
+}

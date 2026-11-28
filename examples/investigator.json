@@ -1,0 +1,7 @@
+{
+  "id": "investigator_b",
+  "name": "调查员乙",
+  "role": "材料复核",
+  "bio": "在这里填写角色背景。",
+  "skills": {"observe": 65, "reason": 70, "resolve": 55}
+}

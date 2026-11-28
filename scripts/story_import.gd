@@ -1,0 +1,452 @@
+class_name StoryImport
+extends RefCounted
+## Offline content import. Imported prose remains the manuscript the player reads.
+
+const MAX_FILE_BYTES := 2 * 1024 * 1024
+const MAX_PROSE_CHARS := 300_000
+const PAGE_CHARS := 520
+const SKILLS := ["observe", "reason", "resolve"]
+const DEFAULT_SKILLS := {"observe": 55, "reason": 55, "resolve": 50}
+const SOURCE_CLUE := "已核验的稿页"
+const HEADING_PATTERN := "(?im)^[ \t]*(?:#{1,6}[ \t]+[^\n]+|第[0-9一二三四五六七八九〇零十百千万两上中下]+[章节卷部回][^\n]*|(?:chapter|part)[ \t]+[0-9ivxlcdm]+(?:[ \t:.—-][^\n]*)?)[ \t]*$"
+const CHARACTER_FIELDS := {
+	"姓名": "name", "名字": "name", "name": "name",
+	"职业": "role", "身份": "role", "role": "role",
+	"简介": "bio", "经历": "bio", "bio": "bio",
+	"观察": "observe", "observe": "observe",
+	"推理": "reason", "reason": "reason",
+	"意志": "resolve", "resolve": "resolve",
+}
+
+
+static func from_path(path: String) -> Dictionary:
+	var extension := path.get_extension().to_lower()
+	if extension not in ["txt", "md", "json"]:
+		return _error("小说支持 TXT、Markdown 或 JSON 文件。")
+	var read := _read_text(path)
+	if not read.ok:
+		return read
+	if extension == "json":
+		var parsed := _parse_object(read.text)
+		return validate(parsed.data) if parsed.ok else parsed
+	return from_text(read.text, path.get_file().get_basename())
+
+
+static func pdf_page_count(path: String) -> int:
+	if not FileAccess.file_exists(path):
+		return 0
+	var output: Array = []
+	if OS.execute("pdfinfo", [path], output, false) != 0:
+		return 0
+	for line in "\n".join(output).split("\n"):
+		if line.begins_with("Pages:"):
+			return line.get_slice(":", 1).strip_edges().to_int()
+	return 0
+
+
+static func from_pdf(path: String, first_page: int, last_page: int) -> Dictionary:
+	if not FileAccess.file_exists(path):
+		return _error("找不到该 PDF。")
+	if first_page < 1 or last_page < first_page or last_page - first_page >= 60:
+		return _error("请选择有效页码，每次最多导入 60 页。")
+	var output: Array = []
+	var args := PackedStringArray(["-enc", "UTF-8", "-f", str(first_page), "-l", str(last_page), path, "-"])
+	var status := OS.execute("pdftotext", args, output, false)
+	if status == -1:
+		return _error("系统找不到 pdftotext，请安装 Poppler 并将工具加入 PATH。")
+	if status != 0:
+		return _error("无法读取 PDF。请检查页码以及文件的加密或复制限制。")
+	var extracted: String = "".join(output)
+	if extracted.length() > MAX_PROSE_CHARS:
+		return _error("这段 PDF 的正文超过 30 万字符，请缩小页码范围。")
+	var pages: Array[Dictionary] = []
+	var sections := extracted.split("\f")
+	for index in sections.size():
+		var section := _normalize_text(sections[index]).strip_edges()
+		if not section.is_empty():
+			_add_pages(pages, section, "PDF 第 %d 页" % (first_page + index), index)
+	if pages.is_empty():
+		return _error("所选页没有可提取的文字。扫描件请先离线 OCR，或保存为 UTF-8 文本。")
+	var title := "%s · %d–%d 页" % [path.get_file().get_basename().left(68), first_page, last_page]
+	return _from_pages(title, extracted, pages)
+
+
+static func from_text(input: String, title_hint: String = "导入小说") -> Dictionary:
+	var source := _normalize_text(input)
+	if source.length() > MAX_PROSE_CHARS:
+		return _error("小说最多可导入 30 万字符。请按卷拆分文件。")
+	if source.strip_edges().is_empty():
+		return _error("小说没有可读取的正文。")
+	var title := title_hint.strip_edges().left(100)
+	if title.is_empty():
+		title = "导入小说"
+	var first_line := source.strip_edges().get_slice("\n", 0)
+	if first_line.begins_with("# ") and not first_line.substr(2).strip_edges().is_empty():
+		title = first_line.substr(2).strip_edges().left(100)
+
+	return _from_pages(title, source, _novel_pages(source))
+
+
+static func _from_pages(title: String, source: String, pages: Array[Dictionary]) -> Dictionary:
+	var scenes: Array[Dictionary] = []
+	var artwork := ["archive", "station", "coast", "lighthouse"]
+	var investigation_labels := ["观察本节细节", "推理本节脉络", "集中注意力复核本节"]
+	var investigation_titles := ["观察记录", "推理记录", "复核记录"]
+	var success_text := "检定成功。此节已加入调查笔记，归档时可以提交核验索引。"
+	var fail_text := "检定失败。此节保留待复核状态，仍可继续阅读。"
+	var checkpoints := 0
+	for index in range(pages.size()):
+		var page := pages[index]
+		var scene_id := "page_%d" % index
+		var next_id := "page_%d" % (index + 1) if index + 1 < pages.size() else "close"
+		var art: String = artwork[page.chapter % artwork.size()]
+		var choices: Array[Dictionary] = []
+		var checkpoint: bool = page.chapter_end or page.number % 4 == 0
+		if checkpoint:
+			var skill_index := checkpoints % SKILLS.size()
+			var confirm_id := "verify_%d" % index
+			var fail_id := "doubt_%d" % index
+			choices.append({
+				"label": investigation_labels[skill_index],
+				"to": confirm_id,
+				"check": {"skill": SKILLS[skill_index], "dc": [45, 55, 61][skill_index], "fail": fail_id},
+			})
+			choices.append({"label": "暂时合上这叠稿页" if next_id == "close" else "翻到下一页", "to": next_id})
+			var follow: Array[Dictionary] = [{"label": "整理案头记录" if next_id == "close" else "翻到下一页", "to": next_id}]
+			var confirmed := _scene(confirm_id, investigation_titles[skill_index], "导入内容", "流程提示", art, success_text, follow)
+			confirmed.clue = SOURCE_CLUE
+			scenes.append(confirmed)
+			scenes.append(_scene(fail_id, "暂列存疑", "导入内容", "流程提示", art, fail_text, follow))
+			checkpoints += 1
+		else:
+			choices.append({"label": "翻到下一页", "to": next_id})
+		var reading := _scene(scene_id, page.heading, "稿页 · %d / %d" % [index + 1, pages.size()], "卷内原文", art, page.text, choices)
+		if checkpoint and checkpoints % 2 == 1:
+			reading.event = true
+		scenes.append(reading)
+
+	var closing: Array[Dictionary] = [
+		{"label": "连同核验索引归档", "to": "ending_record", "requires": SOURCE_CLUE},
+		{"label": "暂时封存", "to": "ending_seal"},
+		{"label": "记为待复核", "to": "ending_publish"},
+	]
+	scenes.append(_scene("close", "阅读记录", "导入内容", "流程提示", "archive",
+		"已读完本次导入的正文。请选择如何处理这次调查的记录。", closing))
+	scenes.append(_ending("ending_record", "已归档", "已完成本次阅读，调查笔记保留了核验索引。"))
+	scenes.append(_ending("ending_seal", "已封存", "已完成本次阅读，并暂时封存这份记录。"))
+	scenes.append(_ending("ending_publish", "待复核", "已完成本次阅读，记录留待下一次调查复核。"))
+	var events: Array[Dictionary] = [
+		{"id": "review", "title": "复核窗口", "text": "获得一次记录提示。", "clue": "已标记待复核位置。"},
+		{"id": "fatigue", "title": "阅读疲劳", "text": "本轮理智小幅下降。", "sanity": -2},
+		{"id": "pause", "title": "即时整理", "text": "本轮理智小幅恢复。", "sanity": 2},
+	]
+	return validate({
+		"id": "novel_" + (title + "\n" + source).sha256_text().left(16),
+		"title": title,
+		"subtitle": "本地导入",
+		"description": "保留导入正文并加入独立的复核与分支流程。",
+		"entry": "page_0",
+		"characters": [],
+		"scenes": scenes,
+		"events": events,
+	})
+
+
+static func character_from_path(path: String) -> Dictionary:
+	var extension := path.get_extension().to_lower()
+	if extension not in ["txt", "md", "json"]:
+		return _error("人物卡支持 TXT、Markdown 或 JSON 文件。")
+	var read := _read_text(path)
+	if not read.ok:
+		return read
+	if extension == "json":
+		var parsed := _parse_object(read.text)
+		return _character(parsed.data) if parsed.ok else parsed
+	return character_from_text(read.text)
+
+
+static func character_from_text(input: String) -> Dictionary:
+	var source := _normalize_text(input).strip_edges()
+	if source.length() > 12_000:
+		return _error("人物卡最多可导入 12000 字符。")
+	if source.is_empty():
+		return _error("人物卡没有内容。")
+	if source.begins_with("{") or source.begins_with("["):
+		var parsed := _parse_object(source)
+		return _character(parsed.data) if parsed.ok else parsed
+
+	var fields: Dictionary = {}
+	var skills: Dictionary = {}
+	var bio: PackedStringArray = []
+	for line in source.split("\n"):
+		if line.strip_edges().is_empty():
+			if not bio.is_empty():
+				bio.append("")
+			continue
+		var colon := line.find(":")
+		var full_colon := line.find("：")
+		if colon == -1 or (full_colon != -1 and full_colon < colon):
+			colon = full_colon
+		var key: String = CHARACTER_FIELDS.get(line.left(colon).strip_edges().to_lower(), "") if colon > 0 else ""
+		if key.is_empty():
+			if fields.get("name", "").is_empty() and bio.is_empty():
+				fields.name = line.strip_edges().trim_prefix("# ").strip_edges()
+			else:
+				bio.append(line)
+			continue
+		var value := line.substr(colon + 1).strip_edges()
+		if key in SKILLS:
+			if not value.is_valid_int():
+				return _error("人物卡的技能值须为 1–99 的整数。")
+			skills[key] = value.to_int()
+		elif key == "bio":
+			bio.append(value)
+		else:
+			fields[key] = value
+	fields.bio = "\n".join(bio).strip_edges()
+	fields.skills = skills
+	return _character(fields)
+
+
+static func validate(story: Dictionary) -> Dictionary:
+	for field in ["id", "title", "entry"]:
+		if not _nonempty_string(story.get(field)):
+			return _error("剧本缺少有效的 %s。" % field)
+	for field in ["subtitle", "description"]:
+		if not story.get(field, "") is String:
+			return _error("剧本的 %s 须为文字。" % field)
+	var scenes: Variant = story.get("scenes")
+	var characters: Variant = story.get("characters", [])
+	var events: Variant = story.get("events", [])
+	if not scenes is Array or scenes.is_empty():
+		return _error("剧本至少需要一个场景。")
+	if not characters is Array or not events is Array:
+		return _error("剧本的 characters 和 events 须为列表。")
+
+	var normalized_characters: Array[Dictionary] = []
+	var character_ids: Dictionary = {}
+	for character in characters:
+		var result := _character(character)
+		if not result.ok:
+			return result
+		if character_ids.has(result.character.id):
+			return _error("人物编号重复：%s。" % result.character.id)
+		character_ids[result.character.id] = true
+		normalized_characters.append(result.character)
+
+	var all_clues: Dictionary = {}
+	var event_ids: Dictionary = {}
+	for event in events:
+		if not event is Dictionary or not _nonempty_string(event.get("id")) or not _nonempty_string(event.get("title")) or not _nonempty_string(event.get("text")):
+			return _error("随机事件需要有效的 id、title 和 text。")
+		if event_ids.has(event.id):
+			return _error("随机事件编号重复：%s。" % event.id)
+		event_ids[event.id] = true
+		if not _whole_number(event.get("sanity", 0), -100, 100):
+			return _error("随机事件 %s 的理智变化须为 −100 至 100 的整数。" % event.id)
+		if event.has("clue"):
+			if not _nonempty_string(event.clue):
+				return _error("随机事件 %s 的线索须为文字。" % event.id)
+			all_clues[event.clue] = true
+
+	var scene_ids: Dictionary = {}
+	for scene in scenes:
+		if not scene is Dictionary or not _nonempty_string(scene.get("id")):
+			return _error("每个场景都需要有效的 id。")
+		if scene_ids.has(scene.id):
+			return _error("剧本场景编号重复：%s。" % scene.id)
+		scene_ids[scene.id] = true
+		if not _nonempty_string(scene.get("title")) or not _nonempty_string(scene.get("text")):
+			return _error("场景 %s 缺少标题或正文。" % scene.id)
+		for field in ["place", "speaker", "art", "ending"]:
+			if not scene.get(field, "") is String:
+				return _error("场景 %s 的 %s 须为文字。" % [scene.id, field])
+		if not scene.get("personalize", false) is bool:
+			return _error("场景 %s 的 personalize 须为 true 或 false。" % scene.id)
+		if not scene.get("event", false) is bool:
+			return _error("场景 %s 的 event 须为 true 或 false。" % scene.id)
+		if scene.get("event", false) and events.is_empty():
+			return _error("场景 %s 启用了随机事件，剧本需要至少一项事件。" % scene.id)
+		if scene.has("clue"):
+			if not _nonempty_string(scene.clue):
+				return _error("场景 %s 的线索须为文字。" % scene.id)
+			all_clues[scene.clue] = true
+		if not scene.get("choices") is Array:
+			return _error("场景 %s 的 choices 须为列表。" % scene.id)
+		if scene.choices.is_empty() != _nonempty_string(scene.get("ending")):
+			return _error("场景 %s 须有选项，或设置结局名称。" % scene.id)
+	if not scene_ids.has(story.entry):
+		return _error("剧本入口 %s 指向不存在的场景。" % story.entry)
+
+	for scene in scenes:
+		for choice in scene.choices:
+			if not choice is Dictionary or not _nonempty_string(choice.get("label")):
+				return _error("场景 %s 存在缺少文字的选项。" % scene.id)
+			if not _nonempty_string(choice.get("to")) or not scene_ids.has(choice.to):
+				return _error("场景 %s 的选项「%s」指向不存在的场景。" % [scene.id, choice.label])
+			if choice.has("requires"):
+				if not _nonempty_string(choice.requires) or not all_clues.has(choice.requires):
+					return _error("场景 %s 的选项「%s」需要一条剧本中存在的线索。" % [scene.id, choice.label])
+			if choice.has("check"):
+				var check: Variant = choice.check
+				if not check is Dictionary or check.get("skill") not in SKILLS or not _whole_number(check.get("dc"), 0, 99):
+					return _error("场景 %s 的判定须包含有效技能和 0–99 的整数难度。" % scene.id)
+				if not _nonempty_string(check.get("fail")) or not scene_ids.has(check.fail):
+					return _error("场景 %s 的判定缺少有效的失败去向。" % scene.id)
+
+	var normalized := story.duplicate(true)
+	normalized["subtitle"] = story.get("subtitle", "")
+	normalized["description"] = story.get("description", "")
+	normalized["characters"] = normalized_characters
+	normalized["events"] = events.duplicate(true)
+	return {"ok": true, "story": normalized}
+
+
+static func _character(data: Variant) -> Dictionary:
+	if not data is Dictionary or not _nonempty_string(data.get("name")):
+		return _error("人物卡须填写姓名。")
+	for field in ["id", "role", "bio"]:
+		if not data.get(field, "") is String:
+			return _error("人物卡的 %s 须为文字。" % field)
+	var name: String = data.name.strip_edges()
+	var role: String = data.get("role", "").strip_edges()
+	var bio: String = data.get("bio", "").strip_edges()
+	if name.length() > 60 or role.length() > 70 or bio.length() > 6000:
+		return _error("人物卡最多允许姓名 60 字符、职业 70 字符和简介 6000 字符。")
+	if role.is_empty():
+		role = "自定义调查员"
+	var input_skills: Variant = data.get("skills", {})
+	if not input_skills is Dictionary:
+		return _error("人物卡的 skills 须为对象。")
+	var skills := DEFAULT_SKILLS.duplicate()
+	for skill in SKILLS:
+		var score: Variant = input_skills.get(skill, skills[skill])
+		if not _whole_number(score, 1, 99):
+			return _error("人物卡技能 %s 须为 1–99 的整数。" % skill)
+		skills[skill] = int(score)
+	var id: String = data.get("id", "").strip_edges()
+	if id.is_empty():
+		id = "investigator_" + (name + "\n" + role + "\n" + bio).sha256_text().left(16)
+	return {"ok": true, "character": {"id": id, "name": name, "role": role, "bio": bio, "skills": skills}}
+
+
+static func _novel_pages(source: String) -> Array[Dictionary]:
+	var heading_regex := RegEx.create_from_string(HEADING_PATTERN)
+	var pages: Array[Dictionary] = []
+	var start := 0
+	var content_start := 0
+	var heading := "开卷"
+	var chapter := 0
+	for match in heading_regex.search_all(source):
+		var next := match.get_start()
+		if not source.substr(content_start, next - content_start).strip_edges().is_empty():
+			_add_pages(pages, source.substr(start, next - start), heading, chapter)
+			chapter += 1
+			start = next
+		content_start = match.get_end()
+		var candidate := match.get_string().strip_edges().lstrip("#").strip_edges().left(100)
+		if not candidate.is_empty():
+			heading = candidate
+	_add_pages(pages, source.substr(start), heading, chapter)
+	return pages
+
+
+static func _add_pages(pages: Array[Dictionary], section: String, heading: String, chapter: int) -> void:
+	var start := 0
+	var page := 1
+	while start < section.length():
+		var length := mini(PAGE_CHARS, section.length() - start)
+		var chunk := section.substr(start, length)
+		if start + length < section.length():
+			length = _page_break(chunk)
+			chunk = chunk.left(length)
+		pages.append({
+			"heading": heading,
+			"chapter": chapter,
+			"number": page,
+			"chapter_end": start + length == section.length(),
+			"text": chunk,
+		})
+		start += length
+		page += 1
+	# Fold page-sized whitespace into the adjacent page without losing the source.
+	var last := pages.size() - 1
+	while last >= 0 and pages[last].chapter == chapter:
+		if pages[last].text.strip_edges().is_empty():
+			if last + 1 < pages.size():
+				pages[last + 1].text = pages[last].text + pages[last + 1].text
+			elif last > 0:
+				pages[last - 1].text += pages[last].text
+				pages[last - 1].chapter_end = true
+			pages.remove_at(last)
+		last -= 1
+
+
+static func _page_break(chunk: String) -> int:
+	var paragraph := chunk.rfind("\n\n")
+	if paragraph >= PAGE_CHARS / 2:
+		return paragraph + 2
+	var line := chunk.rfind("\n")
+	if line >= PAGE_CHARS * 3 / 5:
+		return line + 1
+	for offset in range(chunk.length() - 1, PAGE_CHARS * 2 / 3, -1):
+		if chunk.substr(offset, 1) in "。！？；…!?;.":
+			return offset + 1
+	var space := chunk.rfind(" ")
+	if space >= PAGE_CHARS * 9 / 10:
+		return space + 1
+	return chunk.length()
+
+
+static func _scene(id: String, title: String, place: String, speaker: String, art: String,
+		body: String, choices: Array[Dictionary]) -> Dictionary:
+	return {"id": id, "title": title, "place": place, "speaker": speaker, "art": art, "text": body, "choices": choices}
+
+
+static func _ending(id: String, title: String, body: String) -> Dictionary:
+	var result := _scene(id, title, "调查终记", "案头记录", "lighthouse", body, [])
+	result.ending = title
+	return result
+
+
+static func _normalize_text(source: String) -> String:
+	return source.trim_prefix("\ufeff").replace("\r\n", "\n").replace("\r", "\n")
+
+
+static func _read_text(path: String) -> Dictionary:
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null:
+		return _error("无法读取文件，请检查文件权限。")
+	var size := file.get_length()
+	if size > MAX_FILE_BYTES:
+		return _error("导入文件最大为 2 MiB。")
+	var bytes := file.get_buffer(size)
+	if bytes.size() != size:
+		return _error("文件未能完整读取，请重新导入。")
+	if bytes.size() >= 3 and bytes[0] == 0xEF and bytes[1] == 0xBB and bytes[2] == 0xBF:
+		bytes = bytes.slice(3)
+	var contents := bytes.get_string_from_utf8()
+	if contents.to_utf8_buffer() != bytes:
+		return _error("请将文件另存为 UTF-8 编码后再导入。")
+	return {"ok": true, "text": _normalize_text(contents)}
+
+
+static func _parse_object(source: String) -> Dictionary:
+	var parser := JSON.new()
+	if parser.parse(source) != OK:
+		return _error("JSON 读取失败，请检查第 %d 行。" % parser.get_error_line())
+	if not parser.data is Dictionary:
+		return _error("JSON 的最外层须为对象。")
+	return {"ok": true, "data": parser.data}
+
+
+static func _nonempty_string(value: Variant) -> bool:
+	return value is String and not value.strip_edges().is_empty()
+
+
+static func _whole_number(value: Variant, lower: int, upper: int) -> bool:
+	return (value is int or value is float) and value >= lower and value <= upper and floorf(value) == value
+
+
+static func _error(message: String) -> Dictionary:
+	return {"ok": false, "error": message}
