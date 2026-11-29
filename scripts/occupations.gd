@@ -1,0 +1,333 @@
+class_name Occupations
+extends RefCounted
+## Classic Call of Cthulhu 7th Edition occupations, dice generation, and skill allocation rules.
+
+const Office = preload("res://scripts/office_import.gd")
+
+const BASE_SKILLS := {
+	"spot_hidden": 25,
+	"listen": 20,
+	"library_use": 20,
+	"occult": 5,
+	"cthulhu_mythos": 0,
+	"history": 5,
+	"psychology": 10,
+	"persuade": 10,
+	"fast_talk": 5,
+	"intimidate": 15,
+	"charm": 15,
+	"stealth": 20,
+	"dodge": 0,
+	"climb": 20,
+	"jump": 20,
+	"swim": 20,
+	"brawl": 25,
+	"throw": 20,
+	"firearms": 20,
+	"first_aid": 30,
+	"medicine": 1,
+	"locksmith": 1,
+	"mechanical_repair": 10,
+	"navigate": 10,
+	"track": 10,
+}
+
+const SKILL_NAMES := {
+	"spot_hidden": "侦查",
+	"listen": "聆听",
+	"library_use": "图书馆使用",
+	"occult": "神秘学",
+	"cthulhu_mythos": "克苏鲁神话",
+	"history": "历史",
+	"psychology": "心理学",
+	"persuade": "说服",
+	"fast_talk": "话术",
+	"intimidate": "恐吓",
+	"charm": "取悦",
+	"stealth": "潜行",
+	"dodge": "闪避",
+	"climb": "攀爬",
+	"jump": "跳跃",
+	"swim": "游泳",
+	"brawl": "斗殴",
+	"throw": "投掷",
+	"firearms": "射击",
+	"first_aid": "急救",
+	"medicine": "医学",
+	"locksmith": "锁匠",
+	"mechanical_repair": "机械维修",
+	"navigate": "导航",
+	"track": "追踪",
+}
+
+const INTEREST_PRIORITY := [
+	"spot_hidden", "listen", "dodge", "first_aid", "psychology",
+	"library_use", "stealth", "persuade", "occult", "brawl",
+	"firearms", "climb", "swim", "history", "locksmith",
+	"mechanical_repair", "navigate", "track", "charm", "fast_talk",
+	"intimidate", "jump", "throw", "medicine",
+]
+
+const LIST := [
+	{
+		"id": "journalist",
+		"name": "记者",
+		"credit": "9-30",
+		"summary": "调查记者与外勤采编，擅长翻查档案、套话与暗中跟进。",
+		"skills": ["library_use", "history", "psychology", "listen", "spot_hidden", "persuade", "fast_talk", "stealth"],
+		"weapon": {"name": "便携折叠刀", "damage": "1d4", "skill": "brawl"},
+	},
+	{
+		"id": "doctor",
+		"name": "医生",
+		"credit": "30-80",
+		"summary": "执业医师与外科大夫，精通创伤急救、临床诊断与心理安抚。",
+		"skills": ["first_aid", "medicine", "psychology", "library_use", "persuade", "spot_hidden", "listen", "dodge"],
+		"weapon": {"name": "手术刀", "damage": "1d4", "skill": "brawl"},
+	},
+	{
+		"id": "police_detective",
+		"name": "警探",
+		"credit": "20-50",
+		"summary": "刑侦探员，受过枪械训练与审讯实战，善于识破谎言。",
+		"skills": ["spot_hidden", "listen", "psychology", "firearms", "brawl", "persuade", "intimidate", "stealth"],
+		"weapon": {"name": ".38 左轮手枪", "damage": "1d10", "skill": "firearms"},
+	},
+	{
+		"id": "professor",
+		"name": "教授",
+		"credit": "20-70",
+		"summary": "大学教席学者，常年在馆藏文献与冷门典籍中考据真相。",
+		"skills": ["library_use", "history", "occult", "psychology", "persuade", "spot_hidden", "medicine", "navigate"],
+		"weapon": {"name": "实木手杖", "damage": "1d6", "skill": "brawl"},
+	},
+	{
+		"id": "antiquarian",
+		"name": "古董商",
+		"credit": "30-50",
+		"summary": "古物与奇珍藏家，熟悉年代掌故、辨伪与隐秘圈层。",
+		"skills": ["history", "library_use", "navigate", "spot_hidden", "persuade", "charm", "occult", "locksmith"],
+		"weapon": {"name": "古董短剑", "damage": "1d4", "skill": "brawl"},
+	},
+	{
+		"id": "private_investigator",
+		"name": "私家侦探",
+		"credit": "9-30",
+		"summary": "受雇查证暗线的独立侦探，兼备潜踪、开锁与自卫能力。",
+		"skills": ["spot_hidden", "library_use", "psychology", "locksmith", "stealth", "track", "brawl", "firearms"],
+		"weapon": {"name": ".32 自动手枪", "damage": "1d8", "skill": "firearms"},
+	},
+	{
+		"id": "author",
+		"name": "作家",
+		"credit": "9-30",
+		"summary": "著述者与专栏撰稿人，敏锐于人情动机、史料与异闻。",
+		"skills": ["library_use", "history", "occult", "psychology", "persuade", "spot_hidden", "listen", "charm"],
+		"weapon": {"name": "黄铜镇纸", "damage": "1d3", "skill": "brawl"},
+	},
+	{
+		"id": "veteran",
+		"name": "退伍军人",
+		"credit": "9-30",
+		"summary": "经历战火的前线老兵，反应果断，熟悉武器、潜行与战地救护。",
+		"skills": ["firearms", "brawl", "dodge", "stealth", "first_aid", "mechanical_repair", "climb", "spot_hidden"],
+		"weapon": {"name": ".45 自动手枪", "damage": "1d10+2", "skill": "firearms"},
+	},
+	{
+		"id": "occultist",
+		"name": "神秘学家",
+		"credit": "9-65",
+		"summary": "研究秘仪、民俗与禁忌典籍的学者，常在异象边缘搜寻线索。",
+		"skills": ["occult", "library_use", "history", "psychology", "persuade", "spot_hidden", "listen", "stealth"],
+		"weapon": {"name": "礼仪短匕", "damage": "1d4", "skill": "brawl"},
+	},
+	{
+		"id": "archaeologist",
+		"name": "考古学家",
+		"credit": "30-60",
+		"summary": "田野发掘领队，兼通古史考证、野外勘测与器械维护。",
+		"skills": ["history", "library_use", "spot_hidden", "climb", "navigate", "psychology", "mechanical_repair", "firearms"],
+		"weapon": {"name": "工兵铲", "damage": "1d6", "skill": "brawl"},
+	},
+]
+
+
+static func all() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for item: Dictionary in LIST:
+		result.append(item.duplicate(true))
+	return result
+
+
+static func find(id_or_name: String) -> Dictionary:
+	var key := id_or_name.strip_edges()
+	for item: Dictionary in LIST:
+		if item["id"] == key or item["name"] == key:
+			return item.duplicate(true)
+	return LIST[0].duplicate(true)
+
+
+static func roll_3d6_x5(rng: RandomNumberGenerator = null) -> int:
+	var gen := _rng(rng)
+	return (gen.randi_range(1, 6) + gen.randi_range(1, 6) + gen.randi_range(1, 6)) * 5
+
+
+static func roll_2d6_plus6_x5(rng: RandomNumberGenerator = null) -> int:
+	var gen := _rng(rng)
+	return (gen.randi_range(1, 6) + gen.randi_range(1, 6) + 6) * 5
+
+
+static func roll_attributes(rng: RandomNumberGenerator = null) -> Dictionary:
+	var gen := _rng(rng)
+	return {
+		"str": roll_3d6_x5(gen),
+		"con": roll_3d6_x5(gen),
+		"siz": roll_2d6_plus6_x5(gen),
+		"dex": roll_3d6_x5(gen),
+		"app": roll_3d6_x5(gen),
+		"int": roll_2d6_plus6_x5(gen),
+		"pow": roll_3d6_x5(gen),
+		"edu": roll_2d6_plus6_x5(gen),
+	}
+
+
+static func roll_luck(rng: RandomNumberGenerator = null) -> int:
+	return roll_3d6_x5(rng)
+
+
+static func derived_stats(attributes: Dictionary, luck_val: int) -> Dictionary:
+	var con := int(attributes.get("con", 0))
+	var siz := int(attributes.get("siz", 0))
+	var pow_val := int(attributes.get("pow", 0))
+	return {
+		"hp": clampi(floori((con + siz) / 10.0), 1, 100),
+		"san": clampi(pow_val, 1, 99),
+		"luck": clampi(luck_val, 1, 99),
+		"mp": clampi(floori(pow_val / 5.0), 0, 99),
+	}
+
+
+static func base_skills(dex: int) -> Dictionary:
+	var skills := BASE_SKILLS.duplicate()
+	skills["dodge"] = clampi(floori(dex / 2.0), 0, 99)
+	return skills
+
+
+static func allocate_skills(attributes: Dictionary, occupation: Dictionary) -> Dictionary:
+	var skills := base_skills(int(attributes.get("dex", 0)))
+	var occ_budget := maxi(0, int(attributes.get("edu", 0)) * 4)
+	var int_budget := maxi(0, int(attributes.get("int", 0)) * 2)
+	var occ_keys: Array = occupation.get("skills", [])
+	var occ_points := _distribute_pool(skills, occ_keys, occ_budget, [70, 85, 99])
+	var int_points := _distribute_pool(skills, INTEREST_PRIORITY, int_budget, [65, 80, 99])
+	return {
+		"skills_ext": skills,
+		"occ_points": occ_points,
+		"int_points": int_points,
+		"occ_budget": occ_budget,
+		"int_budget": int_budget,
+	}
+
+
+static func validate_point_allocation(attributes: Dictionary, occupation: Dictionary, skills_ext: Dictionary) -> Dictionary:
+	var bases := base_skills(int(attributes.get("dex", 0)))
+	var occ_budget := maxi(0, int(attributes.get("edu", 0)) * 4)
+	var int_budget := maxi(0, int(attributes.get("int", 0)) * 2)
+	var occ_set := {}
+	for key: Variant in occupation.get("skills", []):
+		occ_set[str(key)] = true
+	var spent_total := 0
+	var spent_non_occ := 0
+	for key: String in BASE_SKILLS:
+		var base_val := int(bases[key])
+		var val := int(skills_ext.get(key, base_val))
+		if val < base_val or val > 99:
+			return {"ok": false, "error": "技能「%s」须在基础值 %d 至 99 之间。" % [SKILL_NAMES.get(key, key), base_val]}
+		if key == "cthulhu_mythos" and val > base_val:
+			return {"ok": false, "error": "克苏鲁神话不可使用初始职业或兴趣点加值。"}
+		var spent := val - base_val
+		spent_total += spent
+		if not occ_set.has(key):
+			spent_non_occ += spent
+	if spent_non_occ > int_budget:
+		return {"ok": false, "error": "非本职技能加点 %d 超过了个人兴趣点上限 %d。" % [spent_non_occ, int_budget]}
+	if spent_total > occ_budget + int_budget:
+		return {"ok": false, "error": "总分配技能点 %d 超过了上限 %d（职业 %d + 兴趣 %d）。" % [spent_total, occ_budget + int_budget, occ_budget, int_budget]}
+	return {
+		"ok": true,
+		"spent_total": spent_total,
+		"spent_non_occ": spent_non_occ,
+		"occ_budget": occ_budget,
+		"int_budget": int_budget,
+		"remaining": (occ_budget + int_budget) - spent_total,
+	}
+
+
+static func derive_core_skills(skills_ext: Dictionary, attributes: Dictionary) -> Dictionary:
+	var derived := Office.derive_core_skills(skills_ext, attributes)
+	for key: String in derived:
+		derived[key] = clampi(int(derived[key]), 1, 99)
+	return derived
+
+
+static func build_investigator(name: String, occupation_id: String, attributes: Dictionary, luck_val: int, skills_ext: Dictionary, bio: String = "") -> Dictionary:
+	var occ := find(occupation_id)
+	var derived := derived_stats(attributes, luck_val)
+	var bases := base_skills(int(attributes.get("dex", 0)))
+	var clean_ext := {}
+	for key: String in BASE_SKILLS:
+		clean_ext[key] = clampi(int(skills_ext.get(key, bases[key])), 0, 99)
+	var occ_name := str(occ.get("name", "自定义调查员"))
+	return {
+		"name": name.strip_edges(),
+		"role": occ_name,
+		"occupation": occ_name,
+		"bio": bio.strip_edges(),
+		"hp": derived["hp"],
+		"san": derived["san"],
+		"luck": derived["luck"],
+		"mp": derived["mp"],
+		"attributes": attributes.duplicate(true),
+		"skills": derive_core_skills(clean_ext, attributes),
+		"skills_ext": clean_ext,
+		"weapon": occ.get("weapon", {}).duplicate(true),
+	}
+
+
+static func _distribute_pool(skills: Dictionary, keys: Array, budget: int, soft_caps: Array) -> Dictionary:
+	var added := {}
+	var remaining := budget
+	for cap_variant: Variant in soft_caps:
+		var cap := mini(99, int(cap_variant))
+		var step := 5
+		while remaining > 0:
+			var progressed := false
+			for key_variant: Variant in keys:
+				var key := str(key_variant)
+				if key == "cthulhu_mythos" or not skills.has(key):
+					continue
+				var current := int(skills[key])
+				if current >= cap:
+					continue
+				var delta := mini(mini(step, cap - current), remaining)
+				if delta > 0:
+					skills[key] = current + delta
+					added[key] = int(added.get(key, 0)) + delta
+					remaining -= delta
+					progressed = true
+				if remaining <= 0:
+					break
+			if not progressed:
+				if step > 1:
+					step = 1
+				else:
+					break
+	return added
+
+
+static func _rng(rng: RandomNumberGenerator) -> RandomNumberGenerator:
+	if rng != null:
+		return rng
+	var created := RandomNumberGenerator.new()
+	created.randomize()
+	return created

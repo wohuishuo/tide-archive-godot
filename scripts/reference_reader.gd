@@ -2,6 +2,7 @@ extends RefCounted
 ## Bundled UTF-8 text only: no network, subprocesses or OCR on the reading path.
 
 const Importer = preload("res://scripts/story_import.gd")
+const ConfigStore = preload("res://scripts/config_store.gd")
 const BOOKMARKS := "user://reference_reader.cfg"
 const INDEXES := {
 	"res://references/克苏鲁的呼唤第七版守秘人规则书 Version2002.pdf": "res://references/rulebook_pages.json",
@@ -91,7 +92,7 @@ static func import_range(document: Dictionary, first: int, last: int) -> Diction
 
 static func saved_page(document: Dictionary, path: String = BOOKMARKS) -> int:
 	var config := ConfigFile.new()
-	config.load(path)
+	ConfigStore.read(config, path)
 	var value: Variant = config.get_value("pages", _key(document), 1)
 	if not value is int and not value is float:
 		return 1
@@ -100,9 +101,10 @@ static func saved_page(document: Dictionary, path: String = BOOKMARKS) -> int:
 
 static func save_page(document: Dictionary, page: int, path: String = BOOKMARKS) -> Error:
 	var config := ConfigFile.new()
-	config.load(path)
+	if FileAccess.file_exists(path) or FileAccess.file_exists(path + ".bak"):
+		ConfigStore.read(config, path)
 	config.set_value("pages", _key(document), clampi(page, 1, document.pages.size()))
-	return config.save(path)
+	return ConfigStore.write(config, path)
 
 
 static func _key(document: Dictionary) -> String:
@@ -116,6 +118,15 @@ static func show(ui: Object, entry: Dictionary) -> void:
 		body.add_child(ui._wrap(result.error, ui.DANGER, 18))
 		return
 	_draw(ui, entry, result.document, saved_page(result.document))
+
+
+static func show_page(ui: Object, entry: Dictionary, page: int) -> void:
+	var result := load_document(entry)
+	if not result.ok:
+		var body: VBoxContainer = ui._open_modal(str(entry.get("title", "内置资料")), "离线阅读")
+		body.add_child(ui._wrap(result.error, ui.DANGER, 18))
+		return
+	_draw(ui, entry, result.document, page)
 
 
 static func _draw(ui: Object, entry: Dictionary, document: Dictionary, page: int, query: String = "") -> void:

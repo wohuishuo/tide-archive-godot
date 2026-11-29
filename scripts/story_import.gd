@@ -3,6 +3,8 @@ extends RefCounted
 ## Offline content import. Imported prose remains the manuscript the player reads.
 
 const Office = preload("res://scripts/office_import.gd")
+const Inspection = preload("res://scripts/scene_inspection.gd")
+const Combat = preload("res://scripts/combat_engine.gd")
 const MAX_FILE_BYTES := 2 * 1024 * 1024
 const MAX_PROSE_CHARS := 300_000
 const PDF_TIMEOUT_MSEC := 20_000
@@ -10,6 +12,10 @@ const PDF_CHUNK_BYTES := 16 * 1024
 const PAGE_CHARS := 520
 const SKILLS := ["observe", "reason", "resolve"]
 const DEFAULT_SKILLS := {"observe": 55, "reason": 55, "resolve": 50, "fight": 35, "agility": 50}
+const RESERVED_STORY_IDS := [
+	"zero_echo", "last_signal", "night_ferry", "glass_negative", "quiet_ward",
+	"thirteenth_bell", "field_training", "rain_drill", "keeper_practice", "keeper_practice_v1",
+]
 const SOURCE_CLUE := "已核验的稿页"
 const HEADING_PATTERN := "(?im)^[ \t]*(?:#{1,6}[ \t]+[^\n]+|第[0-9一二三四五六七八九〇零十百千万两上中下]+[章节卷部回][^\n]*|(?:chapter|part)[ \t]+[0-9ivxlcdm]+(?:[ \t:.—-][^\n]*)?)[ \t]*$"
 const CHARACTER_FIELDS := {
@@ -22,6 +28,7 @@ const CHARACTER_FIELDS := {
 	"斗殴": "fight", "格斗": "fight", "fight": "fight",
 	"敏捷": "agility", "agility": "agility",
 	"生命值": "hp", "hp": "hp",
+	"幸运": "luck", "luck": "luck",
 }
 
 
@@ -42,7 +49,7 @@ static func from_path(path: String) -> Dictionary:
 		return read
 	if extension == "json" or (unknown_format and read.text.strip_edges().begins_with("{")):
 		var parsed := _parse_object(read.text)
-		return validate(parsed.data) if parsed.ok else parsed
+		return validate(parsed.data, path.begins_with("res://cases/")) if parsed.ok else parsed
 	return from_text(read.text, "导入小说" if unknown_format else filename.get_basename())
 
 
@@ -293,6 +300,10 @@ static func character_from_text(input: String) -> Dictionary:
 			if not value.is_valid_int():
 				return _error("人物卡的生命值须为 1–100 的整数。")
 			fields.hp = value.to_int()
+		elif key == "luck":
+			if not value.is_valid_int():
+				return _error("人物卡的幸运值须为 1–99 的整数。")
+			fields.luck = value.to_int()
 		elif key == "bio":
 			bio.append(value)
 		else:
@@ -302,10 +313,55 @@ static func character_from_text(input: String) -> Dictionary:
 	return _character(fields)
 
 
-static func validate(story: Dictionary) -> Dictionary:
+static func _valid_skill_key(key: Variant) -> bool:
+	return key is String and (DEFAULT_SKILLS.has(key) or StorySession.EXT_SKILLS.has(key) or StorySession.ATTR_NAMES.has(key) or key in ["sanity", "luck"])
+
+
+static func _validate_check_dict(check: Variant, scene_id: String, scene_ids: Dictionary, allow_override_targets: bool) -> Dictionary:
+	if not check is Dictionary or not _valid_skill_key(check.get("skill")):
+		return _error("场景 %s 的判定须包含有效技能。" % scene_id)
+	if check.has("difficulty"):
+		if check.difficulty not in ["regular", "hard", "extreme"]:
+			return _error("场景 %s 的判定等级须为 regular、hard 或 extreme。" % scene_id)
+	elif check.has("dc") or not allow_override_targets:
+		if not _whole_number(check.get("dc"), 0, 99):
+			return _error("场景 %s 的 dc 须为 0–99 的整数。" % scene_id)
+	if check.has("dice") and not _whole_number(check.dice, -2, 2):
+		return _error("场景 %s 的奖励或惩罚骰须为 −2 至 2 的整数。" % scene_id)
+	if not allow_override_targets:
+		if not _nonempty_string(check.get("fail")) or not scene_ids.has(check.fail):
+			return _error("场景 %s 的判定缺少有效的失败去向。" % scene_id)
+	elif check.has("fail") and (not _nonempty_string(check.fail) or not scene_ids.has(check.fail)):
+		return _error("场景 %s 的替代判定 fail 须指向已定义的场景。" % scene_id)
+	if allow_override_targets and check.has("to") and (not _nonempty_string(check.to) or not scene_ids.has(check.to)):
+		return _error("场景 %s 的替代判定 to 须指向已定义的场景。" % scene_id)
+	if allow_override_targets and check.has("minutes") and not _whole_number(check.minutes, 0, 1000000):
+		return _error("场景 %s 的替代判定 minutes 须为 0–1000000 的整数。" % scene_id)
+	if allow_override_targets and check.has("label") and not check.label is String:
+		return _error("场景 %s 的替代判定 label 须为文字。" % scene_id)
+	if check.has("pushable") and not check.pushable is bool:
+		return _error("场景 %s 的判定 pushable 须为 true 或 false。" % scene_id)
+	if check.has("push_fail") and (not _nonempty_string(check.push_fail) or not scene_ids.has(check.push_fail)):
+		return _error("场景 %s 的判定 push_fail 须指向已定义的场景。" % scene_id)
+	if check.has("great"):
+		var great: Variant = check.great
+		if not great is Dictionary:
+			return _error("场景 %s 的 great 须为对象。" % scene_id)
+		if great.has("to") and (not _nonempty_string(great.to) or not scene_ids.has(great.to)):
+			return _error("场景 %s 的 great.to 须指向已定义的场景。" % scene_id)
+		if great.has("clue") and not _nonempty_string(great.clue):
+			return _error("场景 %s 的 great.clue 须为非空文字。" % scene_id)
+		if great.has("text") and not great.text is String:
+			return _error("场景 %s 的 great.text 须为文字。" % scene_id)
+	return {"ok": true}
+
+
+static func validate(story: Dictionary, allow_bundled_id: bool = false) -> Dictionary:
 	for field in ["id", "title", "entry"]:
 		if not _nonempty_string(story.get(field)):
 			return _error("剧本缺少有效的 %s。" % field)
+	if not allow_bundled_id and RESERVED_STORY_IDS.has(story.id):
+		return _error("导入剧本不能使用内置案件编号：%s。" % story.id)
 	for field in ["subtitle", "description"]:
 		if not story.get(field, "") is String:
 			return _error("剧本的 %s 须为文字。" % field)
@@ -313,10 +369,27 @@ static func validate(story: Dictionary) -> Dictionary:
 		return _error("初始理智须为 1–100 的整数。")
 	if not story.get("field_rules", false) is bool:
 		return _error("field_rules 须为 true 或 false。")
+	if story.has("loadout") and not story.loadout is bool:
+		return _error("loadout 须为 true 或 false。")
 	if story.has("pack_slots") and not _whole_number(story.pack_slots, 1, 5):
 		return _error("pack_slots 须为 1–5 的整数。")
 	if story.has("time_limit") and not _whole_number(story.time_limit, 0, 1000000):
 		return _error("time_limit 须为 0–1000000 的整数分钟。")
+	if story.has("default_minutes") and not _whole_number(story.default_minutes, 0, 1000000):
+		return _error("default_minutes 须为 0–1000000 的整数分钟。")
+	if story.has("clock_start") and StorySession._parse_clock(story.clock_start) < 0:
+		return _error("clock_start 须为 24 小时制 HH:MM。")
+	if story.has("briefing") and not (story.briefing is String or story.briefing is Dictionary):
+		return _error("briefing 须为文字或对象。")
+	if story.has("portraits") and not (story.portraits is Dictionary or story.portraits is Array):
+		return _error("portraits 须为对象或列表。")
+	if story.has("chapter_recaps"):
+		var recaps: Variant = story.chapter_recaps
+		if not recaps is Dictionary:
+			return _error("chapter_recaps 须为章节名到简介的对象。")
+		for k: Variant in recaps:
+			if not k is String or not recaps[k] is String:
+				return _error("chapter_recaps 的键值须为文字。")
 	var contacts: Variant = story.get("contacts", [])
 	var deductions: Variant = story.get("deductions", [])
 	if not contacts is Array or not deductions is Array:
@@ -365,8 +438,24 @@ static func validate(story: Dictionary) -> Dictionary:
 			return _error("装备编号须唯一，description 须为文字。")
 		if not _whole_number(item.get("fight_bonus", 0), 0, 50) or not _whole_number(item.get("guard", 0), 0, 50) or not _whole_number(item.get("heal", 0), 0, 100):
 			return _error("装备的斗殴加值、减伤和治疗须为有效整数。")
-		if item.has("charges") and (not story.has("pack_slots") or int(item.get("heal", 0)) <= 0 or not _whole_number(item.charges, 1, 9)):
-			return _error("charges 仅用于背包模组的治疗物品，须为 1–9 的整数。")
+		if item.has("charges") and (not (story.has("pack_slots") or story.get("loadout", false)) or int(item.get("heal", 0)) <= 0 or not _whole_number(item.charges, 1, 9)):
+			return _error("charges 仅用于背包或装备栏模组的治疗物品，须为 1–9 的整数。")
+		if item.has("slot") and item.slot not in ["weapon", "armor", "tool", "medical"]:
+			return _error("装备 %s 的 slot 须为 weapon、armor、tool 或 medical。" % item.id)
+		if item.has("damage") and not Combat.valid_dice_expr(item.damage):
+			return _error("装备 %s 的 damage 须为有效骰子表达式。" % item.id)
+		if item.has("skill") and item.skill not in ["brawl", "throw", "firearms"]:
+			return _error("装备 %s 的 skill 须为 brawl、throw 或 firearms。" % item.id)
+		if item.has("impale") and not item.impale is bool:
+			return _error("装备 %s 的 impale 须为 true 或 false。" % item.id)
+		if item.has("skill_tags"):
+			if not item.skill_tags is Array:
+				return _error("装备 %s 的 skill_tags 须为列表。" % item.id)
+			for tag: Variant in item.skill_tags:
+				if not _valid_skill_key(tag):
+					return _error("装备 %s 的 skill_tags 包含无效技能。" % item.id)
+		if item.has("minutes_saved") and not _whole_number(item.minutes_saved, 0, 1000000):
+			return _error("装备 %s 的 minutes_saved 须为非负整数。" % item.id)
 		gear_ids[item.id] = true
 
 	var normalized_characters: Array[Dictionary] = []
@@ -381,6 +470,20 @@ static func validate(story: Dictionary) -> Dictionary:
 		normalized_characters.append(result.character)
 
 	var all_clues: Dictionary = {}
+	if story.has("timeline"):
+		var tl: Variant = story.timeline
+		if not tl is Array:
+			return _error("timeline 须为列表。")
+		for ev: Variant in tl:
+			if not ev is Dictionary or StorySession._parse_clock(ev.get("at")) < 0 or not _nonempty_string(ev.get("title")) or not _nonempty_string(ev.get("text")):
+				return _error("timeline 每项须包含有效时间 at、title 和 text。")
+			if ev.has("sanity") and not _whole_number(ev.sanity, -100, 100):
+				return _error("timeline 事件的 sanity 须为 −100 至 100 的整数。")
+			if ev.has("clue"):
+				if not _nonempty_string(ev.clue):
+					return _error("timeline 事件的 clue 须为文字。")
+				all_clues[ev.clue] = true
+
 	var event_ids: Dictionary = {}
 	for event in events:
 		if not event is Dictionary or not _nonempty_string(event.get("id")) or not _nonempty_string(event.get("title")) or not _nonempty_string(event.get("text")):
@@ -433,10 +536,36 @@ static func validate(story: Dictionary) -> Dictionary:
 					return _error("场景 %s 的 %s 须填 0–100 之间的最小值和最大值。" % [scene.id, field])
 		if not scene.get("choices") is Array:
 			return _error("场景 %s 的 choices 须为列表。" % scene.id)
+		if scene.has("ending") and not _nonempty_string(scene.ending):
+			return _error("场景 %s 的 ending 不能为空白。" % scene.id)
 		if scene.choices.is_empty() != _nonempty_string(scene.get("ending")):
 			return _error("场景 %s 须有选项，或设置结局名称。" % scene.id)
+		var insp_errors := Inspection.validate(scene)
+		if not insp_errors.is_empty():
+			return _error("场景 %s 的勘验点无效：%s" % [scene.id, insp_errors[0]])
+		if scene.has("time_text"):
+			var ttexts: Variant = scene.time_text
+			if not ttexts is Array:
+				return _error("场景 %s 的 time_text 须为列表。" % scene.id)
+			for entry: Variant in ttexts:
+				if not entry is Dictionary or not _nonempty_string(entry.get("text")):
+					return _error("场景 %s 的 time_text 须包含有效文字。" % scene.id)
+				for tf in ["before", "after"]:
+					if entry.has(tf) and StorySession._parse_clock(entry[tf]) < 0:
+						return _error("场景 %s 的 time_text %s 须为 HH:MM。" % [scene.id, tf])
+		for choice: Variant in scene.choices:
+			if choice is Dictionary and choice.has("check") and choice.check is Dictionary:
+				var gc: Variant = choice.check.get("great", {})
+				if gc is Dictionary and gc.has("clue") and _nonempty_string(gc.clue):
+					all_clues[gc.clue] = true
+				for alt: Variant in choice.check.get("alternatives", []):
+					if alt is Dictionary and alt.get("great") is Dictionary and _nonempty_string(alt.great.get("clue")):
+						all_clues[alt.great.clue] = true
 	if not scene_ids.has(story.entry):
 		return _error("剧本入口 %s 指向不存在的场景。" % story.entry)
+	for field in ["ko_scene", "mad_scene"]:
+		if story.has(field) and (not _nonempty_string(story[field]) or not scene_ids.has(story[field])):
+			return _error("剧本的 %s 须指向已定义的场景。" % field)
 
 	for clue: String in deduction_clues:
 		if all_clues.has(clue):
@@ -459,11 +588,30 @@ static func validate(story: Dictionary) -> Dictionary:
 		for choice in scene.choices:
 			if not choice is Dictionary or not _nonempty_string(choice.get("label")):
 				return _error("场景 %s 存在缺少文字的选项。" % scene.id)
-			if not _nonempty_string(choice.get("to")) or not scene_ids.has(choice.to):
+			if choice.has("combat"):
+				if choice.has("to") and (not _nonempty_string(choice.to) or not scene_ids.has(choice.to)):
+					return _error("场景 %s 的选项「%s」指向不存在的场景。" % [scene.id, choice.label])
+			elif not _nonempty_string(choice.get("to")) or not scene_ids.has(choice.to):
 				return _error("场景 %s 的选项「%s」指向不存在的场景。" % [scene.id, choice.label])
 			for field in ["minutes", "max_elapsed"]:
 				if choice.has(field) and not _whole_number(choice[field], 0, 1000000):
 					return _error("选项的 %s 须为 0–1000000 的整数分钟。" % field)
+			for field in ["once", "repeatable"]:
+				if choice.has(field) and not choice[field] is bool:
+					return _error("场景 %s 的选项 %s 须为 true 或 false。" % [scene.id, field])
+			for field in ["before", "after"]:
+				if choice.has(field) and StorySession._parse_clock(choice[field]) < 0:
+					return _error("场景 %s 的选项 %s 须为 HH:MM。" % [scene.id, field])
+			if choice.has("time_routes"):
+				var tr: Variant = choice.time_routes
+				if not tr is Array:
+					return _error("场景 %s 的 time_routes 须为列表。" % scene.id)
+				for entry: Variant in tr:
+					if not entry is Dictionary or not _nonempty_string(entry.get("to")) or not scene_ids.has(entry.to):
+						return _error("场景 %s 的 time_routes 须指向已定义的场景。" % scene.id)
+					for tf in ["before", "after"]:
+						if entry.has(tf) and StorySession._parse_clock(entry[tf]) < 0:
+							return _error("场景 %s 的 time_routes %s 须为 HH:MM。" % [scene.id, tf])
 			if choice.has("deduce") and (not _nonempty_string(choice.deduce) or not deduction_ids.has(choice.deduce)):
 				return _error("选项 deduce 引用了未定义的推论。")
 			for field in ["trust", "requires_trust"]:
@@ -499,25 +647,46 @@ static func validate(story: Dictionary) -> Dictionary:
 			if choice.has("stow") and (not story.has("pack_slots") or not choice.stow is bool):
 				return _error("stow 需要 pack_slots 且须为 true 或 false。")
 			if story.has("pack_slots"):
-				if choice.has("equip") or pack_action_count > 1:
+				if (not story.get("loadout", false) and choice.has("equip")) or pack_action_count > 1:
 					return _error("背包选项只能执行 take、wear、stow 或 treat 之一，不能使用 equip。")
 				if choice.has("wear") and int(choice.get("minutes", 0)) != 0:
 					return _error("切换背包装备不消耗时间，wear 的 minutes 须为 0。")
 				if (choice.has("take") or choice.has("wear") or choice.get("stow", false) or choice.get("treat", false)) and choice.has("check"):
 					return _error("背包物品操作不能同时进行技能判定。")
+			if choice.has("pushable") and not choice.pushable is bool:
+				return _error("场景 %s 的选项 pushable 须为 true 或 false。" % scene.id)
+			if choice.has("push_fail") and (not _nonempty_string(choice.push_fail) or not scene_ids.has(choice.push_fail)):
+				return _error("场景 %s 的选项 push_fail 须指向已定义的场景。" % scene.id)
 			if choice.has("check"):
-				var check: Variant = choice.check
-				if not check is Dictionary or (not DEFAULT_SKILLS.has(check.get("skill")) and check.get("skill") != "sanity"):
-					return _error("场景 %s 的判定须包含有效技能。" % scene.id)
-				if check.has("difficulty"):
-					if check.difficulty not in ["regular", "hard", "extreme"]:
-						return _error("场景 %s 的判定等级须为 regular、hard 或 extreme。" % scene.id)
-				elif not _whole_number(check.get("dc"), 0, 99):
-					return _error("场景 %s 的 dc 须为 0–99 的整数。" % scene.id)
-				if not _whole_number(check.get("dice", 0), -2, 2):
-					return _error("场景 %s 的奖励或惩罚骰须为 −2 至 2 的整数。" % scene.id)
-				if not _nonempty_string(check.get("fail")) or not scene_ids.has(check.fail):
-					return _error("场景 %s 的判定缺少有效的失败去向。" % scene.id)
+				var chk_res := _validate_check_dict(choice.check, scene.id, scene_ids, false)
+				if not chk_res.ok:
+					return chk_res
+				if choice.check.has("alternatives"):
+					var alts: Variant = choice.check.alternatives
+					if not alts is Array or alts.size() > 4:
+						return _error("场景 %s 的 alternatives 须为最多 4 项的列表。" % scene.id)
+					for alt: Variant in alts:
+						var alt_res := _validate_check_dict(alt, scene.id, scene_ids, true)
+						if not alt_res.ok:
+							return alt_res
+			if choice.has("combat"):
+				var combat: Variant = choice.combat
+				if not combat is Dictionary or not combat.get("enemy") is Dictionary:
+					return _error("场景 %s 的 combat 须包含 enemy 对象。" % scene.id)
+				var enemy: Dictionary = combat.enemy
+				if not _nonempty_string(enemy.get("name")) or not _whole_number(enemy.get("hp"), 1, 1000) or not _whole_number(enemy.get("brawl"), 1, 99) or not _whole_number(enemy.get("dodge", 0), 0, 99) or not Combat.valid_dice_expr(enemy.get("damage")):
+					return _error("场景 %s 的 combat.enemy 字段无效。" % scene.id)
+				if enemy.has("armor") and not _whole_number(enemy.armor, 0, 50):
+					return _error("场景 %s 的 combat.enemy.armor 须为 0–50 的整数。" % scene.id)
+				for target_key in ["win", "lose", "flee"]:
+					if not _nonempty_string(combat.get(target_key)) or not scene_ids.has(combat[target_key]):
+						return _error("场景 %s 的 combat.%s 须指向已定义的场景。" % [scene.id, target_key])
+				if combat.has("flee_skills"):
+					if not combat.flee_skills is Array or combat.flee_skills.is_empty():
+						return _error("场景 %s 的 combat.flee_skills 须为非空技能列表。" % scene.id)
+					for fs: Variant in combat.flee_skills:
+						if not _valid_skill_key(fs):
+							return _error("场景 %s 的 combat.flee_skills 包含无效技能。" % scene.id)
 
 	var normalized := story.duplicate(true)
 	normalized["subtitle"] = story.get("subtitle", "")
@@ -530,7 +699,7 @@ static func validate(story: Dictionary) -> Dictionary:
 static func _character(data: Variant) -> Dictionary:
 	if not data is Dictionary or not _nonempty_string(data.get("name")):
 		return _error("人物卡须填写姓名。")
-	for field in ["id", "role", "bio"]:
+	for field in ["id", "role", "bio", "occupation"]:
 		if not data.get(field, "") is String:
 			return _error("人物卡的 %s 须为文字。" % field)
 	var name: String = data.name.strip_edges()
@@ -552,10 +721,51 @@ static func _character(data: Variant) -> Dictionary:
 	var hp: Variant = data.get("hp", 10)
 	if not _whole_number(hp, 1, 100):
 		return _error("人物卡的生命值须为 1–100 的整数。")
+	var has_luck: bool = data.has("luck") or data.has("幸运")
+	var luck_value: Variant = data.get("luck", data.get("幸运"))
+	if has_luck and not _whole_number(luck_value, 1, 99):
+		return _error("人物卡的幸运值须为 1–99 的整数。")
+	var has_san: bool = data.has("san")
+	if has_san and not _whole_number(data.san, 1, 99):
+		return _error("人物卡的理智 san 须为 1–99 的整数。")
+	var has_mp: bool = data.has("mp")
+	if has_mp and not _whole_number(data.mp, 0, 99):
+		return _error("人物卡的魔法值 mp 须为 0–99 的整数。")
+	var normalized_ext := {}
+	if data.has("skills_ext"):
+		var ext: Variant = data.skills_ext
+		if not ext is Dictionary:
+			return _error("人物卡的 skills_ext 须为对象。")
+		for k: Variant in ext:
+			if not StorySession.EXT_SKILLS.has(k) or not _whole_number(ext[k], 0, 99):
+				return _error("人物卡扩展技能 %s 无效或不在 0–99 之间。" % str(k))
+			normalized_ext[k] = int(ext[k])
+	var normalized_attrs := {}
+	if data.has("attributes"):
+		var attrs: Variant = data.attributes
+		if not attrs is Dictionary:
+			return _error("人物卡的 attributes 须为对象。")
+		for k: Variant in attrs:
+			if not StorySession.ATTR_NAMES.has(k) or not _whole_number(attrs[k], 1, 100):
+				return _error("人物卡属性 %s 无效或不在 1–100 之间。" % str(k))
+			normalized_attrs[k] = int(attrs[k])
 	var id: String = data.get("id", "").strip_edges()
 	if id.is_empty():
 		id = "investigator_" + (name + "\n" + role + "\n" + bio).sha256_text().left(16)
-	return {"ok": true, "character": {"id": id, "name": name, "role": role, "bio": bio, "hp": int(hp), "skills": skills}}
+	var character := {"id": id, "name": name, "role": role, "bio": bio, "hp": int(hp), "skills": skills}
+	if has_luck:
+		character["luck"] = int(luck_value)
+	if has_san:
+		character["san"] = int(data.san)
+	if has_mp:
+		character["mp"] = int(data.mp)
+	if data.has("occupation"):
+		character["occupation"] = str(data.occupation).strip_edges()
+	if data.has("skills_ext"):
+		character["skills_ext"] = normalized_ext
+	if data.has("attributes"):
+		character["attributes"] = normalized_attrs
+	return {"ok": true, "character": character}
 
 
 static func _novel_pages(source: String) -> Array[Dictionary]:

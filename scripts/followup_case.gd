@@ -54,9 +54,10 @@ static func build(reports: Array) -> Dictionary:
 		if not source.ok:
 			return {"ok": false, "error": "无法核对原案件资料。"}
 		var valid_ending := false
-		for scene: Dictionary in source.story.scenes:
-			if scene.id == supplied.ending_id and scene.get("ending", "") == supplied.ending_title and not scene.get("ending", "").is_empty():
-				valid_ending = true
+		if not supplied.ending_id in ["__fallen", "__lost"]:
+			for scene: Dictionary in source.story.scenes:
+				if scene.id == supplied.ending_id and scene.get("ending", "") == supplied.ending_title and not scene.get("ending", "").is_empty() and not scene.get("synthetic", false) and not scene.id in ["__fallen", "__lost"]:
+					valid_ending = true
 		if not valid_ending or source.story.title != supplied.case_title:
 			return {"ok": false, "error": "结案记录与原案件不一致；请从已获得的结案柜重新选择。"}
 		seen[id] = true
