@@ -42,6 +42,7 @@ func benchmark(story: Dictionary, session: RefCounted, label: String, chars: int
  expect(Store.write_slot(story,session.serialize(),3) == OK,"prime optimized " + label)
  for i in 10:
   session.choose(0)
+  if session.pending_options().active: session.resolve_pending("accept")
   var snapshot: Dictionary = session.serialize()
   # Alternate order to share filesystem/cache conditions fairly.
   for offset in 2:
@@ -132,7 +133,9 @@ func _initialize() -> void:
  var story: Dictionary = imported.story
  var session := Session.new()
  session.start(story,{"name":"测试调查员"},42)
- for step in 150:session.choose(0)
+ for step in 150:
+  session.choose(0)
+  if session.pending_options().active: session.resolve_pending("accept")
  benchmark(story,session,"large",prose.length())
  var small_prose := "雨停后，守灯人合上值班簿。"
  var small_story: Dictionary = Importer.from_text(small_prose,"短篇测试").story

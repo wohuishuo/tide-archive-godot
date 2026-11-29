@@ -9,3 +9,5 @@ dist/
 
 # Personal source documents are imported at runtime.
 *.pdf
+
+__pycache__/

@@ -3,7 +3,7 @@ extends SceneTree
 const Importer = preload("res://scripts/story_import.gd")
 const Session = preload("res://scripts/story_session.gd")
 const Store = preload("res://scripts/save_store.gd")
-const CASES := ["glass_negative", "night_ferry", "zero_echo", "last_signal"]
+const CASES := ["glass_negative", "night_ferry", "quiet_ward", "zero_echo", "last_signal", "thirteenth_bell"]
 const MAX_ACTIONS := 240
 const ROUTE_TIMEOUT_MS := 2000
 var totals := {"routes": 0, "actions": 0, "endings": 0, "replay_checks": 0, "failures": 0, "persist_checks": 0}
@@ -92,7 +92,16 @@ func distances(story: Dictionary, ending_target: String = "") -> Dictionary:
 		var changed := false
 		for scene: Dictionary in story.scenes:
 			for choice: Dictionary in scene.choices:
-				for target: String in [choice.to, choice.get("check", {}).get("fail", choice.to)]:
+				var targets: Array = [choice.to, choice.get("check", {}).get("fail", choice.to)]
+				for tr in choice.get("time_routes", []):
+					if tr is Dictionary and tr.has("to"):
+						targets.append(tr.to)
+				var cmb: Variant = choice.get("combat")
+				if cmb is Dictionary:
+					for k in ["win", "lose", "flee"]:
+						if cmb.has(k):
+							targets.append(cmb[k])
+				for target: String in targets:
 					if result.has(target) and int(result.get(scene.id, 100000)) > int(result[target]) + 1:
 						result[scene.id] = int(result[target]) + 1
 						changed = true
@@ -136,9 +145,9 @@ func play(id: String, seed_value: int) -> void:
 			return
 		visits[session.scene_id] = int(visits.get(session.scene_id, 0)) + 1
 		var available: Array[int] = []
-		for index in scene.choices.size():
-			if session.available(scene.choices[index]):
-				available.append(index)
+		for entry in session.visible_choices():
+			if entry.available and not entry.consumed:
+				available.append(int(entry.index))
 		if available.is_empty():
 			fail_route(id, seed_value, route, "nonterminal has no available exit at " + session.scene_id)
 			return
@@ -186,10 +195,39 @@ func play(id: String, seed_value: int) -> void:
 			fail_route(id, seed_value, route, "available choice rejected")
 			return
 		route.append(selected)
+		if session.pending_options().active:
+			if not session.resolve_pending("accept"):
+				fail_route(id, seed_value, route, "pending resolve failed")
+				return
+			route.append(-1)
+		var combat_moves: Array[int] = []
+		var combat_guard := 0
+		while session.in_combat() and combat_guard < 40:
+			combat_guard += 1
+			var picked_code := -1
+			for act in session.combat_actions():
+				if act.enabled:
+					picked_code = int(act.code)
+					break
+			if picked_code < 0 or not session.apply_combat_action(picked_code):
+				fail_route(id, seed_value, route, "combat action failed")
+				return
+			combat_moves.append(picked_code)
+			route.append(-200 - picked_code)
 		totals.actions += 1
 		per_case[id].actions += 1
 		if clone != null:
-			if not clone.choose(selected) or state(clone) != state(session):
+			if not clone.choose(selected):
+				fail_route(id, seed_value, route, "next action/roll replay mismatch")
+				return
+			if clone.pending_options().active and not clone.resolve_pending("accept"):
+				fail_route(id, seed_value, route, "next pending replay mismatch")
+				return
+			for code in combat_moves:
+				if not clone.apply_combat_action(code):
+					fail_route(id, seed_value, route, "combat replay mismatch")
+					return
+			if state(clone) != state(session):
 				fail_route(id, seed_value, route, "next action/roll replay mismatch")
 				return
 			totals.replay_checks += 1

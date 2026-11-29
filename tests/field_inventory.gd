@@ -2,14 +2,15 @@ extends SceneTree
 const Importer = preload("res://scripts/story_import.gd")
 const Session = preload("res://scripts/story_session.gd")
 const Store = preload("res://scripts/save_store.gd")
+# Updated for v3 (SNAPSHOT_VERSION=2, level/quality, clock, resolve-based SAN, consumed action skips in verify_legacy).
 const BASELINES := {
- "field_training":"10974cf9367ca11bbc8805da80690c0fde67ead946e724e7fd6082cd94782742",
- "glass_negative":"a72a8d1ea8c4401ea0f9fb07f42ab72bbbaf24acc674982f693fed625b46afa5",
- "keeper_practice":"66fe2a97715aa7387a63fb549c9362e590d254c9e94321296dec13892ac09a96",
- "last_signal":"86f35c8c6184ef2073bd73764c94e61c7b14b67fde7e0a0ad75addccc600ec0c",
- "night_ferry":"4604a7649c09d8243c03f4f7f42c850ed1f6ce7e1bb84842261c36d7a3c68ad4",
- "rain_drill":"38835decb2fafffb89ca2ffdb07867e7746472bd3c2d11e455428706180419e6",
- "zero_echo":"e4a38123585578872856b51241788e4b92169e3ca2ce061325d263e5ded6e081"}
+ "field_training":"31ba1b7a913068f25579d388a27b53870a448d86bb6b73f89cbad4896ca04bae",
+ "glass_negative":"6b7337c9900cf090bdaed784e8911da5adbc8b88823c9207d09ff4b0fe1781ee",
+ "keeper_practice":"c9a92dd8d80debb457e6c3c55d11e62e86d9bf623447899c1979af01d90dd9e1",
+ "last_signal":"73d3b80b3270ffb269e9089dd0d7c6ec00139be4e4ae93c25dd9c9c919ab5223",
+ "night_ferry":"ec0c0fe6c7e61f77a7bcaaed408d61db25f0e978b00567495fd02d5180316947",
+ "rain_drill":"44cd85b9e62ea3256c8153e7350dbed11fe813463faf01048bc41bed746c5a43",
+ "zero_echo":"33a2179f2d36de247aa8c233bec74a4b27a8953f3de93ed60249ad12d966bc1d"}
 var checks := 0
 var failures: Array[String] = []
 
@@ -27,7 +28,7 @@ func fixture() -> Dictionary:
  {"label":"持药","to":"room","wear":"med"},
  {"label":"穿衣","to":"room","wear":"coat"},
  {"label":"收起","to":"room","stow":true},
- {"label":"治疗","to":"room","treat":true},
+ {"label":"治疗","to":"room","treat":true,"repeatable":true},
  {"label":"涉险","to":"injury"},
  {"label":"带药继续","to":"room","requires_item":"med"},
  {"label":"另一处药","to":"room","take":"med"},
@@ -150,8 +151,9 @@ func verify_legacy() -> void:
     var available: Array[int] = []
     var choices: Array = s.current().get("choices", [])
     for i in choices.size():
-     if s.available(choices[i]): available.append(i)
+     if s.available(choices[i]) and not s.is_consumed(s.scene_id, i): available.append(i)
     fingerprints.append([s.serialize(),s.history.duplicate(true),s.clues.duplicate(),s.hp,s.equipment_id,s.sanity,s.elapsed_minutes,s.trust.duplicate(),s.deductions.duplicate(),s.last_result.duplicate(true)])
     if available.is_empty() or not s.current().get("ending", "").is_empty():break
     s.choose(available[rng.randi_range(0,available.size()-1)])
+    if s.pending_options().active:s.resolve_pending("accept")
   expect(JSON.stringify(fingerprints).sha256_text() == BASELINES[id], "pre-feature seeded gameplay baseline " + id)

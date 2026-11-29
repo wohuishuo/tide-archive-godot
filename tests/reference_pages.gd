@@ -115,7 +115,16 @@ func _initialize() -> void:
 	page_label = ui.body.get_child(0).get_child(1)
 	expect(page_label.text == "2 / 3", "Reopening reader restores last physical page")
 	Reader._draw(ui, {"title": "测试", "pages": synthetic}, synthetic, 2, "丙")
-	expect(str(ui.body.get_children()).length() > 0, "Blank/search reader renders")
+	expect(ui.body.get_child_count() > 0, "Blank/search reader renders")
+	var found_blank := false
+	var found_hit := false
+	for child in ui.body.get_children():
+		if child is Label and child.text.contains("本页未提取到文字"):
+			found_blank = true
+		elif child is Button and child.text.contains("第 3 页") and child.text.contains("丙"):
+			found_hit = true
+	expect(found_blank, "Blank page renders notice label")
+	expect(found_hit, "Search hit button renders matching page")
 	Reader._draw(ui, {"title": "测试", "pages": synthetic}, synthetic, 1)
 	for child in ui.body.get_children():
 		if child is Button and child.text == "导入所选文字页":

@@ -3,7 +3,7 @@ config_version=5
 [application]
 
 config/name="Tide Archive"
-config/version="2.2"
+config/version="3.0"
 config/description="潮痕档案 · 离线互动阅读"
 config/icon="res://art/launcher.png"
 run/main_scene="res://main.tscn"

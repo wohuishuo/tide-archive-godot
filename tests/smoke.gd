@@ -92,6 +92,8 @@ func verify_story(story: Dictionary) -> void:
 				var next := Session.new()
 				if not expect(next.restore(story, snapshot) and next.choose(index), "An available choice advances: %s" % choice["label"]):
 					return
+				if next.pending_options().active:
+					expect(next.resolve_pending("accept"), "A pending check can be accepted: %s" % choice["label"])
 				var sanity_change := int(next.active_event.get("sanity", 0))
 				expect(next.sanity == clampi(session.sanity + sanity_change, 0, 100), "A scene applies its encounter's sanity change")
 				var check: Dictionary = choice.get("check", {})
@@ -137,7 +139,8 @@ func verify_save(story: Dictionary, checkpoint: Dictionary) -> void:
 	var uninterrupted := Session.new()
 	uninterrupted.start(story, INVESTIGATOR, int(snapshot["seed"]))
 	for index: int in snapshot["choices"]:
-		if not expect(uninterrupted.choose(index), "An uninterrupted run follows the checkpoint route"):
+		var step_ok: bool = uninterrupted.choose(index) if index >= 0 else uninterrupted.resolve_pending("accept" if index == -1 else ("luck" if index == -2 else "push"))
+		if not expect(step_ok, "An uninterrupted run follows the checkpoint route"):
 			return
 	var restored := Session.new()
 	var json_snapshot: Variant = JSON.parse_string(JSON.stringify(snapshot))
@@ -221,7 +224,11 @@ func verify_keeper_practice() -> void:
 	var event_ids := {}
 	for seed_value in range(1, MAX_SEED + 1):
 		session.start(story, INVESTIGATOR, seed_value)
-		expect(session.sanity == 65 and session.choose(1), "Practice starts at its stated sanity and opens dice practice")
+		var resolve_cap := INVESTIGATOR.duplicate(true)
+		resolve_cap.skills.resolve = 65
+		var capped := Session.new()
+		capped.start(story, resolve_cap, seed_value)
+		expect(session.sanity == 55 and capped.sanity == 65 and session.choose(1), "Practice ties starting sanity to resolve/POW up to case cap and opens dice practice")
 		var choices: Array = session.current().choices
 		expect(session.check_threshold(choices[0].check) == 55, "A regular check uses the full skill rating")
 		var checkpoint := session.serialize()
@@ -234,10 +241,15 @@ func verify_keeper_practice() -> void:
 		expect(bonus == penalty and session.last_result.roll == penalty.max(), "Penalty dice take the worse result")
 
 		session.start(story, INVESTIGATOR, seed_value)
-		if session.choose(2) and session.choose(0) and session.scene_id == "push_offer" and session.choose(0):
-			if session.scene_id == "push_cost":
-				push_failed = true
-				expect(session.scene_sanity_loss in range(3, 8), "A failed push has the stated consequence")
+		if session.choose(2) and session.choose(0):
+			if session.pending_options().active:
+				session.resolve_pending("accept")
+			if session.scene_id == "push_offer" and session.choose(0):
+				if session.pending_options().active:
+					session.resolve_pending("accept")
+				if session.scene_id == "push_cost":
+					push_failed = true
+					expect(session.scene_sanity_loss in range(3, 8), "A failed push has the stated consequence")
 		session.start(story, INVESTIGATOR, seed_value)
 		if not expect(session.choose(3), "The sanity practice opens"):
 			return
@@ -301,10 +313,12 @@ func verify_zero_echo() -> void:
 				checked_restore = expect(saved.restore(story, snapshot) and saved.encounters == run.encounters,
 					"Resuming preserves both encounter results and the journal")
 			for index in options.size():
-				if not run.available(options[index]):
+				if not run.available(options[index]) or run.is_consumed(run.scene_id, index):
 					continue
 				var next := Session.new()
 				if not expect(next.restore(story, snapshot) and next.choose(index), "An unlocked Zero Echo choice advances"):
+					return
+				if next.pending_options().active and not expect(next.resolve_pending("accept"), "A pending Zero Echo check resolves"):
 					return
 				advanced = true
 				pending.append(next.serialize())
@@ -358,8 +372,10 @@ func verify_field_training() -> void:
 	var fragile := runner.duplicate(true)
 	fragile.hp = 3
 	session.start(story, fragile, 42)
-	expect(session.choose(0) and session.choose(2) and session.hp == 0 and session.check_threshold(retreat) == 0
-		and not session.available({"min_hp": 1}), "Severe wounds can close a physical option")
+	expect(session.choose(0) and session.choose(2) and session.hp == 0 and session.scene_id == "__fallen"
+		and session.current().get("ending", "") == "力竭倒下"
+		and session.check_threshold(retreat) == 75
+		and not session.available({"min_hp": 1}), "Severe wounds apply injury penalty, trigger fallen ending at 0 HP, and close physical options")
 
 
 func verify_imports() -> void:

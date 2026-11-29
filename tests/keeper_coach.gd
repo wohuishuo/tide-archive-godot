@@ -62,9 +62,9 @@ func _initialize() -> void:
 	expect(Coach.breakdown(s, {"skill": "agility", "difficulty": "regular"}).threshold == 80, "Short stick does not boost agility")
 	expect(Coach.breakdown(s, {"skill": "fight", "dc":99}).threshold == 5, "Legacy difficulty lower clamp")
 	s.sanity = 67
-	expect(Coach.breakdown(s, {"skill": "sanity", "difficulty": "extreme"}).threshold == 67, "Sanity ignores skill divisor exactly as session")
+	expect(Coach.breakdown(s, {"skill": "sanity", "difficulty": "extreme"}).threshold == 13, "Sanity applies skill divisor matching CoC 7e session threshold")
 	s.hp = 0
-	expect(Coach.breakdown(s, {"skill":"fight","dc":0}).threshold == 0, "Zero HP bypasses legacy lower clamp")
+	expect(Coach.breakdown(s, {"skill":"fight","dc":0}).threshold == 65, "Zero HP applies bounded injury penalty")
 	s.start(story, story.characters[0], 42)
 	s.choose(2)
 	s.choose(0)
@@ -130,6 +130,8 @@ func verify_routes(story: Dictionary) -> void:
 					var branch := Session.new()
 					branch.restore(story, snapshot)
 					expect(branch.choose(index), "Available drill action executes")
+					if branch.pending_options().active:
+						expect(branch.resolve_pending("accept"), "Pending drill action resolves")
 					if not branch.last_result.is_empty():
 						outcomes["%s:%s:%s" % [session.scene_id, index, branch.last_result.success]] = true
 					pending.append(branch.serialize())

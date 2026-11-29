@@ -70,6 +70,8 @@ func _initialize() -> void:
 	expect(caps.trust.witness == -100 and caps.history[-1].trust == {"witness": -5}, "trust lower bound and actual applied delta")
 	var looping := fixture()
 	looping.erase("time_limit")
+	looping.scenes[0].choices[0]["repeatable"] = true
+	looping.scenes[0].choices[3]["repeatable"] = true
 	looping.scenes[1].choices[0]["trust"] = {"witness": 3}
 	looping.scenes[0].choices[2].erase("max_elapsed")
 	var once := Session.new()

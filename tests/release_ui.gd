@@ -29,17 +29,32 @@ func check(ok: bool, description: String) -> bool:
 func frames() -> void:
 	for i in 4:
 		await process_frame
+	var fx_wait := 0
+	while is_instance_valid(game) and is_instance_valid(game.get("_fx")) and bool(game._fx.get("_shaking")) and fx_wait < 45:
+		fx_wait += 1
+		await process_frame
 
 func scope() -> Control:
 	return game._modal if is_instance_valid(game._modal) else game._frame
 
 func find_button(title: String, occurrence: int = 0) -> Button:
 	for item: Node in scope().find_children("*", "Button", true, false):
-		if item.is_visible_in_tree() and str(item.text).begins_with(title):
+		if item.is_visible_in_tree() and (str(item.text).begins_with(title) or str(item.tooltip_text).begins_with(title)):
 			if occurrence == 0:
 				return item
 			occurrence -= 1
 	return null
+
+func dialogue_text() -> String:
+	if is_instance_valid(game) and is_instance_valid(game._scene_view) and is_instance_valid(game._scene_view._dialogue_box):
+		return str(game._scene_view._dialogue_box._full_text)
+	return ""
+
+func ensure_choices_ready() -> void:
+	if is_instance_valid(game) and is_instance_valid(game._scene_view):
+		if not game._scene_view._dialogue_box.is_finished():
+			game._scene_view.skip_dialogue()
+			await frames()
 
 func has_label(fragment: String) -> bool:
 	for item: Node in scope().find_children("*", "Label", true, false):
@@ -75,9 +90,16 @@ func verify_layout() -> void:
 			check(viewport.encloses(close.get_global_rect()), "Modal '%s' close button outside viewport at %s" % [close.get_parent().get_child(0).text, close.get_global_rect()])
 	else:
 		check(viewport.encloses(game._frame.get_global_rect()), "Scene content overflows viewport at " + str(game._frame.get_global_rect()))
+		if not portrait and game._frame.get_child_count() > 0:
+			var view_root: Node = game._frame.get_child(0)
+			var col_frame: Variant = view_root.get("_column_frame")
+			if col_frame is Control and (col_frame as Control).is_visible_in_tree():
+				var col_rect := (col_frame as Control).get_global_rect()
+				check(col_rect.size.x >= 539.0 and col_rect.size.x <= 621.0, "Desktop 9:16 column width %s outside 540-620" % str(col_rect.size.x))
+				check(absf(col_rect.get_center().x - root.get_visible_rect().get_center().x) <= 2.0, "Desktop 9:16 column not centered: %s" % str(col_rect))
 
 func click(button: Button) -> bool:
-	var title := button.text
+	var title := button.text if not button.text.is_empty() else button.tooltip_text
 	var clips: Array[Control] = []
 	var ancestor := button.get_parent()
 	while ancestor is Control:
@@ -98,6 +120,17 @@ func click(button: Button) -> bool:
 	var position := reachable.get_center()
 	var fired := [false]
 	button.pressed.connect(func(): fired[0] = true, CONNECT_ONE_SHOT)
+	tap_point(position)
+	if not check(fired[0], "Pointer at %s did not activate '%s'" % [position, title]):
+		return false
+	presses += 1
+	await frames()
+	if game._view == "story" and game._session.story.id == "quiet_ward":
+		ward_visits[game._session.scene_id] = true
+	verify_layout()
+	return true
+
+func tap_point(position: Vector2) -> void:
 	if portrait:
 		for down: bool in [true, false]:
 			var touch := InputEventScreenTouch.new()
@@ -118,26 +151,36 @@ func click(button: Button) -> bool:
 			event.button_index = MOUSE_BUTTON_LEFT
 			event.pressed = down
 			root.push_input(event, true)
-	if not check(fired[0], "Pointer at %s did not activate '%s'" % [position, title]):
+
+func advance_dialogue_by_click() -> bool:
+	if not is_instance_valid(game._scene_view) or not is_instance_valid(game._scene_view._dialogue_box):
 		return false
-	presses += 1
-	await frames()
-	if game._view == "story" and game._session.story.id == "quiet_ward":
-		ward_visits[game._session.scene_id] = true
-	verify_layout()
-	return true
+	var dbox: UiDialogueBox = game._scene_view._dialogue_box
+	var pos: Vector2 = dbox.get_global_rect().get_center()
+	for _attempt in 8:
+		if dbox.is_finished():
+			break
+		tap_point(pos)
+		await frames()
+	return check(dbox.is_finished(), "Clicking dialogue box completes typewriter/pagination")
 
 func choose(destination: String) -> bool:
-	for i in game._session.current().choices.size():
-		var choice: Dictionary = game._session.current().choices[i]
+	await ensure_choices_ready()
+	var choices: Array = game._session.current().choices
+	var buttons: Array[Button] = game._scene_view.get_choice_buttons() if is_instance_valid(game._scene_view) else []
+	for btn: Button in buttons:
+		var i := int(btn.get_meta("choice_index", -1))
+		if i < 0 or i >= choices.size():
+			continue
+		var choice: Dictionary = choices[i]
 		if choice.to == destination and game._session.available(choice):
-			if not await click(game._choice_buttons[i]):
+			if not await click(btn):
 				return false
 			return check(game._session.scene_id == destination, "Choice should reach " + destination)
 	return check(false, "Missing available choice to %s in %s" % [destination, game._session.scene_id])
 
 func journal() -> bool:
-	return await press("笔记" if portrait else "调查笔记   J")
+	return await press("笔记")
 
 func close_modal() -> bool:
 	return await press("关闭")
@@ -146,7 +189,22 @@ func start_cast(name: String) -> bool:
 	if not await press(name):
 		return false
 	if find_button("开始新调查") != null:
-		return await press("开始新调查")
+		if not await press("开始新调查"):
+			return false
+	if is_instance_valid(game._modal) and find_button("接下委托") != null:
+		return await press("接下委托")
+	return true
+
+func resume_last() -> bool:
+	if not await press("继续调查"):
+		return false
+	if is_instance_valid(game._modal) and find_button("继续调查") != null:
+		return await press("继续调查")
+	return true
+
+func dismiss_recap_if_open() -> bool:
+	if is_instance_valid(game._modal) and find_button("继续调查") != null:
+		return await press("继续调查")
 	return true
 
 func select_file(title: String, path: String) -> bool:
@@ -162,15 +220,16 @@ func select_file(title: String, path: String) -> bool:
 	return true
 
 func reading_settings() -> bool:
-	if not await press("声音与阅读"):
+	if not await press("声音与设置"):
 		return false
+	check(scope().find_children("*", "HSlider", true, false).size() == 4, "Settings displays all 4 audio sliders including music")
 	if portrait:
 		for item: Node in scope().find_children("*", "HSlider", true, false) + scope().find_children("*", "CheckButton", true, false):
 			check(item.size.y >= 48, "Portrait settings control '%s' is %s" % [item.get_class(), item.size])
 	return await press("大字") and await close_modal()
 
 func workshop() -> bool:
-	if not await press_path(["创建自己的调查员", "保存人物卡"]) or not check(has_label("人物卡须填写姓名"), "Empty name stays in editor with validation") or not await press("卷宗校对"):
+	if not await press_path(["按第七版规则创建", "返回自定义创建", "保存人物卡"]) or not check(has_label("人物卡须填写姓名"), "Empty name stays in editor with validation") or not await press("卷宗校对"):
 		return false
 	var actor_name := "校对员" + "沿江汛期交接记录".repeat(6)
 	var role := "负责核对汛期交接原件的编辑"
@@ -187,22 +246,28 @@ func workshop() -> bool:
 	for number: SpinBox in numbers:
 		check(not portrait or number.size.y >= 48, "Portrait custom skill input size")
 	numbers[1].value = 78
-	if not await press("保存人物卡") or not await start_cast(actor_name):
+	if not await press("保存人物卡"):
+		return false
+	if not await press("预览人物卡") or not check(has_label("基础属性") and find_button("选用此调查员") != null, "CharacterPanel previews investigator before starting"):
+		return false
+	if not await start_cast("选用此调查员"):
 		return false
 	var actor: Dictionary = game._session.investigator
 	if not check(actor.name == actor_name and actor.role == role and actor.skills.reason == 78 and actor.hp == 10, "Created character retains edited preset and skill"):
 		return false
-	observed.append("custom character workshop")
+	observed.append("custom character workshop, CoC7e toggle, and CharacterPanel preview")
 	return true
 
 func original_and_ferry() -> bool:
-	if not await press_path(["选择调查委托", "零点回声", "接下委托"]):
+	if not await press_path(["选择委托", "零点回声", "接下委托"]):
 		return false
 	if not check(game._selected_story.id == "zero_echo", "Original case selection"):
 		return false
-	if not await workshop() or not check(game._session.story.id == "zero_echo", "Original case opens through title") or not await press("返回"):
+	if not await workshop() or not check(game._session.story.id == "zero_echo", "Original case opens through title"):
 		return false
-	if not await press_path(["选择调查委托", "无人到站", "接下委托"]):
+	if not await advance_dialogue_by_click() or not await press("返回"):
+		return false
+	if not await press_path(["选择委托", "无人到站", "接下委托"]):
 		return false
 	if not await press("本局随机设置"):
 		return false
@@ -230,10 +295,11 @@ func original_and_ferry() -> bool:
 		return false
 	if not check(has_label("← 现在"), "Route marks current location") or not await press("返回证据桌") or not await close_modal():
 		return false
-	if not await journal() or not await press("调查存档") or not await press("回到这个进度", 1) or not await press("恢复调查"):
+	if not await journal() or not await press("调查存档") or not await press("回到这个进度", 1) or not await press("恢复调查") or not await dismiss_recap_if_open():
 		return false
 	if not check(game._session.serialize() == checkpoint, "UI restores entire manual checkpoint"):
 		return false
+	await ensure_choices_ready()
 	if not await go_to_scenes(["roof", "ending_roof"]) or not await press("结案柜"):
 		return false
 	if not check(has_label("调查员乙") and has_label("无人到站   1 /"), "Ending cabinet lists investigator and first unlocked ending"):
@@ -244,7 +310,7 @@ func original_and_ferry() -> bool:
 	return true
 
 func reader() -> bool:
-	if not await press_path(["内置资料与文件导入", "第七版守秘人规则书", "离线阅读"]):
+	if not await press_path(["规则与导入", "内置资料与文件导入", "第七版守秘人规则书", "离线阅读"]):
 		return false
 	if not check(has_label("1 / 400"), "Rulebook opens first physical page") or not await press("下一页") or not check(has_label("2 / 400"), "Next physical page"):
 		return false
@@ -266,9 +332,9 @@ func reader() -> bool:
 		return false
 	if not await close_modal():
 		return false
-	if not await press_path(["内置资料与文件导入", "第七版守秘人规则书", "离线阅读"]) or not check(has_label(page + " / 400"), "Rulebook reopens bookmarked page") or not await close_modal():
+	if not await press_path(["规则与导入", "内置资料与文件导入", "第七版守秘人规则书", "离线阅读"]) or not check(has_label(page + " / 400"), "Rulebook reopens bookmarked page") or not await close_modal():
 		return false
-	if not await press_path(["内置资料与文件导入", "他们张开嘴巴", "离线阅读"]) or not check(has_label("1 / 24"), "Second book has its own bookmark"):
+	if not await press_path(["规则与导入", "内置资料与文件导入", "他们张开嘴巴", "离线阅读"]) or not check(has_label("1 / 24"), "Second book has its own bookmark"):
 		return false
 	var controls := scope().find_children("*", "SpinBox", true, false)
 	check(not portrait or controls[0].size.y >= 48, "Portrait page number tap area " + str(controls[0].size))
@@ -306,25 +372,25 @@ func word_fixture() -> String:
 	return path
 
 func adaptation(path: String, style: String) -> bool:
-	if not await press("打开档案库") or not await select_file("导入文档或剧本", path):
+	if not await press_path(["规则与导入", "打开档案库"]) or not await select_file("导入文档或剧本", path):
 		return false
 	if not check(find_button("逐页阅读") != null and find_button("封库之前") != null and find_button("停播前的信号") != null, "Three manuscript wizard endpoints"):
 		return false
 	if not await press("封库之前" if style == "archive" else "停播前的信号") or not await start_cast("调查员乙"):
 		return false
-	if not check(game._session.story.adaptation.style == style and game._scene_body.text.contains("调查员乙"), "Selected adaptation style personalizes brief"):
+	if not check(game._session.story.adaptation.style == style and dialogue_text().contains("调查员乙"), "Selected adaptation style personalizes brief"):
 		return false
 	if not await choose("read_0"):
 		return false
 	if style == "archive":
-		if not check(game._session.story.title.length() > 50, "Long imported manuscript heading preserved") or not check(game._scene_body.text.contains("贴着红纸的灯"), "DOCX original is visible") or not await go_to_scenes(["inquiry_0", "review_0", "evidence_0", "adapt_hub", "adapt_source", "adapt_hub"]):
+		if not check(game._session.story.title.length() > 50, "Long imported manuscript heading preserved") or not check(dialogue_text().contains("贴着红纸的灯"), "DOCX original is visible") or not await go_to_scenes(["inquiry_0", "review_0", "evidence_0", "adapt_hub", "adapt_source", "adapt_hub"]):
 			return false
 		if not await journal() or not await press_path(["证据桌", "将实际摘录与出处合成一项审慎结论"]):
 			return false
 		if not check(game._session.scene_id == "adapt_conclusion" and game._session.deductions.has("adapt_boundary"), "Evidence table applies completed deduction") or not await choose("adapt_verified"):
 			return false
 	else:
-		if not check(game._scene_body.text.contains("在这里填写第一段原文"), "TXT original is visible") or not await choose("adapt_withdraw"):
+		if not check(dialogue_text().contains("在这里填写第一段原文"), "TXT original is visible") or not await choose("adapt_withdraw"):
 			return false
 	if not await press("返回"):
 		return false
@@ -332,8 +398,13 @@ func adaptation(path: String, style: String) -> bool:
 	return true
 
 func art_is(id: String) -> bool:
-	var texture: Texture2D = game._backdrop.texture
-	return check(texture != null and texture.resource_path == "res://art/%s.jpg" % id, "Displayed artwork is " + id)
+	var expected := "res://art/%s.jpg" % id
+	var backdrop_tex: Texture2D = game._backdrop.texture
+	var stage_ok := true
+	if is_instance_valid(game._scene_view) and is_instance_valid(game._scene_view._art_rect):
+		var stage_tex: Texture2D = game._scene_view._art_rect.texture
+		stage_ok = stage_tex != null and stage_tex.resource_path == expected
+	return check(backdrop_tex != null and backdrop_tex.resource_path == expected and stage_ok, "Displayed artwork is " + id)
 
 func manuscript_art() -> bool:
 	var lookup := {"archive":"glass_darkroom", "station":"glass_shop", "coast":"glass_courtyard", "lighthouse":"glass_print"}
@@ -341,14 +412,14 @@ func manuscript_art() -> bool:
 	return check(lookup.has(art), "Reading page has mapped author art") and art_is(lookup[art])
 
 func original_reading() -> bool:
-	if not await press("打开档案库") or not await select_file("导入文档或剧本", "res://examples/manuscript.txt") or not await press_path(["逐页阅读", "卷内插画", "暗房底片", "回到调查员列表"]) or not await start_cast("调查员乙"):
+	if not await press_path(["规则与导入", "打开档案库"]) or not await select_file("导入文档或剧本", "res://examples/manuscript.txt") or not await press_path(["逐页阅读", "卷内插画", "暗房底片", "回到调查员列表"]) or not await start_cast("调查员乙"):
 		return false
-	if not manuscript_art() or not check(game._session.story.id.begins_with("novel_") and game._session.scene_id == "page_0" and game._scene_body.text.contains("在这里填写第一段原文"), "Original TXT endpoint retains published prose"):
+	if not manuscript_art() or not check(game._session.story.id.begins_with("novel_") and game._session.scene_id == "page_0" and dialogue_text().contains("在这里填写第一段原文"), "Original TXT endpoint retains published prose"):
 		return false
 	var title: String = game._session.story.title
 	if not await choose("page_1") or not manuscript_art():
 		return false
-	if not await press_path(["返回", "打开档案库", title + "   →", "卷内插画", "作者画面", "回到调查员列表"]) or not await start_cast("调查员乙"):
+	if not await press_path(["返回", "规则与导入", "打开档案库", title + "   →", "卷内插画", "作者画面", "回到调查员列表"]) or not await start_cast("调查员乙"):
 		return false
 	if not art_is(game._session.current().art) or not await press("返回"):
 		return false
@@ -368,7 +439,7 @@ func coach() -> bool:
 			return false
 	if not await press("教练") or not check(has_label("敏捷更有把握") and has_label("%"), "Coach compares displayed fight and escape odds") or not await close_modal():
 		return false
-	if not await press_path(["返回", "继续上次调查"]):
+	if not await press("返回") or not await resume_last():
 		return false
 	if not check(game._session.scene_id == "adapt_withdraw", "Training preserved autosave"):
 		return false
@@ -384,11 +455,11 @@ func reopen_game() -> bool:
 	root.add_child(game)
 	current_scene = game
 	await frames()
-	if not await press("继续上次调查") or not check(game._session.scene_id == "adapt_withdraw" and game._session.investigator.name == "调查员乙", "Fresh main scene reopens adapted run and imported character"):
+	if not await resume_last() or not check(game._session.scene_id == "adapt_withdraw" and game._session.investigator.name == "调查员乙", "Fresh main scene reopens adapted run and imported character"):
 		return false
-	if not await press_path(["返回", "打开档案库"]):
+	if not await press_path(["返回", "规则与导入", "打开档案库"]):
 		return false
-	if not check(has_label("校对员") and has_label("调查员乙") and find_button("沿江档案馆调度账本") != null, "Created character, imported character and long-title DOCX persist after restart"):
+	if not check(find_button("调查员 · 校对员") != null and find_button("调查员 · 调查员乙") != null and find_button("沿江档案馆调度账本") != null, "Created character, imported character and long-title DOCX persist after restart"):
 		return false
 	if not await press("结案柜") or not check(has_label("无人到站   1 /") and has_label("调查员乙"), "Ending cabinet survives a fresh main scene") or not await close_modal():
 		return false
@@ -406,7 +477,7 @@ func illustrated_hotspot() -> bool:
 		return false
 	output.store_string(JSON.stringify(story))
 	output.close()
-	if not await press("打开档案库") or not await select_file("导入文档或剧本", fixture) or not await press("卷内插画"):
+	if not await press_path(["规则与导入", "打开档案库"]) or not await select_file("导入文档或剧本", fixture) or not await press("卷内插画"):
 		return false
 	if not await select_file("选择自己的 JPG 或 PNG", "res://art/ward_records.jpg") or not await press("回到调查员列表") or not await start_cast("调查员乙"):
 		return false
@@ -427,12 +498,15 @@ func illustrated_hotspot() -> bool:
 
 func ward_action(label: String) -> Button:
 	var choices: Array = game._session.current().choices
-	for i in choices.size():
-		if choices[i].label == label:
-			return game._choice_buttons[i]
+	var buttons: Array[Button] = game._scene_view.get_choice_buttons() if is_instance_valid(game._scene_view) else []
+	for btn: Button in buttons:
+		var i := int(btn.get_meta("choice_index", -1))
+		if i >= 0 and i < choices.size() and choices[i].label == label:
+			return btn
 	return null
 
 func act(label: String) -> bool:
+	await ensure_choices_ready()
 	var button := ward_action(label)
 	if not check(button != null, "Missing ward action: " + label):
 		return false
@@ -448,7 +522,9 @@ func ward_save() -> bool:
 func ward_restore() -> bool:
 	if not await journal() or not await press("调查存档") or not await press("回到这个进度", 1):
 		return false
-	return await press("恢复调查")
+	if not await press("恢复调查"):
+		return false
+	return await dismiss_recap_if_open()
 
 func ward_assets() -> bool:
 	for art: String in ["ward_lobby", "ward_records", "ward_corridor", "ward_roof"]:
@@ -463,6 +539,7 @@ func ward_assets() -> bool:
 func ward_inventory() -> bool:
 	if not await choose("supply") or not await act("收起皮外衣") or not await act("收起两卷应急用品"):
 		return false
+	await ensure_choices_ready()
 	var third := ward_action("收起铜短哨")
 	if not check(third != null and third.disabled and third.tooltip_text.contains("背包已满"), "Two-slot capacity explains why the third pickup is locked"):
 		return false
@@ -490,7 +567,7 @@ func ward_inventory() -> bool:
 	return true
 
 func ward() -> bool:
-	if not await press_path(["选择调查委托", "病区熄灯以后", "接下委托", "本局随机设置"]):
+	if not await press_path(["选择委托", "病区熄灯以后", "接下委托", "本局随机设置"]):
 		return false
 	var seed_input: LineEdit = scope().find_children("*", "LineEdit", true, false)[0]
 	seed_input.text = "7"
@@ -522,7 +599,7 @@ func ward() -> bool:
 	for ending in ["暂缓清点", "工友作证", "留守至晨", "更正归档", "本人交接"]:
 		check(has_label(ending), "Ward archive lists " + ending)
 	var authored: Array = game._session.story.scenes
-	if not await close_modal() or not await press("返回") or not await press_path(["选择调查委托", "病区熄灯以后", "接下委托", "本局随机设置"]):
+	if not await close_modal() or not await press("返回") or not await press_path(["选择委托", "病区熄灯以后", "接下委托", "本局随机设置"]):
 		return false
 	seed_input = scope().find_children("*", "LineEdit", true, false)[0]
 	seed_input.text = "1"
@@ -552,7 +629,7 @@ func note_and_resume() -> bool:
 	root.add_child(game)
 	current_scene = game
 	await frames()
-	if not await press("继续上次调查") or not check(game._session.serialize() == snapshot, "Generated hearing resumes the same selected records, investigator and scene") or not art_is("ward_records"):
+	if not await resume_last() or not check(game._session.serialize() == snapshot, "Generated hearing resumes the same selected records, investigator and scene") or not art_is("ward_records"):
 		return false
 	if not await journal() or not await press("我的手帐"):
 		return false
@@ -576,7 +653,7 @@ func pick_report(picker: OptionButton, index: int) -> bool:
 	return check(not menu.visible and picker.selected == index, "Report option activates through its popup (menu=%s, selected=%d, expected=%d)" % [menu.visible, picker.selected, index])
 
 func hearing() -> bool:
-	if not await press_path(["返回", "打开档案库", "结案柜", "召集潮线复查会"]):
+	if not await press_path(["返回", "规则与导入", "打开档案库", "结案柜", "召集潮线复查会"]):
 		return false
 	var pickers := scope().find_children("*", "OptionButton", true, false)
 	if not check(pickers.size() == 2, "Only the two personally earned cases can be submitted"):
@@ -605,13 +682,13 @@ func hearing() -> bool:
 		return false
 	if not check(game._session.story.id.begins_with("followup_") and game._session.investigator.name == "沈禾", "Dynamic hearing starts with selected investigator") or not art_is("epilogue_hall"):
 		return false
-	if not check(game._scene_body.text.contains("暂缓清点；记录人 余雯") and game._scene_body.text.contains("高处待援 · 生还并提交搜救位置；记录人 调查员乙"), "Hearing renders selected real endings and both original investigators"):
+	if not check(dialogue_text().contains("暂缓清点；记录人 余雯") and dialogue_text().contains("高处待援 · 生还并提交搜救位置；记录人 调查员乙"), "Hearing renders selected real endings and both original investigators"):
 		return false
 	if not await choose("desk") or not art_is("epilogue_table") or not await choose("witness_night_ferry") or not art_is("ferry_pier"):
 		return false
-	if not check(game._scene_body.text.contains("调查员乙把自己的结案摘要"), "Ferry witness retains actual investigator") or not await go_to_scenes(["desk", "witness_quiet_ward"]) or not art_is("ward_records"):
+	if not check(dialogue_text().contains("调查员乙把自己的结案摘要"), "Ferry witness retains actual investigator") or not await go_to_scenes(["desk", "witness_quiet_ward"]) or not art_is("ward_records"):
 		return false
-	if not check(game._scene_body.text.contains("余雯把自己的结案摘要") and game._scene_body.text.contains("暂缓清点"), "Ward witness presents only selected ending") or not await note_and_resume():
+	if not check(dialogue_text().contains("余雯把自己的结案摘要") and dialogue_text().contains("暂缓清点"), "Ward witness presents only selected ending") or not await note_and_resume():
 		return false
 	if not await go_to_scenes(["desk", "ending_suspend"]) or not await press("结案柜") or not check(has_label("复查会 · 带着问题暂停"), "Played hearing ending appears in cabinet"):
 		return false
@@ -636,10 +713,11 @@ func run() -> void:
 	current_scene = game
 	await frames()
 	var passed := check(game._portrait == portrait and game.size.is_equal_approx(Vector2(root.size)), "Actual layout booted at " + mode + ", game size " + str(game.size))
+	verify_layout()
 	if OS.get_cmdline_user_args().has("--extras-only"):
 		passed = passed and await original_and_ferry() and await original_reading() and await illustrated_hotspot()
 		if passed:
-			passed = await press_path(["选择调查委托", "病区熄灯以后", "接下委托"]) and await start_cast("余雯") and await go_to_scenes(["hub", "report", "end_open"]) and await hearing()
+			passed = await press_path(["选择委托", "病区熄灯以后", "接下委托"]) and await start_cast("余雯") and await go_to_scenes(["hub", "report", "end_open"]) and await hearing()
 		print("Extras UI ", mode, ": ", checks, " checks, ", presses, " activations. ", observed, " PASS=", passed and not failed)
 		quit(0 if passed and not failed else 1)
 		return

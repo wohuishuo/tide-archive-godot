@@ -1,7 +1,7 @@
 extends SceneTree
 ## Headless UI lifecycle exercise. Run with -- --cycles=16 or -- --seconds=3600.
 
-const CORE := ["zero_echo", "night_ferry", "glass_negative", "quiet_ward", "last_signal"]
+const CORE := ["zero_echo", "night_ferry", "glass_negative", "quiet_ward", "last_signal", "thirteenth_bell"]
 const TUTORIALS := ["field_training", "rain_drill"]
 var _game: Control
 var _cycles := 16
@@ -33,7 +33,7 @@ func _run() -> void:
 	_sample(true)
 	var index := 0
 	while index < _cycles or (_duration > 0 and Time.get_ticks_msec() - _started_msec < _duration * 1000):
-		var module: String = CORE[index % CORE.size()] if index % 7 < 5 else TUTORIALS[index % 7 - 5]
+		var module: String = CORE[index % CORE.size()] if index % 8 < CORE.size() else TUTORIALS[index % 8 - CORE.size()]
 		if not await _exercise_cycle(index, module):
 			return
 		index += 1
@@ -52,6 +52,9 @@ func _run() -> void:
 			await _drain()
 			_game._continue()
 			await _drain()
+			if is_instance_valid(_game._modal):
+				_game._close_modal(false)
+				await _drain()
 			var restored: Dictionary = _game._session.serialize()
 			if restored.get("story_id", "") != persisted.story.get("id", "") or restored.get("scene_id", "") != persisted.snapshot.get("scene_id", "") or restored.get("choices", []) != persisted.snapshot.get("choices", []):
 				_fail("Persisted restore mismatch at cycle %d" % index)
@@ -115,6 +118,16 @@ func _exercise_cycle(cycle: int, id: String) -> bool:
 	var actions := 4 + cycle % 11
 	var chosen_count := 0
 	for step in actions:
+		if _game._session.in_combat():
+			var c_actions: Array = _game._session.combat_actions()
+			if not c_actions.is_empty():
+				_game._apply_combat(int(c_actions[0].code))
+				await _drain()
+				continue
+		if _game._session.pending_options().active:
+			_game._resolve_pending("accept")
+			await _drain()
+			continue
 		var choices: Array = _game._session.current().get("choices", [])
 		if choices.is_empty():
 			if chosen_count < 4:
@@ -126,15 +139,19 @@ func _exercise_cycle(cycle: int, id: String) -> bool:
 		var pick := -1
 		for offset in choices.size():
 			var candidate := (cycle + step + offset) % choices.size()
-			if _game._session.available(choices[candidate]):
+			if _game._session.available(choices[candidate]) and not _game._session.is_consumed(_game._session.scene_id, candidate):
 				pick = candidate
 				break
 		if pick < 0:
 			_fail("No valid choices for %s cycle %d" % [id, cycle])
 			return false
+		_game._finish_typewriter()
 		_game._choose(pick)
 		chosen_count += 1
 		await _drain()
+		if _game._session.pending_options().active:
+			_game._resolve_pending("accept")
+			await _drain()
 		if _game._session.current().has("inspection"):
 			_game._inspect_scene()
 			await process_frame
@@ -150,6 +167,9 @@ func _exercise_cycle(cycle: int, id: String) -> bool:
 		await _drain()
 		_game._continue()
 		await _drain()
+		if is_instance_valid(_game._modal):
+			_game._close_modal(false)
+			await _drain()
 		var resumed: Dictionary = _game._session.serialize()
 		if saved.get("story_id", "") != _game._session.story.get("id", "") or saved.get("scene_id", "") != resumed.get("scene_id", "") or saved.get("choices", []) != resumed.get("choices", []):
 			_fail("Resume mismatch for %s cycle %d (before=%s after=%s)" % [id, cycle, str(saved), str(resumed)])
