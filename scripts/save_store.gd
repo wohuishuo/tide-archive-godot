@@ -7,16 +7,25 @@ const PENDING := "user://investigation.save.tmp"
 const VERSION := 1
 const MAX_SAVE_BYTES := 32 * 1024 * 1024
 const DIGEST_BYTES := 32
+# Four bounded fingerprints of payloads whose v1 envelope shape is known valid.
+# Every use still reads and hashes the actual file; timestamps are never trusted.
+static var _valid_fingerprints: Dictionary = {}
 
 
-static func write_slot(story: Dictionary, snapshot: Dictionary) -> Error:
+static func write_slot(story: Dictionary, snapshot: Dictionary, slot: int = 0) -> Error:
+	if not _valid_slot(slot):
+		return ERR_INVALID_PARAMETER
+	var primary := _slot_path(slot)
+	var backup := primary + ".bak"
+	var pending := primary + ".tmp"
 	var payload := var_to_bytes({"version": VERSION, "story": story, "snapshot": snapshot})
 	if payload.size() > MAX_SAVE_BYTES:
 		return ERR_OUT_OF_MEMORY
-	var file := FileAccess.open(PENDING, FileAccess.WRITE)
+	var file := FileAccess.open(pending, FileAccess.WRITE)
 	if file == null:
 		return FileAccess.get_open_error()
-	file.store_buffer(_digest(payload))
+	var expected_digest := _digest(payload)
+	file.store_buffer(expected_digest)
 	file.store_buffer(payload)
 	file.flush()
 	var write_error := file.get_error()
@@ -24,28 +33,79 @@ static func write_slot(story: Dictionary, snapshot: Dictionary) -> Error:
 	if write_error != OK:
 		return write_error
 
-	var current_path := ProjectSettings.globalize_path(SLOT)
-	var backup_path := ProjectSettings.globalize_path(BACKUP)
-	var pending_path := ProjectSettings.globalize_path(PENDING)
-	if not _read(SLOT).is_empty():
+	# Compare exact bytes from disk with the just-encoded envelope. Decoding this
+	# known payload again adds no integrity guarantee and is costly for novels.
+	if not _verify_pending(pending, expected_digest, payload):
+		return ERR_FILE_CORRUPT
+	var current_path := ProjectSettings.globalize_path(primary)
+	var backup_path := ProjectSettings.globalize_path(backup)
+	var pending_path := ProjectSettings.globalize_path(pending)
+	if _valid_primary(primary):
 		var rotate_error := DirAccess.rename_absolute(current_path, backup_path)
 		if rotate_error != OK:
 			return rotate_error
-	return DirAccess.rename_absolute(pending_path, current_path)
+	var commit_error := DirAccess.rename_absolute(pending_path, current_path)
+	if commit_error == OK:
+		_valid_fingerprints[primary] = expected_digest
+	return commit_error
 
 
-static func read_slot() -> Dictionary:
-	var data := _read(SLOT)
+static func read_slot(slot: int = 0) -> Dictionary:
+	if not _valid_slot(slot):
+		return {}
+	var primary := _slot_path(slot)
+	var data := _read(primary)
 	if data.is_empty():
-		return _read(BACKUP)
+		return _read(primary + ".bak")
 	return data
 
 
-static func exists() -> bool:
-	return not read_slot().is_empty()
+static func exists(slot: int = 0) -> bool:
+	return not read_slot(slot).is_empty()
 
 
-static func _read(path: String) -> Dictionary:
+static func read_summary(slot: int = 0) -> Dictionary:
+	var data := read_slot(slot)
+	if data.is_empty():
+		return {}
+	var snapshot: Dictionary = data.snapshot
+	var story: Dictionary = data.story
+	var scene_title := ""
+	var scenes: Variant = story.get("scenes", [])
+	if scenes is Array:
+		for scene: Variant in scenes:
+			if scene is Dictionary and scene.get("id") == snapshot.get("scene_id"):
+				scene_title = str(scene.get("title", ""))
+				break
+	var investigator: Variant = snapshot.get("investigator", {})
+	var choices: Variant = snapshot.get("choices", [])
+	return {
+		"story_title": str(story.get("title", "")),
+		"investigator_name": str(investigator.get("name", "")) if investigator is Dictionary else "",
+		"scene_title": scene_title,
+		"action_count": choices.size() if choices is Array else 0,
+	}
+
+
+static func _valid_slot(slot: int) -> bool:
+	return slot >= 0 and slot <= 3
+
+
+static func _slot_path(slot: int) -> String:
+	return SLOT if slot == 0 else "user://investigation.slot%d.save" % slot
+
+
+static func _verify_pending(path: String, expected_digest: PackedByteArray, payload: PackedByteArray) -> bool:
+	var file := FileAccess.open(path, FileAccess.READ)
+	if file == null or file.get_length() != DIGEST_BYTES + payload.size():
+		return false
+	if file.get_buffer(DIGEST_BYTES) != expected_digest:
+		return false
+	# PackedByteArray equality compares every byte, including a truncated read.
+	return file.get_buffer(payload.size()) == payload
+
+
+static func _verified_payload(path: String) -> Dictionary:
 	var file := FileAccess.open(path, FileAccess.READ)
 	if file == null:
 		return {}
@@ -54,14 +114,39 @@ static func _read(path: String) -> Dictionary:
 		return {}
 	var expected_digest := file.get_buffer(DIGEST_BYTES)
 	var payload := file.get_buffer(size - DIGEST_BYTES)
-	if _digest(payload) != expected_digest:
+	if payload.size() != size - DIGEST_BYTES or _digest(payload) != expected_digest:
 		return {}
+	return {"digest": expected_digest, "payload": payload}
+
+
+static func _decode_payload(payload: PackedByteArray) -> Dictionary:
 	var data: Variant = bytes_to_var(payload)
-	if not data is Dictionary or data.get("version") != VERSION:
+	if not data is Dictionary:
+		return {}
+	var version: Variant = data.get("version")
+	if not (version is int or version is float) or version != VERSION:
 		return {}
 	if not data.get("story") is Dictionary or not data.get("snapshot") is Dictionary:
 		return {}
 	return data
+
+
+static func _valid_primary(path: String) -> bool:
+	var envelope := _verified_payload(path)
+	if envelope.is_empty():
+		return false
+	if _valid_fingerprints.get(path, PackedByteArray()) == envelope.digest:
+		return true
+	# External or unfamiliar content must pass the original shape validation.
+	if _decode_payload(envelope.payload).is_empty():
+		return false
+	_valid_fingerprints[path] = envelope.digest
+	return true
+
+
+static func _read(path: String) -> Dictionary:
+	var envelope := _verified_payload(path)
+	return {} if envelope.is_empty() else _decode_payload(envelope.payload)
 
 
 static func _digest(payload: PackedByteArray) -> PackedByteArray:

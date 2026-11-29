@@ -1,0 +1,76 @@
+{
+  "id": "field_training",
+  "title": "新手演练",
+  "entry": "gear",
+  "field_rules": true,
+  "characters": [
+    {
+      "id":"runner", "name":"林橙", "role":"跑讯员",
+      "bio":"斗殴只有 25，敏捷有 85。遇到阻拦时，查看「撤离」按钮旁的成功阈值。想观察伤势时，可以直接选受伤演示。",
+      "hp": 10, "skills":{"observe":65,"reason":55,"resolve":60,"fight":25,"agility":85}
+    },
+    {
+      "id":"guard", "name":"程榆", "role":"巡检员",
+      "bio":"斗殴有 75，敏捷只有 45。交手成功能打开近路，穿防护背心能减少失败造成的伤害。",
+      "hp": 12, "skills":{"observe":55,"reason":55,"resolve":65,"fight":75,"agility":45}
+    }
+  ],
+  "equipment": [
+    {"id":"baton","name":"演练短棍","description":"斗殴技能 +15。","fight_bonus":15},
+    {"id":"vest","name":"防护背心","description":"每次受到的伤害减少 2 点。","guard":2},
+    {"id":"kit","name":"急救包","description":"受伤后恢复最多 3 点生命，使用后耗尽。","heal":3}
+  ],
+  "scenes": [
+    {
+      "id":"gear", "title":"先选一件装备", "place":"岗亭 · 演练准备", "art":"echo_relay",
+      "text":"这里是夜班巡查前的演练。你会遇到一名扮作拦路人的队员，可尝试交手或转身撤离。每次行动做一次百分骰检定。按钮旁的「≤」是本次目标，掷得等于或小于它就成功。\n\n你只有一个随身装备位。先选一件，再去廊口比较行动。",
+      "choices":[
+        {"label":"拿短棍 · 斗殴 +15","equip":"baton","to":"course"},
+        {"label":"穿防护背心 · 每次伤害 −2","equip":"vest","to":"course"},
+        {"label":"带急救包 · 受伤后回复 3 点","equip":"kit","to":"course"}
+      ]
+    },
+    {
+      "id":"course", "title":"比较交手与撤离", "place":"岗亭 · 演练廊口", "art":"echo_tunnel",
+      "text":"廊口的队员伸手挡路。交手看斗殴，撤离看敏捷。先看按钮上显示的两个目标值，再决定选哪条路。失败会让你在演练中受伤。第三项可以直接查看受伤反馈。",
+      "choices":[
+        {"label":"交手，争取打开近路","to":"fight_win","check":{"skill":"fight","difficulty":"regular","fail":"wounded"}},
+        {"label":"转身，从侧廊撤离","to":"flee_win","check":{"skill":"agility","difficulty":"regular","fail":"wounded"}},
+        {"label":"直接演练受伤后的选择","to":"wounded"}
+      ]
+    },
+    {
+      "id":"wounded", "title":"看见伤势改变了什么", "place":"岗亭 · 演练廊口", "art":"echo_tunnel",
+      "damage":[4,4], "cue":"dread",
+      "text":"演练记录了一次 4 点伤害。先计算防具减伤，再扣生命。每损失两点生命，斗殴和敏捷目标就下降 5 点，余下的一点也按一档计，最多下降 25 点。看看上方生命值和下方按钮，和刚才对照。\n\n带了急救包就能先处理伤势。没带的话，仍可请队员接应。",
+      "choices":[
+        {"label":"使用急救包恢复生命","to":"treated","requires_gear":"kit","treat":true},
+        {"label":"受伤后尝试撤离","to":"flee_win","check":{"skill":"agility","difficulty":"regular","fail":"assisted"}},
+        {"label":"结束演练，请队员接应","to":"assisted"}
+      ]
+    },
+    {
+      "id":"treated", "title":"治疗以后再作决定", "place":"岗亭 · 安全处", "art":"echo_bunks",
+      "text":"急救包已经用掉。生命值回升，伤势扣掉的检定值随之减少。你可以看看撤离按钮的目标，也可以直接请队员接应。",
+      "choices":[
+        {"label":"按治疗后的敏捷尝试撤离","to":"flee_win","check":{"skill":"agility","difficulty":"regular","fail":"assisted"}},
+        {"label":"由队员接应，结束演练","to":"assisted"}
+      ]
+    },
+    {
+      "id":"fight_win", "title":"近路打开了", "place":"岗亭 · 演练结束", "art":"echo_dawn", "ending":"交手成功",
+      "text":"队员退开，你从近路穿过。调查笔记保留了你的装备、掷出的点数和成功阈值。再演练一次，可以换人或换装备来比较结果。",
+      "choices":[]
+    },
+    {
+      "id":"flee_win", "title":"安全通过侧廊", "place":"岗亭 · 演练结束", "art":"echo_dawn", "ending":"撤离成功",
+      "text":"你保持距离，及时到达侧廊外的安全区。调查笔记里可以看到撤离用的是敏捷，以及伤势有没有改变这次的目标值。",
+      "choices":[]
+    },
+    {
+      "id":"assisted", "title":"队员赶来接应", "place":"岗亭 · 演练结束", "art":"echo_dawn", "ending":"接应撤离",
+      "text":"队员领你离开廊口。受伤后仍可改变计划，选更稳的路或求援。正式调查里，有些行动也会要求至少保有一定的生命值。",
+      "choices":[]
+    }
+  ]
+}

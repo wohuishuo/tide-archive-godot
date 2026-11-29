@@ -1,6 +1,6 @@
 extends SceneTree
 
-# Run from the project root: XDG_DATA_HOME="$(mktemp -d)" godot --headless --script res://tests/smoke.gd
+# See README for running against a temporary user data directory.
 const Importer = preload("res://scripts/story_import.gd")
 const Session = preload("res://scripts/story_session.gd")
 const Store = preload("res://scripts/save_store.gd")
@@ -21,6 +21,10 @@ func _initialize() -> void:
 	if expect(validation.get("ok", false), "The manuscript fixture validates: %s" % validation.get("error", "")):
 		verify_story(validation["story"])
 	verify_imports()
+	verify_first_case()
+	verify_keeper_practice()
+	verify_zero_echo()
+	verify_field_training()
 	if failures.is_empty():
 		print("Smoke tests passed.")
 	else:
@@ -96,8 +100,9 @@ func verify_story(story: Dictionary) -> void:
 					if not expect(roll.has_all(["skill", "roll", "dc", "threshold", "success"]), "The check reports its roll, threshold and result"):
 						return
 					var skill: String = check["skill"]
-					var threshold := clampi(int(INVESTIGATOR["skills"][skill]) + 50 - int(check["dc"]), 5, 95)
-					expect(roll["skill"] == skill and roll["dc"] == check["dc"] and roll["threshold"] == threshold, "The check uses the declared skill and difficulty")
+					var fraction: float = {"regular": 1.0, "hard": 0.5, "extreme": 0.2}.get(check.difficulty, 0.0)
+					var threshold := floori(int(INVESTIGATOR["skills"][skill]) * fraction)
+					expect(roll.skill == skill and roll.threshold == threshold, "The check uses the declared skill and difficulty")
 					expect(roll["roll"] >= 1 and roll["roll"] <= 100 and roll["success"] == (roll["roll"] <= threshold), "A d100 result determines success")
 					if roll["success"]:
 						successes[skill] = true
@@ -149,10 +154,12 @@ func verify_save(story: Dictionary, checkpoint: Dictionary) -> void:
 	checkpoint["expected"] = uninterrupted
 	compare_continuation(restored, checkpoint)
 
-	var data_home := OS.get_environment("XDG_DATA_HOME").simplify_path()
+	var data_home_env := "APPDATA" if OS.get_name() == "Windows" else "XDG_DATA_HOME"
+	var data_home := OS.get_environment(data_home_env).replace("\\", "/").simplify_path()
 	var save_directory := ProjectSettings.globalize_path("user://").simplify_path()
 	var fresh_slot := not FileAccess.file_exists(Store.SLOT) and not Store.exists()
-	if not expect(data_home.is_absolute_path() and save_directory.begins_with(data_home + "/") and fresh_slot, "Run the smoke test with a fresh XDG_DATA_HOME directory to isolate the real save slot"):
+	if not expect(data_home.is_absolute_path() and save_directory.begins_with(data_home + "/") and fresh_slot,
+			"Run the smoke test with a temporary %s directory to isolate the real save slot" % data_home_env):
 		return
 	if not expect(Store.write_slot(story, snapshot) == OK and Store.exists(), "The real save slot can be written"):
 		return
@@ -174,6 +181,185 @@ func compare_continuation(restored: Session, checkpoint: Dictionary) -> void:
 		expect(restored.last_result == expected.last_result, "Resuming preserves the next d100 roll")
 		expect(restored.active_event == expected.active_event and restored.sanity == expected.sanity, "Resuming preserves encounters and sanity")
 		expect(restored.history == expected.history and restored.clues == expected.clues, "Resuming preserves the choice journal and clues")
+
+
+func verify_first_case() -> void:
+	var result := Importer.from_path("res://cases/last_signal.json")
+	if not expect(result.ok, "The bundled case loads without an imported document"):
+		return
+	var story: Dictionary = result.story
+	var session := Session.new()
+	var reached := {}
+	for seed_value in range(1, MAX_SEED + 1):
+		session.start(story, story.characters[0], seed_value)
+		session.choose(2)
+		var lantern: Array = session.current().choices
+		expect(not session.available(lantern[0]), "The west-bay signal needs a clue")
+		session.choose(1)
+		reached[session.scene_id] = true
+
+		session.start(story, story.characters[0], seed_value)
+		if not session.choose(0) or not session.choose(0) or session.scene_id != "proof":
+			continue
+		if not session.choose(0) or not session.choose(0) or session.scene_id != "contact":
+			continue
+		if session.choose(0) and session.choose(0) and session.choose(0):
+			reached[session.scene_id] = true
+		if reached.has_all(["rescue", "held", "dark"]):
+			break
+	expect(reached.has_all(["rescue", "held", "dark"]), "All three endings in the bundled case can be played")
+
+
+func verify_keeper_practice() -> void:
+	var result := Importer.from_path("res://cases/keeper_practice.json")
+	if not expect(result.ok, "The keeper practice validates"):
+		return
+	var story: Dictionary = result.story
+	var session := Session.new()
+	var push_failed := false
+	var sanity_routes := {}
+	var event_ids := {}
+	for seed_value in range(1, MAX_SEED + 1):
+		session.start(story, INVESTIGATOR, seed_value)
+		expect(session.sanity == 65 and session.choose(1), "Practice starts at its stated sanity and opens dice practice")
+		var choices: Array = session.current().choices
+		expect(session.check_threshold(choices[0].check) == 55, "A regular check uses the full skill rating")
+		var checkpoint := session.serialize()
+		expect(session.choose(0), "Bonus-die check is playable")
+		var bonus: Array = session.last_result.candidates
+		expect(bonus.size() == 2 and bonus[0] % 10 == bonus[1] % 10 and session.last_result.roll == bonus.min(),
+			"Bonus dice share the ones digit and take the better result")
+		expect(session.restore(story, checkpoint) and session.choose(1), "The penalty check is playable from the same checkpoint")
+		var penalty: Array = session.last_result.candidates
+		expect(bonus == penalty and session.last_result.roll == penalty.max(), "Penalty dice take the worse result")
+
+		session.start(story, INVESTIGATOR, seed_value)
+		if session.choose(2) and session.choose(0) and session.scene_id == "push_offer" and session.choose(0):
+			if session.scene_id == "push_cost":
+				push_failed = true
+				expect(session.scene_sanity_loss in range(3, 8), "A failed push has the stated consequence")
+		session.start(story, INVESTIGATOR, seed_value)
+		if not expect(session.choose(3), "The sanity practice opens"):
+			return
+		event_ids[session.active_event.id] = true
+		var before := session.sanity
+		expect(session.choose(0), "The sanity check is playable")
+		sanity_routes[session.scene_id] = true
+		expect(session.last_result.threshold == before and before - session.sanity == session.scene_sanity_loss,
+			"Sanity checks use current sanity and apply the scene loss")
+		var saved := session.serialize()
+		var restored := Session.new()
+		expect(restored.restore(story, saved) and restored.sanity == session.sanity and restored.last_result == session.last_result,
+			"Replay restores the same event, dice, and sanity")
+		if push_failed and sanity_routes.size() == 2 and event_ids.size() == 3:
+			break
+	expect(push_failed and sanity_routes.size() == 2 and event_ids.size() == 3, "All practice consequences and random events are reachable")
+
+
+func verify_zero_echo() -> void:
+	var result := Importer.from_path("res://cases/zero_echo.json")
+	if not expect(result.ok, "Zero Echo loads: %s" % result.get("error", "")):
+		return
+	var story: Dictionary = result.story
+	var all_endings := ["ending_signal", "ending_safe", "ending_record", "ending_sealed", "ending_mirror"]
+	var random_routes := {
+		"lamp": "highbridge", "battery": "battery_call", "borrowed_voice": "silent",
+		"flares": "evac_flares", "county_line": "county", "stopped_watches": "phase_note",
+	}
+	var reached := {}
+	var drawn := {}
+	var checked_restore := false
+	for seed_value in range(1, MAX_SEED + 1):
+		var start := Session.new()
+		start.start(story, story.characters[seed_value % story.characters.size()], seed_value)
+		var pending: Array[Dictionary] = [start.serialize()]
+		while not pending.is_empty():
+			var snapshot: Dictionary = pending.pop_back()
+			var run := Session.new()
+			if not expect(run.restore(story, snapshot), "Zero Echo paths replay deterministically"):
+				return
+			reached[run.scene_id] = true
+			var scene := run.current()
+			if scene.has("ending"):
+				if run.scene_id == "ending_signal":
+					expect(run.clues.has("回声比原声早了十二秒") and run.clues.has("谢微约定先敲两下再开门"),
+						"The complete ending needs both pieces of evidence")
+				continue
+			var options: Array = scene.choices
+			var advanced := false
+			if scene.get("event", false):
+				var name: String = run.active_event.get("id", "")
+				if not expect(scene.event_pool.has(name), "The draw uses the event pool for this location"):
+					return
+				drawn[name] = true
+				var open_routes: Array = options.filter(func(choice: Dictionary):
+					return random_routes.values().has(choice.to) and run.available(choice))
+				expect(open_routes.size() == 1 and open_routes[0].to == random_routes[name],
+					"Each draw unlocks a distinct playable story branch")
+			if not checked_restore and run.encounters.size() == 2:
+				var saved := Session.new()
+				checked_restore = expect(saved.restore(story, snapshot) and saved.encounters == run.encounters,
+					"Resuming preserves both encounter results and the journal")
+			for index in options.size():
+				if not run.available(options[index]):
+					continue
+				var next := Session.new()
+				if not expect(next.restore(story, snapshot) and next.choose(index), "An unlocked Zero Echo choice advances"):
+					return
+				advanced = true
+				pending.append(next.serialize())
+			if not expect(advanced, "Every non-ending Zero Echo scene has an available route"):
+				return
+		if reached.size() == story.scenes.size() and drawn.size() == random_routes.size():
+			break
+	expect(reached.size() == story.scenes.size() and reached.has_all(all_endings),
+		"All Zero Echo scenes and all five endings are reachable")
+	expect(drawn.size() == random_routes.size() and checked_restore, "All six random branches and two-encounter saves are verified")
+
+
+func verify_field_training() -> void:
+	var result := Importer.from_path("res://cases/field_training.json")
+	if not expect(result.ok, "Field training loads: %s" % result.get("error", "")):
+		return
+	var story: Dictionary = result.story
+	var fighter := {"skill": "fight", "difficulty": "regular"}
+	var retreat := {"skill": "agility", "difficulty": "regular"}
+	var session := Session.new()
+	var runner: Dictionary = story.characters[0]
+	session.start(story, runner, 42)
+	expect(session.check_threshold(fighter) == 25 and session.check_threshold(retreat) == 85,
+		"The runner has a clear reason to choose retreat")
+	expect(session.choose(0) and session.check_threshold(fighter) == 40, "The club improves the actual fight target")
+	expect(session.choose(2) and session.hp == 6 and session.injury_penalty() == 10,
+		"An unprotected wound reduces HP and physical targets")
+	expect(session.check_threshold(fighter) == 30 and session.check_threshold(retreat) == 75,
+		"Both fight and retreat checks use the wounded stats")
+	expect(not session.available(session.current().choices[0]), "Treatment requires a carried aid kit")
+
+	session.start(story, runner, 42)
+	expect(session.choose(1) and session.choose(2) and session.hp == 8 and session.last_wound.blocked == 2,
+		"Armor blocks damage before injury penalties are computed")
+	expect(session.check_threshold(retreat) == 80, "Armor mitigates the retreat penalty")
+
+	session.start(story, runner, 42)
+	expect(session.choose(2) and session.choose(2), "The kit route enters the wounded scene")
+	var wounded := session.serialize()
+	expect(session.choose(0) and session.hp == 9 and session.equipment_id.is_empty() and not session.can_treat(),
+		"Treatment restores health and consumes the kit")
+	expect(session.check_threshold(retreat) == 80 and session.history.back().healed == 3,
+		"The recovered threshold and reported healing agree")
+	var healed := session.serialize()
+	var replay := Session.new()
+	expect(replay.restore(story, wounded) and replay.hp == 6 and replay.equipment_id == "kit",
+		"Replay preserves wounds and unconsumed equipment")
+	expect(replay.restore(story, healed) and replay.hp == 9 and replay.equipment_id.is_empty(),
+		"Replay preserves healing and consumption")
+
+	var fragile := runner.duplicate(true)
+	fragile.hp = 3
+	session.start(story, fragile, 42)
+	expect(session.choose(0) and session.choose(2) and session.hp == 0 and session.check_threshold(retreat) == 0
+		and not session.available({"min_hp": 1}), "Severe wounds can close a physical option")
 
 
 func verify_imports() -> void:
@@ -224,7 +410,8 @@ func verify_imports() -> void:
 	if expect(character.get("ok", false), "A plaintext investigator profile can be imported"):
 		var profile: Dictionary = character["character"]
 		expect(profile["name"] == "调查员甲" and profile["role"] == "档案整理" and "调查动机" in profile["bio"], "Character import preserves name, role and biography")
-		expect(profile["skills"] == {"observe": 62, "reason": 71, "resolve": 58}, "Character import preserves all three skill values")
+		expect(profile["skills"] == {"observe": 62, "reason": 71, "resolve": 58, "fight": 35, "agility": 50}
+			and profile.hp == 10, "Older character sheets preserve their skills and gain physical defaults")
 	var json_character: Dictionary = Importer.character_from_path("res://examples/investigator.json")
 	if expect(json_character.get("ok", false), "A JSON investigator profile can be imported"):
 		expect(json_character["character"]["name"] == "调查员乙", "JSON import preserves the investigator's name")

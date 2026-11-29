@@ -1,0 +1,176 @@
+{
+  "id": "keeper_practice_v1",
+  "title": "守秘人研习",
+  "subtitle": "调查、百分骰与理智",
+  "description": "依据第七版守秘人规则中的调查、检定与理智原则编排的可操作演练。",
+  "entry": "reading_room",
+  "starting_sanity": 65,
+  "characters": [],
+  "events": [
+    {
+      "id": "steady_light",
+      "title": "光线稳定",
+      "text": "照明重新亮起，可以核对前一次留下的划痕。",
+      "clue": "现场留有可复核的痕迹"
+    },
+    {
+      "id": "false_echo",
+      "title": "错向的回声",
+      "text": "回声先于脚步响起。它来自本来应该封死的一侧。",
+      "sanity": -2
+    },
+    {
+      "id": "slow_breath",
+      "title": "短暂平静",
+      "text": "你听清了同伴的声音，终于确定自己面朝哪一边。",
+      "sanity": 2
+    }
+  ],
+  "scenes": [
+    {
+      "id": "reading_room",
+      "title": "守秘人研习",
+      "place": "练习总览",
+      "art": "rules_entry",
+      "personalize": true,
+      "text": "{{name}}，选择要练习的环节。你的调查员技能会改变检定结果。每个环节都可以返回目录，或留一份本次演练记录。",
+      "choices": [
+        {"label": "用百分骰调查证据", "to": "threshold"},
+        {"label": "比较奖励骰与惩罚骰", "to": "dice"},
+        {"label": "在失败后决定是否再试", "to": "push"},
+        {"label": "处理理智冲击与随机事件", "to": "dread"},
+        {"label": "查看演练记录", "to": "report"}
+      ]
+    },
+    {
+      "id": "threshold",
+      "title": "观察同一份证据",
+      "place": "检定 · 难度",
+      "art": "rules_clue",
+      "text": "桌上是一张受潮的记录纸。常规检定用完整技能值，困难检定用技能值的一半，极难检定用五分之一，分数向下取整。百分骰在 1 到 100 之间，掷出等于或小于目标值的结果就能通过。",
+      "choices": [
+        {"label": "检查纸上普通墨迹", "to": "trace", "check": {"skill": "observe", "difficulty": "regular", "fail": "no_trace"}},
+        {"label": "辨别两次覆盖的墨迹", "to": "trace", "check": {"skill": "observe", "difficulty": "hard", "fail": "no_trace"}},
+        {"label": "从残存笔压反推出书写方向", "to": "trace", "check": {"skill": "observe", "difficulty": "extreme", "fail": "no_trace"}},
+        {"label": "返回练习目录", "to": "reading_room"}
+      ]
+    },
+    {
+      "id": "dice",
+      "title": "保留个位，重取十位",
+      "place": "检定 · 条件修正",
+      "art": "rules_dice",
+      "text": "同一项推理，在照明充分和视线受阻时有不同机会。奖励骰与惩罚骰只增加十位骰，共用同一个个位。奖励取较小结果，惩罚取较大结果。十位和个位均为 0 时，结果计作 100。",
+      "choices": [
+        {"label": "在稳定灯光下核对时间线", "to": "trace", "check": {"skill": "reason", "difficulty": "regular", "dice": 1, "fail": "no_trace"}},
+        {"label": "赶在灯灭前核对时间线", "to": "trace", "check": {"skill": "reason", "difficulty": "regular", "dice": -1, "fail": "no_trace"}},
+        {"label": "返回练习目录", "to": "reading_room"}
+      ]
+    },
+    {
+      "id": "trace",
+      "title": "获得可复核线索",
+      "place": "调查 · 证据",
+      "art": "rules_clue",
+      "clue": "现场留有可复核的痕迹",
+      "text": "把确认的细节记进调查笔记。单个检定可以决定获得多少有用信息，调查仍可沿着其他线索继续。",
+      "choices": [
+        {"label": "返回练习目录", "to": "reading_room"},
+        {"label": "查看演练记录", "to": "report"}
+      ]
+    },
+    {
+      "id": "no_trace",
+      "title": "线索暂时不足",
+      "place": "调查 · 替代路线",
+      "art": "rules_clue",
+      "text": "这次行动没有提供足够证据。你仍可带着已有信息继续调查，也可以换一种途径。这次失败不会锁死整个演练。",
+      "choices": [
+        {"label": "练习失败后的再尝试", "to": "push"},
+        {"label": "返回练习目录", "to": "reading_room"}
+      ]
+    },
+    {
+      "id": "push",
+      "title": "第一次尝试",
+      "place": "检定 · 失败之后",
+      "art": "rules_dice",
+      "text": "你需要从重叠的记号中找出哪一道是后来添上去的。先做一次检定。若失败，你可以接受此次结果，或改变做法承担一次额外风险。",
+      "choices": [
+        {"label": "用斜射光辨别刮痕", "to": "trace", "check": {"skill": "observe", "difficulty": "hard", "fail": "push_offer"}},
+        {"label": "返回练习目录", "to": "reading_room"}
+      ]
+    },
+    {
+      "id": "push_offer",
+      "title": "第二次有代价",
+      "place": "检定 · 孤注一掷",
+      "art": "rules_dice",
+      "text": "你可以把纸揭起来对着光看。如果再次失败，脆裂的纸张会撕破，你也会因突然显出的异样痕迹失去 3 到 7 点理智。",
+      "choices": [
+        {"label": "冒险揭起纸张再检查一次", "to": "trace", "check": {"skill": "observe", "difficulty": "hard", "fail": "push_cost"}},
+        {"label": "收起纸张，回到目录", "to": "reading_room"}
+      ]
+    },
+    {
+      "id": "push_cost",
+      "title": "承担已知风险",
+      "place": "检定 · 后果",
+      "art": "rules_dread",
+      "sanity_loss": [3, 7],
+      "text": "纸张从指尖裂开。它背后的痕迹和桌面上的倒影重合了一瞬。复核失败的代价已经生效，你仍可以保存已经取得的线索。",
+      "choices": [
+        {"label": "返回练习目录", "to": "reading_room"},
+        {"label": "写下这次失误", "to": "report"}
+      ]
+    },
+    {
+      "id": "dread",
+      "title": "看见异常后的选择",
+      "place": "理智 · 随机现场",
+      "art": "rules_dread",
+      "event": true,
+      "text": "理智检定以你当前的理智值为目标。看到本轮随机事件后，可以离开，也可以掷一次百分骰，确定面对异常时失去多少理智。",
+      "choices": [
+        {"label": "正视倒影，进行理智检定", "to": "dread_steady", "check": {"skill": "sanity", "difficulty": "regular", "fail": "dread_cost"}},
+        {"label": "带着可复核的痕迹交叉验证", "to": "trace", "requires": "现场留有可复核的痕迹"},
+        {"label": "退出现场，整理现有记录", "to": "report"},
+        {"label": "返回练习目录", "to": "reading_room"}
+      ]
+    },
+    {
+      "id": "dread_steady",
+      "title": "保持判断",
+      "place": "理智 · 冲击",
+      "art": "rules_dread",
+      "sanity_loss": [0, 1],
+      "text": "你把异常的轮廓和真实的石壁位置分别记下。成功让冲击减弱。整理记录后，调查员可以选择继续演练。",
+      "choices": [
+        {"label": "返回练习目录", "to": "reading_room"},
+        {"label": "查看演练记录", "to": "report"}
+      ]
+    },
+    {
+      "id": "dread_cost",
+      "title": "理智受到冲击",
+      "place": "理智 · 代价",
+      "art": "rules_dread",
+      "sanity_loss": [4, 10],
+      "text": "倒影先动了，随后才是眼前的物件。停在这里会失去继续观察的机会。理智仍足够时，可以带着已有线索从另一个方向核对。",
+      "choices": [
+        {"label": "从已经确认的一侧重新观察", "to": "trace", "min_sanity": 60, "requires": "现场留有可复核的痕迹"},
+        {"label": "停止暴露，记下经过", "to": "report"},
+        {"label": "返回练习目录", "to": "reading_room"}
+      ]
+    },
+    {
+      "id": "report",
+      "title": "留存演练记录",
+      "place": "调查笔记",
+      "art": "rules_entry",
+      "ending": "演练完成",
+      "text": "本次看到的线索、作出的选择和每次检定已经写入调查笔记。你可以回看不同结果造成的变化，或导入自己的小说与人物卡，把调查流程用在下一份文档上。",
+      "choices": []
+    }
+  ]
+}
