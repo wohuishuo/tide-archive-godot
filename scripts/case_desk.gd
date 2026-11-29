@@ -8,7 +8,10 @@ const CASES := [
 	{"path":"res://cases/quiet_ward.json", "art":"ward_lobby", "title":"病区熄灯以后", "place":"江北疗养所", "pitch":"车队签收了七号床。司机记得那个座位上的东西，是一只绑牢的皮箱。"},
 	{"path":"res://cases/zero_echo.json", "art":"echo_arrival", "title":"零点回声", "place":"鹭脊水库", "pitch":"暴雨封路。电台的求救声，比当事人早了十二秒。"},
 	{"path":"res://cases/last_signal.json", "art":"lighthouse", "title":"末班潮讯", "place":"海岸旧站", "pitch":"最后一班渡船已经解缆，守灯人周雁却没有来换班。"},
+	{"path":"res://cases/thirteenth_bell.json", "art":"bell_square", "title":"第十三声钟", "place":"雾钟镇", "pitch":"钟楼多敲了一下，镇上就少了一个孩子。"},
 ]
+
+static var _case_ending_cache: Dictionary = {}
 
 
 static func select_case(ui, index: int = 0) -> void:
@@ -72,12 +75,14 @@ static func _write_note(ui, i: int, confirm: bool) -> void:
 static func record_ending(ui) -> void:
 	var session: StorySession = ui._session
 	var scene := session.current()
-	if str(scene.get("ending", "")).is_empty():
+	if str(scene.get("ending", "")).is_empty() or bool(scene.get("synthetic", false)) or session.scene_id in ["__fallen", "__lost"]:
 		return
 	if str(session.story.id).begins_with("followup_") and session.story.get("title") == "潮线复查会":
 		if not ui._config.has_section_key("followup_endings",session.scene_id):
 			ui._config.set_value("followup_endings",session.scene_id,str(scene.ending))
 			ui._settings_pending(true)
+		return
+	if not bool(session.story.get("bundled_case", false)):
 		return
 	for item: Dictionary in CASES:
 		if item.path.get_file().get_basename() == session.story.id:
@@ -91,6 +96,23 @@ static func record_ending(ui) -> void:
 			return
 
 
+static func _case_endings_meta(item: Dictionary) -> Dictionary:
+	var path := str(item.get("path", ""))
+	if _case_ending_cache.has(path):
+		return _case_ending_cache[path]
+	var parsed := StoryImport.from_path(path)
+	if not parsed.ok:
+		return {}
+	var story: Dictionary = parsed.story
+	var ending_ids: Array[String] = []
+	for scene: Dictionary in story.get("scenes", []):
+		if not str(scene.get("ending", "")).is_empty() and not bool(scene.get("synthetic", false)):
+			ending_ids.append(str(scene.id))
+	var meta := {"id": str(story.id), "title": str(story.title), "ending_ids": ending_ids}
+	_case_ending_cache[path] = meta
+	return meta
+
+
 static func endings(ui) -> void:
 	var body: VBoxContainer = ui._open_modal("结案柜", "每种结局收录首次抵达时的调查员和线索数。")
 	var reports := earned_reports(ui)
@@ -102,19 +124,17 @@ static func endings(ui) -> void:
 		for id: String in ui._config.get_section_keys("followup_endings"):
 			body.add_child(ui._wrap("复查会 · " + str(ui._config.get_value("followup_endings",id)),ui.ACCENT,16))
 	for item: Dictionary in CASES:
-		var parsed := StoryImport.from_path(item.path)
-		if not parsed.ok:
+		var meta := _case_endings_meta(item)
+		if meta.is_empty():
 			continue
-		var section: String = "endings/" + parsed.story.id
+		var section: String = "endings/" + str(meta["id"])
 		var archive: Array = []
-		var total := 0
-		for scene: Dictionary in parsed.story.scenes:
-			if str(scene.get("ending", "")).is_empty():
-				continue
-			total += 1
-			if ui._config.has_section_key(section, scene.id):
-				archive.append(ui._config.get_value(section, scene.id))
-		body.add_child(ui._label("%s   %d / %d" % [parsed.story.title, archive.size(), total], 21, ui.ACCENT, true))
+		var ending_ids: Array = meta["ending_ids"]
+		var total := ending_ids.size()
+		for eid: String in ending_ids:
+			if ui._config.has_section_key(section, eid):
+				archive.append(ui._config.get_value(section, eid))
+		body.add_child(ui._label("%s   %d / %d" % [str(meta["title"]), archive.size(), total], 21, ui.ACCENT, true))
 		for report: Dictionary in archive:
 			body.add_child(ui._wrap("%s · %s\n%s，行动 %d 次，取得 %d 条线索" % [report.title, report.scene, report.name, report.steps, report.clues], ui.INK, 17))
 		if archive.is_empty():
@@ -126,6 +146,8 @@ static func earned_reports(ui) -> Dictionary:
 	var cases := {}
 	for item: Dictionary in CASES:
 		var id: String = item.path.get_file().get_basename()
+		if not Followup.CASE_IDS.has(id):
+			continue
 		var section := "endings/" + id
 		if not ui._config.has_section(section):
 			continue
