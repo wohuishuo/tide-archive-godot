@@ -14,6 +14,9 @@ const FIELD_TRAINING := "res://cases/field_training.json"
 const FIELD_TRAINING_ID := "field_training"
 const TRAINING_IDS := [FIELD_TRAINING_ID, "rain_drill"]
 const RAIN_DRILL := "res://cases/rain_drill.json"
+const ART_CACHE_LIMIT := 24
+const BACKLOG_LIMIT := 200
+
 const BuiltinLibrary = preload("res://scripts/builtin_library.gd")
 const Desk = preload("res://scripts/case_desk.gd")
 const ReferenceReader = preload("res://scripts/reference_reader.gd")
@@ -31,8 +34,9 @@ const LoadoutPanel = preload("res://scripts/loadout_panel.gd")
 const RecapPanel = preload("res://scripts/recap_panel.gd")
 const TimelinePanel = preload("res://scripts/timeline_panel.gd")
 const RulesReference = preload("res://scripts/rules_reference.gd")
+
 const PORTRAITS := ["lin_chao","yu_shan","he_zhou","lu_mian","tao_yan","wen_yu","shen_ke","gu_ye"]
-const SKILLS := {"observe": "观察", "reason": "推理", "resolve": "意志", "sanity": "理智", "fight": "斗殴", "agility": "敏捷"}
+const SKILLS := {"observe": "观察", "reason": "推理", "resolve": "意志", "fight": "斗殴", "agility": "敏捷"}
 const ARTWORK := [
 	"station", "archive", "coast", "lighthouse", "rules_entry", "rules_dice", "rules_clue", "rules_dread",
 	"echo_arrival", "echo_relay", "echo_bunks", "echo_tunnel", "echo_basin", "echo_dawn",
@@ -43,6 +47,13 @@ const ARTWORK := [
 	"bell_road", "bell_inn", "bell_square", "bell_teacher_house", "bell_harbor",
 	"bell_records", "bell_forest_edge", "bell_ancient_trees", "bell_saltworks", "bell_chapel",
 	"bell_cave", "bell_tower_inside", "bell_ritual", "bell_dawn", "bell_fog",
+	"bt_town_board", "bt_saloon_street", "bt_saloon_interior", "bt_sheriff_office", "bt_town_dusk",
+	"bt_wasteland_camp", "bt_quarantine_cabin", "bt_mine_entrance", "bt_mine_fork", "bt_main_haulage",
+	"bt_mine_quarters", "bt_rehearsal_rooms", "bt_cg_campfire_shadows", "bt_cg_bone_regrowth", "bt_cg_climax_rift",
+	"bg_blizzard_trail", "bg_cabin_interior", "bg_altar_hall", "bg_air_duct", "bg_rebel_bunker",
+	"bg_armor_corridor", "bg_human_pens", "bg_ghoul_throne", "bg_tunnel_collapse",
+	"bg_safehouse_interrogation", "bg_dossier_flashback", "bg_lakeside_epilogue",
+	"bg_cg_cabin_hole", "bg_cg_butcher_freezer", "bg_cg_king_ambush",
 ]
 const AMBIENCE_BY_ART := {
 	"echo_arrival": "echo_rain", "echo_bunks": "echo_rain", "echo_relay": "echo_carrier",
@@ -57,6 +68,14 @@ const AMBIENCE_BY_ART := {
 	"bell_cave": "bell_cave", "bell_tower_inside": "bell_cave", "bell_ritual": "bell_cave",
 	"bell_inn": "glass_room", "bell_teacher_house": "glass_room", "bell_records": "glass_room",
 	"bell_saltworks": "echo_rain",
+	"bt_town_board": "bell_wind", "bt_saloon_street": "bell_wind", "bt_town_dusk": "bell_wind",
+	"bt_wasteland_camp": "bell_wind", "bt_saloon_interior": "glass_room", "bt_sheriff_office": "glass_room",
+	"bt_quarantine_cabin": "glass_room", "bt_mine_entrance": "bell_cave", "bt_mine_fork": "bell_cave",
+	"bt_main_haulage": "bell_cave", "bt_mine_quarters": "bell_cave", "bt_rehearsal_rooms": "bell_cave",
+	"bg_blizzard_trail": "bell_wind", "bg_cabin_interior": "glass_room", "bg_altar_hall": "bell_cave",
+	"bg_air_duct": "ward_pipes", "bg_rebel_bunker": "bell_cave", "bg_armor_corridor": "bell_cave",
+	"bg_human_pens": "bell_cave", "bg_ghoul_throne": "bell_cave", "bg_tunnel_collapse": "bell_cave",
+	"bg_safehouse_interrogation": "glass_room", "bg_dossier_flashback": "glass_room", "bg_lakeside_epilogue": "echo_morning",
 }
 const CASE_DEFAULT_MUSIC := {
 	"night_ferry": "investigation_tense",
@@ -65,6 +84,8 @@ const CASE_DEFAULT_MUSIC := {
 	"zero_echo": "investigation_tense",
 	"last_signal": "investigation_calm",
 	"thirteenth_bell": "bell_theme",
+	"bulltown_revolver": "western_theme",
+	"beneath_ground": "beneath_ground_theme",
 	"field_training": "investigation_calm",
 	"rain_drill": "investigation_calm",
 	"keeper_practice_v1": "investigation_calm",
@@ -82,7 +103,10 @@ var _custom_investigators: Dictionary
 var _config := ConfigFile.new()
 var _settings_timer := Timer.new()
 var _settings_changed := false
-var _art_cache: Dictionary
+var _art_cache: Dictionary = {}
+var _predecode_mutex := Mutex.new()
+var _predecoded_images: Dictionary = {}
+var _predecode_tasks: Dictionary = {}
 var _sans: Font
 var _serif: Font
 var _root: Control
@@ -115,11 +139,17 @@ var _resize_queued := false
 var _pdf_thread := Thread.new()
 var _pdf_poll: Timer
 var _pdf_callback: Callable
+var _backlog_entries: Array[Dictionary] = []
+var _cached_stage_thumb: Image = null
+var _modal_callable_dicts: Array[Dictionary] = []
 
 
 func _ready() -> void:
 	_android = OS.has_feature("android")
 	_portrait = _compute_portrait()
+	if not _android and DisplayServer.get_name() != "headless":
+		DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+		Engine.max_fps = 60
 	if _android:
 		get_tree().set_quit_on_go_back(false)
 	get_viewport().size_changed.connect(_on_viewport_size_changed)
@@ -141,6 +171,11 @@ func _ready() -> void:
 	_pdf_poll.timeout.connect(_poll_pdf)
 	add_child(_pdf_poll)
 	get_window().files_dropped.connect(_files_dropped)
+	if DisplayServer.get_name() != "headless" and FileAccess.file_exists("res://art/ui_pause_bg.jpg") and not _has_predecoded_or_pending("ui_pause_bg"):
+		var bg_task := WorkerThreadPool.add_task(_decode_art_worker.bind("ui_pause_bg", "res://art/ui_pause_bg.jpg"))
+		_predecode_mutex.lock()
+		_predecode_tasks["ui_pause_bg"] = bg_task
+		_predecode_mutex.unlock()
 	_show_home()
 
 
@@ -164,15 +199,19 @@ func _handle_viewport_resized() -> void:
 	var changed := next_portrait != _portrait
 	_portrait = next_portrait
 	_apply_screen_insets()
-	if changed:
-		if _view == "story" and not _session.current().is_empty():
-			_show_scene(false)
-		else:
-			_show_home()
+	if _view == "story" and is_instance_valid(_scene_view):
+		_scene_view._update_layout()
+		_scene_view.refresh_dialogue_style()
+	elif changed:
+		_show_home()
 
 
 func _motion_enabled() -> bool:
 	return bool(_config.get_value("accessibility", "motion", true))
+
+
+func _fx_quality() -> String:
+	return UiThemeBuilder.fx_quality(self)
 
 
 func _sync_low_processor_mode() -> void:
@@ -182,8 +221,50 @@ func _sync_low_processor_mode() -> void:
 func _exit_tree() -> void:
 	_flush_settings()
 	OS.low_processor_usage_mode = true
+	_wait_predecode_tasks()
+	_release_modal_closures()
+	shutdown_audio()
+	_art_cache.clear()
+	_backlog_entries.clear()
+	_cached_stage_thumb = null
+	_sans = null
+	_serif = null
+	_pdf_callback = Callable()
+	StageDirector.clear_cache()
 	if _pdf_thread.is_started():
 		_pdf_thread.wait_to_finish()
+
+
+func shutdown_audio() -> void:
+	if _fade_tween != null and _fade_tween.is_valid():
+		_fade_tween.kill()
+	_fade_tween = null
+	if _sfx_tween != null and _sfx_tween.is_valid():
+		_sfx_tween.kill()
+	_sfx_tween = null
+	if not is_instance_valid(_audio):
+		return
+	for tween_prop: String in ["_music_tween", "_ambience_tween", "_duck_tween", "_heartbeat_tween"]:
+		var tw: Variant = _audio.get(tween_prop)
+		if tw is Tween and (tw as Tween).is_valid():
+			(tw as Tween).kill()
+		_audio.set(tween_prop, null)
+	for child: Node in _audio.get_children():
+		if child is AudioStreamPlayer:
+			var player := child as AudioStreamPlayer
+			player.stop()
+			player.stream = null
+	var stream_cache: Variant = _audio.get("_stream_cache")
+	if stream_cache is Dictionary:
+		(stream_cache as Dictionary).clear()
+
+
+func _release_modal_closures() -> void:
+	for d: Dictionary in _modal_callable_dicts:
+		for k: Variant in d.keys():
+			if d[k] is Callable:
+				d.erase(k)
+	_modal_callable_dicts.clear()
 
 
 func _notification(what: int) -> void:
@@ -219,7 +300,7 @@ func _setup_sound() -> void:
 func _setup_fx() -> void:
 	_fx = FxLayer.new()
 	add_child(_fx)
-	_fx.setup(_layer, _motion_enabled())
+	_fx.setup(_layer, _motion_enabled(), _fx_quality())
 
 
 func _setup_file_dialog() -> void:
@@ -258,27 +339,31 @@ func _build_frame(art_id: String, ambient_art: String = "") -> VBoxContainer:
 		_audio.set_ambience(amb_key)
 	else:
 		_audio.set_ambience("")
-	if art_id != _art_id:
-		_set_art(art_id)
-		_atmosphere.enter(art_id, _motion_enabled())
-		if is_instance_valid(_fade_tween):
-			_fade_tween.kill()
-		_fade.visible = _motion_enabled() and DisplayServer.get_name() != "headless"
-		_backdrop.scale = Vector2.ONE
-		if _fade.visible:
-			_fade.modulate.a = 1.0
-			_backdrop.pivot_offset = _backdrop.size / 2.0
-			_backdrop.scale = Vector2.ONE * 1.04
-			_fade_tween = create_tween().bind_node(_fade).set_parallel(true)
-			_fade_tween.tween_property(_fade, "modulate:a", 0.0, 0.40)
-			_fade_tween.tween_property(_backdrop, "scale", Vector2.ONE, 0.74).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-			_fade_tween.chain().tween_callback(_fade.hide)
-		_art_id = art_id
+	_update_backdrop_art(art_id)
 	_frame = _column(0)
 	_frame.size_flags_horizontal = SIZE_EXPAND_FILL
 	_frame.size_flags_vertical = SIZE_EXPAND_FILL
 	_layer.add_child(_frame)
 	return _frame
+
+
+func _update_backdrop_art(art_id: String) -> void:
+	if art_id != _art_id:
+		_set_art(art_id)
+		_atmosphere.enter(art_id, _motion_enabled(), _fx_quality())
+		if is_instance_valid(_fade_tween):
+			_fade_tween.kill()
+		_fade.visible = _motion_enabled() and _fx_quality() != "low" and DisplayServer.get_name() != "headless"
+		_backdrop.scale = Vector2.ONE
+		if _fade.visible:
+			_fade.modulate.a = 1.0
+			_backdrop.pivot_offset = _backdrop.size / 2.0
+			_backdrop.scale = Vector2.ONE * 1.03
+			_fade_tween = create_tween().bind_node(_fade).set_parallel(true)
+			_fade_tween.tween_property(_fade, "modulate:a", 0.0, 0.35)
+			_fade_tween.tween_property(_backdrop, "scale", Vector2.ONE, 0.65).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			_fade_tween.chain().tween_callback(_fade.hide)
+		_art_id = art_id
 
 
 func _build_backdrop() -> void:
@@ -299,7 +384,7 @@ func _build_backdrop() -> void:
 	_full(_root, _atmosphere)
 
 	var wing_dim := ColorRect.new()
-	wing_dim.color = Color(0.025, 0.02, 0.032, 0.72)
+	wing_dim.color = Color(0.025, 0.02, 0.032, 0.56)
 	_full(_root, wing_dim)
 
 	var grain := ColorRect.new()
@@ -340,41 +425,150 @@ func _set_art(art_id: String) -> void:
 	_backdrop.texture = _texture(art_id)
 
 
+func _resolve_art_path(art_id: String) -> String:
+	var clean := art_id.strip_edges()
+	if clean.is_empty():
+		return "res://art/rules_entry.jpg"
+	if clean.begins_with("res://art/"):
+		if ResourceLoader.exists(clean) or FileAccess.file_exists(clean):
+			return clean
+		return "res://art/rules_entry.jpg"
+	for ext: String in ["jpg", "png"]:
+		var candidate := "res://art/%s.%s" % [clean, ext]
+		if ResourceLoader.exists(candidate) or FileAccess.file_exists(candidate):
+			return candidate
+	return "res://art/rules_entry.jpg"
+
+
 func _texture(art_id: String) -> Texture2D:
 	if art_id.begins_with("photo_") and not _session.story.is_empty() and art_id == "photo_" + str(_session.story.id).sha256_text():
 		if not _art_cache.has(art_id):
 			var photo := CustomIllustration.texture(_session.story.id)
 			if photo == null:
-				return _texture(str(_session.current().get("art","station")) if _session.current().get("art","") in ARTWORK else "station")
-			if _art_cache.size() >= 12:
-				_art_cache.erase(_art_cache.keys().front())
-			_art_cache[art_id] = photo
+				return _texture(str(_session.current().get("art","station")))
+			_cache_put(art_id, photo)
+		else:
+			var hit_photo: Texture2D = _art_cache[art_id]
+			_cache_put(art_id, hit_photo)
+			return hit_photo
 		return _art_cache[art_id]
-	var is_cast := art_id.begins_with("cast_") and art_id.trim_prefix("cast_") in PORTRAITS
-	var is_npc := art_id.begins_with("npc_") and (ResourceLoader.exists("res://art/%s.jpg" % art_id) or FileAccess.file_exists("res://art/%s.jpg" % art_id))
-	var is_title := art_id == "ui_title_bg"
-	var key := art_id if (art_id in ARTWORK or is_cast or is_npc or is_title) else "rules_entry"
-	var path := "res://art/%s.jpg" % key
+
+	var path := _resolve_art_path(art_id)
+	var key := path.get_file().get_basename()
 	var texture: Texture2D = _art_cache.get(key)
 	if texture != null:
-		_art_cache.erase(key)
-	elif ResourceLoader.has_cached(path):
+		_cache_put(key, texture)
+		return texture
+
+	# Check background-decoded Image buffer first.
+	var pre_img: Image = _take_predecoded_image(key)
+	if pre_img != null and not pre_img.is_empty():
+		texture = ImageTexture.create_from_image(pre_img)
+		texture.resource_path = path
+		_cache_put(key, texture)
+		return texture
+
+	if ResourceLoader.has_cached(path):
 		texture = ResourceLoader.get_cached_ref(path) as Texture2D
 	else:
-		var decoded := Image.new()
 		var bytes := FileAccess.get_file_as_bytes(path)
-		if not bytes.is_empty() and decoded.load_jpg_from_buffer(bytes) == OK:
-			texture = ImageTexture.create_from_image(decoded)
-			texture.resource_path = path
-		elif ResourceLoader.exists(path):
+		if not bytes.is_empty():
+			var decoded := Image.new()
+			var ok := (decoded.load_png_from_buffer(bytes) == OK) if path.ends_with(".png") else (decoded.load_jpg_from_buffer(bytes) == OK)
+			if ok and not decoded.is_empty():
+				texture = ImageTexture.create_from_image(decoded)
+				texture.resource_path = path
+		if texture == null and ResourceLoader.exists(path):
 			texture = load(path) as Texture2D
-		else:
-			return null
+
 	if texture != null:
-		if _art_cache.size() >= 12:
-			_art_cache.erase(_art_cache.keys().front())
-		_art_cache[key] = texture
+		_cache_put(key, texture)
 	return texture
+
+
+func _cache_put(key: String, texture: Texture2D) -> void:
+	if _art_cache.has(key):
+		_art_cache.erase(key)
+	elif _art_cache.size() >= ART_CACHE_LIMIT:
+		_art_cache.erase(_art_cache.keys().front())
+	_art_cache[key] = texture
+
+
+func _preload_next_scene_arts(scene: Dictionary) -> void:
+	var candidates: Array[String] = []
+	var scene_map: Dictionary = _session._scenes if _session.get("_scenes") is Dictionary else {}
+	var story: Dictionary = _session.story if _session.story is Dictionary else {}
+	for ch: Variant in scene.get("choices", []):
+		if not ch is Dictionary:
+			continue
+		var cd := ch as Dictionary
+		for dest_key: String in [str(cd.get("to", "")), str((cd.get("check", {}) if cd.get("check") is Dictionary else {}).get("fail", ""))]:
+			if not dest_key.is_empty() and scene_map.has(dest_key):
+				var target_art := VisualSettings.art_key(story, scene_map[dest_key])
+				if not target_art.is_empty() and not candidates.has(target_art):
+					candidates.append(target_art)
+	var queued := 0
+	for art_key: String in candidates:
+		if queued >= 4:
+			break
+		var path := _resolve_art_path(art_key)
+		var key := path.get_file().get_basename()
+		if _art_cache.has(key) or _has_predecoded_or_pending(key):
+			continue
+		if path.ends_with(".jpg") and FileAccess.file_exists(path):
+			var task_id := WorkerThreadPool.add_task(_decode_art_worker.bind(key, path))
+			_predecode_mutex.lock()
+			_predecode_tasks[key] = task_id
+			_predecode_mutex.unlock()
+			queued += 1
+		elif ResourceLoader.exists(path):
+			ResourceLoader.load_threaded_request(path, "Texture2D")
+			queued += 1
+
+
+func _decode_art_worker(key: String, path: String) -> void:
+	var bytes := FileAccess.get_file_as_bytes(path)
+	if bytes.is_empty():
+		return
+	var img := Image.new()
+	if img.load_jpg_from_buffer(bytes) == OK and not img.is_empty():
+		_predecode_mutex.lock()
+		_predecoded_images[key] = img
+		_predecode_mutex.unlock()
+
+
+func _has_predecoded_or_pending(key: String) -> bool:
+	_predecode_mutex.lock()
+	var has_it := _predecoded_images.has(key) or _predecode_tasks.has(key)
+	_predecode_mutex.unlock()
+	return has_it
+
+
+func _take_predecoded_image(key: String) -> Image:
+	var task_id := -1
+	_predecode_mutex.lock()
+	if _predecode_tasks.has(key):
+		task_id = int(_predecode_tasks[key])
+		_predecode_tasks.erase(key)
+	_predecode_mutex.unlock()
+	if task_id >= 0 and not WorkerThreadPool.is_task_completed(task_id):
+		WorkerThreadPool.wait_for_task_completion(task_id)
+	_predecode_mutex.lock()
+	var img: Image = _predecoded_images.get(key)
+	if img != null:
+		_predecoded_images.erase(key)
+	_predecode_mutex.unlock()
+	return img
+
+
+func _wait_predecode_tasks() -> void:
+	_predecode_mutex.lock()
+	var task_ids := _predecode_tasks.values()
+	_predecode_tasks.clear()
+	_predecoded_images.clear()
+	_predecode_mutex.unlock()
+	for tid: Variant in task_ids:
+		WorkerThreadPool.wait_for_task_completion(int(tid))
 
 
 func _show_home() -> void:
@@ -382,6 +576,7 @@ func _show_home() -> void:
 	_last_chapter = ""
 	_ending_stinger_scene = ""
 	_scene_view = null
+	_cached_stage_thumb = null
 	var frame := _build_frame("ui_title_bg", "ferry_pier")
 	if is_instance_valid(_fx):
 		_fx.set_low_hp(1.0)
@@ -408,11 +603,16 @@ func _open_case(path: String) -> void:
 
 
 func _training_menu() -> void:
-	var panel := _open_modal("新手演练", "演练可以随时退出，正式调查的存档会保留。")
-	panel.add_child(_button("交手与撤离", _open_case.bind(FIELD_TRAINING), "primary"))
-	panel.add_child(_wrap("先选调查员与一件装备，看看受伤怎样改变斗殴和逃跑的机会。", MUTED, 18))
-	panel.add_child(_button("夜雨交班", _open_case.bind(RAIN_DRILL)))
-	panel.add_child(_wrap("在一次值班中练习看时间、取得信任、核对证据和照顾伤势。", MUTED, 18))
+	var btn_h := 88.0 if _portrait else 48.0
+	var body := _open_modal("新手演练", "演练可以随时退出，正式调查的存档会保留。")
+	var b1 := _button("交手与撤离", _open_case.bind(FIELD_TRAINING), "primary")
+	b1.custom_minimum_size.y = btn_h
+	body.add_child(b1)
+	body.add_child(_wrap("先选调查员与一件装备，看看受伤怎样改变斗殴和逃跑的机会。", MUTED, 24))
+	var b2 := _button("夜雨交班", _open_case.bind(RAIN_DRILL))
+	b2.custom_minimum_size.y = btn_h
+	body.add_child(b2)
+	body.add_child(_wrap("在一次值班中练习看时间、取得信任、核对证据和照顾伤势。", MUTED, 24))
 
 
 func _show_investigators(story: Dictionary) -> void:
@@ -421,10 +621,15 @@ func _show_investigators(story: Dictionary) -> void:
 	if _selected_story.get("id","") != story.id:
 		_next_seed = 0
 	_selected_story = story
+	var btn_h := 88.0 if _portrait else 46.0
 	var panel := _open_modal("选择调查员", str(story.get("title", "")))
 	if _works.has(story.id):
-		panel.add_child(_button("卷内插画", VisualSettings.show.bind(self,story,true), "quiet"))
-	panel.add_child(_button("本局随机设置 · %s" % ("每局变化" if _next_seed == 0 else str(_next_seed)), _seed_settings, "quiet"))
+		var ill_btn := _button("卷内插画", VisualSettings.show.bind(self,story,true), "quiet")
+		ill_btn.custom_minimum_size.y = btn_h
+		panel.add_child(ill_btn)
+	var seed_btn := _button("本局随机设置 · %s" % ("每局变化" if _next_seed == 0 else str(_next_seed)), _seed_settings, "quiet")
+	seed_btn.custom_minimum_size.y = btn_h
+	panel.add_child(seed_btn)
 	var cast: Array = story.get("characters", []).duplicate(true)
 	if cast.is_empty():
 		cast = DEFAULT_INVESTIGATORS.duplicate(true)
@@ -440,35 +645,42 @@ func _show_investigators(story: Dictionary) -> void:
 			photo.texture = _texture("cast_%s" % id)
 			photo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			photo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-			photo.custom_minimum_size = Vector2(88, 98) if _portrait else Vector2(74, 82)
+			photo.custom_minimum_size = Vector2(92, 106) if _portrait else Vector2(74, 82)
 			photo.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
 			row.add_child(photo)
-		var card := _column(5)
+		var card := _column(6)
 		card.size_flags_horizontal = SIZE_EXPAND_FILL
 		row.add_child(card)
 		var caption := "%s   ·   %s" % [person["name"], person.get("role", "调查员")]
 		var select := _button(caption, _confirm_start.bind(person), "primary")
+		select.custom_minimum_size.y = btn_h
 		select.clip_text = true
 		select.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		card.add_child(select)
-		card.add_child(_wrap(str(person.get("bio", "")), MUTED, 16))
+		card.add_child(_wrap(str(person.get("bio", "")), MUTED, 24))
 		card.add_child(_label("观察 %d   /   推理 %d   /   意志 %d" % [
 			int(skills.get("observe", 50)), int(skills.get("reason", 50)), int(skills.get("resolve", 50))
-		], 14, ACCENT))
+		], 20, ACCENT))
 		if story.get("field_rules", false):
 			card.add_child(_label("斗殴 %d   /   敏捷 %d   /   生命 %d" % [
 				int(skills.get("fight", StorySession.BASE_FIGHT)), int(skills.get("agility", StorySession.BASE_AGILITY)),
 				int(person.get("hp", StorySession.BASE_HP))
-			], 14, ACCENT))
+			], 20, ACCENT))
 		var preview := _button("预览人物卡", CharacterPanel.show.bind(self, person, null, _confirm_start.bind(person), "选用此调查员"), "quiet")
+		preview.custom_minimum_size.y = 64.0 if _portrait else 42.0
 		card.add_child(preview)
 		panel.add_child(_line())
-	panel.add_child(_button("内置 Excel 人物卡", _show_builtin_library.bind(true), "quiet"))
-	panel.add_child(_button("按第七版规则创建", Workshop.show_coc7e.bind(self, true), "primary"))
-	panel.add_child(_button("创建自己的调查员", Workshop.show.bind(self, true)))
-	panel.add_child(_button("导入调查员…", _open_file.bind("character", true), "quiet"))
+	for extra_item: Dictionary in [
+		{"label": "内置 Excel 人物卡", "fn": _show_builtin_library.bind(true), "mode": "quiet"},
+		{"label": "按第七版规则创建", "fn": Workshop.show_coc7e.bind(self, true), "mode": "primary"},
+		{"label": "创建自己的调查员", "fn": Workshop.show.bind(self, true), "mode": "secondary"},
+		{"label": "导入调查员…", "fn": _open_file.bind("character", true), "mode": "quiet"},
+	]:
+		var eb := _button(str(extra_item["label"]), extra_item["fn"], str(extra_item["mode"]))
+		eb.custom_minimum_size.y = btn_h
+		panel.add_child(eb)
 	if not _feedback.is_empty():
-		panel.add_child(_wrap(_feedback, ACCENT, 16))
+		panel.add_child(_wrap(_feedback, ACCENT, 24))
 
 
 func _confirm_start(person: Dictionary) -> void:
@@ -480,16 +692,25 @@ func _confirm_start(person: Dictionary) -> void:
 	if _selected_story.get("id", "") in TRAINING_IDS or not SaveStore.exists():
 		begin.call()
 		return
-	var body := _open_modal("开始新的调查？", str(_selected_story.get("title", "")))
-	body.add_child(_wrap("新的调查会替换当前自动存档。", INK))
-	body.add_child(_button("开始新调查", begin, "primary"))
-	body.add_child(_button("返回调查员列表", _show_investigators.bind(_selected_story)))
+	var btn_h := 88.0 if _portrait else 48.0
+	var body := _open_modal("开始新的调查？", str(_selected_story.get("title", "")), false, "", true)
+	body.add_child(_wrap("新的调查会替换当前自动存档。", INK, 24))
+	var b1 := _button("开始新调查", begin, "primary")
+	b1.custom_minimum_size.y = btn_h
+	body.add_child(b1)
+	var b2 := _button("返回调查员列表", _show_investigators.bind(_selected_story))
+	b2.custom_minimum_size.y = btn_h
+	body.add_child(b2)
 
 
 func _start(person: Dictionary) -> void:
 	_last_chapter = ""
 	_ending_stinger_scene = ""
+	_backlog_entries.clear()
+	_cached_stage_thumb = null
 	_session.start(_selected_story, person, _next_seed)
+	if is_instance_valid(_scene_view):
+		_scene_view.reset_for_new_session()
 	_save()
 	_audio.ui("ui_click")
 	_show_scene(false)
@@ -514,6 +735,10 @@ func _load_slot(slot: int) -> void:
 		_feedback = ""
 		_last_chapter = str(_session.current().get("chapter", "")).strip_edges()
 		_ending_stinger_scene = ""
+		_backlog_entries.clear()
+		_cached_stage_thumb = null
+		if is_instance_valid(_scene_view):
+			_scene_view.reset_for_new_session()
 		if slot != 0:
 			_save()
 		_show_scene(false)
@@ -526,54 +751,90 @@ func _load_slot(slot: int) -> void:
 
 
 func _seed_settings() -> void:
+	var btn_h := 88.0 if _portrait else 48.0
 	var panel := _open_modal("本局随机设置", "相同调查员、编号和行动顺序，将遇到相同的遭遇和骰点。")
 	var input := LineEdit.new()
-	input.custom_minimum_size.y = 58 if _portrait else 36
+	input.custom_minimum_size.y = 64 if _portrait else 40
 	input.placeholder_text = "输入非零整数编号"
 	input.max_length = 20
 	input.text = str(_next_seed) if _next_seed != 0 else ""
 	panel.add_child(input)
-	var notice := _wrap("", DANGER, 16)
+	var notice := _wrap("", DANGER, 24)
 	panel.add_child(notice)
-	panel.add_child(_button("使用这个编号", func():
+	var b1 := _button("使用这个编号", func():
 		var value := input.text.strip_edges()
 		if not value.is_valid_int() or str(value.to_int()) != value or value.to_int() == 0:
 			notice.text = "请输入有效的非零整数。"
 			return
 		_next_seed = value.to_int()
 		_show_investigators(_selected_story)
-	, "primary"))
-	panel.add_child(_button("每日同案 · 使用今天的编号", func():
+	, "primary")
+	b1.custom_minimum_size.y = btn_h
+	panel.add_child(b1)
+	var b2 := _button("每日同案 · 使用今天的编号", func():
 		_next_seed = (str(_selected_story.id) + Time.get_date_string_from_system()).sha256_text().left(12).hex_to_int() + 1
 		_show_investigators(_selected_story)
-	))
-	panel.add_child(_button("每局重新随机", func():
+	)
+	b2.custom_minimum_size.y = btn_h
+	panel.add_child(b2)
+	var b3 := _button("每局重新随机", func():
 		_next_seed = 0
 		_show_investigators(_selected_story)
-	))
+	)
+	b3.custom_minimum_size.y = btn_h
+	panel.add_child(b3)
 
 
 func _show_scene(animate_roll: bool = false) -> void:
+	var prev_view := _view
 	_view = "story"
 	var scene := _session.current()
 	if scene.is_empty():
 		_show_home()
 		return
 	var art_key := VisualSettings.art_key(_session.story, scene)
-	var frame := _build_frame(art_key, str(scene.get("art","station")))
-	_scene_view = UiSceneView.new()
-	_scene_view.size_flags_horizontal = SIZE_EXPAND_FILL
-	_scene_view.size_flags_vertical = SIZE_EXPAND_FILL
-	frame.add_child(_scene_view)
-	_scene_view.build(self)
-	_scene_view.refresh(animate_roll)
+	var ambient_art := str(scene.get("art", "station"))
+
+	var need_build := prev_view != "story" or not is_instance_valid(_scene_view) or not is_instance_valid(_frame) or _scene_view.get_parent() != _frame
+	if need_build:
+		var frame := _build_frame(art_key, ambient_art)
+		_scene_view = UiSceneView.new()
+		_scene_view.size_flags_horizontal = SIZE_EXPAND_FILL
+		_scene_view.size_flags_vertical = SIZE_EXPAND_FILL
+		frame.add_child(_scene_view)
+		_scene_view.build(self)
+		_scene_view.reset_for_new_session()
+	else:
+		_close_modal(false)
+		_update_backdrop_art(art_key)
+
 	_sync_scene_atmosphere_and_audio(scene, art_key)
+	_scene_view.refresh(animate_roll)
+	_preload_next_scene_arts(scene)
 	_sync_low_processor_mode()
 
 
 func _sync_scene_atmosphere_and_audio(scene: Dictionary, art_key: String) -> void:
-	var music_id := _resolve_scene_music(_session.story, scene)
-	_audio.play_music(music_id)
+	var raw_text := str(scene.get("text", ""))
+	var pages := StageDirector.parse_pages(raw_text, 120)
+	var p0_cmds: Array = pages[0].get("commands", []) if not pages.is_empty() else []
+	var has_bgm_cmd := false
+	var has_amb_cmd := false
+	for cmd_var: Variant in p0_cmds:
+		if cmd_var is Dictionary:
+			var k := str((cmd_var as Dictionary).get("cmd", ""))
+			if k == "bgm":
+				has_bgm_cmd = true
+			elif k == "amb":
+				has_amb_cmd = true
+
+	if not has_bgm_cmd:
+		var music_id := _resolve_scene_music(_session.story, scene)
+		_audio.play_music(music_id)
+
+	if not has_amb_cmd:
+		var amb_key := str(AMBIENCE_BY_ART.get(str(scene.get("art", art_key)), "ambience"))
+		_audio.set_ambience(amb_key)
 
 	var ending_text := str(scene.get("ending", "")).strip_edges()
 	var is_ending := not ending_text.is_empty()
@@ -624,13 +885,15 @@ func _sync_fx_weather(art_key: String) -> void:
 	if not is_instance_valid(_fx):
 		return
 	var weather := "none"
-	if art_key.begins_with("bell_ritual"):
+	if art_key.begins_with("bell_ritual") or art_key.begins_with("bt_cg_campfire"):
 		weather = "embers"
+	elif art_key.begins_with("bg_blizzard"):
+		weather = "snow"
 	elif art_key.begins_with("ferry_") or art_key.begins_with("coast") or art_key.begins_with("lighthouse") or art_key.begins_with("bell_forest") or art_key.begins_with("bell_ancient") or art_key.begins_with("bell_chapel"):
 		weather = "fog"
 	elif art_key.begins_with("echo_"):
 		weather = "rain"
-	elif art_key.begins_with("glass_") or art_key.begins_with("ward_"):
+	elif art_key.begins_with("glass_") or art_key.begins_with("ward_") or art_key.begins_with("bt_mine") or art_key.begins_with("bg_"):
 		weather = "dust"
 	_fx.set_weather(weather)
 
@@ -642,6 +905,9 @@ func _maybe_show_chapter_card() -> void:
 		return
 	_last_chapter = chapter
 	if DisplayServer.get_name() == "headless":
+		return
+	var raw_text := str(scene.get("text", ""))
+	if raw_text.contains("[[title:"):
 		return
 	if is_instance_valid(_fx):
 		_fx.title_card(chapter, str(scene.get("place", "")))
@@ -670,7 +936,7 @@ func _inspect_scene() -> void:
 	body.add_child(picture)
 	var witness: String = scene.get("clue", "")
 	if not witness.is_empty():
-		body.add_child(_wrap("现场记录 · " + witness, ACCENT, 18))
+		body.add_child(_wrap("现场记录 · " + witness, ACCENT, 24))
 	var reveal := false
 	if scene.get("art","").begins_with("glass_"):
 		_audio.sfx("glass_shutter")
@@ -681,7 +947,9 @@ func _inspect_scene() -> void:
 		picture.modulate = Color(0.35, 0.07, 0.05) if reveal else Color(0.55, 0.62, 0.68)
 		var tween := picture.create_tween()
 		tween.tween_property(picture, "modulate", Color.WHITE, 1.15 if reveal else 0.48).set_trans(Tween.TRANS_SINE)
-	body.add_child(_button("返回笔记", _show_journal))
+	var ret_btn := _button("返回笔记", _show_journal)
+	ret_btn.custom_minimum_size.y = 88.0 if _portrait else 48.0
+	body.add_child(ret_btn)
 
 
 func _choose(index: int, slot: int = 0) -> void:
@@ -705,6 +973,20 @@ func _choose(index: int, slot: int = 0) -> void:
 		return
 	var rolled := not _session.last_result.is_empty()
 	_handle_action_feedback(before, "choose", rolled, deduction, "")
+
+
+func _repeat_choice(index: int) -> void:
+	var scene := _session.current()
+	if scene.is_empty() or not str(scene.get("ending", "")).strip_edges().is_empty():
+		return
+	if bool(_session.pending_options().get("active", false)) or _session.in_combat():
+		return
+	var before := _capture_action_state()
+	if not _session.repeat_choice(index):
+		return
+	if DisplayServer.get_name() != "headless" and is_instance_valid(_audio):
+		_audio.sfx("page_flip_big")
+	_handle_action_feedback(before, "repeat", false, false, "")
 
 
 func _resolve_pending(action: String) -> void:
@@ -855,7 +1137,7 @@ func _handle_action_feedback(before: Dictionary, source: String, rolled: bool, d
 				if ev is Dictionary:
 					_fx.toast("[%s] %s" % [str(ev.get("at", "")), str(ev.get("title", ""))], "warn")
 
-	if sfx_queue.is_empty() and str(new_scene.get("ending", "")).is_empty():
+	if sfx_queue.is_empty() and str(new_scene.get("ending", "")).is_empty() and source != "repeat":
 		sfx_queue.append("choose")
 
 	_play_sfx_sequence(sfx_queue)
@@ -890,6 +1172,74 @@ func _save() -> void:
 	_feedback = "" if error == OK else "无法保存进度。"
 
 
+func _capture_save_thumbnail() -> Image:
+	if DisplayServer.get_name() == "headless" or not is_inside_tree() or get_viewport() == null:
+		return null
+	if is_instance_valid(_modal) and _cached_stage_thumb != null:
+		return _cached_stage_thumb
+	var tex := get_viewport().get_texture()
+	if tex == null:
+		return null
+	var img := tex.get_image()
+	if img == null or img.is_empty():
+		return null
+	if img.is_compressed():
+		img.decompress()
+	if img.get_format() != Image.FORMAT_RGBA8:
+		img.convert(Image.FORMAT_RGBA8)
+	# Crop a clean 5:3 stage region covering backdrop & sprites instead of squashing full 9:16 viewport.
+	var w := img.get_width()
+	var h := img.get_height()
+	if w > 0 and h > 0:
+		var target_aspect := float(SaveStore.THUMB_WIDTH) / float(SaveStore.THUMB_HEIGHT)
+		var crop_w := w
+		var crop_h := int(round(float(crop_w) / target_aspect))
+		if crop_h > h:
+			crop_h = h
+			crop_w = int(round(float(crop_h) * target_aspect))
+		var crop_x := maxi(0, (w - crop_w) / 2)
+		var crop_y := maxi(0, mini(h - crop_h, int(float(h) * 0.26)))
+		img = img.get_region(Rect2i(crop_x, crop_y, clampi(crop_w, 1, w - crop_x), clampi(crop_h, 1, h - crop_y)))
+	img.resize(SaveStore.THUMB_WIDTH, SaveStore.THUMB_HEIGHT, Image.INTERPOLATE_BILINEAR)
+	_cached_stage_thumb = img
+	return img
+
+
+func _unlock_cg(cg_id: String) -> void:
+	UiGallery.unlock_cg(self, cg_id)
+
+
+func _page_key(page_idx: int) -> String:
+	var sid := str(_session.story.get("id", ""))
+	return "%s:%s:%d" % [sid, _session.scene_id, page_idx]
+
+
+func _is_page_read(page_idx: int) -> bool:
+	return _config.has_section_key("read_pages", _page_key(page_idx))
+
+
+func _mark_page_read(page_idx: int) -> void:
+	var k := _page_key(page_idx)
+	if not _config.has_section_key("read_pages", k):
+		_config.set_value("read_pages", k, true)
+		_settings_pending()
+
+
+func _record_backlog(speaker: String, text: String, scene_title: String, clock: String) -> void:
+	if not _backlog_entries.is_empty():
+		var last := _backlog_entries[-1]
+		if str(last.get("text", "")) == text and str(last.get("scene_title", "")) == scene_title:
+			return
+	_backlog_entries.append({
+		"speaker": speaker,
+		"text": text,
+		"scene_title": scene_title,
+		"clock": clock,
+	})
+	if _backlog_entries.size() > BACKLOG_LIMIT:
+		_backlog_entries.remove_at(0)
+
+
 func _return_home() -> void:
 	_selected_story = {}
 	_show_home()
@@ -897,40 +1247,46 @@ func _return_home() -> void:
 
 func _show_journal() -> void:
 	var person := _session.investigator
+	var btn_h := 88.0 if _portrait else 46.0
 	var body := _open_modal("调查笔记", "%s   /   %s" % [person.get("name", ""), person.get("role", "")])
-	body.add_child(_button("证据桌 · 证人与推论", Desk.evidence.bind(self), "primary"))
-	body.add_child(_button("我的手帐 · 标星与判断", FieldNotes.show.bind(self)))
-	body.add_child(_button("查看现场插画", _inspect_scene))
-	body.add_child(_button("调查存档 · 岔路手记", Desk.show_slots.bind(self)))
-	body.add_child(_button("行动教练 · 比较检定机会", Coach.show.bind(self)))
-	body.add_child(_button("时间线与大事记", TimelinePanel.show.bind(self), "quiet"))
-	body.add_child(_wrap("本局编号 " + str(_session.serialize().seed), MUTED, 15))
-	body.add_child(_label("理智 %d / 100   ·   幸运 %d" % [_session.sanity, _session.luck], 20, ACCENT))
-	body.add_child(_wrap(str(person.get("bio", "")), MUTED))
+	for nav_item: Dictionary in [
+		{"label": "证据桌 · 证人与推论", "fn": Desk.evidence.bind(self), "mode": "primary"},
+		{"label": "我的手帐 · 标星与判断", "fn": FieldNotes.show.bind(self), "mode": "secondary"},
+		{"label": "查看现场插画", "fn": _inspect_scene, "mode": "secondary"},
+		{"label": "调查存档 · 岔路手记", "fn": Desk.show_slots.bind(self), "mode": "secondary"},
+		{"label": "行动教练 · 比较检定机会", "fn": Coach.show.bind(self), "mode": "secondary"},
+		{"label": "时间线与大事记", "fn": TimelinePanel.show.bind(self), "mode": "quiet"},
+	]:
+		var btn := _button(str(nav_item["label"]), nav_item["fn"], str(nav_item["mode"]))
+		btn.custom_minimum_size.y = btn_h
+		body.add_child(btn)
+	body.add_child(_wrap("本局编号 " + str(_session.serialize().seed), MUTED, 18))
+	body.add_child(_label("理智 %d / 100   ·   幸运 %d" % [_session.sanity, _session.luck], 24, ACCENT))
+	body.add_child(_wrap(str(person.get("bio", "")), MUTED, 24))
 	var skills: Dictionary = person.get("skills", {})
 	body.add_child(_label("观察 %d   /   推理 %d   /   意志 %d" % [
 		int(skills.get("observe", 50)), int(skills.get("reason", 50)), int(skills.get("resolve", 50))
-	], 17, MUTED))
+	], 22, MUTED))
 	if _session.story.get("field_rules", false):
 		body.add_child(_label("生命 %d/%d   /   斗殴 %d   /   敏捷 %d" % [
 			_session.hp, _session.max_hp, _session.check_threshold({"skill": "fight", "difficulty": "regular"}),
 			_session.check_threshold({"skill": "agility", "difficulty": "regular"})
-		], 17, ACCENT))
+		], 22, ACCENT))
 		var gear := _session.equipment()
-		body.add_child(_wrap("装备 · %s  %s" % [gear.get("name", "空手"), gear.get("description", "")], MUTED, 16))
+		body.add_child(_wrap("装备 · %s  %s" % [gear.get("name", "空手"), gear.get("description", "")], MUTED, 24))
 		if _session.story.has("pack_slots"):
-			body.add_child(_label("随身布包  %d / %d" % [_session.inventory_summary().size(),int(_session.story.pack_slots)], 20, ACCENT))
+			body.add_child(_label("随身布包  %d / %d" % [_session.inventory_summary().size(),int(_session.story.pack_slots)], 24, ACCENT))
 			for item: Dictionary in _session.inventory_summary():
 				var line := "%s · %s" % [item.name, "使用中" if item.active else "在包中"]
 				if int(item.charges) > 0:
 					line += " · 剩 %d 次" % int(item.charges)
-				body.add_child(_wrap(line, INK, 16))
+				body.add_child(_wrap(line, INK, 24))
 	body.add_child(_line())
 	body.add_child(_label("线索", 24, INK, true))
 	if _session.clues.is_empty():
-		body.add_child(_label("尚无记录", 17, MUTED))
+		body.add_child(_label("尚无记录", 24, MUTED))
 	for clue: String in _session.clues:
-		body.add_child(_wrap("▸  " + clue, ACCENT))
+		body.add_child(_wrap("▸  " + clue, ACCENT, 24))
 	if not _session.encounters.is_empty():
 		body.add_child(_line())
 		body.add_child(_label("遭遇", 24, INK, true))
@@ -938,7 +1294,7 @@ func _show_journal() -> void:
 			var event: Dictionary = item["event"]
 			var delta := int(event.get("sanity_applied", 0))
 			var impact := " · 理智 %+d" % delta if delta != 0 else ""
-			body.add_child(_wrap("%s · %s%s" % [item["scene"], event["title"], impact], MUTED, 16))
+			body.add_child(_wrap("%s · %s%s" % [item["scene"], event["title"], impact], MUTED, 24))
 	body.add_child(_line())
 	body.add_child(_label("调查回顾", 24, INK, true))
 	var history := PackedStringArray()
@@ -958,68 +1314,101 @@ func _show_journal() -> void:
 		if entry.has("healed"):
 			item += "   治疗 +%d" % int(entry["healed"])
 		history.append(item)
-	body.add_child(_wrap("\n\n".join(history) if not history.is_empty() else "尚未选择调查行动", MUTED, 16))
+	body.add_child(_wrap("\n\n".join(history) if not history.is_empty() else "尚未选择调查行动", MUTED, 24))
 
 
 func _show_library() -> void:
+	var btn_h := 88.0 if _portrait else 46.0
 	var body := _open_modal("档案库", "已导入的作品与调查员")
-	body.add_child(_button("内置资料", _show_builtin_library))
-	body.add_child(_button("调查存档", Desk.show_slots.bind(self)))
-	body.add_child(_button("结案柜", Desk.endings.bind(self)))
+	for act_cfg: Dictionary in [
+		{"label": "内置资料", "fn": _show_builtin_library, "mode": "secondary"},
+		{"label": "调查存档", "fn": Desk.show_slots.bind(self), "mode": "secondary"},
+		{"label": "结案柜", "fn": Desk.endings.bind(self), "mode": "secondary"},
+		{"label": "CG 与结局鉴赏", "fn": UiGallery.show.bind(self), "mode": "secondary"},
+	]:
+		var ab := _button(str(act_cfg["label"]), act_cfg["fn"], str(act_cfg["mode"]))
+		ab.custom_minimum_size.y = btn_h
+		body.add_child(ab)
 	for story: Dictionary in _works.values():
 		_work_card(body, story)
 	if _works.is_empty():
 		var formats := "Word DOCX、TXT 和 Markdown" if _android else "PDF、Word DOCX、TXT 和 Markdown"
-		body.add_child(_wrap("小说支持%s。JSON 可载入分支剧本，XLSX 可导入调查员。" % formats, MUTED, 17))
-	body.add_child(_button("导入文档或剧本…", _open_file.bind("story"), "primary"))
-	body.add_child(_button("导入调查员…", _open_file.bind("character"), "quiet"))
-	body.add_child(_button("按第七版规则创建", Workshop.show_coc7e.bind(self, false)))
-	body.add_child(_button("创建自己的调查员", Workshop.show.bind(self, false), "quiet"))
-	body.add_child(_button("守秘人研习", _open_case.bind(RULES_PRACTICE), "quiet"))
+		body.add_child(_wrap("小说支持%s。JSON 可载入分支剧本，XLSX 可导入调查员。" % formats, MUTED, 24))
+	for lib_act: Dictionary in [
+		{"label": "导入文档或剧本…", "fn": _open_file.bind("story"), "mode": "primary"},
+		{"label": "导入调查员…", "fn": _open_file.bind("character"), "mode": "quiet"},
+		{"label": "按第七版规则创建", "fn": Workshop.show_coc7e.bind(self, false), "mode": "secondary"},
+		{"label": "创建自己的调查员", "fn": Workshop.show.bind(self, false), "mode": "quiet"},
+		{"label": "守秘人研习", "fn": _open_case.bind(RULES_PRACTICE), "mode": "quiet"},
+	]:
+		var lb := _button(str(lib_act["label"]), lib_act["fn"], str(lib_act["mode"]))
+		lb.custom_minimum_size.y = btn_h
+		body.add_child(lb)
 	for person: Dictionary in _custom_investigators.values():
 		var preview_btn := _button("调查员 · %s（预览）" % person["name"], CharacterPanel.show.bind(self, person), "quiet")
+		preview_btn.custom_minimum_size.y = btn_h
 		preview_btn.clip_text = true
 		preview_btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		body.add_child(preview_btn)
 	if not _feedback.is_empty():
-		body.add_child(_wrap(_feedback, ACCENT, 16))
+		body.add_child(_wrap(_feedback, ACCENT, 24))
 
 
 func _show_builtin_library(for_cast: bool = false) -> void:
+	var btn_h := 88.0 if _portrait else 46.0
 	var heading := "内置人物卡" if for_cast else "内置资料与导入"
 	var subtitle := "选择一份预设调查员" if for_cast else "PDF 原件和 Excel 人物卡随游戏提供"
 	var body := _open_modal(heading, subtitle)
 	if not for_cast:
-		body.add_child(_label("PDF 原件", 20, ACCENT, true))
+		body.add_child(_label("PDF 原件", 24, ACCENT, true))
 		for entry: Dictionary in BuiltinLibrary.DOCUMENTS:
-			body.add_child(_button(entry["title"], _show_builtin_file.bind(entry, false)))
-		body.add_child(_label("Excel 人物卡", 20, ACCENT, true))
+			var db := _button(entry["title"], _show_builtin_file.bind(entry, false))
+			db.custom_minimum_size.y = btn_h
+			body.add_child(db)
+		body.add_child(_label("Excel 人物卡", 24, ACCENT, true))
 	for entry: Dictionary in BuiltinLibrary.CHARACTER_SHEETS:
-		body.add_child(_button(entry["title"], _show_builtin_file.bind(entry, for_cast), "primary" if for_cast else "secondary"))
+		var cb := _button(entry["title"], _show_builtin_file.bind(entry, for_cast), "primary" if for_cast else "secondary")
+		cb.custom_minimum_size.y = btn_h
+		body.add_child(cb)
 	var kind := "character" if for_cast else "story"
-	body.add_child(_button("从本机导入文件…", _open_file.bind(kind, for_cast), "quiet"))
+	var imp := _button("从本机导入文件…", _open_file.bind(kind, for_cast), "quiet")
+	imp.custom_minimum_size.y = btn_h
+	body.add_child(imp)
 
 
 func _show_builtin_file(entry: Dictionary, for_cast: bool, notice: String = "") -> void:
+	var btn_h := 88.0 if _portrait else 46.0
 	var path: String = entry["path"]
 	var pdf := path.get_extension() == "pdf"
 	var subtitle := "随包 PDF 原件" if pdf else "随包 XLSX 人物卡"
 	var body := _open_modal(str(entry["title"]), subtitle)
 	if not FileAccess.file_exists(path):
-		body.add_child(_wrap("该原件没有包含在当前安装包。", DANGER, 17))
+		body.add_child(_wrap("该原件没有包含在当前安装包。", DANGER, 24))
 	else:
 		if pdf:
-			body.add_child(_button("离线阅读 · 搜索或选页导入", ReferenceReader.show.bind(self, entry), "primary"))
-			body.add_child(_button("用系统阅读器打开原版 PDF", _open_builtin_pdf.bind(entry)))
+			var r_btn := _button("离线阅读 · 搜索或选页导入", ReferenceReader.show.bind(self, entry), "primary")
+			r_btn.custom_minimum_size.y = btn_h
+			body.add_child(r_btn)
+			var sys_btn := _button("用系统阅读器打开原版 PDF", _open_builtin_pdf.bind(entry))
+			sys_btn.custom_minimum_size.y = btn_h
+			body.add_child(sys_btn)
 			if not _android:
-				body.add_child(_button("按页导入调查…", _import_builtin_pdf.bind(entry)))
+				var p_btn := _button("按页导入调查…", _import_builtin_pdf.bind(entry))
+				p_btn.custom_minimum_size.y = btn_h
+				body.add_child(p_btn)
 		else:
 			var role_action := "使用这份人物卡开始调查" if for_cast else "加入调查员档案"
-			body.add_child(_button(role_action, _use_builtin_character.bind(entry, for_cast), "primary"))
-		body.add_child(_button("保存原件…", _save_builtin_copy.bind(entry, for_cast)))
+			var u_btn := _button(role_action, _use_builtin_character.bind(entry, for_cast), "primary")
+			u_btn.custom_minimum_size.y = btn_h
+			body.add_child(u_btn)
+		var s_btn := _button("保存原件…", _save_builtin_copy.bind(entry, for_cast))
+		s_btn.custom_minimum_size.y = btn_h
+		body.add_child(s_btn)
 	if not notice.is_empty():
-		body.add_child(_wrap(notice, ACCENT, 16))
-	body.add_child(_button("返回内置资料", _show_builtin_library.bind(for_cast), "quiet"))
+		body.add_child(_wrap(notice, ACCENT, 24))
+	var ret := _button("返回内置资料", _show_builtin_library.bind(for_cast), "quiet")
+	ret.custom_minimum_size.y = btn_h
+	body.add_child(ret)
 
 
 func _open_builtin_pdf(entry: Dictionary) -> void:
@@ -1075,14 +1464,18 @@ func _save_builtin_copy(entry: Dictionary, for_cast: bool) -> void:
 
 
 func _work_card(parent: VBoxContainer, story: Dictionary) -> void:
+	var btn_h := 88.0 if _portrait else 46.0
 	var launch := _button(str(story.get("title", "")) + "   →", _show_investigators.bind(story))
+	launch.custom_minimum_size.y = btn_h
 	launch.clip_text = true
 	launch.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	parent.add_child(launch)
-	parent.add_child(_button("设置本作插画", VisualSettings.show.bind(self,story,false), "quiet"))
+	var vis := _button("设置本作插画", VisualSettings.show.bind(self,story,false), "quiet")
+	vis.custom_minimum_size.y = btn_h
+	parent.add_child(vis)
 	var description := str(story.get("description", ""))
 	if not description.is_empty():
-		parent.add_child(_wrap(description, MUTED, 16))
+		parent.add_child(_wrap(description, MUTED, 24))
 
 
 func _open_file(kind: String, return_to_cast: bool = false) -> void:
@@ -1172,8 +1565,8 @@ func _save_visual(story: Dictionary, mode: String, for_cast: bool) -> void:
 
 func _show_pdf_import(path: String) -> void:
 	var body := _open_modal("导入 PDF", "")
-	body.add_child(_wrap(path.get_file(), ACCENT, 16))
-	body.add_child(_wrap("正在读取 PDF 页数…", MUTED, 17))
+	body.add_child(_wrap(path.get_file(), ACCENT, 24))
+	body.add_child(_wrap("正在读取 PDF 页数…", MUTED, 24))
 	var dialog := _modal
 	_run_pdf(StoryImport.pdf_page_count.bind(path), func(page_count: int):
 		if is_instance_valid(dialog) and _modal == dialog:
@@ -1183,21 +1576,22 @@ func _show_pdf_import(path: String) -> void:
 
 func _show_pdf_pages(path: String, page_count: int) -> void:
 	var body := _open_modal("导入 PDF", "")
-	body.add_child(_wrap(path.get_file(), ACCENT, 16))
+	body.add_child(_wrap(path.get_file(), ACCENT, 24))
 	var hint := "页码按 PDF 阅读器显示的物理页计算。每次最多导入 60 页。"
 	if page_count > 0:
 		hint = "该 PDF 共 %d 页。%s" % [page_count, hint]
 	else:
 		hint = "未能读取总页数。%s" % hint
-	body.add_child(_wrap(hint, MUTED, 17))
+	body.add_child(_wrap(hint, MUTED, 24))
 	var maximum := page_count if page_count > 0 else 2147483647
 	var start_page := _page_picker(body, "起始页", maximum, 1)
 	var end_page := _page_picker(body, "结束页", maximum, mini(maximum, 8))
-	var notice := _wrap("", DANGER, 16)
+	var notice := _wrap("", DANGER, 24)
 	body.add_child(notice)
 	var submit := _button("提取所选页并导入", func():
 		_extract_pdf(path, start_page, end_page, notice)
 	, "primary")
+	submit.custom_minimum_size.y = 88.0 if _portrait else 48.0
 	body.add_child(submit)
 
 
@@ -1239,9 +1633,9 @@ func _poll_pdf() -> void:
 func _page_picker(body: VBoxContainer, title: String, maximum: int, value: int) -> SpinBox:
 	var row := _row(14)
 	body.add_child(row)
-	row.add_child(_label(title, 18, INK))
+	row.add_child(_label(title, 24, INK))
 	var input := SpinBox.new()
-	input.custom_minimum_size.y = 58 if _portrait else 36
+	input.custom_minimum_size.y = 64 if _portrait else 40
 	input.min_value = 1
 	input.max_value = maximum
 	input.value = value
@@ -1252,11 +1646,17 @@ func _page_picker(body: VBoxContainer, title: String, maximum: int, value: int) 
 
 func _finish_import(result: Dictionary) -> void:
 	if result.get("ok", false) and _file_kind == "story" and str(result.story.id).begins_with("novel_") and result.story.entry == "page_0":
+		var btn_h := 88.0 if _portrait else 48.0
 		var body := _open_modal("选择游玩方式", result.story.title)
-		body.add_child(_wrap("调查员可以带着这份原文进入两种原创案情。文中摘录会成为可核对的证物。", INK, 18))
-		body.add_child(_button("封库之前 · 在沿江档案馆追查", _adapt_import.bind(result.story,"archive"), "primary"))
-		body.add_child(_button("停播前的信号 · 去转播站核实录音", _adapt_import.bind(result.story,"broadcast")))
-		body.add_child(_button("逐页阅读 · 保留原有复核流程", _store_import.bind(result), "quiet"))
+		body.add_child(_wrap("调查员可以带着这份原文进入两种原创案情。文中摘录会成为可核对的证物。", INK, 24))
+		for way: Dictionary in [
+			{"label": "封库之前 · 在沿江档案馆追查", "fn": _adapt_import.bind(result.story,"archive"), "mode": "primary"},
+			{"label": "停播前的信号 · 去转播站核实录音", "fn": _adapt_import.bind(result.story,"broadcast"), "mode": "secondary"},
+			{"label": "逐页阅读 · 保留原有复核流程", "fn": _store_import.bind(result), "mode": "quiet"},
+		]:
+			var b := _button(str(way["label"]), way["fn"], str(way["mode"]))
+			b.custom_minimum_size.y = btn_h
+			body.add_child(b)
 		return
 	_store_import(result)
 
@@ -1334,41 +1734,123 @@ func _save_works() -> bool:
 
 
 func _show_settings() -> void:
-	var body := _open_modal("声音与设置", "")
+	var body := _open_modal("声音与画面设置", "字体、阅读速度、对话窗透明度与特效档位")
+	var btn_h := 88.0 if _portrait else 44.0
+
 	_volume_slider(body, "总音量", "volume", 65)
 	_volume_slider(body, "音乐", "music", 70)
 	_volume_slider(body, "环境声", "ambience", 100)
 	_volume_slider(body, "行动与骰点音效", "effects", 100)
-	body.add_child(_label("正文字号", 19, INK))
+
+	body.add_child(_line())
+	body.add_child(_label("正文字号（三档）", 24, INK))
 	var sizes := HFlowContainer.new()
+	sizes.add_theme_constant_override("h_separation", 8)
+	sizes.add_theme_constant_override("v_separation", 8)
 	body.add_child(sizes)
+	var cur_sz := clampi(int(_config.get_value("accessibility", "text_size", 1)), 0, 2)
+	var sz_labels: PackedStringArray = ["标准 (26px)", "较大 (28px)", "超大 (30px)"]
 	for step in 3:
-		var selected := int(_config.get_value("accessibility","text_size",1)) == step
-		var button := _button(["紧凑","标准","大字"][step], func():
+		var lbl: String = sz_labels[step]
+		var button := _button(lbl, func():
 			_config.set_value("accessibility", "text_size", step)
 			_settings_pending(true)
-			if is_instance_valid(_scene_view) and is_instance_valid(_scene_view._dialogue_box):
-				_scene_view._dialogue_box.set_font_size(_reading_size())
+			if is_instance_valid(_scene_view):
+				_scene_view.refresh_dialogue_style()
 			_show_settings()
-		, "primary" if selected else "quiet")
+		, "primary" if cur_sz == step else "quiet")
+		button.custom_minimum_size.y = btn_h
 		sizes.add_child(button)
+
+	body.add_child(_label("文字显示速度", 24, INK))
+	var speeds := HFlowContainer.new()
+	speeds.add_theme_constant_override("h_separation", 8)
+	speeds.add_theme_constant_override("v_separation", 8)
+	body.add_child(speeds)
+	var cur_spd := clampi(int(_config.get_value("accessibility", "text_speed", 1)), 0, 3)
+	var spd_labels: PackedStringArray = ["慢速", "标准", "快速", "瞬间"]
+	for step in 4:
+		var lbl: String = spd_labels[step]
+		var button := _button(lbl, func():
+			_config.set_value("accessibility", "text_speed", step)
+			_settings_pending(true)
+			_show_settings()
+		, "primary" if cur_spd == step else "quiet")
+		button.custom_minimum_size.y = btn_h
+		speeds.add_child(button)
+
+	body.add_child(_label("自动播放速度", 24, INK))
+	var autos := HFlowContainer.new()
+	autos.add_theme_constant_override("h_separation", 8)
+	autos.add_theme_constant_override("v_separation", 8)
+	body.add_child(autos)
+	var cur_auto := clampi(int(_config.get_value("accessibility", "auto_speed", 1)), 0, 2)
+	var auto_labels: PackedStringArray = ["慢速", "标准", "快速"]
+	for step in 3:
+		var lbl: String = auto_labels[step]
+		var button := _button(lbl, func():
+			_config.set_value("accessibility", "auto_speed", step)
+			_settings_pending(true)
+			_show_settings()
+		, "primary" if cur_auto == step else "quiet")
+		button.custom_minimum_size.y = btn_h
+		autos.add_child(button)
+
+	body.add_child(_label("对话窗不透明度", 24, INK))
+	var op_slider := HSlider.new()
+	op_slider.custom_minimum_size.y = 56 if _portrait else 30
+	op_slider.min_value = 60
+	op_slider.max_value = 100
+	op_slider.step = 2
+	op_slider.value = int(_config.get_value("accessibility", "dialog_opacity", 92))
+	op_slider.value_changed.connect(func(value: float):
+		_config.set_value("accessibility", "dialog_opacity", int(value))
+		if is_instance_valid(_scene_view):
+			_scene_view.refresh_dialogue_style()
+		_settings_pending()
+	)
+	body.add_child(op_slider)
+
+	body.add_child(_label("特效档位（Android 默认中）", 24, INK))
+	var fx_flow := HFlowContainer.new()
+	fx_flow.add_theme_constant_override("h_separation", 8)
+	fx_flow.add_theme_constant_override("v_separation", 8)
+	body.add_child(fx_flow)
+	var cur_fx := _fx_quality()
+	for tier_def: Dictionary in [
+		{"key": "high", "label": "高"},
+		{"key": "medium", "label": "中"},
+		{"key": "low", "label": "低"},
+	]:
+		var tk := str(tier_def["key"])
+		var btn := _button(str(tier_def["label"]), func():
+			_config.set_value("accessibility", "fx_quality", tk)
+			if is_instance_valid(_fx):
+				_fx.set_fx_quality(tk)
+			_atmosphere.enter(_art_id, _motion_enabled(), tk)
+			_settings_pending(true)
+			_show_settings()
+		, "primary" if cur_fx == tk else "quiet")
+		btn.custom_minimum_size.y = btn_h
+		fx_flow.add_child(btn)
+
 	body.add_child(_toggle("逐字显示正文", "typewriter", true))
 	body.add_child(_toggle("画面动效", "motion", true))
 	if _android:
 		body.add_child(_toggle("检定震动", "vibration", true))
-	var hint := "点击文本框完成或翻页；上滑查看全部选项。" if _portrait else "空格键完成或翻页，数字键 1–9 选择分支，J 键查看笔记。"
-	body.add_child(_wrap(hint, MUTED, 15))
+	var hint := "点击画面或对话框继续翻页；快捷栏可自动、快进已读与隐藏界面。" if _portrait else "空格键完成或翻页，数字键 1–9 选择分支，J 键查看笔记，ESC 打开暂停菜单。"
+	body.add_child(_wrap(hint, MUTED, 20))
 
 
 func _reading_size() -> int:
 	var scale := clampi(int(_config.get_value("accessibility", "text_size", 1)), 0, 2)
-	return (17 + scale * 3) if _portrait else (16 + scale * 2)
+	return [26, 28, 30][scale]
 
 
 func _volume_slider(body: VBoxContainer, title: String, key: String, default: int) -> void:
-	body.add_child(_label(title, 18, INK))
+	body.add_child(_label(title, 24, INK))
 	var slider := HSlider.new()
-	slider.custom_minimum_size.y = 50 if _portrait else 28
+	slider.custom_minimum_size.y = 56 if _portrait else 30
 	slider.min_value = 0
 	slider.max_value = 100
 	slider.value = _config.get_value("audio", key, default)
@@ -1382,8 +1864,9 @@ func _volume_slider(body: VBoxContainer, title: String, key: String, default: in
 
 func _toggle(title: String, key: String, default: bool) -> CheckButton:
 	var toggle := CheckButton.new()
-	toggle.custom_minimum_size.y = 54 if _portrait else 38
+	toggle.custom_minimum_size.y = 64 if _portrait else 42
 	toggle.text = title
+	toggle.add_theme_font_size_override("font_size", 24 if _portrait else 20)
 	toggle.button_pressed = _config.get_value("accessibility", key, default)
 	toggle.toggled.connect(func(enabled: bool):
 		_config.set_value("accessibility", key, enabled)
@@ -1415,22 +1898,23 @@ func _apply_volume() -> void:
 		_audio.apply_volumes(music_val, amb_val, sfx_val)
 
 
-func _open_modal(title: String, subtitle: String) -> VBoxContainer:
+func _open_modal(title: String, subtitle: String, fullscreen: bool = false, bg_image: String = "", compact: bool = false) -> VBoxContainer:
 	var previous := _focus_before_modal if is_instance_valid(_modal) else get_viewport().gui_get_focus_owner()
 	_close_modal(false)
 	_focus_before_modal = previous
 	if is_instance_valid(_layer):
 		_layer.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
-	if is_instance_valid(_audio):
+	if is_instance_valid(_audio) and bg_image.is_empty():
 		_audio.ui("ui_open")
 
 	_modal = Control.new()
+	_modal.z_index = 20
 	add_child(_modal)
 	_modal.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 
 	var shade := ColorRect.new()
-	shade.color = Color("#040306cc")
+	shade.color = Color("#040306d6")
 	_full(_modal, shade)
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	shade.gui_input.connect(func(ev: InputEvent) -> void:
@@ -1445,74 +1929,116 @@ func _open_modal(title: String, subtitle: String) -> VBoxContainer:
 		vp = Vector2(720.0, 1280.0) if _portrait else Vector2(1366.0, 768.0)
 	var desktop := vp.x > vp.y and vp.x > 760.0
 	var sheet_w := clampf(vp.y * (720.0 / 1280.0), 540.0, 620.0) if desktop else vp.x
-	sheet_w = minf(sheet_w, maxf(320.0, vp.x - (24.0 if desktop else 0.0)))
-	var max_h := vp.y * (0.86 if desktop else 0.84)
-	var scroll_h := clampf(vp.y * 0.56, 260.0, maxf(260.0, max_h - 155.0))
+	sheet_w = minf(sheet_w, maxf(320.0, vp.x - (24.0 if desktop else (36.0 if compact else 0.0))))
+	var max_h := vp.y if fullscreen else vp.y * (0.88 if desktop else 0.86)
+	var scroll_h := clampf(vp.y * 0.62, 260.0, maxf(260.0, max_h - 165.0))
+	if fullscreen:
+		scroll_h = maxf(320.0, max_h - 170.0)
 
 	var sheet_wrap := VBoxContainer.new()
 	sheet_wrap.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	sheet_wrap.alignment = BoxContainer.ALIGNMENT_END
+	sheet_wrap.alignment = BoxContainer.ALIGNMENT_CENTER if (fullscreen or compact) else BoxContainer.ALIGNMENT_END
 	sheet_wrap.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_modal.add_child(sheet_wrap)
 
 	var center_row := HBoxContainer.new()
 	center_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	center_row.size_flags_vertical = SIZE_EXPAND_FILL if fullscreen else (SIZE_SHRINK_CENTER if compact else SIZE_SHRINK_END)
 	center_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sheet_wrap.add_child(center_row)
 
 	var shell := PanelContainer.new()
-	shell.custom_minimum_size = Vector2(sheet_w, 0.0)
+	shell.custom_minimum_size = Vector2(sheet_w, max_h if fullscreen else 0.0)
+	shell.size_flags_vertical = SIZE_EXPAND_FILL if fullscreen else (SIZE_SHRINK_CENTER if compact else SIZE_SHRINK_END)
 	shell.mouse_filter = Control.MOUSE_FILTER_STOP
-	shell.add_theme_stylebox_override("panel", UiThemeBuilder.panel_box("panel"))
+	shell.clip_contents = true
+	if not bg_image.is_empty():
+		shell.add_theme_stylebox_override("panel", UiThemeBuilder.flat_box(Color("#0c0a0fe8"), UiThemeBuilder.BRASS, 1, 0, 0, 0))
+	else:
+		shell.add_theme_stylebox_override("panel", UiThemeBuilder.panel_box("panel"))
 	center_row.add_child(shell)
 
+	if not bg_image.is_empty() and (ResourceLoader.exists(bg_image) or FileAccess.file_exists(bg_image)):
+		var bg_tex := _texture(bg_image)
+		if bg_tex != null:
+			var bg_rect := TextureRect.new()
+			bg_rect.texture = bg_tex
+			bg_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			bg_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			bg_rect.modulate = Color(1.0, 1.0, 1.0, 0.85)
+			_full(shell, bg_rect)
+			var bg_dim := ColorRect.new()
+			bg_dim.color = Color("#07060a88")
+			_full(shell, bg_dim)
+
+	var inner_margin := MarginContainer.new()
+	inner_margin.size_flags_horizontal = SIZE_EXPAND_FILL
+	inner_margin.size_flags_vertical = SIZE_EXPAND_FILL
+	var pad := 18 if not bg_image.is_empty() else 0
+	inner_margin.add_theme_constant_override("margin_left", pad)
+	inner_margin.add_theme_constant_override("margin_right", pad)
+	inner_margin.add_theme_constant_override("margin_top", pad)
+	inner_margin.add_theme_constant_override("margin_bottom", pad)
+	shell.add_child(inner_margin)
+
 	var stack := _column(10)
-	shell.add_child(stack)
+	stack.size_flags_horizontal = SIZE_EXPAND_FILL
+	stack.size_flags_vertical = SIZE_EXPAND_FILL
+	inner_margin.add_child(stack)
+
 	var headline := _row(10)
 	stack.add_child(headline)
-	var modal_title := _label(title, 24, INK, true)
+	var modal_title := _label(title, 26, INK, true)
 	modal_title.size_flags_horizontal = SIZE_EXPAND_FILL
 	modal_title.clip_text = true
 	modal_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	modal_title.tooltip_text = title
 	headline.add_child(modal_title)
 	var close := _button("关闭   ×", _close_modal, "quiet")
+	close.custom_minimum_size.y = 58.0 if _portrait else 42.0
 	headline.add_child(close)
 	if not _android:
 		close.grab_focus()
 	if not subtitle.is_empty():
-		stack.add_child(_wrap(subtitle, ACCENT, 15))
+		stack.add_child(_wrap(subtitle, ACCENT, 20 if _portrait else 17))
 	stack.add_child(_line())
-	var scroll := ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(0, scroll_h)
-	scroll.size_flags_vertical = SIZE_EXPAND_FILL
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	scroll.follow_focus = true
-	stack.add_child(scroll)
-	var body := _column(10)
-	body.size_flags_horizontal = SIZE_EXPAND_FILL
-	scroll.add_child(body)
+	var body: VBoxContainer
+	if compact:
+		body = _column(12)
+		body.size_flags_horizontal = SIZE_EXPAND_FILL
+		stack.add_child(body)
+	else:
+		var scroll := SmoothScroll.new()
+		scroll.custom_minimum_size = Vector2(0, scroll_h)
+		scroll.size_flags_vertical = SIZE_EXPAND_FILL
+		stack.add_child(scroll)
+		body = _column(10)
+		body.size_flags_horizontal = SIZE_EXPAND_FILL
+		scroll.add_child(body)
 
 	if _motion_enabled() and DisplayServer.get_name() != "headless":
 		shade.modulate.a = 0.0
 		shell.modulate.a = 0.0
 		var tw := create_tween().bind_node(_modal).set_parallel(true)
-		tw.tween_property(shade, "modulate:a", 1.0, 0.16)
-		tw.tween_property(shell, "modulate:a", 1.0, 0.18)
-		tw.tween_method(func(t: float) -> void:
-			if is_instance_valid(sheet_wrap):
-				sheet_wrap.offset_top = (1.0 - t) * 48.0
-				sheet_wrap.offset_bottom = (1.0 - t) * 48.0
-		, 0.0, 1.0, 0.20).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		tw.tween_property(shade, "modulate:a", 1.0, 0.14)
+		tw.tween_property(shell, "modulate:a", 1.0, 0.16)
+		if not fullscreen and not compact:
+			tw.tween_method(func(t: float) -> void:
+				if is_instance_valid(sheet_wrap):
+					sheet_wrap.offset_top = (1.0 - t) * 40.0
+					sheet_wrap.offset_bottom = (1.0 - t) * 40.0
+			, 0.0, 1.0, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 	return body
 
 
 func _close_modal(restore_focus: bool = true) -> void:
 	if not is_instance_valid(_modal):
+		_release_modal_closures()
 		return
 	if restore_focus and is_instance_valid(_audio):
 		_audio.ui("ui_close")
+	_release_modal_closures()
 	remove_child(_modal)
 	_modal.queue_free()
 	_modal = null
@@ -1539,6 +2065,11 @@ func _input(event: InputEvent) -> void:
 		return
 	if _view != "story" or is_instance_valid(_modal):
 		return
+	if is_instance_valid(_scene_view) and _scene_view.is_cg_visible():
+		if event.keycode == KEY_SPACE or event.keycode == KEY_ENTER:
+			_scene_view.hide_cg(_motion_enabled())
+			get_viewport().set_input_as_handled()
+		return
 	if event.keycode == KEY_J:
 		_show_journal()
 	elif event.keycode == KEY_SPACE and is_instance_valid(_scene_view) and is_instance_valid(_scene_view._dialogue_box) and not _scene_view._dialogue_box.is_finished():
@@ -1558,8 +2089,10 @@ func _navigate_back() -> bool:
 		_file_dialog.hide()
 	elif is_instance_valid(_modal):
 		_close_modal()
+	elif is_instance_valid(_scene_view) and _scene_view.is_cg_visible():
+		_scene_view.hide_cg(_motion_enabled())
 	elif _view == "story":
-		_return_home()
+		UiPauseMenu.show(self)
 	else:
 		return false
 	return true
@@ -1576,10 +2109,10 @@ func _footer(parent: VBoxContainer, left: String, right: String) -> void:
 	parent.add_child(_line())
 	var bar := _row(10)
 	parent.add_child(bar)
-	bar.add_child(_label(left, 14, MUTED))
+	bar.add_child(_label(left, 16, MUTED))
 	if not right.is_empty():
 		_space(bar)
-		bar.add_child(_label(right, 14, MUTED))
+		bar.add_child(_label(right, 16, MUTED))
 
 
 func _label(value: String, font_size: int, color: Color, serif: bool = false) -> Label:
@@ -1593,7 +2126,7 @@ func _label(value: String, font_size: int, color: Color, serif: bool = false) ->
 	return label
 
 
-func _wrap(value: String, color: Color, size: int = 18) -> Label:
+func _wrap(value: String, color: Color, size: int = 24) -> Label:
 	var label := _label(value, size, color)
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return label
@@ -1611,18 +2144,29 @@ func _compact_text(parent: VBoxContainer, value: String, color: Color, font_size
 
 
 func _button(value: String, action: Callable, mode: String = "secondary") -> Button:
+	if is_instance_valid(_modal) and action.is_valid():
+		for arg: Variant in action.get_bound_arguments():
+			if arg is Dictionary:
+				var arg_dict := arg as Dictionary
+				var seen := false
+				for existing: Dictionary in _modal_callable_dicts:
+					if is_same(existing, arg_dict):
+						seen = true
+						break
+				if not seen:
+					_modal_callable_dicts.append(arg_dict)
 	var button := Button.new()
 	button.text = value
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	var font_size := 15 if mode == "choice" else 17
+	var font_size := 24 if _portrait else (17 if mode == "choice" else 19)
 	button.add_theme_font_size_override("font_size", font_size)
-	var height := 42
+	var height := 46
 	if mode == "quiet":
-		height = 38
+		height = 42
 	elif mode == "choice":
-		height = 36
-	button.custom_minimum_size.y = 50 if _portrait else height
+		height = 40
+	button.custom_minimum_size.y = 64 if _portrait else height
 	UiThemeBuilder.style_button(button, "primary" if mode == "primary" else ("quiet" if mode == "quiet" else "normal"), 14, 8)
 	button.pressed.connect(func() -> void:
 		if is_instance_valid(_audio):

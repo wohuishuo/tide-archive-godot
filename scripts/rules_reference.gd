@@ -1,12 +1,11 @@
 extends RefCounted
-## Quick reference for CoC 7e core rules with verified physical page jumps into the bundled Keeper Rulebook.
+## Quick reference for CoC 7e core rules + 25 extended skill Chinese tooltips + physical page jumps into the bundled Keeper Rulebook.
 
 const ReferenceReader = preload("res://scripts/reference_reader.gd")
 const BuiltinLibrary = preload("res://scripts/builtin_library.gd")
 
-const CARD_BG := Color("#0e2228")
+const CARD_BG := Color("#121017eb")
 
-# 1-indexed physical page numbers verified against references/rulebook_pages.json
 const PAGE_SUCCESS_LEVELS := 78
 const PAGE_BONUS_PENALTY := 79
 const PAGE_PUSHED_ROLL := 74
@@ -59,15 +58,26 @@ const RULES := [
 	},
 ]
 
+const SKILL_GLOSSARY_KEYS := [
+	"luck", "sanity", "hp", "mp",
+	"spot_hidden", "listen", "library_use", "occult", "cthulhu_mythos",
+	"history", "psychology", "persuade", "fast_talk", "intimidate",
+	"charm", "stealth", "dodge", "climb", "jump",
+	"swim", "brawl", "throw", "firearms", "first_aid",
+	"medicine", "locksmith", "mechanical_repair", "navigate", "track",
+]
+
 
 static func show(ui: Object) -> void:
-	var body: VBoxContainer = ui._open_modal("第七版规则速查", "潮痕档案核心检定机制与《守秘人规则书》物理页码对照")
+	var body: VBoxContainer = ui._open_modal("第七版规则与技能速查", "潮痕档案核心检定机制、25 项扩展技能说明与《守秘人规则书》物理页码")
+	var is_port: bool = ui._portrait == true
+	var btn_h := 88.0 if is_port else 46.0
 
 	for entry: Dictionary in RULES:
 		var page := int(entry["page"])
 		var card := PanelContainer.new()
 		card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		card.add_theme_stylebox_override("panel", ui._box(CARD_BG, ui.EDGE, 1, 6, 14, 10))
+		card.add_theme_stylebox_override("panel", ui._box(CARD_BG, ui.EDGE, 1, 6, 14, 12))
 		body.add_child(card)
 
 		var col: VBoxContainer = ui._column(6)
@@ -77,17 +87,31 @@ static func show(ui: Object) -> void:
 		var header: HBoxContainer = ui._row(8)
 		header.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		col.add_child(header)
-		var title_label: Label = ui._wrap(str(entry["title"]), ui.ACCENT, 18)
+		var title_label: Label = ui._wrap(str(entry["title"]), ui.ACCENT, 24)
 		title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		header.add_child(title_label)
-		header.add_child(ui._label("P.%d" % page, 15, ui.MUTED))
+		header.add_child(ui._label("P.%d" % page, 18, ui.MUTED))
 
-		col.add_child(ui._wrap(str(entry["summary"]), ui.INK, 16))
+		col.add_child(ui._wrap(str(entry["summary"]), ui.INK, 24))
 
 		var jump_btn: Button = ui._button("打开规则书第 %d 页" % page, _open_rulebook_page.bind(ui, page), "quiet")
+		jump_btn.custom_minimum_size.y = btn_h
 		jump_btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		jump_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		col.add_child(jump_btn)
+
+	body.add_child(ui._line())
+	body.add_child(ui._label("CoC 7e 扩展技能与核心数值释义", 24, ui.ACCENT, true))
+	for sk_key: String in SKILL_GLOSSARY_KEYS:
+		var sk_label := UiThemeBuilder.skill_label(null, sk_key)
+		var sk_tip := UiThemeBuilder.skill_tooltip(sk_key)
+		if sk_tip.is_empty():
+			continue
+		var sk_card := PanelContainer.new()
+		sk_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sk_card.add_theme_stylebox_override("panel", ui._box(CARD_BG, ui.EDGE, 1, 4, 12, 8))
+		body.add_child(sk_card)
+		sk_card.add_child(ui._wrap("%s（%s）：%s" % [sk_label, sk_key, sk_tip], ui.INK, 24))
 
 
 static func _open_rulebook_page(ui: Object, page: int) -> void:

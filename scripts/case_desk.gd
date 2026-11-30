@@ -9,67 +9,47 @@ const CASES := [
 	{"path":"res://cases/zero_echo.json", "art":"echo_arrival", "title":"零点回声", "place":"鹭脊水库", "pitch":"暴雨封路。电台的求救声，比当事人早了十二秒。"},
 	{"path":"res://cases/last_signal.json", "art":"lighthouse", "title":"末班潮讯", "place":"海岸旧站", "pitch":"最后一班渡船已经解缆，守灯人周雁却没有来换班。"},
 	{"path":"res://cases/thirteenth_bell.json", "art":"bell_square", "title":"第十三声钟", "place":"雾钟镇", "pitch":"钟楼多敲了一下，镇上就少了一个孩子。"},
+	{"path":"res://cases/bulltown_revolver.json", "art":"bt_town_board", "title":"爱与左轮诗篇·公牛镇", "place":"公牛镇 · 一九二六年深秋", "pitch":"警局门口贴着无人敢揭的天价悬赏。两辆崭新无泥的黑车与汤姆逊枪声，把你引向矿山深处的献祭排练。"},
+	{"path":"res://cases/beneath_ground.json", "art":"bg_blizzard_trail", "title":"地面之下", "place":"北境黑松林 · 一九九八年寒冬", "pitch":"暴雪夜的孤立猎人木屋，女探员腰斩爬出四米深井。下潜三十米，在白霜冷库与枯骨王座间追索百年交易。"},
 ]
 
 static var _case_ending_cache: Dictionary = {}
 
 
 static func select_case(ui, index: int = 0) -> void:
-	var entry: Dictionary = CASES[index]
-	var body: VBoxContainer = ui._open_modal("调查委托", entry.place)
+	var safe_idx := clampi(index, 0, CASES.size() - 1)
+	var entry: Dictionary = CASES[safe_idx]
+	var is_port: bool = ui._portrait == true
+	var btn_h := 88.0 if is_port else 48.0
+	var body: VBoxContainer = ui._open_modal("调查委托（%d 宗）" % CASES.size(), entry.place)
 	var tabs := HFlowContainer.new()
+	tabs.add_theme_constant_override("h_separation", 8)
+	tabs.add_theme_constant_override("v_separation", 8)
 	body.add_child(tabs)
 	for i in CASES.size():
-		var tab: Button = ui._button(CASES[i].title, select_case.bind(ui, i), "primary" if i == index else "quiet")
+		var tab: Button = ui._button(CASES[i].title, select_case.bind(ui, i), "primary" if i == safe_idx else "quiet")
+		tab.custom_minimum_size.y = 68.0 if is_port else 42.0
+		tab.add_theme_font_size_override("font_size", 20 if is_port else 16)
 		tabs.add_child(tab)
 	var cover := TextureRect.new()
 	cover.texture = ui._texture(entry.art)
 	cover.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	cover.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	cover.custom_minimum_size.y = 155 if not ui._portrait else 240
+	cover.custom_minimum_size.y = 240 if is_port else 170
 	body.add_child(cover)
-	body.add_child(ui._wrap(entry.pitch, ui.INK, 21))
-	body.add_child(ui._button("接下委托 · " + entry.title, ui._open_case.bind(entry.path), "primary"))
-	body.add_child(ui._button("查看结案柜", endings.bind(ui), "quiet"))
+	body.add_child(ui._wrap(entry.pitch, ui.INK, 24))
+	var accept: Button = ui._button("接下委托 · " + entry.title, ui._open_case.bind(entry.path), "primary")
+	accept.custom_minimum_size.y = btn_h
+	accept.add_theme_font_size_override("font_size", 24 if is_port else 18)
+	body.add_child(accept)
+	var cab: Button = ui._button("查看结案柜与鉴赏", endings.bind(ui), "quiet")
+	cab.custom_minimum_size.y = btn_h
+	cab.add_theme_font_size_override("font_size", 24 if is_port else 18)
+	body.add_child(cab)
 
 
 static func show_slots(ui) -> void:
-	var body: VBoxContainer = ui._open_modal("调查存档", "自动存档随行动更新。手记可以留在想重走的岔路。")
-	var can_write: bool = ui._view == "story" and ui._session.story.get("id") not in ui.TRAINING_IDS
-	for i in 4:
-		var info := SaveStore.read_summary(i)
-		var name := "自动存档" if i == 0 else "手记 %d" % i
-		body.add_child(ui._label(name, 21, ui.ACCENT, true))
-		if not info.is_empty():
-			body.add_child(ui._wrap("%s · %s\n%s · 已行动 %d 次" % [info.story_title, info.investigator_name, info.scene_title, info.action_count], ui.INK, 17))
-			body.add_child(ui._button("回到这个进度", _confirm_load.bind(ui, i)))
-		else:
-			body.add_child(ui._label("空白", 16, ui.MUTED))
-		if can_write and i != 0:
-			body.add_child(ui._button("在这里留一份手记", _write_note.bind(ui, i, not info.is_empty()), "quiet"))
-		body.add_child(ui._line())
-
-
-static func _confirm_load(ui, i: int) -> void:
-	if i == 0 or (not SaveStore.exists() and ui._view == "home"):
-		ui._load_slot(i)
-		return
-	var body: VBoxContainer = ui._open_modal("从手记继续？", "恢复后，后续行动将写入自动存档。")
-	body.add_child(ui._button("恢复调查", ui._load_slot.bind(i), "primary"))
-	body.add_child(ui._button("返回存档", show_slots.bind(ui)))
-
-
-static func _write_note(ui, i: int, confirm: bool) -> void:
-	if confirm:
-		var body: VBoxContainer = ui._open_modal("覆盖手记 %d？" % i, "这会用当前位置替换此手记。")
-		body.add_child(ui._button("写入手记", _write_note.bind(ui, i, false), "primary"))
-		body.add_child(ui._button("保留原手记", show_slots.bind(ui)))
-		return
-	if SaveStore.write_slot(ui._session.story, ui._session.serialize(), i) == OK:
-		show_slots(ui)
-	else:
-		var body: VBoxContainer = ui._open_modal("手记写入失败", "请检查可用存储空间。")
-		body.add_child(ui._button("返回存档", show_slots.bind(ui)))
+	UiSaveLoadScreen.show(ui, "both")
 
 
 static func record_ending(ui) -> void:
@@ -115,14 +95,21 @@ static func _case_endings_meta(item: Dictionary) -> Dictionary:
 
 static func endings(ui) -> void:
 	var body: VBoxContainer = ui._open_modal("结案柜", "每种结局收录首次抵达时的调查员和线索数。")
+	var is_port: bool = ui._portrait == true
+	var btn_h := 88.0 if is_port else 48.0
 	var reports := earned_reports(ui)
 	if reports.size() >= 2:
-		body.add_child(ui._button("召集潮线复查会", hearing.bind(ui,reports), "primary"))
+		var h_btn: Button = ui._button("召集潮线复查会", hearing.bind(ui,reports), "primary")
+		h_btn.custom_minimum_size.y = btn_h
+		body.add_child(h_btn)
 	else:
-		body.add_child(ui._wrap("完成两份不同的调查委托后，可带自己的结案记录参加跨案复查会。当前 %d / 2。" % reports.size(), ui.MUTED,16))
+		body.add_child(ui._wrap("完成两份不同的核心调查委托后，可带自己的结案记录参加跨案复查会。当前 %d / 2。" % reports.size(), ui.MUTED, 24))
+	var gal_btn: Button = ui._button("打开 CG 与剧照鉴赏", UiGallery.show.bind(ui), "quiet")
+	gal_btn.custom_minimum_size.y = btn_h
+	body.add_child(gal_btn)
 	if ui._config.has_section("followup_endings"):
 		for id: String in ui._config.get_section_keys("followup_endings"):
-			body.add_child(ui._wrap("复查会 · " + str(ui._config.get_value("followup_endings",id)),ui.ACCENT,16))
+			body.add_child(ui._wrap("复查会 · " + str(ui._config.get_value("followup_endings",id)), ui.ACCENT, 24))
 	for item: Dictionary in CASES:
 		var meta := _case_endings_meta(item)
 		if meta.is_empty():
@@ -134,11 +121,11 @@ static func endings(ui) -> void:
 		for eid: String in ending_ids:
 			if ui._config.has_section_key(section, eid):
 				archive.append(ui._config.get_value(section, eid))
-		body.add_child(ui._label("%s   %d / %d" % [str(meta["title"]), archive.size(), total], 21, ui.ACCENT, true))
+		body.add_child(ui._label("%s   %d / %d" % [str(meta["title"]), archive.size(), total], 24, ui.ACCENT, true))
 		for report: Dictionary in archive:
-			body.add_child(ui._wrap("%s · %s\n%s，行动 %d 次，取得 %d 条线索" % [report.title, report.scene, report.name, report.steps, report.clues], ui.INK, 17))
+			body.add_child(ui._wrap("%s · %s\n%s，行动 %d 次，取得 %d 条线索" % [report.title, report.scene, report.name, report.steps, report.clues], ui.INK, 24))
 		if archive.is_empty():
-			body.add_child(ui._wrap("尚无结案记录", ui.MUTED, 16))
+			body.add_child(ui._wrap("尚无结案记录", ui.MUTED, 24))
 		body.add_child(ui._line())
 
 
@@ -163,12 +150,15 @@ static func earned_reports(ui) -> Dictionary:
 
 static func hearing(ui, reports: Dictionary) -> void:
 	var body: VBoxContainer = ui._open_modal("潮线复查会", "每份委托可以提交一份你亲自取得的结案。至少带两份不同委托。")
+	var is_port: bool = ui._portrait == true
+	var btn_h := 88.0 if is_port else 48.0
 	var inputs := {}
 	for id: String in reports:
 		var records: Array = reports[id]
-		body.add_child(ui._label(records[0].case_title,20,ui.ACCENT,true))
+		body.add_child(ui._label(records[0].case_title, 24, ui.ACCENT, true))
 		var picker := OptionButton.new()
-		picker.custom_minimum_size.y = 58 if ui._portrait else 38
+		picker.custom_minimum_size.y = btn_h
+		picker.add_theme_font_size_override("font_size", 22 if is_port else 17)
 		picker.fit_to_longest_item = false
 		picker.add_item("这次不提交")
 		for report: Dictionary in records:
@@ -176,9 +166,9 @@ static func hearing(ui, reports: Dictionary) -> void:
 		picker.select(1)
 		body.add_child(picker)
 		inputs[id] = picker
-	var notice: Label = ui._wrap("",ui.DANGER,17)
+	var notice: Label = ui._wrap("", ui.DANGER, 24)
 	body.add_child(notice)
-	body.add_child(ui._button("把选好的记录带到会场",func():
+	var go_btn: Button = ui._button("把选好的记录带到会场", func():
 		var selected := []
 		for id: String in inputs:
 			var index: int = inputs[id].selected - 1
@@ -189,46 +179,56 @@ static func hearing(ui, reports: Dictionary) -> void:
 			ui._show_investigators(result.story)
 		else:
 			notice.text = result.error
-	, "primary"))
-	body.add_child(ui._button("回结案柜",endings.bind(ui)))
+	, "primary")
+	go_btn.custom_minimum_size.y = btn_h
+	body.add_child(go_btn)
+	var ret_btn: Button = ui._button("回结案柜", endings.bind(ui))
+	ret_btn.custom_minimum_size.y = btn_h
+	body.add_child(ret_btn)
 
 
 static func evidence(ui) -> void:
 	var s: StorySession = ui._session
+	var is_port: bool = ui._portrait == true
+	var btn_h := 88.0 if is_port else 48.0
 	var body: VBoxContainer = ui._open_modal("证据桌", str(s.story.title))
 	for contact: Dictionary in s.story.get("contacts", []):
-		body.add_child(ui._wrap("%s · 信任 %+d" % [contact.name, int(s.trust.get(contact.id, 0))], ui.ACCENT, 17))
+		body.add_child(ui._wrap("%s · 信任 %+d" % [contact.name, int(s.trust.get(contact.id, 0))], ui.ACCENT, 24))
 	if not s.story.get("contacts", []).is_empty():
 		body.add_child(ui._line())
 	for d: Dictionary in s.story.get("deductions", []):
 		var info := s.deduction_info({"deduce":d.id})
-		body.add_child(ui._label(d.title, 21, ui.INK, true))
+		body.add_child(ui._label(d.title, 24, ui.INK, true))
 		var matched := 0
 		for clue: String in d.requires_all:
 			if s.clues.has(clue):
 				matched += 1
-				body.add_child(ui._wrap("✓ " + clue, ui.GOOD, 16))
+				body.add_child(ui._wrap("✓ " + clue, ui.GOOD, 24))
 		if info.completed:
-			body.add_child(ui._wrap(d.text, ui.ACCENT, 18))
+			body.add_child(ui._wrap(d.text, ui.ACCENT, 24))
 		elif matched == d.requires_all.size():
 			var at_scene := false
 			var choices: Array = s.current().choices
 			for i in choices.size():
 				if choices[i].get("deduce", "") == d.id and s.available(choices[i]):
-					body.add_child(ui._button(choices[i].label, ui._choose_evidence.bind(i), "primary"))
+					var d_btn: Button = ui._button(choices[i].label, ui._choose_evidence.bind(i), "primary")
+					d_btn.custom_minimum_size.y = btn_h
+					body.add_child(d_btn)
 					at_scene = true
 					break
 			if not at_scene:
-				body.add_child(ui._wrap("材料已齐。在调查中找到可核对这些材料的位置。", ui.ACCENT, 16))
+				body.add_child(ui._wrap("材料已齐。在调查中找到可核对这些材料的位置。", ui.ACCENT, 24))
 		else:
-			body.add_child(ui._wrap("现有证据 %d / %d" % [matched, d.requires_all.size()], ui.MUTED, 16))
+			body.add_child(ui._wrap("现有证据 %d / %d" % [matched, d.requires_all.size()], ui.MUTED, 24))
 		body.add_child(ui._line())
-	body.add_child(ui._label("带回的证物", 22, ui.INK, true))
+	body.add_child(ui._label("带回的证物", 24, ui.INK, true))
 	for clue: String in s.clues:
-		body.add_child(ui._wrap(clue, ui.ACCENT, 17))
+		body.add_child(ui._wrap(clue, ui.ACCENT, 24))
 	if s.clues.is_empty():
-		body.add_child(ui._wrap("调查现场或与证人交谈后，线索会出现在这里。", ui.MUTED, 17))
-	body.add_child(ui._button("查看走过的路线", route.bind(ui)))
+		body.add_child(ui._wrap("调查现场或与证人交谈后，线索会出现在这里。", ui.MUTED, 24))
+	var route_btn: Button = ui._button("查看走过的路线", route.bind(ui))
+	route_btn.custom_minimum_size.y = btn_h
+	body.add_child(route_btn)
 
 
 static func route(ui) -> void:
@@ -254,5 +254,7 @@ static func route(ui) -> void:
 			label += "  ×%d" % int(visits[id])
 		if id == s.scene_id:
 			label += "  ← 现在"
-		body.add_child(ui._wrap(label, ui.ACCENT if id == s.scene_id else ui.INK, 18))
-	body.add_child(ui._button("返回证据桌", evidence.bind(ui)))
+		body.add_child(ui._wrap(label, ui.ACCENT if id == s.scene_id else ui.INK, 24))
+	var back_btn: Button = ui._button("返回证据桌", evidence.bind(ui))
+	back_btn.custom_minimum_size.y = 88.0 if ui._portrait == true else 48.0
+	body.add_child(back_btn)

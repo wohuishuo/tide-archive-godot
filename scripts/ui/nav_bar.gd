@@ -1,6 +1,6 @@
 class_name UiNavBar
 extends PanelContainer
-## Bottom fixed 5-button portrait navigation bar: 笔记, 装备, 人物, 时间线, 设置.
+## Compatibility bottom 5-button navigation bar (replaced in primary layout by UiQuickMenu + UiPauseMenu).
 
 const LoadoutPanel = preload("res://scripts/loadout_panel.gd")
 const CharacterPanel = preload("res://scripts/character_panel.gd")
@@ -25,7 +25,7 @@ func _ensure_built() -> void:
 	_built = true
 
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	custom_minimum_size.y = 62
+	custom_minimum_size.y = 88
 	var bar_box := UiThemeBuilder.panel_box("hud")
 	if bar_box is StyleBoxFlat:
 		var flat := bar_box as StyleBoxFlat
@@ -53,7 +53,7 @@ func _ensure_built() -> void:
 func _make_nav_button(action_id: String, icon_name: String, label_text: String) -> Button:
 	var btn := Button.new()
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	btn.custom_minimum_size.y = 54
+	btn.custom_minimum_size.y = 88
 	btn.tooltip_text = label_text
 	UiThemeBuilder.style_button(btn, "chip", 6, 4)
 
@@ -64,7 +64,7 @@ func _make_nav_button(action_id: String, icon_name: String, label_text: String) 
 
 	var col := VBoxContainer.new()
 	col.alignment = BoxContainer.ALIGNMENT_CENTER
-	col.add_theme_constant_override("separation", 2)
+	col.add_theme_constant_override("separation", 3)
 	col.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	center.add_child(col)
 
@@ -74,7 +74,7 @@ func _make_nav_button(action_id: String, icon_name: String, label_text: String) 
 		icon.texture = tex
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.custom_minimum_size = Vector2(20, 20)
+		icon.custom_minimum_size = Vector2(22, 22)
 		icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		col.add_child(icon)
@@ -83,7 +83,7 @@ func _make_nav_button(action_id: String, icon_name: String, label_text: String) 
 	lbl.text = label_text
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.add_theme_color_override("font_color", UiThemeBuilder.PARCHMENT)
-	lbl.add_theme_font_size_override("font_size", 12)
+	lbl.add_theme_font_size_override("font_size", 15)
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(lbl)
 

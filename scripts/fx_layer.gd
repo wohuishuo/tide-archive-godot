@@ -1,5 +1,6 @@
 class_name FxLayer
 extends CanvasLayer
+## Full-screen visual effects layer with strict <=60 particle cap, FX quality tiers (high/medium/low), and zero-cost idle shader gating.
 
 const SANITY_SHADER := preload("res://art/sanity_warp.gdshader")
 
@@ -16,6 +17,7 @@ var _target: Control
 var _target_base_pos: Vector2 = Vector2.ZERO
 var _shaking: bool = false
 var _motion: bool = true
+var _fx_tier: String = "high"
 var _setup_done: bool = false
 
 var _overlay_root: Control
@@ -63,12 +65,13 @@ func _ready() -> void:
 		_update_low_hp()
 
 
-func setup(target: Control, motion: bool) -> void:
+func setup(target: Control, motion: bool, fx_tier: String = "high") -> void:
 	_clear_overlays()
 	_target = target
 	_target_base_pos = target.position if is_instance_valid(target) else Vector2.ZERO
 	_shaking = false
 	_motion = motion
+	_fx_tier = fx_tier if fx_tier in ["high", "medium", "low"] else "high"
 
 	_overlay_root = Control.new()
 	_overlay_root.name = "FxOverlayRoot"
@@ -76,7 +79,6 @@ func setup(target: Control, motion: bool) -> void:
 	_overlay_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_overlay_root)
 
-	# 1. Sanity warp screen-reading shader sits lowest in this CanvasLayer.
 	_sanity_material = ShaderMaterial.new()
 	_sanity_material.shader = SANITY_SHADER
 	_sanity_material.set_shader_parameter("intensity", _sanity_intensity)
@@ -88,7 +90,6 @@ func setup(target: Control, motion: bool) -> void:
 	_sanity_rect.visible = false
 	_overlay_root.add_child(_sanity_rect)
 
-	# 2. Weather emitter (CPUParticles2D only for GL Compatibility).
 	_ensure_particle_textures()
 	_weather = CPUParticles2D.new()
 	_weather.name = "WeatherParticles"
@@ -96,7 +97,6 @@ func setup(target: Control, motion: bool) -> void:
 	_weather.visible = false
 	add_child(_weather)
 
-	# 3. Low-HP crimson radial vignette.
 	_low_hp_rect = TextureRect.new()
 	_low_hp_rect.name = "LowHpVignette"
 	_low_hp_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -106,7 +106,6 @@ func setup(target: Control, motion: bool) -> void:
 	_low_hp_rect.visible = false
 	_overlay_root.add_child(_low_hp_rect)
 
-	# 4. Fullscreen flash ColorRect.
 	_flash_rect = ColorRect.new()
 	_flash_rect.name = "ScreenFlash"
 	_flash_rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -115,10 +114,7 @@ func setup(target: Control, motion: bool) -> void:
 	_flash_rect.visible = false
 	_overlay_root.add_child(_flash_rect)
 
-	# 5. Top toast banner.
 	_build_toast_ui()
-
-	# 6. Chapter title card overlay.
 	_build_title_card_ui()
 
 	_setup_done = true
@@ -137,8 +133,18 @@ func set_motion(enabled: bool) -> void:
 	_update_low_hp()
 
 
+func set_fx_quality(tier: String) -> void:
+	var norm := tier.strip_edges().to_lower()
+	if norm not in ["high", "medium", "low"]:
+		norm = "high"
+	_fx_tier = norm
+	_update_sanity_visual()
+	_apply_weather()
+	_update_low_hp()
+
+
 func shake(strength: float = 8.0, dur: float = 0.35) -> void:
-	if not _motion or not is_instance_valid(_target) or not is_inside_tree():
+	if not _motion or _fx_tier == "low" or not is_instance_valid(_target) or not is_inside_tree():
 		return
 	if strength <= 0.0 or dur <= 0.0:
 		return
@@ -191,7 +197,7 @@ func set_sanity(ratio: float) -> void:
 
 func set_weather(kind: String) -> void:
 	var normalized := kind.strip_edges().to_lower()
-	if not normalized in ["fog", "rain", "dust", "embers", "none"]:
+	if not normalized in ["fog", "rain", "dust", "embers", "snow", "none"]:
 		normalized = "none"
 	_weather_kind = normalized
 	_apply_weather()
@@ -207,8 +213,8 @@ func toast(text: String, kind: String = "info") -> void:
 	_toast_label.text = text
 
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#0b1b20ee")
-	style.border_color = Color(accent.r, accent.g, accent.b, 0.75)
+	style.bg_color = Color("#0c0b10f0")
+	style.border_color = Color(accent.r, accent.g, accent.b, 0.78)
 	style.set_border_width_all(1)
 	style.border_width_left = 4
 	style.set_corner_radius_all(4)
@@ -221,7 +227,7 @@ func toast(text: String, kind: String = "info") -> void:
 	_kill_tween(_toast_tween)
 	_toast_anchor.show()
 	_toast_anchor.modulate.a = 1.0
-	var rest_y := 18.0
+	var rest_y := 86.0
 	if not _motion:
 		_toast_anchor.position.y = rest_y
 		_toast_tween = create_tween().bind_node(_toast_anchor)
@@ -229,7 +235,7 @@ func toast(text: String, kind: String = "info") -> void:
 		_toast_tween.tween_callback(_hide_toast)
 		return
 
-	_toast_anchor.position.y = -68.0
+	_toast_anchor.position.y = -58.0
 	_toast_anchor.modulate.a = 0.0
 	_toast_tween = create_tween().bind_node(_toast_anchor)
 	_toast_tween.set_parallel(true)
@@ -237,7 +243,7 @@ func toast(text: String, kind: String = "info") -> void:
 	_toast_tween.tween_property(_toast_anchor, "modulate:a", 1.0, 0.18)
 	_toast_tween.chain().tween_interval(1.76)
 	_toast_tween.chain().set_parallel(true)
-	_toast_tween.tween_property(_toast_anchor, "position:y", -54.0, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	_toast_tween.tween_property(_toast_anchor, "position:y", -48.0, 0.22).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 	_toast_tween.tween_property(_toast_anchor, "modulate:a", 0.0, 0.22)
 	_toast_tween.chain().tween_callback(_hide_toast)
 
@@ -254,9 +260,15 @@ func title_card(chapter: String, subtitle: String = "") -> void:
 	var view_h := view.y
 	var bar_h := clampf(view_h * 0.13, 64.0, 120.0)
 	_title_top_bar.custom_minimum_size.y = bar_h
-	_title_top_bar.size = Vector2(view.x, bar_h)
+	_title_top_bar.offset_left = 0.0
+	_title_top_bar.offset_right = 0.0
+	_title_top_bar.offset_top = 0.0
+	_title_top_bar.offset_bottom = bar_h
 	_title_bottom_bar.custom_minimum_size.y = bar_h
-	_title_bottom_bar.size = Vector2(view.x, bar_h)
+	_title_bottom_bar.offset_left = 0.0
+	_title_bottom_bar.offset_right = 0.0
+	_title_bottom_bar.offset_top = -bar_h
+	_title_bottom_bar.offset_bottom = 0.0
 
 	_title_overlay.show()
 	_title_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -268,7 +280,7 @@ func title_card(chapter: String, subtitle: String = "") -> void:
 		_title_center.modulate.a = 1.0
 		_subtitle_label.modulate.a = 1.0
 		_title_tween = create_tween().bind_node(_title_overlay)
-		_title_tween.tween_interval(2.4)
+		_title_tween.tween_interval(2.0)
 		_title_tween.tween_callback(_skip_title_card)
 		return
 
@@ -280,18 +292,18 @@ func title_card(chapter: String, subtitle: String = "") -> void:
 
 	_title_tween = create_tween().bind_node(_title_overlay)
 	_title_tween.set_parallel(true)
-	_title_tween.tween_property(_title_overlay, "modulate:a", 1.0, 0.40).set_trans(Tween.TRANS_SINE)
-	_title_tween.tween_property(_title_top_bar, "position:y", 0.0, 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_title_tween.tween_property(_title_bottom_bar, "position:y", view_h - bar_h, 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_title_tween.tween_property(_title_center, "modulate:a", 1.0, 0.45).set_delay(0.12)
-	_title_tween.tween_property(_subtitle_label, "modulate:a", 1.0, 0.40).set_delay(0.30)
-	_title_tween.chain().tween_interval(1.45)
-	_title_tween.chain().tween_property(_title_overlay, "modulate:a", 0.0, 0.50).set_trans(Tween.TRANS_SINE)
+	_title_tween.tween_property(_title_overlay, "modulate:a", 1.0, 0.36).set_trans(Tween.TRANS_SINE)
+	_title_tween.tween_property(_title_top_bar, "position:y", 0.0, 0.42).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_title_tween.tween_property(_title_bottom_bar, "position:y", view_h - bar_h, 0.42).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_title_tween.tween_property(_title_center, "modulate:a", 1.0, 0.42).set_delay(0.10)
+	_title_tween.tween_property(_subtitle_label, "modulate:a", 1.0, 0.38).set_delay(0.25)
+	_title_tween.chain().tween_interval(1.25)
+	_title_tween.chain().tween_property(_title_overlay, "modulate:a", 0.0, 0.45).set_trans(Tween.TRANS_SINE)
 	_title_tween.chain().tween_callback(_skip_title_card)
 
 
 func pop(ctrl: Control) -> void:
-	if not _motion or not is_instance_valid(ctrl) or not ctrl.is_inside_tree():
+	if not _motion or _fx_tier == "low" or not is_instance_valid(ctrl) or not ctrl.is_inside_tree():
 		return
 	if ctrl.has_meta("_fx_pop_tween"):
 		var prev: Variant = ctrl.get_meta("_fx_pop_tween")
@@ -336,7 +348,7 @@ func _update_sanity_visual() -> void:
 	if not is_instance_valid(_sanity_rect) or _sanity_material == null:
 		return
 	_sanity_material.set_shader_parameter("intensity", _sanity_intensity)
-	_sanity_rect.visible = _motion and _sanity_intensity > 0.0
+	_sanity_rect.visible = _motion and _fx_tier == "high" and _sanity_intensity > 0.0
 
 
 func _update_low_hp() -> void:
@@ -351,7 +363,7 @@ func _update_low_hp() -> void:
 	var min_a := lerpf(0.24, 0.42, severity)
 	var max_a := lerpf(0.46, 0.78, severity)
 	_low_hp_rect.show()
-	if not _motion or not is_inside_tree():
+	if not _motion or _fx_tier == "low" or not is_inside_tree():
 		_kill_tween(_low_hp_tween)
 		_low_hp_rect.modulate.a = (min_a + max_a) * 0.5
 		return
@@ -367,12 +379,13 @@ func _update_low_hp() -> void:
 func _apply_weather() -> void:
 	if not is_instance_valid(_weather):
 		return
-	if not _motion or _weather_kind == "none" or not is_inside_tree():
+	if not _motion or _fx_tier == "low" or _weather_kind == "none" or not is_inside_tree():
 		_weather.emitting = false
 		_weather.hide()
 		return
 
 	var view := _viewport_size()
+	var scale_amt := 1.0 if _fx_tier == "high" else 0.58
 	_weather.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
 	_weather.local_coords = false
 	_weather.direction = Vector2.ZERO
@@ -388,7 +401,7 @@ func _apply_weather() -> void:
 			_weather.texture = _soft_tex
 			_weather.position = view * Vector2(0.5, 0.55)
 			_weather.emission_rect_extents = Vector2(view.x * 0.65, view.y * 0.42)
-			_weather.amount = 18
+			_weather.amount = mini(56, maxi(6, roundi(18 * scale_amt)))
 			_weather.lifetime = 6.5
 			_weather.preprocess = 2.0
 			_weather.direction = Vector2(1.0, 0.05)
@@ -402,7 +415,7 @@ func _apply_weather() -> void:
 			_weather.texture = _rain_tex
 			_weather.position = Vector2(view.x * 0.54, -12.0)
 			_weather.emission_rect_extents = Vector2(view.x * 0.62, 6.0)
-			_weather.amount = 72
+			_weather.amount = mini(54, maxi(12, roundi(48 * scale_amt)))
 			_weather.lifetime = clampf((view.y + 40.0) / 760.0, 0.8, 2.2)
 			_weather.preprocess = 1.0
 			_weather.direction = Vector2(-0.16, 1.0)
@@ -415,11 +428,26 @@ func _apply_weather() -> void:
 			_weather.angle_min = 8.0
 			_weather.angle_max = 10.0
 			_weather.color = Color(0.68, 0.81, 0.88, 0.28)
+		"snow":
+			_weather.texture = _soft_tex
+			_weather.position = Vector2(view.x * 0.5, -10.0)
+			_weather.emission_rect_extents = Vector2(view.x * 0.62, 8.0)
+			_weather.amount = mini(54, maxi(12, roundi(42 * scale_amt)))
+			_weather.lifetime = 4.5
+			_weather.preprocess = 1.5
+			_weather.direction = Vector2(-0.22, 1.0)
+			_weather.spread = 18.0
+			_weather.gravity = Vector2(0.0, 18.0)
+			_weather.initial_velocity_min = 90.0
+			_weather.initial_velocity_max = 180.0
+			_weather.scale_amount_min = 0.22
+			_weather.scale_amount_max = 0.45
+			_weather.color = Color(0.88, 0.92, 0.98, 0.42)
 		"dust":
 			_weather.texture = _soft_tex
 			_weather.position = view * 0.5
 			_weather.emission_rect_extents = view * 0.52
-			_weather.amount = 28
+			_weather.amount = mini(48, maxi(8, roundi(26 * scale_amt)))
 			_weather.lifetime = 5.5
 			_weather.preprocess = 1.5
 			_weather.direction = Vector2(0.3, -0.4)
@@ -434,7 +462,7 @@ func _apply_weather() -> void:
 			_weather.texture = _soft_tex
 			_weather.position = Vector2(view.x * 0.5, view.y + 10.0)
 			_weather.emission_rect_extents = Vector2(view.x * 0.52, 8.0)
-			_weather.amount = 30
+			_weather.amount = mini(48, maxi(8, roundi(28 * scale_amt)))
 			_weather.lifetime = 3.2
 			_weather.preprocess = 1.0
 			_weather.direction = Vector2(0.08, -1.0)
@@ -475,20 +503,20 @@ func _build_toast_ui() -> void:
 
 	_toast_tag = Label.new()
 	_toast_tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_toast_tag.add_theme_font_size_override("font_size", 14)
+	_toast_tag.add_theme_font_size_override("font_size", 18)
 	row.add_child(_toast_tag)
 
 	var sep := Label.new()
 	sep.text = "·"
 	sep.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	sep.add_theme_color_override("font_color", Color("#486064"))
-	sep.add_theme_font_size_override("font_size", 14)
+	sep.add_theme_color_override("font_color", Color("#6a5a44"))
+	sep.add_theme_font_size_override("font_size", 18)
 	row.add_child(sep)
 
 	_toast_label = Label.new()
 	_toast_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_toast_label.add_theme_color_override("font_color", Color("#e9e7db"))
-	_toast_label.add_theme_font_size_override("font_size", 16)
+	_toast_label.add_theme_font_size_override("font_size", 20)
 	row.add_child(_toast_label)
 
 
@@ -508,19 +536,19 @@ func _build_title_card_ui() -> void:
 
 	var scrim := ColorRect.new()
 	scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	scrim.color = Color(0.012, 0.028, 0.036, 0.72)
+	scrim.color = Color(0.012, 0.020, 0.028, 0.72)
 	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_title_overlay.add_child(scrim)
 
 	_title_top_bar = ColorRect.new()
 	_title_top_bar.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	_title_top_bar.color = Color(0.008, 0.018, 0.022, 0.96)
+	_title_top_bar.color = Color(0.008, 0.012, 0.018, 0.96)
 	_title_top_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_title_overlay.add_child(_title_top_bar)
 
 	_title_bottom_bar = ColorRect.new()
 	_title_bottom_bar.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_title_bottom_bar.color = Color(0.008, 0.018, 0.022, 0.96)
+	_title_bottom_bar.color = Color(0.008, 0.012, 0.018, 0.96)
 	_title_bottom_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_title_overlay.add_child(_title_bottom_bar)
 
@@ -539,14 +567,14 @@ func _build_title_card_ui() -> void:
 	ornament.text = "◈"
 	ornament.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	ornament.add_theme_color_override("font_color", Color("#d8b978"))
-	ornament.add_theme_font_size_override("font_size", 18)
+	ornament.add_theme_font_size_override("font_size", 22)
 	ornament.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_title_center.add_child(ornament)
 
 	_title_label = Label.new()
 	_title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_title_label.add_theme_color_override("font_color", Color("#e9e7db"))
-	_title_label.add_theme_font_size_override("font_size", 36)
+	_title_label.add_theme_font_size_override("font_size", 38)
 	var serif := _load_serif_font()
 	if serif != null:
 		_title_label.add_theme_font_override("font", serif)
@@ -556,7 +584,7 @@ func _build_title_card_ui() -> void:
 	_subtitle_label = Label.new()
 	_subtitle_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_subtitle_label.add_theme_color_override("font_color", Color("#a6bbc0"))
-	_subtitle_label.add_theme_font_size_override("font_size", 16)
+	_subtitle_label.add_theme_font_size_override("font_size", 20)
 	_subtitle_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_title_center.add_child(_subtitle_label)
 
@@ -627,7 +655,7 @@ func _load_serif_font() -> Font:
 func _viewport_size() -> Vector2:
 	if is_inside_tree() and get_viewport() != null:
 		return get_viewport().get_visible_rect().size
-	return Vector2(1366.0, 768.0)
+	return Vector2(720.0, 1280.0)
 
 
 func _connect_viewport() -> void:

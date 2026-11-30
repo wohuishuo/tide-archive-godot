@@ -1,6 +1,6 @@
 class_name UiCombatView
 extends VBoxContainer
-## CoC 7e combat panel: enemy nameplate + HP bar, equipped weapon dice/skill, round log, and % action buttons.
+## CoC 7e combat panel: enemy nameplate + HP bar, equipped weapon dice/skill, SmoothScroll round log, and % action buttons.
 
 var _last_player_hp := -1
 var _last_combat_id := ""
@@ -8,7 +8,7 @@ var _last_combat_id := ""
 
 func render(ui: Object, session: StorySession) -> void:
 	_clear_children()
-	add_theme_constant_override("separation", 8)
+	add_theme_constant_override("separation", 10)
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 	if session == null or not session.has_method("in_combat") or not bool(session.call("in_combat")):
@@ -24,6 +24,7 @@ func render(ui: Object, session: StorySession) -> void:
 		if raw_state is Dictionary:
 			state = raw_state
 
+	var is_port: bool = ui == null or bool(ui.get("_portrait"))
 	var enemy: Dictionary = state.get("enemy", state) if state.get("enemy") is Dictionary else state
 	var enemy_name := str(enemy.get("name", state.get("enemy_name", "未知敌对者")))
 	var enemy_hp := int(enemy.get("hp", state.get("enemy_hp", 10)))
@@ -39,15 +40,14 @@ func render(ui: Object, session: StorySession) -> void:
 	if took_damage:
 		_trigger_damage_fx(ui)
 
-	# Enemy nameplate + HP bar card
 	var enemy_card := PanelContainer.new()
 	enemy_card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	enemy_card.add_theme_stylebox_override("panel", UiThemeBuilder.flat_box(Color("#190d11f2"), UiThemeBuilder.CRIMSON, 2, 4, 12, 10))
+	enemy_card.add_theme_stylebox_override("panel", UiThemeBuilder.flat_box(Color("#190d11f2"), UiThemeBuilder.CRIMSON, 2, 6, 14, 12))
 	add_child(enemy_card)
 
 	var enemy_col := VBoxContainer.new()
 	enemy_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	enemy_col.add_theme_constant_override("separation", 6)
+	enemy_col.add_theme_constant_override("separation", 8)
 	enemy_card.add_child(enemy_col)
 
 	var head_row := HBoxContainer.new()
@@ -60,9 +60,9 @@ func render(ui: Object, session: StorySession) -> void:
 	head_row.add_child(name_plate)
 
 	var name_lbl := Label.new()
-	name_lbl.text = "⚔ " + enemy_name
+	name_lbl.text = "交锋 · " + enemy_name
 	name_lbl.add_theme_color_override("font_color", UiThemeBuilder.PARCHMENT)
-	name_lbl.add_theme_font_size_override("font_size", 16)
+	name_lbl.add_theme_font_size_override("font_size", 22)
 	var serif := UiThemeBuilder.ui_font(ui, true)
 	if serif != null:
 		name_lbl.add_theme_font_override("font", serif)
@@ -76,7 +76,7 @@ func render(ui: Object, session: StorySession) -> void:
 	var round_lbl := Label.new()
 	round_lbl.text = "第 %d 回合" % maxi(1, round_num)
 	round_lbl.add_theme_color_override("font_color", UiThemeBuilder.BRASS)
-	round_lbl.add_theme_font_size_override("font_size", 14)
+	round_lbl.add_theme_font_size_override("font_size", 18)
 	head_row.add_child(round_lbl)
 
 	var hp_row := HBoxContainer.new()
@@ -86,7 +86,7 @@ func render(ui: Object, session: StorySession) -> void:
 
 	var hp_bar := ProgressBar.new()
 	hp_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	hp_bar.custom_minimum_size.y = 14
+	hp_bar.custom_minimum_size.y = 16
 	hp_bar.min_value = 0.0
 	hp_bar.max_value = float(enemy_max)
 	hp_bar.value = clampf(float(enemy_hp), 0.0, float(enemy_max))
@@ -98,13 +98,12 @@ func render(ui: Object, session: StorySession) -> void:
 	var hp_val := Label.new()
 	hp_val.text = "%d / %d" % [maxi(0, enemy_hp), enemy_max]
 	hp_val.add_theme_color_override("font_color", UiThemeBuilder.PARCHMENT)
-	hp_val.add_theme_font_size_override("font_size", 13)
+	hp_val.add_theme_font_size_override("font_size", 17)
 	hp_row.add_child(hp_val)
 
-	# Equipped weapon banner: e.g. "撬棍 · 斗殴 · 1d6+DB"
 	var weapon_bar := PanelContainer.new()
 	weapon_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	weapon_bar.add_theme_stylebox_override("panel", UiThemeBuilder.flat_box(Color("#121016"), UiThemeBuilder.BRASS_DIM, 1, 3, 10, 6))
+	weapon_bar.add_theme_stylebox_override("panel", UiThemeBuilder.flat_box(Color("#121016eb"), UiThemeBuilder.BRASS_DIM, 1, 4, 12, 8))
 	add_child(weapon_bar)
 
 	var weapon_row := HBoxContainer.new()
@@ -117,7 +116,7 @@ func render(ui: Object, session: StorySession) -> void:
 		gear_icon.texture = gear_tex
 		gear_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		gear_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		gear_icon.custom_minimum_size = Vector2(16, 16)
+		gear_icon.custom_minimum_size = Vector2(20, 20)
 		weapon_row.add_child(gear_icon)
 
 	var weapon_lbl := Label.new()
@@ -125,24 +124,22 @@ func render(ui: Object, session: StorySession) -> void:
 	weapon_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	weapon_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	weapon_lbl.add_theme_color_override("font_color", UiThemeBuilder.BRASS_BRIGHT)
-	weapon_lbl.add_theme_font_size_override("font_size", 14)
+	weapon_lbl.add_theme_font_size_override("font_size", 20 if is_port else 18)
 	weapon_row.add_child(weapon_lbl)
 
-	# Scrollable combat round log
 	var log_panel := PanelContainer.new()
 	log_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	log_panel.add_theme_stylebox_override("panel", UiThemeBuilder.flat_box(Color("#0c0b0ee6"), Color("#342d26"), 1, 4, 10, 8))
+	log_panel.add_theme_stylebox_override("panel", UiThemeBuilder.flat_box(Color("#0c0b0ee6"), Color("#342d26"), 1, 4, 12, 10))
 	add_child(log_panel)
 
-	var log_scroll := ScrollContainer.new()
-	log_scroll.custom_minimum_size.y = 84
+	var log_scroll := SmoothScroll.new()
+	log_scroll.custom_minimum_size.y = 140 if is_port else 96
 	log_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	log_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	log_panel.add_child(log_scroll)
 
 	var log_col := VBoxContainer.new()
 	log_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	log_col.add_theme_constant_override("separation", 4)
+	log_col.add_theme_constant_override("separation", 5)
 	log_scroll.add_child(log_col)
 
 	var raw_log: Variant = state.get("log", state.get("rounds", []))
@@ -151,7 +148,7 @@ func render(ui: Object, session: StorySession) -> void:
 		var empty_lbl := Label.new()
 		empty_lbl.text = "交锋一触即发。选择你的战斗行动。"
 		empty_lbl.add_theme_color_override("font_color", UiThemeBuilder.MUTED)
-		empty_lbl.add_theme_font_size_override("font_size", 14)
+		empty_lbl.add_theme_font_size_override("font_size", 24 if is_port else 18)
 		log_col.add_child(empty_lbl)
 	else:
 		for entry: Variant in log_entries:
@@ -163,16 +160,13 @@ func render(ui: Object, session: StorySession) -> void:
 			line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			var is_hurt := msg.contains("受伤") or msg.contains("命中你") or msg.contains("生命 −")
 			line.add_theme_color_override("font_color", Color("#e58a8a") if is_hurt else UiThemeBuilder.PARCHMENT)
-			line.add_theme_font_size_override("font_size", 14)
+			line.add_theme_font_size_override("font_size", 24 if is_port else 18)
 			log_col.add_child(line)
-		var vbar := log_scroll.get_v_scroll_bar()
-		if vbar != null:
-			(func() -> void:
-				if is_instance_valid(log_scroll) and is_instance_valid(vbar):
-					log_scroll.scroll_vertical = int(vbar.max_value)
-			).call_deferred()
+		(func() -> void:
+			if is_instance_valid(log_scroll):
+				log_scroll.scroll_to_bottom()
+		).call_deferred()
 
-	# Action buttons from combat_actions()
 	var actions: Array = []
 	if session.has_method("combat_actions"):
 		var raw_actions: Variant = session.call("combat_actions")
@@ -193,16 +187,16 @@ func render(ui: Object, session: StorySession) -> void:
 		var code: Variant = act.get("code", "")
 		var label := str(act.get("label", "行动"))
 		var pct := _action_percent(act)
-		var btn_text := "%s  [%d%%]" % [label, pct] if pct >= 0 else label
+		var btn_text := "%s [%d%%]" % [label, pct] if pct >= 0 else label
 		var enabled := bool(act.get("enabled", act.get("available", true)))
 
 		var btn := Button.new()
 		btn.text = btn_text
 		btn.disabled = not enabled
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		btn.custom_minimum_size.y = 48
+		btn.custom_minimum_size.y = 88.0 if is_port else 52.0
 		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		btn.add_theme_font_size_override("font_size", 15)
+		btn.add_theme_font_size_override("font_size", 22 if is_port else 17)
 		var is_attack := str(code) in ["attack", "strike", "fight", "shoot"] or label.contains("攻") or label.contains("斗")
 		UiThemeBuilder.style_button(btn, "primary" if (enabled and is_attack) else "chip", 10, 8)
 		btn.pressed.connect(_on_action_pressed.bind(ui, session, code))

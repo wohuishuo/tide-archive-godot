@@ -1,6 +1,6 @@
 class_name UiBriefingCard
 extends RefCounted
-## Ornate case briefing dossier modal with starting sanity, time limit, loadout badges, and "接下委托" action.
+## Ornate case briefing dossier modal with starting sanity, time limit, loadout badges, and >=88px portrait CTA.
 
 
 static func show(ui: Object, story: Dictionary, on_start: Callable) -> void:
@@ -9,13 +9,13 @@ static func show(ui: Object, story: Dictionary, on_start: Callable) -> void:
 			on_start.call()
 		return
 
+	var is_port: bool = bool(ui.get("_portrait"))
 	var title := str(story.get("title", "未命名委托"))
 	var subtitle := str(story.get("subtitle", story.get("place", ""))).strip_edges()
 	var body: VBoxContainer = ui.call("_open_modal", "委托简报 · " + title, subtitle)
 	if body == null:
 		return
 
-	# Optional cover art header
 	var art_id := str(story.get("art", ""))
 	if art_id.is_empty():
 		var scenes_var: Variant = story.get("scenes", [])
@@ -32,10 +32,9 @@ static func show(ui: Object, story: Dictionary, on_start: Callable) -> void:
 			cover.texture = tex
 			cover.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			cover.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-			cover.custom_minimum_size.y = 175
+			cover.custom_minimum_size.y = 200 if is_port else 175
 			cover_frame.add_child(cover)
 
-	# Dossier card
 	var dossier := PanelContainer.new()
 	dossier.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dossier.add_theme_stylebox_override("panel", UiThemeBuilder.panel_box("paper"))
@@ -50,7 +49,7 @@ static func show(ui: Object, story: Dictionary, on_start: Callable) -> void:
 	heading.text = title
 	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	heading.add_theme_color_override("font_color", UiThemeBuilder.BRASS_BRIGHT)
-	heading.add_theme_font_size_override("font_size", 24)
+	heading.add_theme_font_size_override("font_size", 26)
 	var serif := UiThemeBuilder.ui_font(ui, true)
 	if serif != null:
 		heading.add_theme_font_override("font", serif)
@@ -66,10 +65,9 @@ static func show(ui: Object, story: Dictionary, on_start: Callable) -> void:
 	prose.text = briefing_text
 	prose.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	prose.add_theme_color_override("font_color", UiThemeBuilder.PARCHMENT)
-	prose.add_theme_font_size_override("font_size", 17)
+	prose.add_theme_font_size_override("font_size", 24 if is_port else 20)
 	dossier_col.add_child(prose)
 
-	# Starting sanity / time limit / loadout badges
 	var badges := HFlowContainer.new()
 	badges.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	badges.add_theme_constant_override("h_separation", 8)
@@ -90,12 +88,11 @@ static func show(ui: Object, story: Dictionary, on_start: Callable) -> void:
 	elif story.has("loadout") or bool(story.get("field_rules", false)):
 		_add_badge(badges, "启用装备与伤势规则", UiThemeBuilder.TEAL.lightened(0.45), Color("#101f21"), "gear")
 
-	# Primary accept CTA
 	var accept_btn := Button.new()
 	accept_btn.text = "接下委托"
-	accept_btn.custom_minimum_size.y = 48
+	accept_btn.custom_minimum_size.y = 88.0 if is_port else 52.0
 	accept_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	accept_btn.add_theme_font_size_override("font_size", 18)
+	accept_btn.add_theme_font_size_override("font_size", 24 if is_port else 18)
 	UiThemeBuilder.style_button(accept_btn, "primary", 16, 10)
 	accept_btn.pressed.connect(func() -> void:
 		UiThemeBuilder.play_ui_sfx(ui, "ui_click")
@@ -121,12 +118,12 @@ static func _add_badge(parent: HFlowContainer, text: String, fg: Color, bg: Colo
 		icon.texture = tex
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.custom_minimum_size = Vector2(15, 15)
+		icon.custom_minimum_size = Vector2(16, 16)
 		row.add_child(icon)
 
 	var lbl := Label.new()
 	lbl.text = text
 	lbl.add_theme_color_override("font_color", fg)
-	lbl.add_theme_font_size_override("font_size", 13)
+	lbl.add_theme_font_size_override("font_size", 16)
 	row.add_child(lbl)
 	parent.add_child(pill)
