@@ -157,7 +157,7 @@ func advance_dialogue_by_click() -> bool:
 		return false
 	var dbox: UiDialogueBox = game._scene_view._dialogue_box
 	var pos: Vector2 = dbox.get_global_rect().get_center()
-	for _attempt in 8:
+	for _attempt in 24:
 		if dbox.is_finished():
 			break
 		tap_point(pos)
@@ -180,7 +180,9 @@ func choose(destination: String) -> bool:
 	return check(false, "Missing available choice to %s in %s" % [destination, game._session.scene_id])
 
 func journal() -> bool:
-	return await press("笔记")
+	if find_button("调查笔记") != null:
+		return await press("调查笔记")
+	return await press_path(["菜单", "调查笔记"])
 
 func close_modal() -> bool:
 	return await press("关闭")
@@ -222,11 +224,11 @@ func select_file(title: String, path: String) -> bool:
 func reading_settings() -> bool:
 	if not await press("声音与设置"):
 		return false
-	check(scope().find_children("*", "HSlider", true, false).size() == 4, "Settings displays all 4 audio sliders including music")
+	check(scope().find_children("*", "HSlider", true, false).size() == 5, "Settings displays all 5 sliders including music and dialog_opacity")
 	if portrait:
 		for item: Node in scope().find_children("*", "HSlider", true, false) + scope().find_children("*", "CheckButton", true, false):
 			check(item.size.y >= 48, "Portrait settings control '%s' is %s" % [item.get_class(), item.size])
-	return await press("大字") and await close_modal()
+	return await press("超大 (30px)") and await close_modal()
 
 func workshop() -> bool:
 	if not await press_path(["按第七版规则创建", "返回自定义创建", "保存人物卡"]) or not check(has_label("人物卡须填写姓名"), "Empty name stays in editor with validation") or not await press("卷宗校对"):
@@ -446,11 +448,23 @@ func coach() -> bool:
 	observed.append("coach and preserved regular investigation")
 	return true
 
+func _cleanup_game() -> void:
+	if is_instance_valid(game):
+		if game.has_method("shutdown_audio"):
+			game.shutdown_audio()
+		for _i in 6:
+			await process_frame
+		if is_instance_valid(game):
+			if game.get_parent() == root:
+				root.remove_child(game)
+			game.free()
+		game = null
+	for _i in 2:
+		await process_frame
+
+
 func reopen_game() -> bool:
-	var current := game
-	root.remove_child(current)
-	current.free()
-	await frames()
+	await _cleanup_game()
 	game = load("res://main.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
@@ -622,9 +636,7 @@ func note_and_resume() -> bool:
 	if not await press_path([clue, "保存手帐"]) or not check(has_label("手帐已保存"), "Saving note and starred evidence succeeds") or not await close_modal():
 		return false
 	var snapshot: Dictionary = game._session.serialize()
-	root.remove_child(game)
-	game.free()
-	await frames()
+	await _cleanup_game()
 	game = load("res://main.tscn").instantiate()
 	root.add_child(game)
 	current_scene = game
@@ -719,11 +731,13 @@ func run() -> void:
 		if passed:
 			passed = await press_path(["选择委托", "病区熄灯以后", "接下委托"]) and await start_cast("余雯") and await go_to_scenes(["hub", "report", "end_open"]) and await hearing()
 		print("Extras UI ", mode, ": ", checks, " checks, ", presses, " activations. ", observed, " PASS=", passed and not failed)
+		await _cleanup_game()
 		quit(0 if passed and not failed else 1)
 		return
 	if OS.get_cmdline_user_args().has("--ward-only"):
 		passed = passed and await ward()
 		print("Ward UI ", mode, ": ", checks, " checks, ", presses, " activations. ", observed, " PASS=", passed and not failed)
+		await _cleanup_game()
 		quit(0 if passed and not failed else 1)
 		return
 	if passed:
@@ -749,5 +763,93 @@ func run() -> void:
 		passed = await ward()
 	if passed:
 		passed = await hearing()
+	if passed:
+		passed = await v4_galgame_features()
 	print("Release UI ", mode, ": ", checks, " checks, ", presses, " pointer activations. ", observed, " PASS=", passed and not failed)
+	await _cleanup_game()
 	quit(0 if passed and not failed else 1)
+
+
+func v4_galgame_features() -> bool:
+	if is_instance_valid(game._modal):
+		await close_modal()
+	if game._view != "home":
+		if not await press("返回"):
+			return false
+	if not await press("选择委托"):
+		return false
+	if not check(find_button("爱与左轮诗篇") != null and find_button("地面之下") != null, "CaseDesk lists all 8 cases including bulltown_revolver and beneath_ground"):
+		return false
+	if not await press_path(["爱与左轮诗篇", "接下委托"]) or not await start_cast("玛莎"):
+		return false
+	var sv_id: int = game._scene_view.get_instance_id() if is_instance_valid(game._scene_view) else 0
+	if not check(sv_id != 0 and game._session.story.id == "bulltown_revolver" and not dialogue_text().contains("[["), "StageDirector strips [[cmd]] tags on bulltown_revolver"):
+		return false
+	if find_button("知道了") != null:
+		if not check(has_label("轻触屏幕推进对话"), "First-time onboarding hint displays clear instruction") or not await press("知道了"):
+			return false
+		if not check(not has_label("轻触屏幕推进对话") and bool(game._config.get_value("onboarding", "onboarding_hint_seen", false)), "Dismissing onboarding hint persists onboarding_hint_seen"):
+			return false
+	if not await go_to_scenes(["bt_03_atalans_entrance", "bt_04_party_pact"]):
+		return false
+	if not check(is_instance_valid(game._scene_view) and game._scene_view.get_instance_id() == sv_id, "Persistent UiSceneView reused in-place without node recreation"):
+		return false
+
+	# Personal inventory, cash & backstory inside PauseMenu modals
+	if not await press_path(["菜单", "装备与个人行囊"]) or not check(has_label("个人行囊") and has_label("左轮手枪"), "LoadoutPanel displays personal_inventory") or not await close_modal():
+		return false
+	if not await press_path(["菜单", "人物档案"]) or not check(has_label("现金与资产") and has_label("背景锚点"), "CharacterPanel displays cash and backstory") or not await close_modal():
+		return false
+
+	# QuickMenu: Backlog, Save thumbnail sidecar, and Hide UI toggle
+	if not await press("记录") or not check(has_label("对话与行动记录"), "QuickMenu opens full-screen UiBacklog") or not await close_modal():
+		return false
+	if not await press("存档") or not await press("在这里留一份手记"):
+		return false
+	if find_button("写入手记") != null and not await press("写入手记"):
+		return false
+	if not check(SaveStore.read_slot_detail(1).get("story_title", "") == "爱与左轮诗篇·公牛镇" and SaveStore.read_slot_detail(1).has("saved_at"), "QuickMenu Save writes slot sidecar metadata") or not await close_modal():
+		return false
+	if not await press("隐藏") or not check(game._scene_view._ui_hidden, "QuickMenu Hide toggles UI visibility"):
+		return false
+	tap_point(root.get_visible_rect().get_center())
+	await frames()
+	if not check(not game._scene_view._ui_hidden, "Tapping hidden screen restores Galgame UI"):
+		return false
+
+	# PauseMenu -> Gallery
+	if not await press_path(["菜单", "CG 与结局鉴赏"]) or not check(has_label("CG 与结局鉴赏"), "PauseMenu opens UiGallery") or not await close_modal():
+		return false
+
+	# Timed task HUD in Thirteenth Bell while reusing persistent scene_view across scenes
+	if not await press_path(["菜单", "返回标题", "选择委托", "第十三声钟", "接下委托"]) or not await start_cast("沈珂"):
+		return false
+	var bell_sv_id: int = game._scene_view.get_instance_id() if is_instance_valid(game._scene_view) else 0
+	if not await choose("inn_lobby"):
+		return false
+	if not check(bell_sv_id != 0 and is_instance_valid(game._scene_view) and game._scene_view.get_instance_id() == bell_sv_id, "Scene transition reuses persistent UiSceneView"):
+		return false
+	if not check(not game._session.active_tasks().is_empty() and has_label("子时前赶到钟楼"), "Timed task countdown chip visible in top HUD"):
+		return false
+
+	# Repeat investigation badge & confirmation dialog in Quiet Ward (supply -> take coat)
+	if not await press_path(["菜单", "返回标题", "选择委托", "病区熄灯以后", "接下委托"]) or not await start_cast("余雯"):
+		return false
+	if not await choose("supply") or not await act("收起皮外衣"):
+		return false
+	await ensure_choices_ready()
+	var inv_btn: Button = null
+	for btn: Button in game._scene_view.get_choice_buttons():
+		if bool(btn.get_meta("investigated", false)):
+			inv_btn = btn
+			break
+	if not check(inv_btn != null, "Investigated choice remains visible with investigated metadata"):
+		return false
+	if not await click(inv_btn) or not check(has_label("再次调查确认") and has_label("确定再调查一次"), "Clicking investigated choice opens confirmation modal"):
+		return false
+	if not await press("确定再调查") or not check(game._session.scene_id == "supply" and dialogue_text().contains("旧皮外衣已经收进布包"), "Confirming repeat investigation runs session.repeat_choice"):
+		return false
+	if not await press("返回"):
+		return false
+	observed.append("v4 Galgame UI, 8 cases, bulltown_revolver, repeat modal, timed task HUD, personal loadout, backlog, gallery")
+	return true

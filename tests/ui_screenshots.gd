@@ -99,6 +99,9 @@ func _run() -> void:
 		printerr("Failed to create shots dir: ", SHOTS_DIR)
 		quit(1)
 		return
+	for existing: String in DirAccess.get_files_at(SHOTS_DIR):
+		if existing.ends_with(".png"):
+			DirAccess.remove_absolute(SHOTS_DIR.path_join(existing))
 
 	var watchdog := create_timer(90.0)
 	watchdog.timeout.connect(func() -> void:
@@ -115,162 +118,170 @@ func _run() -> void:
 	current_scene = game
 	await _wait(0.85)
 
-	# 01_title.png
+	# 01_title.png: Title screen with Ken Burns & dust motes
 	await _capture("01_title.png")
 
-	# 02_briefing.png via Thirteenth Bell -> 沈珂
-	CaseDesk.select_case(game, 5)
-	await _wait(0.35)
-	if not await _press("接下委托"):
-		quit(1)
-		return
-	await _wait(0.35)
-	var bell_story: Dictionary = game._selected_story
-	var shen_ke: Dictionary = bell_story.get("characters", [{}])[0]
-	game._next_seed = _find_pending_seed(bell_story, shen_ke)
-	if not await _press("沈珂"):
-		quit(1)
-		return
+	# 02_case_desk.png: 8-case desk including bulltown_revolver & beneath_ground
+	CaseDesk.select_case(game)
 	await _wait(0.45)
-	await _capture("02_briefing.png")
+	await _capture("02_case_desk.png")
+	game._close_modal(false)
+	await _wait(0.25)
 
-	# 03_dialogue.png (advance to inn_lobby where speaker 周万水 + portrait + paginated dialogue appear)
+	# 03_dialogue_sprite.png: bulltown_revolver with dual sprites + ornate dialogue box + QuickMenu
+	CaseDesk.select_case(game, 6)
+	await _wait(0.30)
+	if not await _press("接下委托"):
+		quit(1)
+		return
+	await _wait(0.30)
+	if not await _press("玛莎"):
+		quit(1)
+		return
+	await _wait(0.25)
 	if not await _press("接下委托"):
 		quit(1)
 		return
 	await _wait(0.35)
-	if is_instance_valid(game._fx):
-		game._fx._skip_title_card()
-	await _wait(0.35)
-
-	# 05_pending.png first on road_arrival[1] (climb pushable failed check with luck & push active)
-	if is_instance_valid(game._scene_view):
-		game._scene_view.skip_dialogue()
-		await process_frame
-	game._choose(1, 0)
-	await _wait(0.65)
-	if game._session.pending_options().active:
-		await _capture("05_pending.png")
-		game._resolve_pending("luck")
-		await _wait(0.35)
-	else:
-		printerr("Expected pending state for 05_pending.png")
-		_failed = true
-
-	# Now at road_ridge -> take 勘验测绘尺镜组 -> inn_lobby
-	if game._session.scene_id == "road_ridge":
-		if is_instance_valid(game._scene_view):
-			game._scene_view.skip_dialogue()
-			await process_frame
-		game._choose(0, 0) # take brass_magnifying_kit -> inn_lobby
-		await _wait(0.45)
-
-	# At inn_lobby (speaker 周万水 + portrait + multi-page dialogue): capture 03_dialogue.png while dialogue box shows page 1
+	await _choose_dest("bt_03_atalans_entrance")
+	await _choose_dest("bt_04_party_pact")
 	if is_instance_valid(game._scene_view) and is_instance_valid(game._scene_view._dialogue_box):
-		# Finish typing page 1 without skipping to choices so full page 1 text renders sharply
-		var dbox: UiDialogueBox = game._scene_view._dialogue_box
-		if dbox._typing:
-			dbox.advance_or_finish()
-		await _wait(0.35)
-		await _capture("03_dialogue.png")
+		var bt_dbox: UiDialogueBox = game._scene_view._dialogue_box
+		if bt_dbox._typing:
+			bt_dbox.advance_or_finish()
+		await _wait(0.45)
+	await _capture("03_dialogue_sprite.png")
+	if is_instance_valid(game._scene_view) and game._scene_view.has_method("_dismiss_onboarding_hint"):
+		game._scene_view._dismiss_onboarding_hint()
+		await _wait(0.15)
+	var stage_thumb: Image = game._capture_save_thumbnail()
 
-		# Now finish all pages so 04_choices_chips.png shows inn_lobby choice 1 with 3 skill chips + portrait
-		dbox.skip_to_end()
-		await _wait(0.50)
-		await _capture("04_choices_chips.png")
-
-	# Gather armor, crowbar, and trigger combat + loadout shots
-	await _choose_dest("inn_corridor_hub")
-	# Take storm_coat (index 2) -> inn_prep_kit
+	# 11_fullscreen_cg.png: Full-screen CG overlay on bulltown_revolver
 	if is_instance_valid(game._scene_view):
-		game._scene_view.skip_dialogue()
-		await process_frame
-	game._choose(2, 0) # storm_coat -> inn_prep_kit
-	await _wait(0.30)
-	await _choose_dest("square_belltower")
-	# Jump cleanly to square_drain_relic if needed to pick up brass_crowbar for 07_loadout & 06_combat
-	if game._session.scene_id == "square_belltower":
-		if is_instance_valid(game._scene_view):
-			game._scene_view.skip_dialogue()
-			await process_frame
-		game._choose(2, 0)
-		await _wait(0.30)
-		if game._session.pending_options().active:
-			game._resolve_pending("luck" if game._session.pending_options().can_luck else "accept")
-			await _wait(0.30)
-		if game._session.scene_id == "square_drain_relic":
-			if is_instance_valid(game._scene_view):
-				game._scene_view.skip_dialogue()
-				await process_frame
-			game._choose(0, 0) # take brass_crowbar -> teacher_porch
-			await _wait(0.30)
-		else:
-			game._session.scene_id = "square_drain_relic"
-			game._show_scene(false)
-			await _wait(0.25)
-			game._scene_view.skip_dialogue()
-			await process_frame
-			game._choose(0, 0)
-			await _wait(0.30)
+		game._unlock_cg("bt_cg_bone_regrowth")
+		game._scene_view.show_cg("bt_cg_bone_regrowth", false)
+		await _wait(0.40)
+		await _capture("11_fullscreen_cg.png")
+		game._scene_view.hide_cg(false)
+		await _wait(0.25)
 
-	# Ensure brass_crowbar and storm_coat are equipped in loadout before showing 07_loadout.png & 06_combat.png
-	for target_item: Dictionary in [
-		{"id": "brass_crowbar", "kind": "equip_weapon"},
-		{"id": "storm_coat", "kind": "equip_armor"},
-	]:
-		var actions: Array = game._session.loadout_actions()
-		for a: Dictionary in actions:
-			if str(a.get("_id", "")) == target_item.id and str(a.get("_kind", "")) == target_item.kind:
-				game._apply_loadout(int(a.get("code", 0)))
-				break
-	await _wait(0.25)
+	# 04_choices_overlay.png: bulltown_revolver station threshold with multi-skill chip row
+	await _choose_dest("bt_05_station_threshold")
+	if is_instance_valid(game._scene_view) and is_instance_valid(game._scene_view._dialogue_box):
+		game._scene_view.skip_dialogue()
+		await _wait(0.45)
+	await _capture("04_choices_overlay.png")
+
+	# 09_loadout_personal.png: Loadout & personal pack on bulltown_revolver (Martha's inventory)
 	LoadoutPanel.show(game)
 	await _wait(0.45)
-	await _capture("07_loadout.png")
+	await _capture("09_loadout_personal.png")
 	game._close_modal(false)
 	await _wait(0.25)
 
-	# 06_combat.png: move to square_ambush_guard and execute round 1 of combat
-	game._session.scene_id = "square_ambush_guard"
-	game._show_scene(false)
+	# 06_pause_menu.png: Full-screen Pause Menu with ui_pause_bg.jpg
+	UiPauseMenu.show(game)
+	await _wait(0.45)
+	await _capture("06_pause_menu.png")
+	game._close_modal(false)
 	await _wait(0.25)
+
+	# 07_save_load.png: Save slot 1 with live thumbnail, then show UiSaveLoadScreen
+	var thumb: Image = stage_thumb if stage_thumb != null else game._capture_save_thumbnail()
+	SaveStore.write_slot(game._session.story, game._session.serialize(), 1)
+	SaveStore.write_slot_extras(1, thumb, {
+		"chapter": str(game._session.current().get("chapter", "")),
+		"clock": game._session.clock_text() if game._session.clock_enabled() else "",
+		"hp": game._session.hp,
+		"sanity": game._session.sanity,
+	})
+	UiSaveLoadScreen.show(game, "both")
+	await _wait(0.45)
+	await _capture("07_save_load.png")
+	game._close_modal(false)
+	await _wait(0.25)
+
+	# 08_backlog.png: Full-screen Backlog
+	UiBacklog.show(game)
+	await _wait(0.45)
+	await _capture("08_backlog.png")
+	game._close_modal(false)
+	await _wait(0.25)
+
+	# 10_timed_task.png: Thirteenth Bell timed task countdown chip warning
+	game._show_home()
+	await _wait(0.25)
+	CaseDesk.select_case(game, 5)
+	await _wait(0.25)
+	if not await _press("接下委托") or not await _start_cast("沈珂"):
+		quit(1)
+		return
+	await _wait(0.35)
+	await _choose_dest("inn_lobby")
+	if game._session._task_active.has("task_reach_belltower_midnight"):
+		var dl := int(game._session._task_active["task_reach_belltower_midnight"].get("deadline_elapsed", 385))
+		game._session.elapsed_minutes = maxi(0, dl - 15)
+		game._show_scene(false)
+		await _wait(0.35)
+		if is_instance_valid(game._scene_view) and is_instance_valid(game._scene_view._dialogue_box):
+			if game._scene_view._dialogue_box._typing:
+				game._scene_view._dialogue_box.advance_or_finish()
+			await _wait(0.40)
+	await _capture("10_timed_task.png")
+
+	# 05_repeat_confirm.png: Quiet Ward supply repeat investigation confirmation modal
+	game._show_home()
+	await _wait(0.25)
+	CaseDesk.select_case(game, 2)
+	await _wait(0.25)
+	if not await _press("接下委托") or not await _start_cast("余雯"):
+		quit(1)
+		return
+	await _wait(0.35)
+	await _choose_dest("supply")
 	if is_instance_valid(game._scene_view):
 		game._scene_view.skip_dialogue()
 		await process_frame
-	game._choose(0, 0) # starts combat against 钟楼铁钩暗哨
-	await _wait(0.40)
-	if game._session.in_combat():
-		var c_acts: Array = game._session.combat_actions()
-		if not c_acts.is_empty():
-			game._apply_combat(int(c_acts[0].code))
-			await _wait(0.45)
-	await _capture("06_combat.png")
-
-	# 08_character_coc7e.png: open CoC 7e investigator builder
-	Workshop.show_coc7e(game, false)
-	await _wait(0.45)
-	await _capture("08_character_coc7e.png")
-	game._close_modal(false)
-	await _wait(0.25)
-
-	# 09_ending.png: advance into ending bell_truth_archived / bell_true_dawn via ritual_climax
-	game._session.clues.append("十九年闰潮失踪周期统计表")
-	game._session.clues.append("暗铸双舌铜钟的逆相位原理")
-	game._session.clues.append("坍塌水道中的干气囊定位")
-	game._session.deductions.append("deduce_cycle_gap")
-	game._session.deductions.append("deduce_bell_mechanism")
-	game._session.deductions.append("deduce_safe_pocket")
-	game._session.scene_id = "bell_true_dawn"
-	if game._session._combat.has("active"):
-		game._session._combat.active = false
-	game._session._pending.clear()
-	game._save()
-	game._show_scene(false)
+	game._choose(0, 0) # 收起皮外衣 (marks choice 0 investigated=true with repeat_text)
 	await _wait(0.35)
 	if is_instance_valid(game._scene_view):
 		game._scene_view.skip_dialogue()
-	await _wait(0.55)
-	await _capture("09_ending.png")
+		await _wait(0.35)
+		for btn: Button in game._scene_view.get_choice_buttons():
+			if bool(btn.get_meta("investigated", false)):
+				btn.pressed.emit()
+				break
+		await _wait(0.45)
+	await _capture("05_repeat_confirm.png")
+	game._close_modal(false)
+	await _wait(0.25)
+
+	# 12_gallery_endings.png: CG & Ending Gallery
+	UiGallery.show(game)
+	await _wait(0.45)
+	await _capture("12_gallery_endings.png")
+	game._close_modal(false)
 
 	print("ui_screenshots finished. failed=", _failed)
+	if is_instance_valid(game) and game.has_method("shutdown_audio"):
+		game.shutdown_audio()
+	for _i in 6:
+		await process_frame
+	if is_instance_valid(game):
+		game.queue_free()
+	await process_frame
+	await process_frame
 	quit(1 if _failed else 0)
+
+
+func _start_cast(cast_prefix: String) -> bool:
+	if not await _press(cast_prefix):
+		return false
+	await _wait(0.20)
+	if is_instance_valid(game._modal) and _find_button(game._modal, "开始新调查") != null:
+		if not await _press("开始新调查"):
+			return false
+		await _wait(0.20)
+	if is_instance_valid(game._modal) and _find_button(game._modal, "接下委托") != null:
+		return await _press("接下委托")
+	return true

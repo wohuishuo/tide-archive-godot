@@ -714,7 +714,7 @@ func _test_loadout_tools_weapons_and_alternatives() -> void:
 		],
 	}
 	expect(Importer.validate(story).ok, "loadout/tools/alternatives story validates")
-	var inv := _base_investigator({"san": 80, "luck": 90, "skills_ext": {"spot_hidden": 70, "library_use": 80, "brawl": 55, "firearms": 65, "listen": 50, "track": 75}})
+	var inv := _base_investigator({"inventory": [], "san": 80, "luck": 90, "skills_ext": {"spot_hidden": 70, "library_use": 80, "brawl": 55, "firearms": 65, "listen": 50, "track": 75}})
 	var s := Session.new()
 	s.start(story, inv, 12)
 	for i in 5:

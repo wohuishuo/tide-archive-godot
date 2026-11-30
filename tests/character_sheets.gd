@@ -1,6 +1,7 @@
 extends SceneTree
 
 const Office = preload("res://scripts/office_import.gd")
+const Workshop = preload("res://scripts/investigator_workshop.gd")
 
 var checks := 0
 var failures: Array[String] = []
@@ -51,6 +52,13 @@ func _test_coc7_wide_sheet() -> void:
 	var expected_core := {"observe": 25, "reason": 70, "resolve": 75, "fight": 65, "agility": 22}
 	expect(p.get("skills", {}) == expected_core, "COC7 derived core skills match non-default values")
 	expect(p["skills"] != StoryImport.DEFAULT_SKILLS, "COC7 core skills are non-default")
+	expect(p.get("inventory", ["nonempty"]).is_empty(), "COC7 template skips unarmed placeholder and leaves inventory empty")
+	expect(not p.has("backstory"), "COC7 unfilled backstory is omitted")
+	var coc7_cash: Dictionary = p.get("cash", {})
+	expect(coc7_cash.get("spending", "") == "0.5" and coc7_cash.get("cash", "") == "0.5 美元" and coc7_cash.get("currency", "") == "美元",
+		"COC7 extracts cash and spending fields")
+	expect(coc7_cash.get("living_standard", "") == "身无分文" and not coc7_cash.has("assets"),
+		"COC7 omits placeholder asset note")
 
 	var imported := StoryImport.character_from_xlsx("res://references/COC7.xlsx", "顾青")
 	if expect(imported.get("ok", false), "COC7 imports via StoryImport.character_from_xlsx"):
@@ -84,6 +92,11 @@ func _test_v187_compact_sheet() -> void:
 
 	var expected_partial_core := {"observe": 25, "reason": 20, "resolve": 10, "fight": 25}
 	expect(p.get("skills", {}) == expected_partial_core, "v1.8.7 derives non-zero core skills (dodge/dex unset)")
+	expect(p.get("inventory", ["nonempty"]).is_empty(), "v1.8.7 template skips unarmed placeholder and leaves inventory empty")
+	expect(not p.has("backstory"), "v1.8.7 unfilled backstory is omitted")
+	var v187_cash: Dictionary = p.get("cash", {})
+	expect(v187_cash.get("spending", "") == "$10" and v187_cash.get("cash", "") == "$10" and v187_cash.get("living_standard", "") == "身无分文",
+		"v1.8.7 extracts cash and spending fields")
 
 	var imported := StoryImport.character_from_xlsx("res://references/COC七版半自动人物卡v1.8.7(1).xlsx", "沈宁")
 	if expect(imported.get("ok", false), "v1.8.7 imports via StoryImport.character_from_xlsx"):
@@ -214,11 +227,208 @@ func _test_occupations_and_coc7e_rules() -> void:
 	expect(StoryImport.character_from_text(JSON.stringify(built)).get("ok", false), "Built CoC 7e investigator passes StoryImport validation")
 
 
+func _find_item(items: Array, item_name: String) -> Dictionary:
+	for entry: Variant in items:
+		if entry is Dictionary and str((entry as Dictionary).get("name", "")) == item_name:
+			return entry as Dictionary
+	return {}
+
+
+func _test_duan_zhenghui_sheet() -> void:
+	var res := Office.character_sheet("res://tests/fixtures/duan_zhenghui.xlsx")
+	if not expect(res.get("ok", false), "duan_zhenghui.xlsx imports without fallback name: %s" % res.get("error", "")):
+		return
+	var p: Dictionary = res["person"]
+	expect(p.get("name", "") == "段郑辉", "Duan name from E3")
+	expect(p.get("role", "") == "超心理学家" and p.get("occupation", "") == "超心理学家", "Duan role/occupation from E5")
+	expect(int(p.get("hp", 0)) == 11, "Duan hp == 11 from E10")
+	expect(int(p.get("san", 0)) == 65, "Duan san == 65 from N10")
+	expect(int(p.get("luck", 0)) == 55, "Duan luck == 55 from AG7")
+	expect(int(p.get("mp", -1)) == 13, "Duan mp == 13 from W10")
+
+	var expected_attrs := {
+		"str": 65, "con": 45, "siz": 70, "dex": 45,
+		"app": 80, "int": 65, "pow": 65, "edu": 75,
+	}
+	expect(p.get("attributes", {}) == expected_attrs, "Duan all 8 attributes match U3..AG5")
+
+	var expected_ext := {
+		"spot_hidden": 25, "listen": 20, "library_use": 60, "occult": 65, "cthulhu_mythos": 0,
+		"history": 65, "psychology": 80, "persuade": 10, "fast_talk": 5, "intimidate": 15,
+		"charm": 15, "stealth": 20, "dodge": 22, "climb": 20, "jump": 20,
+		"swim": 20, "brawl": 65, "throw": 20, "firearms": 20, "first_aid": 30,
+		"medicine": 1, "locksmith": 1, "mechanical_repair": 10, "navigate": 10, "track": 10,
+	}
+	var ext: Dictionary = p.get("skills_ext", {})
+	expect(ext.size() == 25, "Duan extracts all 25 extended skills")
+	for key: String in expected_ext:
+		expect(int(ext.get(key, -1)) == int(expected_ext[key]), "Duan skills_ext[%s] == %d" % [key, expected_ext[key]])
+
+	var expected_core := {"observe": 25, "reason": 65, "resolve": 80, "fight": 65, "agility": 22}
+	expect(p.get("skills", {}) == expected_core, "Duan derived core skills match")
+
+	var inv: Array = p.get("inventory", [])
+	expect(inv.size() == 17, "Duan merges weapon table (1) + carried items (7) + backpack slots (9) = 17 items (got %d)" % inv.size())
+	for req_name in [
+		"匕首", "双肩背包", "折叠刀", "打火机", "一包中华", "地藏菩萨像", "防刺服", "瑞士手表",
+		"相机", "冥币一沓", "香一捆", "求生匕首", "一个防风打火机", "工业酒精（伪装成茅台）",
+		"贵州茅台", "矿泉水", "医用纱布",
+	]:
+		var found := _find_item(inv, req_name)
+		expect(not found.is_empty() and int(found.get("qty", 0)) == 1, "Duan inventory includes %s (qty=1)" % req_name)
+
+	var dagger := _find_item(inv, "匕首")
+	expect(dagger.get("slot", "") == "weapon" and dagger.get("damage", "") == "1d4" and dagger.get("skill", "") == "brawl"
+		and bool(dagger.get("impale", false)) and bool(dagger.get("db", false)) and dagger.get("source", "") == "weapon",
+		"Duan weapon table item 匕首 enriches slot/damage/skill/impale/db")
+	var fold_knife := _find_item(inv, "折叠刀")
+	expect(fold_knife.get("slot", "") == "weapon" and fold_knife.get("damage", "") == "1d4" and fold_knife.get("skill", "") == "brawl"
+		and bool(fold_knife.get("impale", false)) and fold_knife.get("status", "") == "携带" and fold_knife.get("location", "") == "裤子口袋中",
+		"Duan carried item 折叠刀 enriches weapon stats and carry location")
+	var stab_vest := _find_item(inv, "防刺服")
+	expect(stab_vest.get("slot", "") == "armor" and int(stab_vest.get("guard", 0)) == 4 and stab_vest.get("status", "") == "穿戴",
+		"Duan carried item 防刺服 enriches armor guard=4")
+	var amulet := _find_item(inv, "地藏菩萨像")
+	expect(amulet.get("slot", "") == "tool" and amulet.get("skill_tags", []) == ["occult"] and amulet.get("location", "") == "脖子上",
+		"Duan carried item 地藏菩萨像 enriches occult skill_tags")
+	var lighter := _find_item(inv, "打火机")
+	expect(lighter.get("slot", "") == "tool" and lighter.get("skill_tags", []) == ["spot_hidden"] and int(lighter.get("minutes_saved", 0)) == 2,
+		"Duan carried item 打火机 enriches spot_hidden and minutes_saved=2")
+	var survival_knife := _find_item(inv, "求生匕首")
+	expect(survival_knife.get("slot", "") == "weapon" and survival_knife.get("damage", "") == "1d4"
+		and survival_knife.get("skill", "") == "brawl" and bool(survival_knife.get("impale", false))
+		and survival_knife.get("source", "") == "backpack" and survival_knife.get("location", "") == "背包",
+		"Duan backpack item 求生匕首 enriches weapon stats and backpack location")
+	var alcohol := _find_item(inv, "工业酒精（伪装成茅台）")
+	expect(alcohol.get("slot", "") == "medical" and int(alcohol.get("heal", 0)) == 2 and int(alcohol.get("charges", 0)) == 3
+		and alcohol.get("skill_tags", []) == ["first_aid"],
+		"Duan backpack item 工业酒精 enriches medical heal=2 charges=3")
+	var gauze := _find_item(inv, "医用纱布")
+	expect(gauze.get("slot", "") == "medical" and int(gauze.get("heal", 0)) == 3 and int(gauze.get("charges", 0)) == 2
+		and gauze.get("skill_tags", []) == ["first_aid"],
+		"Duan backpack item 医用纱布 enriches medical heal=3 charges=2")
+
+	var cash: Dictionary = p.get("cash", {})
+	expect(cash.get("credit_rating", "") == "9到30", "Duan cash.credit_rating == 9到30")
+	expect(cash.get("living_standard", "") == "标准", "Duan cash.living_standard == 标准")
+	expect(cash.get("spending", "") == "中", "Duan cash.spending == 中")
+	expect(cash.get("cash", "") == "三千亿 冥币" and cash.get("currency", "") == "冥币", "Duan cash.cash == 三千亿 冥币")
+	expect(int(cash.get("assets_total", 0)) == 36000, "Duan cash.assets_total == 36000")
+	var assets_str := str(cash.get("assets", ""))
+	expect(assets_str.contains("一沓冥币") and assets_str.contains("电动车(3000)") and assets_str.contains("公寓(30000)") and assets_str.contains("瑞士手表(3000)"),
+		"Duan cash.assets includes detailed items and asset table entries")
+
+	var bs: Dictionary = p.get("backstory", {})
+	expect(bs.get("description", "") == "我是一名比较高的男性，不戴眼镜，穿着一件防刺服，戴墨镜，穿西装", "Duan backstory.description")
+	expect(bs.get("ideology", "") == "唯物主义。手指所触碰之物才为真实", "Duan backstory.ideology")
+	expect(bs.get("significant_people", "") == "我的女友", "Duan backstory.significant_people")
+	expect(bs.get("meaningful_locations", "") == "大学导师的办公室", "Duan backstory.meaningful_locations")
+	expect(bs.get("treasured_possessions", "") == "大学导师给我一本考古学指南", "Duan backstory.treasured_possessions")
+	expect(bs.get("traits", "") == "冷静，冷静的疯狂", "Duan backstory.traits")
+	expect(bs.get("injuries", "") == "手臂上有着许多早年改花刀的痕迹", "Duan backstory.injuries")
+	expect(bs.get("phobias", "") == "害怕被人偷袭有人类恐惧症与社交恐惧症", "Duan backstory.phobias")
+	expect(str(bs.get("narrative", "")).begins_with("我是一个TRPG大佬"), "Duan backstory.narrative")
+	expect(str(p.get("bio", "")).contains("唯物主义") and str(p.get("bio", "")).contains("TRPG大佬"), "Duan bio retains joined backstory text")
+
+	var imported := StoryImport.character_from_xlsx("res://tests/fixtures/duan_zhenghui.xlsx")
+	if expect(imported.get("ok", false), "duan_zhenghui.xlsx imports via StoryImport.character_from_xlsx"):
+		var ch: Dictionary = imported["character"]
+		expect(ch.get("name", "") == "段郑辉" and ch.get("role", "") == "超心理学家", "StoryImport preserves Duan name and role")
+		expect(int(ch.get("hp", 0)) == 11 and int(ch.get("luck", 0)) == 55 and int(ch.get("san", 0)) == 65, "StoryImport preserves Duan vitals")
+		expect(ch.get("skills", {}) == expected_core, "StoryImport preserves Duan core skills")
+		expect(ch.get("inventory", []).size() == 17, "StoryImport preserves Duan 17 inventory items")
+		expect(ch.get("cash", {}).get("cash", "") == "三千亿 冥币", "StoryImport preserves Duan cash")
+		expect(ch.get("backstory", {}).get("ideology", "") == "唯物主义。手指所触碰之物才为真实", "StoryImport preserves Duan backstory")
+
+
+func _test_compact_inventory_cash_backstory_synthetic() -> void:
+	var stamp := Time.get_ticks_usec()
+	var tmp_path := "user://test_compact_loadout_%d.xlsx" % stamp
+	var packer := ZIPPacker.new()
+	if not expect(packer.open(tmp_path) == OK, "Create compact inventory synthetic XLSX"):
+		return
+	var files := {
+		"xl/workbook.xml": '<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:ns0="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="人物卡" sheetId="1" ns0:id="rId1"/></sheets></workbook>',
+		"xl/_rels/workbook.xml.rels": '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Target="worksheets/sheet1.xml"/></Relationships>',
+		"xl/worksheets/sheet1.xml": '<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'
+			+ '<row r="3"><c r="C3" t="inlineStr"><is><t>宋岚</t></is></c><c r="J3"><v>55</v></c><c r="L3" t="inlineStr"><is><t>敏捷</t></is></c><c r="M3"><v>60</v></c><c r="P3"><v>70</v></c></row>'
+			+ '<row r="5"><c r="C5" t="inlineStr"><is><t>私家侦探</t></is></c><c r="J5"><v>60</v></c><c r="P5"><v>75</v></c></row>'
+			+ '<row r="7"><c r="J7"><v>60</v></c><c r="M7"><v>70</v></c></row>'
+			+ '<row r="52"><c r="B52" t="inlineStr"><is><t>无</t></is></c><c r="D52" t="inlineStr"><is><t>肉搏</t></is></c><c r="I52" t="inlineStr"><is><t>1D3+DB</t></is></c></row>'
+			+ '<row r="53"><c r="B53" t="inlineStr"><is><t>.38(9mm)左轮手枪</t></is></c><c r="E53" t="inlineStr"><is><t>手枪</t></is></c><c r="I53" t="inlineStr"><is><t>1D10</t></is></c><c r="M53" t="inlineStr"><is><t>√</t></is></c></row>'
+			+ '<row r="60"><c r="N60" t="inlineStr"><is><t>灰风衣与礼帽</t></is></c></row>'
+			+ '<row r="61"><c r="B61" t="inlineStr"><is><t>25%</t></is></c><c r="D61" t="inlineStr"><is><t>标准</t></is></c><c r="E61" t="inlineStr"><is><t>旧怀表</t></is></c><c r="G61" t="inlineStr"><is><t>$50</t></is></c><c r="I61" t="inlineStr"><is><t>$120</t></is></c></row>'
+			+ '<row r="68"><c r="B68" t="inlineStr"><is><t>手电筒 ×2</t></is></c></row>'
+			+ '<row r="69"><c r="B69" t="inlineStr"><is><t>医用纱布</t></is></c></row>'
+			+ '<row r="70"><c r="B70" t="inlineStr"><is><t>徒手</t></is></c></row>'
+			+ '<row r="76"><c r="L76" t="inlineStr"><is><t>在雨夜码头追踪旧案线索</t></is></c></row>'
+			+ '</sheetData></worksheet>',
+	}
+	for entry_path: String in files:
+		packer.start_file(entry_path)
+		packer.write_file(files[entry_path].to_utf8_buffer())
+		packer.close_file()
+	packer.close()
+
+	var res := Office.character_sheet(tmp_path)
+	if expect(res.get("ok", false), "Compact synthetic sheet parses ok: %s" % res.get("error", "")):
+		var p: Dictionary = res["person"]
+		var inv: Array = p.get("inventory", [])
+		expect(inv.size() == 3, "Compact synthetic inventory skips 无/徒手 and keeps 3 valid entries")
+		var revolver := _find_item(inv, ".38(9mm)左轮手枪")
+		expect(revolver.get("slot", "") == "weapon" and revolver.get("skill", "") == "firearms"
+			and revolver.get("damage", "") == "1d10" and bool(revolver.get("impale", false)),
+			"Compact weapon .38 revolver parses skill/damage/impale")
+		var torch := _find_item(inv, "手电筒")
+		expect(int(torch.get("qty", 0)) == 2 and torch.get("slot", "") == "tool" and torch.get("skill_tags", []) == ["spot_hidden"],
+			"Compact carried item parses qty=2 and enriches tool metadata")
+		var cash: Dictionary = p.get("cash", {})
+		expect(cash.get("spending", "") == "$50" and cash.get("cash", "") == "$120" and cash.get("assets", "") == "旧怀表",
+			"Compact cash extracts spending, cash, and assets")
+		var bs: Dictionary = p.get("backstory", {})
+		expect(bs.get("description", "") == "灰风衣与礼帽" and bs.get("narrative", "") == "在雨夜码头追踪旧案线索",
+			"Compact backstory extracts description and narrative")
+	if FileAccess.file_exists(tmp_path):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(tmp_path))
+
+
+func _test_workshop_starting_inventory() -> void:
+	var det := Occupations.find("police_detective")
+	var det_gear := Workshop.default_gear_for_occupation("police_detective")
+	expect(det_gear.size() == 3, "Detective occupation has 3 default starter gear items")
+	var det_inv := Workshop.build_starting_inventory(det.get("weapon", {}), det_gear)
+	expect(det_inv.size() == 4, "Detective starting inventory includes weapon + 3 gear items")
+	var gun := _find_item(det_inv, ".38 左轮手枪")
+	expect(gun.get("slot", "") == "weapon" and gun.get("damage", "") == "1d10" and gun.get("skill", "") == "firearms" and bool(gun.get("impale", false)),
+		"Workshop enriches detective starting weapon with ItemCatalog")
+	var kit := _find_item(det_inv, "急救包")
+	expect(kit.get("slot", "") == "medical" and int(kit.get("heal", 0)) == 3 and int(kit.get("charges", 0)) == 2,
+		"Workshop enriches detective medical starter kit")
+
+	var custom_inv := Workshop.build_starting_inventory({}, [{"name": "防刺服", "qty": 1}, {"name": "手电筒", "qty": 2}, {"name": "无效", "qty": 0}])
+	expect(custom_inv.size() == 2, "Workshop supports unarmed build, qty >= 1 filtering, and custom gear")
+	var vest := _find_item(custom_inv, "防刺服")
+	expect(vest.get("slot", "") == "armor" and int(vest.get("guard", 0)) == 4, "Workshop enriches selected armor guard=4")
+	var light := _find_item(custom_inv, "手电筒")
+	expect(int(light.get("qty", 0)) == 2 and int(light.get("minutes_saved", 0)) == 5, "Workshop preserves adjusted qty=2 and ItemCatalog minutes_saved")
+
+	var attrs := {"str": 55, "con": 60, "siz": 70, "dex": 50, "app": 60, "int": 70, "pow": 65, "edu": 80}
+	var alloc := Occupations.allocate_skills(attrs, det)
+	var built := Occupations.build_investigator("程默", "police_detective", attrs, 55, alloc.skills_ext, "前刑侦队员")
+	built["inventory"] = det_inv
+	var validated := StoryImport.character_from_text(JSON.stringify(built))
+	expect(validated.get("ok", false) and validated.get("character", {}).get("inventory", []).size() == 4,
+		"Workshop built investigator with starting inventory passes StoryImport validation")
+
+
 func _initialize() -> void:
 	_test_coc7_wide_sheet()
 	_test_v187_compact_sheet()
 	_test_xlsx_parser_fixes()
 	_test_occupations_and_coc7e_rules()
+	_test_duan_zhenghui_sheet()
+	_test_compact_inventory_cash_backstory_synthetic()
+	_test_workshop_starting_inventory()
 	for failure in failures:
 		printerr("FAIL: ", failure)
 	print("Character sheets & 7e rules: %d checks, %d failures." % [checks, failures.size()])

@@ -3,10 +3,19 @@ extends SceneTree
 const Importer = preload("res://scripts/story_import.gd")
 const Session = preload("res://scripts/story_session.gd")
 const Store = preload("res://scripts/save_store.gd")
-const CASES := ["glass_negative", "night_ferry", "quiet_ward", "zero_echo", "last_signal", "thirteenth_bell"]
+const CASES := [
+	"glass_negative",
+	"night_ferry",
+	"quiet_ward",
+	"zero_echo",
+	"last_signal",
+	"thirteenth_bell",
+	"bulltown_revolver",
+	"beneath_ground",
+]
 const MAX_ACTIONS := 240
 const ROUTE_TIMEOUT_MS := 2000
-var totals := {"routes": 0, "actions": 0, "endings": 0, "replay_checks": 0, "failures": 0, "persist_checks": 0}
+var totals := {"routes": 0, "actions": 0, "endings": 0, "replay_checks": 0, "repeat_checks": 0, "failures": 0, "persist_checks": 0}
 var per_case := {}
 var stories := {}
 var seconds := 0
@@ -74,7 +83,19 @@ func run() -> void:
 func state(session: RefCounted) -> Array:
 	return JSON.parse_string(JSON.stringify([session.serialize(), session.sanity, session.scene_sanity_loss, session.hp, session.equipment_id,
 		session.clues, session.deductions, session.trust, session.elapsed_minutes, session.history,
-		session.last_result, session.last_wound, session.active_event, session.encounters]))
+		session.last_result, session.last_wound, session.active_event, session.encounters,
+		session.active_tasks(), session.personal_inventory(), session.last_repeat_text,
+		session.active_weapon(), session.armor_guard()]))
+
+
+func _choice_target(choice: Dictionary) -> String:
+	var dest := str(choice.get("to", ""))
+	if not dest.is_empty():
+		return dest
+	var cmb: Variant = choice.get("combat")
+	if cmb is Dictionary:
+		return str((cmb as Dictionary).get("win", ""))
+	return ""
 
 
 func fail_route(id: String, seed_value: int, route: Array, message: String) -> void:
@@ -92,7 +113,18 @@ func distances(story: Dictionary, ending_target: String = "") -> Dictionary:
 		var changed := false
 		for scene: Dictionary in story.scenes:
 			for choice: Dictionary in scene.choices:
-				var targets: Array = [choice.to, choice.get("check", {}).get("fail", choice.to)]
+				var targets: Array = []
+				var primary_to := _choice_target(choice)
+				if not primary_to.is_empty():
+					targets.append(primary_to)
+				var chk: Variant = choice.get("check")
+				if chk is Dictionary:
+					var cd: Dictionary = chk
+					for ck in ["fail", "push_fail"]:
+						if cd.has(ck):
+							targets.append(str(cd[ck]))
+					if cd.get("great") is Dictionary and (cd.great as Dictionary).has("to"):
+						targets.append(str(cd.great.to))
 				for tr in choice.get("time_routes", []):
 					if tr is Dictionary and tr.has("to"):
 						targets.append(tr.to)
@@ -120,6 +152,7 @@ func play(id: String, seed_value: int) -> void:
 	policy.seed = seed_value * 7919 + CASES.find(id)
 	var checkpoint := policy.randi_range(0, 15)
 	var replayed := false
+	var repeat_tested := false
 	var route: Array = []
 	var visits := {}
 	var edges := {}
@@ -145,9 +178,26 @@ func play(id: String, seed_value: int) -> void:
 			return
 		visits[session.scene_id] = int(visits.get(session.scene_id, 0)) + 1
 		var available: Array[int] = []
+		var repeatable_investigated: Array[int] = []
 		for entry in session.visible_choices():
 			if entry.available and not entry.consumed:
 				available.append(int(entry.index))
+			elif bool(entry.get("investigated", false)) and bool(entry.get("available", false)):
+				repeatable_investigated.append(int(entry.index))
+		if not repeat_tested and not repeatable_investigated.is_empty():
+			repeat_tested = true
+			var rep_idx := repeatable_investigated[0]
+			var rep := Session.new()
+			var rep_snap: Dictionary = JSON.parse_string(JSON.stringify(session.serialize()))
+			if not rep.deserialize(story, rep_snap) or not rep.repeat_choice(rep_idx) or not rep.last_result.is_empty():
+				fail_route(id, seed_value, route, "repeat_choice probe failed at %s[%d]" % [session.scene_id, rep_idx])
+				return
+			var rep_reload := Session.new()
+			var rep_after: Dictionary = JSON.parse_string(JSON.stringify(rep.serialize()))
+			if not rep_reload.deserialize(story, rep_after) or state(rep_reload) != state(rep):
+				fail_route(id, seed_value, route, "repeat_choice replay mismatch at %s[%d]" % [session.scene_id, rep_idx])
+				return
+			totals.repeat_checks += 1
 		if available.is_empty():
 			fail_route(id, seed_value, route, "nonterminal has no available exit at " + session.scene_id)
 			return
@@ -155,18 +205,19 @@ func play(id: String, seed_value: int) -> void:
 		var best := -1.0e20
 		for index in available:
 			var choice: Dictionary = scene.choices[index]
+			var dest := _choice_target(choice)
 			var key := "%s:%d" % [session.scene_id, index]
 			var score := policy.randf_range(0.0, 8.0) - float(edges.get(key, 0)) * 12.0
-			score -= float(visits.get(choice.to, 0)) * 3.0
-			if not visits.has(choice.to):
+			score -= float(visits.get(dest, 0)) * 3.0
+			if not visits.has(dest):
 				score += 12.0
 			if choice.has("deduce"):
 				score += 8.0
 			if step > 100:
-				score -= float(any_distance.get(choice.to, 1000)) * 7.0
+				score -= float(any_distance.get(dest, 1000)) * 7.0
 			elif seed_value % 4 == 0 or step > 30:
-				score -= float(distance.get(choice.to, 1000)) * 7.0
-			elif int(any_distance.get(choice.to, 1000)) <= 1:
+				score -= float(distance.get(dest, 1000)) * 7.0
+			elif int(any_distance.get(dest, 1000)) <= 1:
 				score -= 35.0
 			if score > best:
 				best = score
@@ -174,7 +225,7 @@ func play(id: String, seed_value: int) -> void:
 		var key := "%s:%d" % [session.scene_id, selected]
 		edges[key] = int(edges.get(key, 0)) + 1
 		var clone: RefCounted = null
-		if not replayed and (step >= checkpoint or int(any_distance.get(scene.choices[selected].to, 1000)) == 0):
+		if not replayed and (step >= checkpoint or int(any_distance.get(_choice_target(scene.choices[selected]), 1000)) == 0):
 			replayed = true
 			clone = Session.new()
 			var snapshot: Dictionary = JSON.parse_string(JSON.stringify(session.serialize()))

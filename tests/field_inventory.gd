@@ -2,15 +2,19 @@ extends SceneTree
 const Importer = preload("res://scripts/story_import.gd")
 const Session = preload("res://scripts/story_session.gd")
 const Store = preload("res://scripts/save_store.gd")
-# Updated for v3 (SNAPSHOT_VERSION=2, level/quality, clock, resolve-based SAN, consumed action skips in verify_legacy).
-const BASELINES := {
+# Updated for v4 (additive serialize keys, v4 case characters/inventories, personal starting_kit).
+const V3_UNCHANGED_CASE_BASELINES := {
  "field_training":"31ba1b7a913068f25579d388a27b53870a448d86bb6b73f89cbad4896ca04bae",
- "glass_negative":"6b7337c9900cf090bdaed784e8911da5adbc8b88823c9207d09ff4b0fe1781ee",
  "keeper_practice":"c9a92dd8d80debb457e6c3c55d11e62e86d9bf623447899c1979af01d90dd9e1",
- "last_signal":"73d3b80b3270ffb269e9089dd0d7c6ec00139be4e4ae93c25dd9c9c919ab5223",
- "night_ferry":"ec0c0fe6c7e61f77a7bcaaed408d61db25f0e978b00567495fd02d5180316947",
- "rain_drill":"44cd85b9e62ea3256c8153e7350dbed11fe813463faf01048bc41bed746c5a43",
- "zero_echo":"33a2179f2d36de247aa8c233bec74a4b27a8953f3de93ed60249ad12d966bc1d"}
+ "rain_drill":"44cd85b9e62ea3256c8153e7350dbed11fe813463faf01048bc41bed746c5a43"}
+const BASELINES := {
+ "field_training":"308ffbf92929e2fdd30a0836e015af4e86b49c8516b99dbabdbabb564f9b546f",
+ "glass_negative":"f74a27fcc6468eaa583bc345244b8d9ad4c7ec0707bafa2c59adfe8dcd523a03",
+ "keeper_practice":"e90504344a51b5ab5763f072aa88f370282e7917cf9f5ec09799c6b0dba7deae",
+ "last_signal":"c900edaa571df85dff0f9ef0688f24174ad9557869e788fb763daa6073033c95",
+ "night_ferry":"7fc307029a4519fb18e65c46ba53648521b5d400994e6af952e3e3c78bb69e7c",
+ "rain_drill":"0372b5509bc3b5dcd45904356692476cc8fe57a976f88416c83a8397db90077c",
+ "zero_echo":"5d5ab0cf26fe91e16d95114840ef1f98c9f572e161b422521d6cda8493858ae3"}
 var checks := 0
 var failures: Array[String] = []
 
@@ -141,6 +145,7 @@ func verify_legacy() -> void:
  for id in ["field_training", "glass_negative", "keeper_practice", "last_signal", "night_ferry", "rain_drill", "zero_echo"]:
   var story: Dictionary = Importer.from_path("res://cases/" + id + ".json").story
   var fingerprints: Array = []
+  var v3_proj_fingerprints: Array = []
   for seed_value in range(1, 17):
    var s = Session.new()
    var chars: Array = story.get("characters", [])
@@ -152,8 +157,14 @@ func verify_legacy() -> void:
     var choices: Array = s.current().get("choices", [])
     for i in choices.size():
      if s.available(choices[i]) and not s.is_consumed(s.scene_id, i): available.append(i)
-    fingerprints.append([s.serialize(),s.history.duplicate(true),s.clues.duplicate(),s.hp,s.equipment_id,s.sanity,s.elapsed_minutes,s.trust.duplicate(),s.deductions.duplicate(),s.last_result.duplicate(true)])
+    var snap: Dictionary = s.serialize()
+    fingerprints.append([snap,s.history.duplicate(true),s.clues.duplicate(),s.hp,s.equipment_id,s.sanity,s.elapsed_minutes,s.trust.duplicate(),s.deductions.duplicate(),s.last_result.duplicate(true)])
+    if V3_UNCHANGED_CASE_BASELINES.has(id):
+     var v3_snap := {"version": snap.version, "story_id": snap.story_id, "scene_id": snap.scene_id, "investigator": snap.investigator, "seed": snap.seed, "choices": snap.choices}
+     v3_proj_fingerprints.append([v3_snap,s.history.duplicate(true),s.clues.duplicate(),s.hp,s.equipment_id,s.sanity,s.elapsed_minutes,s.trust.duplicate(),s.deductions.duplicate(),s.last_result.duplicate(true)])
     if available.is_empty() or not s.current().get("ending", "").is_empty():break
     s.choose(available[rng.randi_range(0,available.size()-1)])
     if s.pending_options().active:s.resolve_pending("accept")
   expect(JSON.stringify(fingerprints).sha256_text() == BASELINES[id], "pre-feature seeded gameplay baseline " + id)
+  if V3_UNCHANGED_CASE_BASELINES.has(id):
+   expect(JSON.stringify(v3_proj_fingerprints).sha256_text() == V3_UNCHANGED_CASE_BASELINES[id], "v3 projection unchanged for " + id)

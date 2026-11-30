@@ -1,7 +1,7 @@
 extends SceneTree
 ## Headless UI lifecycle exercise. Run with -- --cycles=16 or -- --seconds=3600.
 
-const CORE := ["zero_echo", "night_ferry", "glass_negative", "quiet_ward", "last_signal", "thirteenth_bell"]
+const CORE := ["zero_echo", "night_ferry", "glass_negative", "quiet_ward", "last_signal", "thirteenth_bell", "bulltown_revolver", "beneath_ground"]
 const TUTORIALS := ["field_training", "rain_drill"]
 var _game: Control
 var _cycles := 16
@@ -44,8 +44,7 @@ func _run() -> void:
 			if persisted.is_empty():
 				_fail("Regular story save missing before recreation at cycle %d" % index)
 				return
-			_game.queue_free()
-			await process_frame
+			await _cleanup_game()
 			if not await _create_game():
 				_fail("Could not recreate main.tscn at cycle %d" % index)
 				return
@@ -68,7 +67,23 @@ func _run() -> void:
 	await _drain()
 	_sample(false)
 	print("UI endurance passed: cycles=%d nodes=%d orphans=%d static_mem=%d" % [index, Performance.get_monitor(Performance.OBJECT_NODE_COUNT), Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT), Performance.get_monitor(Performance.MEMORY_STATIC)])
+	await _cleanup_game()
 	quit(0)
+
+
+func _cleanup_game() -> void:
+	if is_instance_valid(_game):
+		if _game.has_method("shutdown_audio"):
+			_game.shutdown_audio()
+		for _i in 6:
+			await process_frame
+		if is_instance_valid(_game):
+			if _game.get_parent() == root:
+				root.remove_child(_game)
+			_game.free()
+		_game = null
+	for _i in 2:
+		await process_frame
 
 
 func _create_game() -> bool:
@@ -146,12 +161,16 @@ func _exercise_cycle(cycle: int, id: String) -> bool:
 			_fail("No valid choices for %s cycle %d" % [id, cycle])
 			return false
 		_game._finish_typewriter()
+		if is_instance_valid(_game._scene_view) and _game._scene_view.is_cg_visible():
+			_game._scene_view.hide_cg(false)
 		_game._choose(pick)
 		chosen_count += 1
 		await _drain()
 		if _game._session.pending_options().active:
 			_game._resolve_pending("accept")
 			await _drain()
+		if is_instance_valid(_game._scene_view) and _game._scene_view.is_cg_visible():
+			_game._scene_view.hide_cg(false)
 		if _game._session.current().has("inspection"):
 			_game._inspect_scene()
 			await process_frame
@@ -161,6 +180,15 @@ func _exercise_cycle(cycle: int, id: String) -> bool:
 		_game._show_home()
 	else:
 		var saved: Dictionary = _game._session.serialize()
+		UiPauseMenu.show(_game)
+		await process_frame
+		_game._close_modal(false)
+		UiBacklog.show(_game)
+		await process_frame
+		_game._close_modal(false)
+		UiGallery.show(_game)
+		await process_frame
+		_game._close_modal(false)
 		_game._show_journal()
 		await process_frame
 		_game._close_modal(false)
