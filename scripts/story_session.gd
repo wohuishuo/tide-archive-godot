@@ -2,6 +2,12 @@ class_name StorySession
 extends RefCounted
 
 const Combat = preload("res://scripts/combat_engine.gd")
+const Catalog = preload("res://scripts/item_catalog.gd")
+const OccupationsRef = preload("res://scripts/occupations.gd")
+
+const PERSONAL_ID_PREFIX := "__personal_"
+const DEFAULT_WARN_MINUTES := 15
+const DEFAULT_REPEAT_TEXT := "你又仔细看了一遍，没有新的发现。"
 
 const SKILL_NAMES := {
 	"observe": "观察",
@@ -120,6 +126,17 @@ var _combat: Dictionary = {}
 var _milestones: Array[String] = []
 var _current_chapter: String = ""
 var _scene_extra_text: String = ""
+var last_repeat_text: String = ""
+var _personal_pack: Dictionary = {}
+var _personal_order: Array[String] = []
+var _investigated: Dictionary = {}
+var _task_defs: Array[Dictionary] = []
+var _task_by_id: Dictionary = {}
+var _task_started_by_choice: Dictionary = {}
+var _task_active: Dictionary = {}
+var _task_completed: Dictionary = {}
+var _task_expired: Dictionary = {}
+var _pending_action_meta: Dictionary = {}
 
 
 func start(new_story: Dictionary, new_investigator: Dictionary, seed_value: int = 0) -> void:
@@ -214,7 +231,15 @@ func take_new_timeline_events() -> Array:
 
 
 func loadout_enabled() -> bool:
-	return bool(story.get("loadout", false))
+	return true
+
+
+func _legacy_single_gear() -> bool:
+	return not bool(story.get("loadout", false))
+
+
+static func _is_personal_id(item_id: String) -> bool:
+	return item_id.begins_with(PERSONAL_ID_PREFIX)
 
 
 static func _item_slot(item: Dictionary) -> String:
@@ -230,33 +255,58 @@ static func _item_slot(item: Dictionary) -> String:
 
 
 func active_weapon() -> Dictionary:
-	if loadout_enabled():
-		return _equipment.get(_weapon_id, {})
-	var eq := equipment()
-	return eq if not eq.is_empty() and _item_slot(eq) == "weapon" else {}
+	if not _weapon_id.is_empty() and _equipment.has(_weapon_id):
+		return _equipment[_weapon_id]
+	if _legacy_single_gear():
+		var eq := equipment()
+		if not eq.is_empty() and _item_slot(eq) == "weapon":
+			return eq
+	return {}
 
 
 func active_armor() -> Dictionary:
-	if loadout_enabled():
-		return _equipment.get(_armor_id, {})
-	var eq := equipment()
-	return eq if not eq.is_empty() and _item_slot(eq) == "armor" else {}
+	if not _armor_id.is_empty() and _equipment.has(_armor_id):
+		return _equipment[_armor_id]
+	if _legacy_single_gear():
+		var eq := equipment()
+		if not eq.is_empty() and _item_slot(eq) == "armor":
+			return eq
+	return {}
 
 
 func armor_guard() -> int:
-	if loadout_enabled():
-		return int(active_armor().get("guard", 0))
-	return int(equipment().get("guard", 0))
+	var guard := int(_equipment.get(_armor_id, {}).get("guard", 0))
+	if _legacy_single_gear() and not equipment_id.is_empty():
+		guard = maxi(guard, int(equipment().get("guard", 0)))
+	return guard
+
+
+func personal_inventory() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for pid: String in _personal_order:
+		if not _personal_pack.has(pid) or not _equipment.has(pid):
+			continue
+		var item: Dictionary = _equipment[pid].duplicate(true)
+		var count := int(_personal_pack[pid])
+		var charges := count if int(item.get("heal", 0)) > 0 else 0
+		result.append({
+			"id": pid,
+			"item": item,
+			"charges": charges,
+			"qty": int(item.get("qty", 1)),
+		})
+	return result
 
 
 func loadout() -> Dictionary:
 	var pack_list: Array[Dictionary] = []
+	var legacy := _legacy_single_gear()
 	for item_id: String in _pack:
-		if not loadout_enabled() and item_id == equipment_id:
+		if legacy and item_id == equipment_id:
 			continue
 		if _equipment.has(item_id):
 			pack_list.append({"item": _equipment[item_id].duplicate(true), "charges": int(_pack[item_id])})
-	if not story.has("pack_slots") and not loadout_enabled() and not equipment_id.is_empty():
+	if not story.has("pack_slots") and legacy and not equipment_id.is_empty():
 		var eq := equipment()
 		if _item_slot(eq) not in ["weapon", "armor"]:
 			pack_list.append({"item": eq.duplicate(true), "charges": 1 if int(eq.get("heal", 0)) > 0 else 0})
@@ -264,19 +314,19 @@ func loadout() -> Dictionary:
 		"weapon": active_weapon().duplicate(true),
 		"armor": active_armor().duplicate(true),
 		"pack": pack_list,
+		"personal_pack": personal_inventory(),
 	}
 
 
 func loadout_actions() -> Array[Dictionary]:
-	if not loadout_enabled():
-		return []
 	var result: Array[Dictionary] = []
+	var legacy := _legacy_single_gear()
 	var pack_full := story.has("pack_slots") and _pack.size() >= int(story.pack_slots)
 	if not _weapon_id.is_empty() and _equipment.has(_weapon_id):
 		result.append({
 			"code": result.size(),
 			"label": "收起武器：%s" % str(_equipment[_weapon_id].get("name", _weapon_id)),
-			"enabled": not pack_full,
+			"enabled": _is_personal_id(_weapon_id) or legacy or (not pack_full),
 			"_kind": "stow_weapon",
 			"_id": _weapon_id,
 		})
@@ -284,44 +334,106 @@ func loadout_actions() -> Array[Dictionary]:
 		result.append({
 			"code": result.size(),
 			"label": "脱下护甲：%s" % str(_equipment[_armor_id].get("name", _armor_id)),
-			"enabled": not pack_full,
+			"enabled": _is_personal_id(_armor_id) or legacy or (not pack_full),
 			"_kind": "stow_armor",
 			"_id": _armor_id,
 		})
 	for item_id: String in _pack:
-		if not _equipment.has(item_id):
+		if not _equipment.has(item_id) or item_id == _weapon_id or item_id == _armor_id:
 			continue
 		var item: Dictionary = _equipment[item_id]
 		var slot := _item_slot(item)
 		if slot == "weapon":
+			var can_swap_w := _weapon_id.is_empty() or _is_personal_id(_weapon_id) or legacy or (not pack_full)
 			result.append({
 				"code": result.size(),
 				"label": "装备武器：%s" % str(item.get("name", item_id)),
-				"enabled": true,
+				"enabled": can_swap_w,
 				"_kind": "equip_weapon",
 				"_id": item_id,
 			})
 		elif slot == "armor":
+			var can_swap_a := _armor_id.is_empty() or _is_personal_id(_armor_id) or legacy or (not pack_full)
 			result.append({
 				"code": result.size(),
 				"label": "穿上护甲：%s" % str(item.get("name", item_id)),
-				"enabled": true,
+				"enabled": can_swap_a,
 				"_kind": "equip_armor",
 				"_id": item_id,
 			})
 		elif int(item.get("heal", 0)) > 0:
+			var charges := int(_pack[item_id])
+			if charges <= 0 and not story.has("pack_slots"):
+				charges = 1
 			result.append({
 				"code": result.size(),
 				"label": "使用 %s 治疗" % str(item.get("name", item_id)),
-				"enabled": hp < max_hp and int(_pack[item_id]) > 0,
+				"enabled": hp < max_hp and charges > 0,
 				"_kind": "heal",
 				"_id": item_id,
+			})
+	for pid: String in _personal_order:
+		if not _personal_pack.has(pid) or not _equipment.has(pid):
+			continue
+		var item: Dictionary = _equipment[pid]
+		var slot := _item_slot(item)
+		if slot == "weapon":
+			var can_swap_pw := _weapon_id.is_empty() or _is_personal_id(_weapon_id) or legacy or (not pack_full)
+			result.append({
+				"code": result.size(),
+				"label": "装备武器：%s" % str(item.get("name", pid)),
+				"enabled": can_swap_pw,
+				"_kind": "equip_weapon",
+				"_id": pid,
+			})
+		elif slot == "armor":
+			var can_swap_pa := _armor_id.is_empty() or _is_personal_id(_armor_id) or legacy or (not pack_full)
+			result.append({
+				"code": result.size(),
+				"label": "穿上护甲：%s" % str(item.get("name", pid)),
+				"enabled": can_swap_pa,
+				"_kind": "equip_armor",
+				"_id": pid,
+			})
+		elif int(item.get("heal", 0)) > 0:
+			result.append({
+				"code": result.size(),
+				"label": "使用 %s 治疗" % str(item.get("name", pid)),
+				"enabled": hp < max_hp and int(_personal_pack[pid]) > 0,
+				"_kind": "heal",
+				"_id": pid,
 			})
 	return result
 
 
+func _stow_slot_weapon() -> void:
+	if _weapon_id.is_empty():
+		return
+	var legacy := _legacy_single_gear()
+	if _is_personal_id(_weapon_id):
+		_personal_pack[_weapon_id] = maxi(1, int(_equipment.get(_weapon_id, {}).get("qty", 1)))
+	elif not legacy:
+		_pack[_weapon_id] = 0
+	if equipment_id == _weapon_id:
+		equipment_id = "" if legacy else _armor_id
+	_weapon_id = ""
+
+
+func _stow_slot_armor() -> void:
+	if _armor_id.is_empty():
+		return
+	var legacy := _legacy_single_gear()
+	if _is_personal_id(_armor_id):
+		_personal_pack[_armor_id] = maxi(1, int(_equipment.get(_armor_id, {}).get("qty", 1)))
+	elif not legacy:
+		_pack[_armor_id] = 0
+	if equipment_id == _armor_id:
+		equipment_id = "" if legacy else _weapon_id
+	_armor_id = ""
+
+
 func apply_loadout_action(code: int) -> bool:
-	if not loadout_enabled() or not _pending.is_empty() or in_combat():
+	if not _pending.is_empty() or in_combat():
 		return false
 	if not current().get("ending", "").is_empty():
 		return false
@@ -332,36 +444,46 @@ func apply_loadout_action(code: int) -> bool:
 	if not bool(act["enabled"]):
 		return false
 	var item_id := str(act["_id"])
+	var is_personal := _is_personal_id(item_id)
+	var legacy := _legacy_single_gear()
 	match str(act["_kind"]):
 		"stow_weapon":
-			_pack[item_id] = 0
-			_weapon_id = ""
-			if equipment_id == item_id:
-				equipment_id = _armor_id
+			_stow_slot_weapon()
 		"stow_armor":
-			_pack[item_id] = 0
-			_armor_id = ""
-			if equipment_id == item_id:
-				equipment_id = _weapon_id
+			_stow_slot_armor()
 		"equip_weapon":
-			_pack.erase(item_id)
-			if not _weapon_id.is_empty():
-				_pack[_weapon_id] = 0
+			if is_personal:
+				_personal_pack.erase(item_id)
+			elif not legacy:
+				_pack.erase(item_id)
+			_stow_slot_weapon()
 			_weapon_id = item_id
-			equipment_id = item_id
+			if not legacy or not is_personal:
+				equipment_id = item_id
 		"equip_armor":
-			_pack.erase(item_id)
-			if not _armor_id.is_empty():
-				_pack[_armor_id] = 0
+			if is_personal:
+				_personal_pack.erase(item_id)
+			elif not legacy:
+				_pack.erase(item_id)
+			_stow_slot_armor()
 			_armor_id = item_id
-			if equipment_id.is_empty():
+			if not legacy and equipment_id.is_empty():
+				equipment_id = item_id
+			elif legacy and not is_personal:
 				equipment_id = item_id
 		"heal":
 			var restored_hp := mini(max_hp - hp, int(_equipment[item_id].get("heal", 0)))
 			hp += restored_hp
-			_pack[item_id] = int(_pack[item_id]) - 1
-			if int(_pack[item_id]) <= 0:
-				_pack.erase(item_id)
+			if is_personal:
+				_personal_pack[item_id] = int(_personal_pack[item_id]) - 1
+				if int(_personal_pack[item_id]) <= 0:
+					_personal_pack.erase(item_id)
+			else:
+				_pack[item_id] = int(_pack[item_id]) - 1
+				if int(_pack[item_id]) <= 0:
+					_pack.erase(item_id)
+					if equipment_id == item_id:
+						equipment_id = ""
 			_add_milestone("治疗：生命 +%d" % restored_hp)
 		_:
 			return false
@@ -380,6 +502,10 @@ func matching_tools(skill: String) -> Array[Dictionary]:
 		if not seen.has(id):
 			seen[id] = true
 			held_ids.append(id)
+	for pid: String in _personal_order:
+		if _personal_pack.has(pid) and not seen.has(pid):
+			seen[pid] = true
+			held_ids.append(pid)
 	var matches: Array[Dictionary] = []
 	for id: String in held_ids:
 		if not _equipment.has(id):
@@ -403,15 +529,31 @@ func visible_choices() -> Array[Dictionary]:
 	var choices: Array = current().get("choices", [])
 	for i in choices.size():
 		var c: Dictionary = choices[i]
-		var reasons := lock_reasons(c)
+		var consumed := is_consumed(scene_id, i)
+		var reasons := _compute_lock_reasons(c, consumed)
+		var repeat_hint := _format_repeat_hint(scene_id, i) if consumed else ""
 		result.append({
 			"index": i,
 			"choice": c,
 			"available": reasons.is_empty(),
-			"consumed": is_consumed(scene_id, i),
+			"consumed": consumed,
+			"investigated": consumed,
+			"repeat_hint": repeat_hint,
 			"reasons": reasons,
 		})
 	return result
+
+
+func _format_repeat_hint(sid: String, index: int) -> String:
+	var entry: Variant = _investigated.get(sid, {}).get(str(index))
+	if entry is Dictionary:
+		var gained: Array = (entry as Dictionary).get("clues", [])
+		if not gained.is_empty():
+			var parts := PackedStringArray()
+			for clue: Variant in gained:
+				parts.append(str(clue))
+			return "这里已经调查过了（已得线索：%s）" % "、".join(parts)
+	return "这里已经调查过了"
 
 
 func check_options(choice: Dictionary) -> Array[Dictionary]:
@@ -513,7 +655,7 @@ func combat_state() -> Dictionary:
 	}
 
 
-func combat_medical_info() -> Dictionary:
+func _case_medical_info() -> Dictionary:
 	if not equipment_id.is_empty() and _equipment.has(equipment_id):
 		var eq: Dictionary = _equipment[equipment_id]
 		if int(eq.get("heal", 0)) > 0:
@@ -528,6 +670,18 @@ func combat_medical_info() -> Dictionary:
 	return {}
 
 
+func combat_medical_info() -> Dictionary:
+	var case_med := _case_medical_info()
+	if not case_med.is_empty():
+		return case_med
+	for pid: String in _personal_order:
+		if _personal_pack.has(pid) and _equipment.has(pid):
+			var item: Dictionary = _equipment[pid]
+			if int(item.get("heal", 0)) > 0 and int(_personal_pack[pid]) > 0:
+				return {"id": pid, "name": str(item.get("name", pid)), "heal": int(item["heal"]), "charges": int(_personal_pack[pid])}
+	return {}
+
+
 func consume_combat_heal() -> int:
 	var med := combat_medical_info()
 	if med.is_empty() or hp >= max_hp:
@@ -535,7 +689,11 @@ func consume_combat_heal() -> int:
 	var id := str(med["id"])
 	var restored := mini(max_hp - hp, int(med["heal"]))
 	hp += restored
-	if story.has("pack_slots") or loadout_enabled() or _pack.has(id):
+	if _is_personal_id(id):
+		_personal_pack[id] = int(_personal_pack.get(id, 1)) - 1
+		if int(_personal_pack[id]) <= 0:
+			_personal_pack.erase(id)
+	elif story.has("pack_slots") or not _legacy_single_gear() or _pack.has(id):
 		_pack[id] = int(_pack.get(id, 1)) - 1
 		if int(_pack[id]) <= 0:
 			_pack.erase(id)
@@ -569,12 +727,16 @@ func apply_combat_action(code: int) -> bool:
 		return true
 	var final_wound := last_wound.duplicate()
 	var record: Dictionary = _combat["record"]
+	var combat_meta: Dictionary = _combat.get("meta", {})
 	record["combat_log"] = _combat["log"].duplicate()
 	record["combat_outcome"] = outcome
 	var dest := str(res.get("destination", ""))
 	_combat = {}
+	last_repeat_text = ""
 	if outcome == "lose":
+		var before_clues := clues.duplicate()
 		_enter(dest)
+		_append_new_clues(combat_meta, before_clues)
 		if not final_wound.is_empty():
 			last_wound = {
 				"applied": int(last_wound.get("applied", 0)) + int(final_wound.get("applied", 0)),
@@ -587,12 +749,14 @@ func apply_combat_action(code: int) -> bool:
 			else:
 				_enter_synthetic("__lost")
 		_trigger_madness_if_needed()
+		_record_investigation(dest, combat_meta)
+		_check_timed_tasks_expiry(record)
 		if not last_wound.is_empty():
 			record["damage"] = last_wound.duplicate()
 		history.append(record)
 		_check_anti_deadlock()
 	else:
-		_enter_and_finalize(dest, record)
+		_enter_and_finalize(dest, record, "", combat_meta, outcome == "win")
 	return true
 
 
@@ -601,22 +765,26 @@ func available(choice: Dictionary) -> bool:
 
 
 func lock_reasons(choice: Dictionary) -> PackedStringArray:
+	return _compute_lock_reasons(choice, false)
+
+
+func _compute_lock_reasons(choice: Dictionary, repeat_mode: bool, override_minutes: int = -1) -> PackedStringArray:
 	var reasons := PackedStringArray()
 	if sanity < int(choice.get("min_sanity", 0)):
 		reasons.append("理智不足：需要 %d" % int(choice.min_sanity))
 	if hp < int(choice.get("min_hp", 0)):
 		reasons.append("生命值不足：需要 %d" % int(choice.min_hp))
 	var required_gear: String = choice.get("requires_gear", "")
-	var has_gear := (equipment_id == required_gear) or (loadout_enabled() and (_weapon_id == required_gear or _armor_id == required_gear))
+	var has_gear := (equipment_id == required_gear) or (_weapon_id == required_gear or _armor_id == required_gear)
 	if not required_gear.is_empty() and not has_gear:
 		reasons.append("需要装备：%s" % _equipment.get(required_gear, {}).get("name", required_gear))
-	if choice.get("treat", false) and not can_treat():
+	if not repeat_mode and choice.get("treat", false) and not can_treat():
 		reasons.append("需要受伤并携带治疗装备")
 	for clue in missing_clues(choice):
 		reasons.append("缺少线索：%s" % clue)
-	var action_minutes := int(choice["minutes"]) if choice.has("minutes") else int(story.get("default_minutes", 0))
+	var action_minutes := override_minutes if override_minutes >= 0 else (int(choice["minutes"]) if choice.has("minutes") else int(story.get("default_minutes", 0)))
 	var finish := elapsed_minutes + action_minutes
-	if story.has("time_limit") and finish > int(story.time_limit):
+	if story.has("time_limit") and not _has_authored_timed_tasks() and finish > int(story.time_limit):
 		reasons.append("时间不足：限时 %d 分钟" % int(story.time_limit))
 	if choice.has("max_elapsed") and finish > int(choice.max_elapsed):
 		reasons.append("已错过时机：须在 %d 分钟内完成" % int(choice.max_elapsed))
@@ -634,7 +802,7 @@ func lock_reasons(choice: Dictionary) -> PackedStringArray:
 		var minimum := int(choice.requires_trust[contact_id])
 		if int(trust.get(contact_id, 0)) < minimum:
 			reasons.append("信任不足：%s 需要 %d" % [_contact_name(contact_id), minimum])
-	if choice.has("deduce"):
+	if not repeat_mode and choice.has("deduce"):
 		var info := deduction_info(choice)
 		if info.is_empty():
 			reasons.append("推论不存在")
@@ -647,20 +815,20 @@ func lock_reasons(choice: Dictionary) -> PackedStringArray:
 		var required_item: String = choice.get("requires_item", "")
 		if not required_item.is_empty() and not _pack.has(required_item):
 			reasons.append("缺少随身物品：%s" % _equipment.get(required_item, {}).get("name", required_item))
-		if choice.has("take"):
+		if not repeat_mode and choice.has("take"):
 			var item_id: String = choice.take
-			if _pack.has(item_id) or (loadout_enabled() and (_weapon_id == item_id or _armor_id == item_id)):
+			if _pack.has(item_id) or (not _legacy_single_gear() and (_weapon_id == item_id or _armor_id == item_id)):
 				reasons.append("已携带：%s" % _equipment.get(item_id, {}).get("name", item_id))
 			if _take_used(choice):
 				reasons.append("此处物品已取走")
 			if _pack.size() >= int(story.pack_slots):
 				reasons.append("背包已满：最多 %d 件（含手持装备）" % int(story.pack_slots))
-		if choice.has("wear"):
+		if not repeat_mode and choice.has("wear"):
 			if not _pack.has(choice.wear):
 				reasons.append("背包中没有这件装备")
-			elif equipment_id == choice.wear or (loadout_enabled() and (_weapon_id == choice.wear or _armor_id == choice.wear)):
+			elif equipment_id == choice.wear or (not _legacy_single_gear() and (_weapon_id == choice.wear or _armor_id == choice.wear)):
 				reasons.append("已在使用这件装备")
-		if choice.get("stow", false) and equipment_id.is_empty():
+		if not repeat_mode and choice.get("stow", false) and equipment_id.is_empty():
 			reasons.append("当前没有可收起的装备")
 	return reasons
 
@@ -677,10 +845,10 @@ func _take_used(choice: Dictionary) -> bool:
 
 func inventory_summary() -> Array[Dictionary]:
 	var result: Array[Dictionary] = []
-	if loadout_enabled():
-		if not _weapon_id.is_empty() and _equipment.has(_weapon_id):
+	if not _legacy_single_gear():
+		if not _weapon_id.is_empty() and not _is_personal_id(_weapon_id) and _equipment.has(_weapon_id):
 			result.append({"id": _weapon_id, "name": _equipment[_weapon_id].name, "active": true, "charges": 0})
-		if not _armor_id.is_empty() and _equipment.has(_armor_id):
+		if not _armor_id.is_empty() and not _is_personal_id(_armor_id) and _equipment.has(_armor_id):
 			result.append({"id": _armor_id, "name": _equipment[_armor_id].name, "active": true, "charges": 0})
 		for item_id: String in _pack:
 			if item_id in [_weapon_id, _armor_id] or not _equipment.has(item_id):
@@ -723,7 +891,7 @@ func equipment() -> Dictionary:
 
 
 func can_treat() -> bool:
-	if loadout_enabled():
+	if not _legacy_single_gear():
 		return hp < max_hp and not combat_medical_info().is_empty()
 	return hp < max_hp and int(equipment().get("heal", 0)) > 0 \
 		and (not story.has("pack_slots") or int(_pack.get(equipment_id, 0)) > 0)
@@ -795,6 +963,7 @@ func choose(index: int, slot: int = 0) -> bool:
 			return false
 
 	last_result = {}
+	last_repeat_text = ""
 	var record := {
 		"scene_id": scene_id,
 		"title": current().get("title", ""),
@@ -802,15 +971,29 @@ func choose(index: int, slot: int = 0) -> bool:
 		"index": index,
 		"slot": slot,
 	}
+	var action_meta := {
+		"scene_id": scene_id,
+		"index": index,
+		"choice_id": str(choice.get("id", "")),
+		"label": str(choice.get("label", "")),
+		"minutes": action_minutes,
+		"is_consumable": _is_consumable(choice),
+		"complete_task": str(choice.get("complete_task", "")),
+		"choice_clue": str(choice.get("clue", "")),
+		"gained_clues": [],
+	}
 	var fail_destination := destination
 	var great_text := ""
 	if not check.is_empty():
 		last_result = _roll(check)
 		if last_result["success"]:
+			var before_check_clues := clues.duplicate()
 			var outcome := _apply_success_tools_and_great(check, last_result, destination, action_minutes, record)
 			destination = str(outcome["destination"])
 			action_minutes = int(outcome["minutes"])
 			great_text = str(outcome["great_text"])
+			action_meta["minutes"] = action_minutes
+			_append_new_clues(action_meta, before_check_clues)
 		else:
 			last_result["quality"] = str(last_result["level"])
 			fail_destination = str(check["fail"])
@@ -830,7 +1013,7 @@ func choose(index: int, slot: int = 0) -> bool:
 			record["equipment"] = equipment().get("name", "空手")
 		if choice.get("stow", false):
 			record["stowed"] = equipment_id
-			if loadout_enabled():
+			if not _legacy_single_gear():
 				if equipment_id == _weapon_id:
 					_weapon_id = ""
 				if equipment_id == _armor_id:
@@ -840,7 +1023,7 @@ func choose(index: int, slot: int = 0) -> bool:
 		_equip_item(str(choice["equip"]))
 		record["equipment"] = equipment().get("name", "空手")
 	if choice.get("treat", false):
-		if loadout_enabled():
+		if not _legacy_single_gear():
 			var restored_hp := consume_combat_heal()
 			record["healed"] = restored_hp
 		else:
@@ -858,6 +1041,8 @@ func choose(index: int, slot: int = 0) -> bool:
 				_add_milestone("治疗：生命 +%d" % restored_hp)
 
 	_advance_clock(action_minutes)
+	if choice.has("start_task") and not str(choice["start_task"]).is_empty():
+		_activate_task(str(choice["start_task"]), record)
 	if action_minutes > 0 or choice.has("minutes"):
 		record["minutes"] = action_minutes
 		record["elapsed_minutes"] = elapsed_minutes
@@ -881,8 +1066,10 @@ func choose(index: int, slot: int = 0) -> bool:
 
 	if choice.has("deduce"):
 		var info := deduction_info(choice)
+		var before_ded_clues := clues.duplicate()
 		deductions.append(info.id)
 		_collect(info.clue)
+		_append_new_clues(action_meta, before_ded_clues)
 		record["deduction"] = info.duplicate(true)
 		_add_milestone("完成推论：" + str(info.get("title", info.id)))
 
@@ -895,6 +1082,7 @@ func choose(index: int, slot: int = 0) -> bool:
 
 	if choice.has("combat"):
 		_combat = Combat.start_combat(choice["combat"], record)
+		_combat["meta"] = action_meta.duplicate(true)
 		return true
 
 	var is_pushable := bool(check.get("pushable", choice.get("pushable", true)))
@@ -914,11 +1102,63 @@ func choose(index: int, slot: int = 0) -> bool:
 			"record": record,
 			"pushed": false,
 			"minutes_applied": action_minutes,
+			"meta": action_meta.duplicate(true),
 		}
 		return true
 
-	var final_dest := destination if (check.is_empty() or bool(last_result.get("success", false))) else fail_destination
-	_enter_and_finalize(final_dest, record, great_text)
+	var action_succeeded := check.is_empty() or bool(last_result.get("success", false))
+	var final_dest := destination if action_succeeded else fail_destination
+	_enter_and_finalize(final_dest, record, great_text, action_meta, action_succeeded)
+	return true
+
+
+func repeat_choice(index: int) -> bool:
+	if not _pending.is_empty() or in_combat():
+		return false
+	if not current().get("ending", "").is_empty():
+		return false
+	_check_anti_deadlock()
+	var choices: Array = current().get("choices", [])
+	if index < 0 or index >= choices.size():
+		return false
+	if not is_consumed(scene_id, index):
+		return false
+	var choice: Dictionary = choices[index]
+	var action_minutes := int(choice["minutes"]) if choice.has("minutes") else int(story.get("default_minutes", 0))
+	if not _compute_lock_reasons(choice, true, action_minutes).is_empty():
+		return false
+
+	var dest := _lookup_investigated_destination(scene_id, index, choice)
+	if dest.is_empty() or not _scenes.has(dest):
+		return false
+
+	last_result = {}
+	var repeat_msg := str(choice.get("repeat_text", ""))
+	if repeat_msg.strip_edges().is_empty():
+		repeat_msg = DEFAULT_REPEAT_TEXT
+
+	var record := {
+		"scene_id": scene_id,
+		"title": current().get("title", ""),
+		"choice": choice["label"],
+		"index": index,
+		"slot": 0,
+		"repeat": true,
+		"repeat_text": repeat_msg,
+	}
+	_advance_clock(action_minutes)
+	if action_minutes > 0 or choice.has("minutes"):
+		record["minutes"] = action_minutes
+		record["elapsed_minutes"] = elapsed_minutes
+	record["clock"] = clock_text()
+
+	_action_log.append(-1000 - index)
+	_enter(dest, true)
+	last_repeat_text = repeat_msg
+	_scene_extra_text = repeat_msg
+	_check_timed_tasks_expiry(record)
+	_check_anti_deadlock()
+	history.append(record)
 	return true
 
 
@@ -954,6 +1194,7 @@ func resolve_pending(action: String) -> bool:
 	var check: Dictionary = pending_copy["check"]
 	var success_dest := str(pending_copy.get("success_destination", choice.get("to", "")))
 	var base_minutes := int(pending_copy.get("minutes_applied", 0))
+	var action_meta: Dictionary = pending_copy.get("meta", {}).duplicate(true)
 
 	match action:
 		"accept":
@@ -961,7 +1202,9 @@ func resolve_pending(action: String) -> bool:
 			_action_log.append(-1)
 			last_result["pending"] = false
 			record["roll"] = last_result.duplicate()
-			_enter_and_finalize(str(pending_copy["destination"]), record)
+			var accept_dest := str(pending_copy["destination"])
+			action_meta["destination"] = accept_dest
+			_enter_and_finalize(accept_dest, record, "", action_meta, false)
 			return true
 		"luck":
 			if not options["can_luck"]:
@@ -974,14 +1217,17 @@ func resolve_pending(action: String) -> bool:
 			last_result["level"] = "regular"
 			last_result["luck_spent"] = cost
 			last_result["pending"] = false
+			var before_luck_clues := clues.duplicate()
 			var outcome := _apply_success_tools_and_great(check, last_result, success_dest, base_minutes, record)
+			_append_new_clues(action_meta, before_luck_clues)
 			if int(outcome["minutes"]) < base_minutes:
 				elapsed_minutes = maxi(0, elapsed_minutes - (base_minutes - int(outcome["minutes"])))
 				record["minutes"] = int(outcome["minutes"])
 				record["elapsed_minutes"] = elapsed_minutes
 				record["clock"] = clock_text()
+			action_meta["minutes"] = int(outcome["minutes"])
 			record["roll"] = last_result.duplicate()
-			_enter_and_finalize(str(outcome["destination"]), record, str(outcome["great_text"]))
+			_enter_and_finalize(str(outcome["destination"]), record, str(outcome["great_text"]), action_meta, true)
 			return true
 		"push":
 			if not options["can_push"]:
@@ -994,14 +1240,17 @@ func resolve_pending(action: String) -> bool:
 			reroll["pending"] = false
 			if reroll["success"]:
 				last_result = reroll
+				var before_push_clues := clues.duplicate()
 				var outcome := _apply_success_tools_and_great(check, last_result, success_dest, base_minutes, record)
+				_append_new_clues(action_meta, before_push_clues)
 				if int(outcome["minutes"]) < base_minutes:
 					elapsed_minutes = maxi(0, elapsed_minutes - (base_minutes - int(outcome["minutes"])))
 					record["minutes"] = int(outcome["minutes"])
 					record["elapsed_minutes"] = elapsed_minutes
 					record["clock"] = clock_text()
+				action_meta["minutes"] = int(outcome["minutes"])
 				record["roll"] = last_result.duplicate()
-				_enter_and_finalize(str(outcome["destination"]), record, str(outcome["great_text"]))
+				_enter_and_finalize(str(outcome["destination"]), record, str(outcome["great_text"]), action_meta, true)
 				return true
 			reroll["push_failed"] = true
 			reroll["quality"] = str(reroll["level"])
@@ -1009,7 +1258,10 @@ func resolve_pending(action: String) -> bool:
 			record["roll"] = last_result.duplicate()
 			var push_fail_id: String = str(check.get("push_fail", choice.get("push_fail", "")))
 			var fail_dest := push_fail_id if (not push_fail_id.is_empty() and _scenes.has(push_fail_id)) else str(check["fail"])
+			var before_fail_clues := clues.duplicate()
 			_enter(fail_dest)
+			_append_new_clues(action_meta, before_fail_clues)
+			action_meta["destination"] = fail_dest
 			if str(check.get("skill", "")) in PHYSICAL_SKILLS:
 				var push_dmg := _rng.randi_range(1, 3)
 				var blocked := mini(push_dmg, armor_guard())
@@ -1027,7 +1279,7 @@ func resolve_pending(action: String) -> bool:
 				scene_sanity_loss += push_san
 				if push_san > 0:
 					record["push_sanity_loss"] = push_san
-			_finalize_after_enter(record)
+			_finalize_after_enter(record, action_meta, false)
 			return true
 	return false
 
@@ -1055,6 +1307,11 @@ func evaluation() -> Dictionary:
 		var clue: String = str(scene.get("clue", ""))
 		if not clue.is_empty():
 			unique_clues[clue] = true
+		for c: Variant in scene.get("choices", []):
+			if c is Dictionary:
+				var cclue: String = str((c as Dictionary).get("clue", ""))
+				if not cclue.is_empty():
+					unique_clues[cclue] = true
 	for event: Dictionary in story.get("events", []):
 		var clue: String = str(event.get("clue", ""))
 		if not clue.is_empty():
@@ -1111,7 +1368,15 @@ func serialize() -> Dictionary:
 		# A string also preserves all 64 bits when a snapshot is encoded as JSON.
 		"seed": str(_rng.seed),
 		"choices": _action_log.duplicate(),
+		"investigated": _investigated.duplicate(true),
+		"timed_tasks": _serialize_timed_tasks(),
+		"personal_pack": _serialize_personal_pack(),
+		"last_repeat_text": last_repeat_text,
 	}
+
+
+func deserialize(saved_story: Dictionary, snapshot: Dictionary) -> bool:
+	return restore(saved_story, snapshot)
 
 
 func restore(saved_story: Dictionary, snapshot: Dictionary) -> bool:
@@ -1129,6 +1394,11 @@ func restore(saved_story: Dictionary, snapshot: Dictionary) -> bool:
 	if not seed_text is String or not seed_text.is_valid_int() or str(seed_text.to_int()) != seed_text:
 		return false
 	if not _valid_investigator(saved_investigator) or not choices is Array:
+		return false
+	for opt_dict_key: String in ["investigated", "timed_tasks", "personal_pack"]:
+		if snapshot.has(opt_dict_key) and not snapshot[opt_dict_key] is Dictionary:
+			return false
+	if snapshot.has("last_repeat_text") and not snapshot["last_repeat_text"] is String:
 		return false
 
 	# Replaying the recorded choices restores the event pool, journal and RNG together.
@@ -1168,10 +1438,15 @@ func restore(saved_story: Dictionary, snapshot: Dictionary) -> bool:
 				return false
 			if not restored.apply_loadout_action(-100 - action):
 				return false
-		elif action <= -200:
+		elif action <= -200 and action > -1000:
 			if version == 1:
 				return false
 			if not restored.apply_combat_action(-200 - action):
+				return false
+		elif action <= -1000:
+			if version == 1:
+				return false
+			if not restored.repeat_choice(-1000 - action):
 				return false
 		else:
 			return false
@@ -1220,6 +1495,17 @@ func restore(saved_story: Dictionary, snapshot: Dictionary) -> bool:
 	_milestones = restored._milestones
 	_current_chapter = restored._current_chapter
 	_scene_extra_text = restored._scene_extra_text
+	last_repeat_text = restored.last_repeat_text
+	_personal_pack = restored._personal_pack
+	_personal_order = restored._personal_order
+	_investigated = restored._investigated
+	_task_defs = restored._task_defs
+	_task_by_id = restored._task_by_id
+	_task_started_by_choice = restored._task_started_by_choice
+	_task_active = restored._task_active
+	_task_completed = restored._task_completed
+	_task_expired = restored._task_expired
+	_pending_action_meta = restored._pending_action_meta
 	return true
 
 
@@ -1285,34 +1571,61 @@ func _start_seeded(new_story: Dictionary, new_investigator: Dictionary, seed_val
 	_milestones.clear()
 	_current_chapter = ""
 	_scene_extra_text = ""
+	last_repeat_text = ""
+	_personal_pack.clear()
+	_personal_order.clear()
+	_investigated.clear()
+	_task_defs.clear()
+	_task_by_id.clear()
+	_task_started_by_choice.clear()
+	_task_active.clear()
+	_task_completed.clear()
+	_task_expired.clear()
+	_pending_action_meta = {}
 	for item: Dictionary in story.get("equipment", []):
 		_equipment[item["id"]] = item
 	for scene: Dictionary in story.get("scenes", []):
 		_scenes[scene["id"]] = scene
+	_init_personal_pack()
+	_init_timed_tasks()
 	_enter(story.get("entry", ""))
 	_check_defeat_and_madness()
+	_check_timed_tasks_expiry()
 
 
 func _equip_item(item_id: String) -> void:
-	if not loadout_enabled():
+	if _legacy_single_gear():
 		equipment_id = item_id
 		return
 	var item: Dictionary = _equipment.get(item_id, {})
 	var slot := _item_slot(item)
-	_pack.erase(item_id)
+	if _is_personal_id(item_id):
+		_personal_pack.erase(item_id)
+	else:
+		_pack.erase(item_id)
 	if slot == "weapon":
 		if not _weapon_id.is_empty() and _weapon_id != item_id:
-			_pack[_weapon_id] = 0
+			if _is_personal_id(_weapon_id):
+				_personal_pack[_weapon_id] = maxi(1, int(_equipment.get(_weapon_id, {}).get("qty", 1)))
+			else:
+				_pack[_weapon_id] = 0
 		_weapon_id = item_id
 		equipment_id = item_id
 	elif slot == "armor":
 		if not _armor_id.is_empty() and _armor_id != item_id:
-			_pack[_armor_id] = 0
+			if _is_personal_id(_armor_id):
+				_personal_pack[_armor_id] = maxi(1, int(_equipment.get(_armor_id, {}).get("qty", 1)))
+			else:
+				_pack[_armor_id] = 0
 		_armor_id = item_id
 		if equipment_id.is_empty():
 			equipment_id = item_id
 	else:
-		_pack[item_id] = int(item.get("charges", 1)) if int(item.get("heal", 0)) > 0 else 0
+		if _is_personal_id(item_id):
+			var count := int(item.get("charges", 1)) * maxi(1, int(item.get("qty", 1))) if int(item.get("heal", 0)) > 0 else maxi(1, int(item.get("qty", 1)))
+			_personal_pack[item_id] = count
+		else:
+			_pack[item_id] = int(item.get("charges", 1)) if int(item.get("heal", 0)) > 0 else 0
 
 
 func _apply_success_tools_and_great(check: Dictionary, result: Dictionary, dest: String, action_minutes: int, record: Dictionary) -> Dictionary:
@@ -1365,7 +1678,8 @@ static func _is_consumable(choice: Dictionary) -> bool:
 		return false
 	return choice.has("check") or choice.has("deduce") or choice.has("take") \
 		or choice.has("trust") or choice.get("treat", false) == true \
-		or bool(choice.get("once", false)) or choice.has("combat")
+		or bool(choice.get("once", false)) or choice.has("combat") \
+		or choice.has("clue")
 
 
 func _check_anti_deadlock() -> void:
@@ -1466,15 +1780,34 @@ func _add_milestone(text: String) -> void:
 	_milestones.append(stamp + text)
 
 
-func _enter_and_finalize(destination: String, record: Dictionary, extra_text: String = "") -> void:
+func _enter_and_finalize(destination: String, record: Dictionary, extra_text: String = "", action_meta: Dictionary = {}, action_succeeded: bool = true) -> void:
+	var before_clues := clues.duplicate()
 	_enter(destination)
 	if not extra_text.is_empty():
 		_scene_extra_text = extra_text
-	_finalize_after_enter(record)
+	if not action_meta.is_empty():
+		action_meta["destination"] = destination
+		_append_new_clues(action_meta, before_clues)
+	_finalize_after_enter(record, action_meta, action_succeeded)
 
 
-func _finalize_after_enter(record: Dictionary) -> void:
+func _finalize_after_enter(record: Dictionary, action_meta: Dictionary = {}, action_succeeded: bool = true) -> void:
+	if action_succeeded and not action_meta.is_empty():
+		var choice_clue := str(action_meta.get("choice_clue", ""))
+		if not choice_clue.is_empty():
+			var before_choice_clue := clues.duplicate()
+			_collect(choice_clue)
+			_append_new_clues(action_meta, before_choice_clue)
+			if not before_choice_clue.has(choice_clue) and clues.has(choice_clue):
+				record["choice_clue"] = choice_clue
+		var complete_id := str(action_meta.get("complete_task", ""))
+		if not complete_id.is_empty():
+			_complete_task(complete_id, record)
 	_check_defeat_and_madness()
+	if not action_meta.is_empty():
+		var dest := str(action_meta.get("destination", scene_id))
+		_record_investigation(dest, action_meta)
+	_check_timed_tasks_expiry(record)
 	if not last_wound.is_empty():
 		record["damage"] = last_wound.duplicate()
 		if int(last_wound.get("applied", 0)) > 0:
@@ -1555,30 +1888,36 @@ func _enter_synthetic(synthetic_id: String) -> void:
 	_visited[synthetic_id] = true
 
 
-func _enter(destination: String) -> void:
+func _enter(destination: String, repeat_visit: bool = false) -> void:
 	scene_id = destination
 	active_event = {}
 	scene_sanity_loss = 0
 	last_wound = {}
 	_scene_extra_text = ""
+	if not repeat_visit:
+		last_repeat_text = ""
 	var scene: Dictionary = _scenes.get(scene_id, {})
 	if not str(scene.get("chapter", "")).is_empty():
 		_current_chapter = str(scene["chapter"])
-	_collect(scene.get("clue", ""))
-	var first_visit := not _visited.has(scene_id)
-	if first_visit and scene.has("sanity_loss"):
-		var bounds: Array = scene["sanity_loss"]
-		scene_sanity_loss = mini(sanity, _rng.randi_range(int(bounds[0]), int(bounds[1])))
-		sanity -= scene_sanity_loss
-	if first_visit and scene.has("damage"):
-		var bounds: Array = scene["damage"]
-		var damage := _rng.randi_range(int(bounds[0]), int(bounds[1]))
-		var blocked := mini(damage, armor_guard())
-		var applied := mini(hp, damage - blocked)
-		hp -= applied
-		last_wound = {"applied": applied, "blocked": blocked}
-	if first_visit and scene.get("event", false):
-		_draw_event(scene)
+	if not repeat_visit:
+		_collect(scene.get("clue", ""))
+		var first_visit := not _visited.has(scene_id)
+		if first_visit and scene.has("sanity_loss"):
+			var bounds: Array = scene["sanity_loss"]
+			scene_sanity_loss = mini(sanity, _rng.randi_range(int(bounds[0]), int(bounds[1])))
+			sanity -= scene_sanity_loss
+		if first_visit and scene.has("damage"):
+			var bounds: Array = scene["damage"]
+			var damage := _rng.randi_range(int(bounds[0]), int(bounds[1]))
+			var blocked := mini(damage, armor_guard())
+			var applied := mini(hp, damage - blocked)
+			hp -= applied
+			last_wound = {"applied": applied, "blocked": blocked}
+		if first_visit and scene.get("event", false):
+			_draw_event(scene)
+		for t: Dictionary in _task_defs:
+			if str(t.get("start_scene", "")) == scene_id:
+				_activate_task(str(t.get("id", "")))
 	_visited[scene_id] = true
 
 
@@ -1659,7 +1998,7 @@ func check_threshold(check: Dictionary) -> int:
 		skill = skill_value(skill_id)
 		if skill_id in PHYSICAL_SKILLS:
 			var bonus := 0
-			if not loadout_enabled() and not in_combat() and skill_id in ["fight", "brawl"]:
+			if _legacy_single_gear() and not in_combat() and skill_id in ["fight", "brawl"]:
 				bonus = int(equipment().get("fight_bonus", 0))
 			skill = clampi(skill + bonus - injury_penalty(), 0, 99)
 	if check.has("difficulty"):
@@ -1711,4 +2050,304 @@ func _valid_investigator(value: Variant) -> bool:
 			var lower := 0 if opt_field == "mp" else 1
 			if not (v is int or v is float) or v < lower or v > 99 or v != floorf(v):
 				return false
+	if value.has("portrait") and not value["portrait"] is String:
+		return false
+	if value.has("cash"):
+		var cv: Variant = value["cash"]
+		if not (cv is String or cv is Dictionary or cv is int or cv is float):
+			return false
+	if value.has("backstory"):
+		var bv: Variant = value["backstory"]
+		if not (bv is String or bv is Dictionary):
+			return false
+	if value.has("inventory"):
+		var inv_list: Variant = value["inventory"]
+		if not inv_list is Array:
+			return false
+		for entry: Variant in inv_list:
+			if not entry is Dictionary:
+				return false
+			var ed: Dictionary = entry
+			if not ed.get("name") is String or str(ed["name"]).strip_edges().is_empty():
+				return false
+			if ed.has("qty"):
+				var q: Variant = ed["qty"]
+				if not (q is int or (q is float and q == floorf(q))) or int(q) < 1:
+					return false
 	return true
+
+
+func _init_personal_pack() -> void:
+	var source_items: Array = []
+	var from_kit := false
+	if investigator.has("inventory") and investigator["inventory"] is Array:
+		source_items = investigator["inventory"]
+	else:
+		var occ := str(investigator.get("occupation", investigator.get("role", "")))
+		source_items = OccupationsRef.starting_kit(occ)
+		from_kit = true
+	for raw: Variant in source_items:
+		var enriched := _enrich_inventory_item(raw, from_kit)
+		if enriched.is_empty():
+			continue
+		var pid := "%s%d" % [PERSONAL_ID_PREFIX, _personal_order.size()]
+		enriched["id"] = pid
+		var qty := maxi(1, int(enriched.get("qty", 1)))
+		var count := int(enriched.get("charges", 1)) * qty if int(enriched.get("heal", 0)) > 0 else qty
+		_equipment[pid] = enriched
+		_personal_order.append(pid)
+		_personal_pack[pid] = count
+
+
+func _enrich_inventory_item(raw: Variant, skip_catalog: bool = false) -> Dictionary:
+	var item: Dictionary = {}
+	if raw is String:
+		item = {"name": str(raw).strip_edges()}
+	elif raw is Dictionary:
+		item = (raw as Dictionary).duplicate(true)
+	else:
+		return {}
+	var item_name := str(item.get("name", "")).strip_edges()
+	if item_name.is_empty():
+		return {}
+	item["name"] = item_name
+	if not skip_catalog:
+		var cat: Dictionary = Catalog.lookup(item_name)
+		for key: Variant in cat:
+			var k := str(key)
+			if not item.has(k):
+				item[k] = cat[k]
+			elif k == "skill_tags" and item[k] is Array and (item[k] as Array).is_empty():
+				item[k] = cat[k]
+	item["qty"] = maxi(1, int(item.get("qty", 1)))
+	if not item.has("slot"):
+		item["slot"] = _item_slot(item)
+	if str(item["slot"]) == "medical" and not item.has("charges"):
+		item["charges"] = 1
+	if not item.has("description") and item.has("notes"):
+		item["description"] = str(item["notes"])
+	return item
+
+
+func _serialize_personal_pack() -> Dictionary:
+	var pack_copy := {}
+	for pid: String in _personal_order:
+		if _personal_pack.has(pid):
+			pack_copy[pid] = int(_personal_pack[pid])
+	return {
+		"pack": pack_copy,
+		"order": _personal_order.duplicate(),
+		"weapon_id": _weapon_id if _is_personal_id(_weapon_id) else "",
+		"armor_id": _armor_id if _is_personal_id(_armor_id) else "",
+	}
+
+
+func _has_authored_timed_tasks() -> bool:
+	var tasks: Variant = story.get("timed_tasks", [])
+	return tasks is Array and not (tasks as Array).is_empty()
+
+
+func _init_timed_tasks() -> void:
+	var has_authored := _has_authored_timed_tasks()
+	if has_authored:
+		for scene: Dictionary in story.get("scenes", []):
+			for c: Variant in scene.get("choices", []):
+				if c is Dictionary:
+					var st := str((c as Dictionary).get("start_task", ""))
+					if not st.is_empty():
+						_task_started_by_choice[st] = true
+		var raw_tasks: Array = story.get("timed_tasks", [])
+		for raw_t: Variant in raw_tasks:
+			if not raw_t is Dictionary:
+				continue
+			var t := (raw_t as Dictionary).duplicate(true)
+			var tid := str(t.get("id", ""))
+			if tid.is_empty() or _task_by_id.has(tid):
+				continue
+			_task_defs.append(t)
+			_task_by_id[tid] = t
+			var has_start_scene := not str(t.get("start_scene", "")).is_empty()
+			if not has_start_scene and not _task_started_by_choice.has(tid):
+				_activate_task(tid)
+	elif story.has("time_limit") and int(story["time_limit"]) > 0:
+		var limit_min := int(story["time_limit"])
+		var synth := {
+			"id": "__time_limit",
+			"title": "调查时限",
+			"minutes": limit_min,
+			"warn_minutes": DEFAULT_WARN_MINUTES,
+			"_synthetic_limit": true,
+		}
+		_task_defs.append(synth)
+		_task_by_id["__time_limit"] = synth
+		_activate_task("__time_limit")
+
+
+func _activate_task(task_id: String, record: Dictionary = {}) -> void:
+	if task_id.is_empty() or _task_active.has(task_id) or _task_completed.has(task_id) or _task_expired.has(task_id):
+		return
+	var t: Dictionary = _task_by_id.get(task_id, {})
+	if t.is_empty():
+		return
+	var deadline_elapsed := elapsed_minutes
+	var deadline_text := str(t.get("deadline", ""))
+	if not deadline_text.is_empty():
+		var target_unwrapped := _unwrap_target_minutes(deadline_text)
+		if target_unwrapped >= 0:
+			deadline_elapsed = target_unwrapped - _start_clock_minutes()
+		elif t.has("minutes"):
+			deadline_elapsed = elapsed_minutes + int(t["minutes"])
+	elif t.has("minutes"):
+		deadline_elapsed = elapsed_minutes + int(t["minutes"])
+	if deadline_text.is_empty():
+		if clock_enabled():
+			var total_m := posmod(_start_clock_minutes() + deadline_elapsed, 1440)
+			deadline_text = "%02d:%02d" % [total_m / 60, total_m % 60]
+		else:
+			deadline_text = "限时 %d 分钟" % int(t.get("minutes", deadline_elapsed))
+	_task_active[task_id] = {
+		"id": task_id,
+		"title": str(t.get("title", task_id)),
+		"started_at": elapsed_minutes,
+		"deadline_elapsed": deadline_elapsed,
+		"deadline_text": deadline_text,
+		"expire_scene": str(t.get("expire_scene", "")),
+		"warn_minutes": int(t.get("warn_minutes", DEFAULT_WARN_MINUTES)),
+		"_synthetic_limit": bool(t.get("_synthetic_limit", false)),
+	}
+	if not bool(t.get("_synthetic_limit", false)):
+		_add_milestone("接取限时任务：%s" % str(t.get("title", task_id)))
+		if not record.is_empty():
+			var started_list: Array = record.get("started_tasks", [])
+			started_list.append(task_id)
+			record["started_tasks"] = started_list
+
+
+func _complete_task(task_id: String, record: Dictionary = {}) -> void:
+	if not _task_active.has(task_id):
+		return
+	var state: Dictionary = _task_active[task_id]
+	if elapsed_minutes > int(state.get("deadline_elapsed", 0)):
+		return
+	_task_active.erase(task_id)
+	_task_completed[task_id] = {
+		"id": task_id,
+		"title": str(state.get("title", task_id)),
+		"completed_at": elapsed_minutes,
+	}
+	if not bool(state.get("_synthetic_limit", false)):
+		_add_milestone("完成限时任务：%s" % str(state.get("title", task_id)))
+		if not record.is_empty():
+			var done_list: Array = record.get("completed_tasks", [])
+			done_list.append(task_id)
+			record["completed_tasks"] = done_list
+
+
+func active_tasks() -> Array[Dictionary]:
+	var result: Array[Dictionary] = []
+	for t: Dictionary in _task_defs:
+		var tid := str(t.get("id", ""))
+		if not _task_active.has(tid):
+			continue
+		var state: Dictionary = _task_active[tid]
+		var remaining := maxi(0, int(state.get("deadline_elapsed", 0)) - elapsed_minutes)
+		var warn_min := int(state.get("warn_minutes", DEFAULT_WARN_MINUTES))
+		result.append({
+			"id": tid,
+			"title": str(state.get("title", tid)),
+			"remaining": remaining,
+			"deadline_text": str(state.get("deadline_text", "")),
+			"warning": remaining <= warn_min,
+		})
+	return result
+
+
+func _serialize_timed_tasks() -> Dictionary:
+	return {
+		"active": _task_active.duplicate(true),
+		"completed": _task_completed.duplicate(true),
+		"expired": _task_expired.duplicate(true),
+	}
+
+
+func _check_timed_tasks_expiry(record: Dictionary = {}) -> void:
+	if not current().get("ending", "").is_empty():
+		return
+	for t: Dictionary in _task_defs:
+		var tid := str(t.get("id", ""))
+		if not _task_active.has(tid):
+			continue
+		var state: Dictionary = _task_active[tid]
+		if bool(state.get("_synthetic_limit", false)):
+			continue
+		var remaining := int(state.get("deadline_elapsed", 0)) - elapsed_minutes
+		if remaining <= 0:
+			_task_active.erase(tid)
+			_task_expired[tid] = {
+				"id": tid,
+				"title": str(state.get("title", tid)),
+				"expired_at": elapsed_minutes,
+			}
+			_add_milestone("限时任务超时：%s" % str(state.get("title", tid)))
+			if not record.is_empty():
+				var exp_list: Array = record.get("expired_tasks", [])
+				exp_list.append(tid)
+				record["expired_tasks"] = exp_list
+			var exp_scene := str(state.get("expire_scene", ""))
+			if not exp_scene.is_empty() and _scenes.has(exp_scene) and exp_scene != scene_id:
+				_enter(exp_scene)
+				_check_defeat_and_madness()
+				break
+
+
+func _append_new_clues(action_meta: Dictionary, before_clues: Array) -> void:
+	var gained: Array = action_meta.get("gained_clues", [])
+	for c: Variant in clues:
+		if not before_clues.has(c) and not gained.has(c):
+			gained.append(str(c))
+	action_meta["gained_clues"] = gained
+
+
+func _record_investigation(dest: String, action_meta: Dictionary) -> void:
+	if not bool(action_meta.get("is_consumable", false)):
+		return
+	var sid := str(action_meta.get("scene_id", ""))
+	if sid.is_empty():
+		return
+	var index := int(action_meta.get("index", -1))
+	if index < 0:
+		return
+	var scene_map: Dictionary = _investigated.get(sid, {})
+	var gained: Array = []
+	for c: Variant in action_meta.get("gained_clues", []):
+		var cs := str(c)
+		if not cs.is_empty() and not gained.has(cs):
+			gained.append(cs)
+	scene_map[str(index)] = {
+		"index": index,
+		"choice_id": str(action_meta.get("choice_id", "")),
+		"label": str(action_meta.get("label", "")),
+		"destination": dest,
+		"clues": gained,
+	}
+	_investigated[sid] = scene_map
+
+
+func _lookup_investigated_destination(sid: String, index: int, choice: Dictionary) -> String:
+	var scene_map: Dictionary = _investigated.get(sid, {})
+	var entry: Variant = scene_map.get(str(index))
+	if entry is Dictionary:
+		var dest := str((entry as Dictionary).get("destination", ""))
+		if not dest.is_empty():
+			return dest
+	var cid := str(choice.get("id", ""))
+	var label := str(choice.get("label", ""))
+	for key: Variant in scene_map:
+		var val: Variant = scene_map[key]
+		if val is Dictionary:
+			var vd: Dictionary = val
+			if (not cid.is_empty() and str(vd.get("choice_id", "")) == cid) or (not label.is_empty() and str(vd.get("label", "")) == label):
+				var dest := str(vd.get("destination", ""))
+				if not dest.is_empty():
+					return dest
+	return str(choice.get("to", ""))

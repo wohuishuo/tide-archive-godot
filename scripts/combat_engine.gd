@@ -317,7 +317,7 @@ static func _player_damage(weapon: Dictionary, w_skill: String, level: String, i
 	var total := roll_dice_expr(expr, rng, extreme)
 	if extreme and bool(weapon.get("impale", false)):
 		total += roll_dice_expr(expr, rng, false)
-	if w_skill != "firearms":
+	if w_skill != "firearms" and bool(weapon.get("db", true)):
 		var db_expr := damage_bonus_expr(investigator)
 		if not db_expr.is_empty():
 			var db := roll_dice_expr(db_expr, rng, extreme)

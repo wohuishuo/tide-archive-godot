@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import copy
 import json
+import math
 import re
 import subprocess
 import sys
@@ -15,13 +16,22 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 WHITELIST_TOP = {
     "music", "ko_scene", "mad_scene", "clock_start", "default_minutes",
-    "chapter_recaps", "briefing", "portraits", "loadout", "timeline",
+    "chapter_recaps", "briefing", "portraits", "loadout", "timeline", "timed_tasks",
 }
-WHITELIST_SCENE = {"mood", "tone", "chapter", "speaker", "objective", "time_text"}
-WHITELIST_CHOICE = {"pushable", "push_fail", "before", "after", "time_routes", "once", "repeatable", "combat"}
+WHITELIST_SCENE = {"mood", "tone", "chapter", "speaker", "objective", "time_text", "cg"}
+WHITELIST_CHOICE = {
+    "pushable", "push_fail", "before", "after", "time_routes", "once",
+    "repeatable", "combat", "start_task", "complete_task", "repeat_text", "clue",
+}
 WHITELIST_CHECK = {"pushable", "push_fail", "alternatives", "great"}
-WHITELIST_CHAR = {"luck"}
+WHITELIST_CHAR = {
+    "luck", "skills_ext", "attributes", "inventory", "cash",
+    "backstory", "san", "mp", "occupation", "portrait",
+}
 WEAPON_SKILLS = {"brawl", "throw", "firearms"}
+STAGE_COMMANDS = {"bgm", "sfx", "amb", "shake", "flash", "cg", "show", "hide", "wait", "fade", "title"}
+STAGE_RE = re.compile(r"\[\[([a-z_]+)(?::([^\]]*))?\]\]")
+ANY_STAGE_BRACKET_RE = re.compile(r"\[\[[^\]]*\]\]")
 
 BASE_SKILLS = {"observe", "reason", "resolve", "sanity", "fight", "agility"}
 EXT_SKILLS = {
@@ -50,10 +60,91 @@ def _valid_hhmm(val: object) -> bool:
     return isinstance(val, str) and bool(HHMM_RE.match(val))
 
 
+def strip_stage(text: str) -> str:
+    return STAGE_RE.sub("", text)
+
+
+def _has_audio_file(kind: str, asset_id: str) -> bool:
+    if kind == "bgm":
+        return (ROOT / "audio" / "music" / f"{asset_id}.ogg").is_file()
+    return (
+        (ROOT / "audio" / "sfx" / f"{asset_id}.ogg").is_file()
+        or (ROOT / "audio" / f"{asset_id}.ogg").is_file()
+    )
+
+
+def _has_art_file(asset_id: str) -> bool:
+    return (ROOT / "art" / f"{asset_id}.jpg").is_file()
+
+
+def check_stage_tokens(text: str, path_name: str, sid: str) -> tuple[list[str], list[str], int]:
+    errors: list[str] = []
+    warnings: list[str] = []
+    count = 0
+    matched_spans: set[tuple[int, int]] = set()
+    for m in STAGE_RE.finditer(text):
+        matched_spans.add(m.span())
+        count += 1
+        cmd = m.group(1)
+        raw_arg = m.group(2)
+        arg = raw_arg.strip() if raw_arg is not None else None
+        if cmd not in STAGE_COMMANDS:
+            errors.append(f"{path_name}: scene '{sid}' unknown stage cmd '[[{cmd}]]'")
+            continue
+        if cmd == "bgm":
+            if not arg:
+                errors.append(f"{path_name}: scene '{sid}' stage bgm requires track id")
+            elif arg not in {"stop", "none", "clear"} and not _has_audio_file("bgm", arg):
+                warnings.append(f"{path_name}: scene '{sid}' stage bgm 'audio/music/{arg}.ogg' missing")
+        elif cmd in ("sfx", "amb"):
+            if not arg:
+                errors.append(f"{path_name}: scene '{sid}' stage {cmd} requires audio id")
+            elif not (cmd == "amb" and arg in {"stop", "none", "clear"}) and not _has_audio_file(cmd, arg):
+                warnings.append(f"{path_name}: scene '{sid}' stage {cmd} audio '{arg}.ogg' missing")
+        elif cmd == "shake":
+            if arg not in (None, "", "strong"):
+                errors.append(f"{path_name}: scene '{sid}' stage shake invalid arg '{arg}'")
+        elif cmd == "flash":
+            if arg not in {"red", "white", "black"}:
+                errors.append(f"{path_name}: scene '{sid}' stage flash invalid arg '{arg}'")
+        elif cmd == "cg":
+            if not arg:
+                errors.append(f"{path_name}: scene '{sid}' stage cg requires art id")
+            elif arg not in {"none", "clear", "hide"} and not _has_art_file(arg):
+                warnings.append(f"{path_name}: scene '{sid}' stage cg 'art/{arg}.jpg' missing")
+        elif cmd == "show":
+            parts = arg.split(":") if arg else []
+            if len(parts) != 2 or not parts[0].strip() or parts[1].strip() not in {"left", "center", "right"}:
+                errors.append(f"{path_name}: scene '{sid}' stage show expects '<id>:left|center|right', got '{raw_arg}'")
+            elif not _has_art_file(parts[0].strip()):
+                warnings.append(f"{path_name}: scene '{sid}' stage show portrait 'art/{parts[0].strip()}.jpg' missing")
+        elif cmd == "hide":
+            if not arg:
+                errors.append(f"{path_name}: scene '{sid}' stage hide requires '<id>|all'")
+        elif cmd == "wait":
+            try:
+                sec = float(arg) if arg is not None else -1.0
+            except ValueError:
+                sec = -1.0
+            if not math.isfinite(sec) or sec <= 0.0:
+                errors.append(f"{path_name}: scene '{sid}' stage wait invalid seconds '{raw_arg}'")
+        elif cmd == "fade":
+            if arg != "black":
+                errors.append(f"{path_name}: scene '{sid}' stage fade expects 'black', got '{raw_arg}'")
+        elif cmd == "title":
+            if not arg:
+                errors.append(f"{path_name}: scene '{sid}' stage title requires non-empty text")
+
+    for m in ANY_STAGE_BRACKET_RE.finditer(text):
+        if m.span() not in matched_spans:
+            errors.append(f"{path_name}: scene '{sid}' malformed stage token '{m.group()}'")
+    return errors, warnings, count
+
+
 def _is_consumable(ch: dict) -> bool:
     if ch.get("repeatable") is True:
         return False
-    for k in ("check", "deduce", "take", "trust", "treat", "once"):
+    for k in ("check", "deduce", "take", "trust", "treat", "once", "clue"):
         val = ch.get(k)
         if k in ("once", "treat"):
             if val is True:
@@ -119,6 +210,46 @@ def validate_case(path: Path, head_data: dict | None = None) -> tuple[list[str],
         if not isinstance(tev, dict) or not _valid_hhmm(tev.get("at")) or not tev.get("title") or not tev.get("text"):
             errors.append(f"{path.name}: timeline[{t_idx}] requires valid at (HH:MM), title, text")
 
+    task_ids: set[str] = set()
+    task_expire_targets: list[str] = []
+    timed_tasks = data.get("timed_tasks", [])
+    if not isinstance(timed_tasks, list):
+        errors.append(f"{path.name}: timed_tasks must be a list")
+        timed_tasks = []
+    for t_idx, task in enumerate(timed_tasks):
+        if not isinstance(task, dict):
+            errors.append(f"{path.name}: timed_tasks[{t_idx}] must be a dict")
+            continue
+        tid = task.get("id", "")
+        if not isinstance(tid, str) or not tid.strip():
+            errors.append(f"{path.name}: timed_tasks[{t_idx}] missing id")
+        elif tid in task_ids:
+            errors.append(f"{path.name}: duplicate timed_task id '{tid}'")
+        else:
+            task_ids.add(tid)
+        if not isinstance(task.get("title"), str) or not task["title"].strip():
+            errors.append(f"{path.name}: timed_tasks[{t_idx}] missing title")
+        exp = task.get("expire_scene", "")
+        if not isinstance(exp, str) or exp not in scenes:
+            errors.append(f"{path.name}: timed_tasks[{t_idx}] invalid expire_scene '{exp}'")
+        else:
+            task_expire_targets.append(exp)
+        start_sc = task.get("start_scene")
+        if start_sc is not None and (not isinstance(start_sc, str) or start_sc not in scenes):
+            errors.append(f"{path.name}: timed_tasks[{t_idx}] invalid start_scene '{start_sc}'")
+        has_minutes = "minutes" in task and task["minutes"] is not None
+        has_deadline = "deadline" in task and task["deadline"] is not None
+        if not has_minutes and not has_deadline:
+            errors.append(f"{path.name}: timed_tasks[{t_idx}] requires minutes or deadline")
+        if has_minutes and (isinstance(task["minutes"], bool) or not isinstance(task["minutes"], int) or task["minutes"] <= 0):
+            errors.append(f"{path.name}: timed_tasks[{t_idx}] minutes must be positive int")
+        if has_deadline and not _valid_hhmm(task["deadline"]):
+            errors.append(f"{path.name}: timed_tasks[{t_idx}] invalid deadline '{task['deadline']}' (expect HH:MM)")
+        if "warn_minutes" in task and task["warn_minutes"] is not None:
+            wm = task["warn_minutes"]
+            if isinstance(wm, bool) or not isinstance(wm, int) or wm < 0:
+                errors.append(f"{path.name}: timed_tasks[{t_idx}] warn_minutes must be non-negative int")
+
     for eq_idx, eq in enumerate(data.get("equipment", [])):
         if isinstance(eq, dict):
             if "slot" in eq and eq["slot"] not in VALID_SLOTS:
@@ -154,6 +285,12 @@ def validate_case(path: Path, head_data: dict | None = None) -> tuple[list[str],
     if entry in scenes:
         q = deque([entry])
         reachable.add(entry)
+        for exp in task_expire_targets:
+            if exp in scenes:
+                in_degree[exp] = in_degree.get(exp, 0) + 1
+                if exp not in reachable:
+                    reachable.add(exp)
+                    q.append(exp)
         while q:
             cur = q.popleft()
             sc = scenes[cur]
@@ -195,6 +332,7 @@ def validate_case(path: Path, head_data: dict | None = None) -> tuple[list[str],
     checks = 0
     push_fails = 0
     sanity_scenes = 0
+    stage_tokens = 0
 
     for sid, sc in scenes.items():
         if sid not in reachable:
@@ -202,26 +340,42 @@ def validate_case(path: Path, head_data: dict | None = None) -> tuple[list[str],
         art = sc.get("art", "")
         if not art or not (ROOT / "art" / f"{art}.jpg").is_file():
             errors.append(f"{path.name}: scene '{sid}' missing art 'art/{art}.jpg'")
+        if "cg" in sc and sc["cg"] is not None:
+            cg_id = sc["cg"]
+            if not isinstance(cg_id, str) or not cg_id.strip():
+                errors.append(f"{path.name}: scene '{sid}' invalid cg '{cg_id}'")
+            elif not _has_art_file(cg_id):
+                warnings.append(f"{path.name}: scene '{sid}' missing cg 'art/{cg_id}.jpg'")
         for tt_idx, tt in enumerate(sc.get("time_text", [])):
             if not isinstance(tt, dict) or not tt.get("text"):
                 errors.append(f"{path.name}: '{sid}' time_text[{tt_idx}] missing text")
+            else:
+                st_errs, st_warns, st_cnt = check_stage_tokens(str(tt["text"]), path.name, sid)
+                errors.extend(st_errs)
+                warnings.extend(st_warns)
+                stage_tokens += st_cnt
             for bkey in ("before", "after"):
                 if bkey in tt and not _valid_hhmm(tt[bkey]):
                     errors.append(f"{path.name}: '{sid}' time_text[{tt_idx}] invalid {bkey}")
 
         text = sc.get("text", "")
+        st_errs, st_warns, st_cnt = check_stage_tokens(text, path.name, sid)
+        errors.extend(st_errs)
+        warnings.extend(st_warns)
+        stage_tokens += st_cnt
         added_text = text.replace(old_texts[sid], "", 1) if sid in old_texts and old_texts[sid] in text else text
-        for m in SLOP_RE.finditer(added_text):
+        for m in SLOP_RE.finditer(strip_stage(added_text)):
             errors.append(f"{path.name}: scene '{sid}' slop hit '{m.group()}'")
         obj = sc.get("objective", "")
         if isinstance(obj, str) and obj:
             for m in SLOP_RE.finditer(obj):
                 errors.append(f"{path.name}: scene '{sid}' objective slop hit '{m.group()}'")
         for p_idx, para in enumerate(text.split("\n\n")):
-            if len(para.strip()) > 140:
-                warnings.append(f"{path.name}: scene '{sid}' para[{p_idx}] len={len(para.strip())} > 140")
+            clean_para = strip_stage(para).strip()
+            if len(clean_para) > 140:
+                warnings.append(f"{path.name}: scene '{sid}' para[{p_idx}] len={len(clean_para)} > 140")
 
-        tlen = len(text)
+        tlen = len(strip_stage(text).strip())
         total_chars += tlen
         if sc.get("sanity_loss"):
             sanity_scenes += 1
@@ -287,11 +441,54 @@ def validate_case(path: Path, head_data: dict | None = None) -> tuple[list[str],
                     for ckey in ("win", "lose", "flee"):
                         if cmb.get(ckey) not in scenes:
                             errors.append(f"{path.name}: '{sid}' choice[{cidx}] invalid combat.{ckey}")
+            for tkey in ("start_task", "complete_task"):
+                if tkey in ch and ch[tkey] is not None:
+                    tval = ch[tkey]
+                    if not isinstance(tval, str) or tval not in task_ids:
+                        errors.append(f"{path.name}: '{sid}' choice[{cidx}] invalid {tkey} '{tval}'")
+            if "repeat_text" in ch and ch["repeat_text"] is not None:
+                rt = ch["repeat_text"]
+                if not isinstance(rt, str):
+                    errors.append(f"{path.name}: '{sid}' choice[{cidx}] repeat_text must be str")
+                else:
+                    st_errs, st_warns, st_cnt = check_stage_tokens(rt, path.name, sid)
+                    errors.extend(st_errs)
+                    warnings.extend(st_warns)
+                    stage_tokens += st_cnt
+                    for m in SLOP_RE.finditer(strip_stage(rt)):
+                        errors.append(f"{path.name}: '{sid}' choice[{cidx}] repeat_text slop hit '{m.group()}'")
 
     for ch_idx, char in enumerate(data.get("characters", [])):
+        if not isinstance(char, dict):
+            errors.append(f"{path.name}: character[{ch_idx}] must be dict")
+            continue
         pid = char.get("portrait", "")
         if pid and not (ROOT / "art" / f"{pid}.jpg").is_file():
             errors.append(f"{path.name}: character[{ch_idx}] missing portrait 'art/{pid}.jpg'")
+        inv = char.get("inventory")
+        if inv is not None:
+            if not isinstance(inv, list):
+                errors.append(f"{path.name}: character[{ch_idx}] inventory must be list")
+            else:
+                for i_idx, item in enumerate(inv):
+                    if not isinstance(item, dict) or not isinstance(item.get("name"), str) or not item["name"].strip():
+                        errors.append(f"{path.name}: character[{ch_idx}] inventory[{i_idx}] requires name")
+                        continue
+                    if "slot" in item and item["slot"] is not None and item["slot"] not in VALID_SLOTS:
+                        errors.append(f"{path.name}: character[{ch_idx}] inventory[{i_idx}] invalid slot '{item['slot']}'")
+                    if item.get("damage") and not DICE_RE.match(str(item["damage"])):
+                        errors.append(f"{path.name}: character[{ch_idx}] inventory[{i_idx}] invalid damage '{item['damage']}'")
+                    if item.get("skill") and item["skill"] not in WEAPON_SKILLS:
+                        errors.append(f"{path.name}: character[{ch_idx}] inventory[{i_idx}] invalid skill '{item['skill']}'")
+                    stags = item.get("skill_tags", [])
+                    if not isinstance(stags, list):
+                        errors.append(f"{path.name}: character[{ch_idx}] inventory[{i_idx}] skill_tags must be list")
+                    else:
+                        for st in stags:
+                            if st not in VALID_SKILLS:
+                                errors.append(f"{path.name}: character[{ch_idx}] inventory[{i_idx}] invalid skill_tag '{st}'")
+                    if "qty" in item and (isinstance(item["qty"], bool) or not isinstance(item["qty"], int) or item["qty"] < 1):
+                        errors.append(f"{path.name}: character[{ch_idx}] inventory[{i_idx}] invalid qty '{item['qty']}'")
 
     stats = {
         "file": path.name,
@@ -304,6 +501,7 @@ def validate_case(path: Path, head_data: dict | None = None) -> tuple[list[str],
         "checks": checks,
         "push_fails": push_fails,
         "sanity_scenes": sanity_scenes,
+        "stage_tokens": stage_tokens,
     }
     return errors, warnings, stats
 
@@ -381,7 +579,8 @@ def main() -> int:
                 f"{stats['file']}: scenes={stats['scenes']} chars={stats['total_chars']} "
                 f"avg={stats['avg_chars']} (non-end={stats['avg_non_ending']}) "
                 f"endings={stats['endings']} events={stats['events']} "
-                f"checks={stats['checks']} push_fail={stats['push_fails']} san={stats['sanity_scenes']}"
+                f"checks={stats['checks']} push_fail={stats['push_fails']} san={stats['sanity_scenes']} "
+                f"stage={stats['stage_tokens']}"
             )
 
     if all_warnings:

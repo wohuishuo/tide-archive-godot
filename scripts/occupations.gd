@@ -3,6 +3,37 @@ extends RefCounted
 ## Classic Call of Cthulhu 7th Edition occupations, dice generation, and skill allocation rules.
 
 const Office = preload("res://scripts/office_import.gd")
+const Catalog = preload("res://scripts/item_catalog.gd")
+
+const STARTING_KIT_DEFAULT := ["手电筒", "笔记本", "打火机", "急救包"]
+const STARTING_KIT_BY_OCCUPATION := {
+	"private_investigator": [".32 自动手枪", "开锁工具", "放大镜", "手电筒", "笔记本"],
+	"police_detective": [".38 左轮手枪", "警棍", "手电筒", "笔记本", "急救包"],
+	"journalist": ["便携折叠刀", "照相机", "录音笔", "笔记本", "打火机"],
+	"doctor": ["手术刀", "手术包", "急救包", "手电筒", "笔记本"],
+	"professor": ["实木手杖", "放大镜", "考据典籍", "笔记本", "手电筒"],
+	"antiquarian": ["古董短剑", "放大镜", "考据典籍", "手电筒", "打火机"],
+	"author": ["黄铜镇纸", "笔记本", "考据典籍", "打火机", "手电筒"],
+	"veteran": [".45 自动手枪", "厚重皮夹克", "急救包", "指南针", "手电筒"],
+	"occultist": ["礼仪短匕", "护身符", "考据典籍", "打火机", "手电筒"],
+	"archaeologist": ["工兵铲", "绳索", "指南针", "手电筒", "急救包"],
+	"mechanic": ["撬棍", "工具箱", "电焊手套", "手电筒", "急救包"],
+	"hunter": ["20 号霰弹枪(双管)", "猎刀", "指南针", "绳索", "急救包"],
+}
+const KIT_ALIASES := [
+	{"key": "police_detective", "tokens": ["警探", "警察", "警官", "治安", "巡警", "police"]},
+	{"key": "private_investigator", "tokens": ["私家侦探", "侦探", "detective"]},
+	{"key": "journalist", "tokens": ["记者", "采编", "摄影", "journalist", "reporter"]},
+	{"key": "doctor", "tokens": ["医生", "医师", "法医", "护士", "doctor", "medic"]},
+	{"key": "professor", "tokens": ["教授", "学者", "professor", "scholar"]},
+	{"key": "antiquarian", "tokens": ["古董", "收藏家", "antiquarian"]},
+	{"key": "author", "tokens": ["作家", "撰稿", "小说家", "author", "writer"]},
+	{"key": "veteran", "tokens": ["退伍军人", "军官", "军人", "士兵", "veteran", "officer", "soldier"]},
+	{"key": "occultist", "tokens": ["神秘学", "超心理学", "占卜", "occultist"]},
+	{"key": "archaeologist", "tokens": ["考古", "探险", "archaeologist"]},
+	{"key": "mechanic", "tokens": ["技工", "机械", "维修", "修理", "工程", "mechanic", "engineer"]},
+	{"key": "hunter", "tokens": ["猎人", "猎手", "护林", "hunter"]},
+]
 
 const BASE_SKILLS := {
 	"spot_hidden": 25,
@@ -291,7 +322,50 @@ static func build_investigator(name: String, occupation_id: String, attributes: 
 		"skills": derive_core_skills(clean_ext, attributes),
 		"skills_ext": clean_ext,
 		"weapon": occ.get("weapon", {}).duplicate(true),
+		"inventory": starting_kit(occ_name),
 	}
+
+
+static var _kit_cache: Dictionary = {}
+
+
+static func starting_kit(occupation_or_role: String) -> Array[Dictionary]:
+	## Return occupation-appropriate starting inventory items enriched via ItemCatalog.
+	var kit_key := _resolve_kit_key(occupation_or_role)
+	if not _kit_cache.has(kit_key):
+		var names: Array = STARTING_KIT_BY_OCCUPATION.get(kit_key, STARTING_KIT_DEFAULT)
+		var template: Array[Dictionary] = []
+		for raw_name: Variant in names:
+			var item_name := str(raw_name)
+			var item := Catalog.lookup(item_name)
+			item["name"] = item_name
+			item["qty"] = 1
+			template.append(item)
+		_kit_cache[kit_key] = template
+	var cached: Array = _kit_cache[kit_key]
+	var result: Array[Dictionary] = []
+	for entry: Variant in cached:
+		result.append((entry as Dictionary).duplicate(true))
+	return result
+
+
+static func _resolve_kit_key(occupation_or_role: String) -> String:
+	var key := occupation_or_role.strip_edges()
+	if key.is_empty():
+		return ""
+	var lower := key.to_lower()
+	if STARTING_KIT_BY_OCCUPATION.has(lower):
+		return lower
+	for item: Dictionary in LIST:
+		if str(item.get("id", "")).to_lower() == lower or str(item.get("name", "")) == key:
+			var occ_id := str(item.get("id", ""))
+			if STARTING_KIT_BY_OCCUPATION.has(occ_id):
+				return occ_id
+	for entry: Dictionary in KIT_ALIASES:
+		for token: Variant in entry.get("tokens", []):
+			if lower.contains(str(token).to_lower()):
+				return str(entry["key"])
+	return ""
 
 
 static func _distribute_pool(skills: Dictionary, keys: Array, budget: int, soft_caps: Array) -> Dictionary:

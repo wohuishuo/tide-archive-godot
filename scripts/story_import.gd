@@ -5,6 +5,7 @@ extends RefCounted
 const Office = preload("res://scripts/office_import.gd")
 const Inspection = preload("res://scripts/scene_inspection.gd")
 const Combat = preload("res://scripts/combat_engine.gd")
+const Catalog = preload("res://scripts/item_catalog.gd")
 const MAX_FILE_BYTES := 2 * 1024 * 1024
 const MAX_PROSE_CHARS := 300_000
 const PDF_TIMEOUT_MSEC := 20_000
@@ -264,8 +265,8 @@ static func character_from_xlsx(path: String, fallback_name: String = "") -> Dic
 
 static func character_from_text(input: String) -> Dictionary:
 	var source := _normalize_text(input).strip_edges()
-	if source.length() > 12_000:
-		return _error("人物卡最多可导入 12000 字符。")
+	if source.length() > 32_000:
+		return _error("人物卡最多可导入 32000 字符。")
 	if source.is_empty():
 		return _error("人物卡没有内容。")
 	if source.begins_with("{") or source.begins_with("["):
@@ -510,6 +511,8 @@ static func validate(story: Dictionary, allow_bundled_id: bool = false) -> Dicti
 		for field in ["place", "speaker", "art", "ending", "cue"]:
 			if not scene.get(field, "") is String:
 				return _error("场景 %s 的 %s 须为文字。" % [scene.id, field])
+		if scene.has("cg") and scene.cg != null and not _nonempty_string(scene.cg):
+			return _error("场景 %s 的 cg 须为非空文字。" % scene.id)
 		if not scene.get("personalize", false) is bool:
 			return _error("场景 %s 的 personalize 须为 true 或 false。" % scene.id)
 		if not scene.get("event", false) is bool:
@@ -554,7 +557,13 @@ static func validate(story: Dictionary, allow_bundled_id: bool = false) -> Dicti
 					if entry.has(tf) and StorySession._parse_clock(entry[tf]) < 0:
 						return _error("场景 %s 的 time_text %s 须为 HH:MM。" % [scene.id, tf])
 		for choice: Variant in scene.choices:
-			if choice is Dictionary and choice.has("check") and choice.check is Dictionary:
+			if not choice is Dictionary:
+				continue
+			if choice.has("clue"):
+				if not _nonempty_string(choice.clue):
+					return _error("场景 %s 的选项线索须为非空文字。" % scene.id)
+				all_clues[choice.clue] = true
+			if choice.has("check") and choice.check is Dictionary:
 				var gc: Variant = choice.check.get("great", {})
 				if gc is Dictionary and gc.has("clue") and _nonempty_string(gc.clue):
 					all_clues[gc.clue] = true
@@ -566,6 +575,39 @@ static func validate(story: Dictionary, allow_bundled_id: bool = false) -> Dicti
 	for field in ["ko_scene", "mad_scene"]:
 		if story.has(field) and (not _nonempty_string(story[field]) or not scene_ids.has(story[field])):
 			return _error("剧本的 %s 须指向已定义的场景。" % field)
+
+	var task_ids := {}
+	if story.has("timed_tasks") and story.timed_tasks != null:
+		if not story.timed_tasks is Array:
+			return _error("timed_tasks 须为列表。")
+		for t_idx in (story.timed_tasks as Array).size():
+			var task: Variant = story.timed_tasks[t_idx]
+			if not task is Dictionary:
+				return _error("timed_tasks[%d] 须为对象。" % t_idx)
+			var tid: Variant = task.get("id")
+			if not _nonempty_string(tid):
+				return _error("timed_tasks[%d] 缺少有效的 id。" % t_idx)
+			if task_ids.has(tid):
+				return _error("限时任务编号重复：%s。" % tid)
+			task_ids[tid] = true
+			if not _nonempty_string(task.get("title")):
+				return _error("限时任务 %s 缺少有效的 title。" % tid)
+			var exp_scene: Variant = task.get("expire_scene")
+			if not _nonempty_string(exp_scene) or not scene_ids.has(exp_scene):
+				return _error("限时任务 %s 的 expire_scene 须指向已定义的场景。" % tid)
+			if task.has("start_scene") and task.start_scene != null:
+				if not _nonempty_string(task.start_scene) or not scene_ids.has(task.start_scene):
+					return _error("限时任务 %s 的 start_scene 须指向已定义的场景。" % tid)
+			var has_minutes: bool = task.has("minutes") and task.minutes != null
+			var has_deadline: bool = task.has("deadline") and task.deadline != null
+			if not has_minutes and not has_deadline:
+				return _error("限时任务 %s 须填写 minutes 或 deadline。" % tid)
+			if has_minutes and not _whole_number(task.minutes, 1, 1000000):
+				return _error("限时任务 %s 的 minutes 须为正整数。" % tid)
+			if has_deadline and StorySession._parse_clock(task.deadline) < 0:
+				return _error("限时任务 %s 的 deadline 须为 HH:MM。" % tid)
+			if task.has("warn_minutes") and task.warn_minutes != null and not _whole_number(task.warn_minutes, 0, 1000000):
+				return _error("限时任务 %s 的 warn_minutes 须为非负整数。" % tid)
 
 	for clue: String in deduction_clues:
 		if all_clues.has(clue):
@@ -657,6 +699,12 @@ static func validate(story: Dictionary, allow_bundled_id: bool = false) -> Dicti
 				return _error("场景 %s 的选项 pushable 须为 true 或 false。" % scene.id)
 			if choice.has("push_fail") and (not _nonempty_string(choice.push_fail) or not scene_ids.has(choice.push_fail)):
 				return _error("场景 %s 的选项 push_fail 须指向已定义的场景。" % scene.id)
+			for tkey in ["start_task", "complete_task"]:
+				if choice.has(tkey) and choice[tkey] != null:
+					if not _nonempty_string(choice[tkey]) or not task_ids.has(choice[tkey]):
+						return _error("场景 %s 的选项 %s 引用了未定义的限时任务。" % [scene.id, tkey])
+			if choice.has("repeat_text") and choice.repeat_text != null and not choice.repeat_text is String:
+				return _error("场景 %s 的选项 repeat_text 须为文字。" % scene.id)
 			if choice.has("check"):
 				var chk_res := _validate_check_dict(choice.check, scene.id, scene_ids, false)
 				if not chk_res.ok:
@@ -699,12 +747,12 @@ static func validate(story: Dictionary, allow_bundled_id: bool = false) -> Dicti
 static func _character(data: Variant) -> Dictionary:
 	if not data is Dictionary or not _nonempty_string(data.get("name")):
 		return _error("人物卡须填写姓名。")
-	for field in ["id", "role", "bio", "occupation"]:
-		if not data.get(field, "") is String:
+	for field in ["id", "role", "bio", "occupation", "portrait"]:
+		if data.has(field) and data[field] != null and not data[field] is String:
 			return _error("人物卡的 %s 须为文字。" % field)
 	var name: String = data.name.strip_edges()
-	var role: String = data.get("role", "").strip_edges()
-	var bio: String = data.get("bio", "").strip_edges()
+	var role: String = str(data.get("role", "") if data.get("role") != null else "").strip_edges()
+	var bio: String = str(data.get("bio", "") if data.get("bio") != null else "").strip_edges()
 	if name.length() > 60 or role.length() > 70 or bio.length() > 6000:
 		return _error("人物卡最多允许姓名 60 字符、职业 70 字符和简介 6000 字符。")
 	if role.is_empty():
@@ -749,7 +797,41 @@ static func _character(data: Variant) -> Dictionary:
 			if not StorySession.ATTR_NAMES.has(k) or not _whole_number(attrs[k], 1, 100):
 				return _error("人物卡属性 %s 无效或不在 1–100 之间。" % str(k))
 			normalized_attrs[k] = int(attrs[k])
-	var id: String = data.get("id", "").strip_edges()
+	var normalized_inventory: Array[Dictionary] = []
+	var has_inventory: bool = data.has("inventory") and data.get("inventory") != null
+	if has_inventory:
+		if not data.inventory is Array:
+			return _error("人物卡的 inventory 须为列表。")
+		for idx in (data.inventory as Array).size():
+			var item_res := _normalize_inventory_item(data.inventory[idx], idx)
+			if not item_res.ok:
+				return item_res
+			normalized_inventory.append(item_res.item)
+	var has_cash: bool = data.has("cash") and data.get("cash") != null
+	var cash_val: Variant = ""
+	if has_cash:
+		if data.cash is String:
+			if str(data.cash).length() > 2000:
+				return _error("人物卡的 cash 过长。")
+			cash_val = str(data.cash).strip_edges()
+		elif data.cash is Dictionary:
+			cash_val = (data.cash as Dictionary).duplicate(true)
+		elif (data.cash is int or data.cash is float) and not is_nan(float(data.cash)) and float(data.cash) >= 0.0:
+			cash_val = int(data.cash) if (data.cash is int or floorf(float(data.cash)) == float(data.cash)) else float(data.cash)
+		else:
+			return _error("人物卡的 cash 须为数字、文字或对象。")
+	var has_backstory: bool = data.has("backstory") and data.get("backstory") != null
+	var backstory_val: Variant = ""
+	if has_backstory:
+		if data.backstory is String:
+			if str(data.backstory).length() > 12000:
+				return _error("人物卡的 backstory 过长。")
+			backstory_val = str(data.backstory).strip_edges()
+		elif data.backstory is Dictionary:
+			backstory_val = (data.backstory as Dictionary).duplicate(true)
+		else:
+			return _error("人物卡的 backstory 须为文字或对象。")
+	var id: String = str(data.get("id", "") if data.get("id") != null else "").strip_edges()
 	if id.is_empty():
 		id = "investigator_" + (name + "\n" + role + "\n" + bio).sha256_text().left(16)
 	var character := {"id": id, "name": name, "role": role, "bio": bio, "hp": int(hp), "skills": skills}
@@ -759,13 +841,75 @@ static func _character(data: Variant) -> Dictionary:
 		character["san"] = int(data.san)
 	if has_mp:
 		character["mp"] = int(data.mp)
-	if data.has("occupation"):
+	if data.has("occupation") and data.occupation != null:
 		character["occupation"] = str(data.occupation).strip_edges()
+	if data.has("portrait") and data.portrait != null:
+		character["portrait"] = str(data.portrait).strip_edges()
 	if data.has("skills_ext"):
 		character["skills_ext"] = normalized_ext
 	if data.has("attributes"):
 		character["attributes"] = normalized_attrs
+	if has_inventory:
+		character["inventory"] = normalized_inventory
+	if has_cash:
+		character["cash"] = cash_val
+	if has_backstory:
+		character["backstory"] = backstory_val
 	return {"ok": true, "character": character}
+
+
+static func _normalize_inventory_item(raw_item: Variant, idx: int) -> Dictionary:
+	if not raw_item is Dictionary or not _nonempty_string(raw_item.get("name")):
+		return _error("人物卡 inventory[%d] 须包含有效物品名称 name。" % idx)
+	var src: Dictionary = raw_item
+	if src.has("qty") and src.qty != null and not _whole_number(src.qty, 1, 999):
+		return _error("人物卡物品「%s」的 qty 须为 1–999 的整数。" % str(src.name))
+	if src.has("slot") and src.slot != null and src.slot not in ["weapon", "armor", "tool", "medical"]:
+		return _error("人物卡物品「%s」的 slot 须为 weapon、armor、tool 或 medical。" % str(src.name))
+	if src.has("damage") and src.damage != null:
+		if not src.damage is String or (not str(src.damage).is_empty() and not Combat.valid_dice_expr(src.damage)):
+			return _error("人物卡物品「%s」的 damage 须为有效骰子表达式。" % str(src.name))
+	if src.has("skill") and src.skill != null:
+		if not src.skill is String or (not str(src.skill).is_empty() and src.skill not in ["brawl", "throw", "firearms"]):
+			return _error("人物卡物品「%s」的 skill 须为 brawl、throw 或 firearms。" % str(src.name))
+	if src.has("impale") and src.impale != null and not src.impale is bool:
+		return _error("人物卡物品「%s」的 impale 须为 true 或 false。" % str(src.name))
+	if src.has("db") and src.db != null and not src.db is bool:
+		return _error("人物卡物品「%s」的 db 须为 true 或 false。" % str(src.name))
+	if src.has("skill_tags") and src.skill_tags != null:
+		if not src.skill_tags is Array:
+			return _error("人物卡物品「%s」的 skill_tags 须为列表。" % str(src.name))
+		for tag: Variant in src.skill_tags:
+			if not _valid_skill_key(tag):
+				return _error("人物卡物品「%s」的 skill_tags 包含无效技能。" % str(src.name))
+	if src.has("heal") and src.heal != null and not _whole_number(src.heal, 0, 100):
+		return _error("人物卡物品「%s」的 heal 须为 0–100 的整数。" % str(src.name))
+	if src.has("charges") and src.charges != null and not _whole_number(src.charges, 1, 99):
+		return _error("人物卡物品「%s」的 charges 须为 1–99 的整数。" % str(src.name))
+	if src.has("guard") and src.guard != null and not _whole_number(src.guard, 0, 50):
+		return _error("人物卡物品「%s」的 guard 须为 0–50 的整数。" % str(src.name))
+	if src.has("minutes_saved") and src.minutes_saved != null and not _whole_number(src.minutes_saved, 0, 1000000):
+		return _error("人物卡物品「%s」的 minutes_saved 须为非负整数。" % str(src.name))
+	for text_field in ["notes", "description"]:
+		if src.has(text_field) and src[text_field] != null and not src[text_field] is String:
+			return _error("人物卡物品「%s」的 %s 须为文字。" % [str(src.name), text_field])
+
+	var clean := src.duplicate(true)
+	clean["name"] = str(src["name"]).strip_edges()
+	for blank_str_key in ["damage", "skill"]:
+		if clean.has(blank_str_key) and (clean[blank_str_key] == null or str(clean[blank_str_key]).is_empty()):
+			clean.erase(blank_str_key)
+	var catalog := Catalog.lookup(clean["name"])
+	for key: Variant in catalog:
+		if not clean.has(key) or clean[key] == null or (clean[key] is String and str(clean[key]).is_empty()):
+			var val: Variant = catalog[key]
+			clean[key] = val.duplicate(true) if (val is Dictionary or val is Array) else val
+	for int_key in ["qty", "heal", "charges", "guard", "minutes_saved"]:
+		if clean.has(int_key) and clean[int_key] != null:
+			clean[int_key] = int(clean[int_key])
+	if not clean.has("qty") or clean["qty"] == null:
+		clean["qty"] = 1
+	return {"ok": true, "item": clean}
 
 
 static func _novel_pages(source: String) -> Array[Dictionary]:

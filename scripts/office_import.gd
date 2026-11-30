@@ -1,9 +1,16 @@
 extends RefCounted
 
+const Catalog = preload("res://scripts/item_catalog.gd")
+const Combat = preload("res://scripts/combat_engine.gd")
+
 const MAX_ARCHIVE_BYTES := 16 * 1024 * 1024
 const MAX_XML_BYTES := 4 * 1024 * 1024
 const CORE_SKILLS := ["observe", "reason", "resolve", "fight", "agility"]
 const ATTRIBUTE_KEYS := ["str", "con", "siz", "dex", "app", "int", "pow", "edu"]
+const BACKSTORY_KEYS := [
+	"description", "ideology", "significant_people", "meaningful_locations",
+	"treasured_possessions", "traits", "injuries", "phobias", "narrative",
+]
 const EXT_SKILL_KEYS := [
 	"spot_hidden", "listen", "library_use", "occult", "cthulhu_mythos",
 	"history", "psychology", "persuade", "fast_talk", "intimidate",
@@ -38,6 +45,16 @@ const SKILL_ALIASES := {
 	"导航": "navigate", "领航": "navigate", "navigate": "navigate",
 	"追踪": "track", "track": "track",
 }
+const WEAPON_SKILL_ALIASES := {
+	"斗殴": "brawl", "格斗": "brawl", "肉搏": "brawl", "斧": "brawl",
+	"剑": "brawl", "矛": "brawl", "绞具": "brawl", "链枷": "brawl",
+	"鞭子": "brawl", "电锯": "brawl", "电气维修": "brawl", "brawl": "brawl",
+	"投掷": "throw", "爆破": "throw", "throw": "throw",
+	"射击": "firearms", "手枪": "firearms", "步枪": "firearms", "霰弹枪": "firearms",
+	"步枪/霰弹枪": "firearms", "冲锋枪": "firearms", "机枪": "firearms",
+	"弓术": "firearms", "炮术": "firearms", "重武器": "firearms",
+	"喷射器": "firearms", "火焰喷射器": "firearms", "firearms": "firearms",
+}
 const CARD_LAYOUTS := {
 	"wide": {
 		"name": "E3",
@@ -56,6 +73,31 @@ const CARD_LAYOUTS := {
 			{"label": "F", "sub": "H", "parts": ["J", "L", "N", "P"], "total": "R"},
 			{"label": "AB", "sub": "AD", "parts": ["AF", "AH", "AJ", "AL"], "total": "AN"},
 		],
+		"weapon_rows": [53, 58],
+		"weapon_cols": {
+			"name": "B", "type": "G", "skill": "M", "damage": "W",
+			"range": "AA", "impale": "AC", "ammo": "AG", "malfunction": "AJ",
+		},
+		"carry_rows": [79, 93],
+		"carry_cols": {"status": "B", "part": "D", "name": "F", "pack": "N"},
+		"cash_cells": {
+			"credit_rating": "B62",
+			"living_standard": "F62",
+			"spending": "I62",
+			"other_assets": "L62",
+			"assets_detail": "L63",
+			"cash": "O62",
+			"currency": "S62",
+			"living_detail": "B63",
+			"asset_rows": [
+				{"label": "交通工具", "name": "B70", "value": "B75"},
+				{"label": "住所", "name": "F70", "value": "F75"},
+				{"label": "奢侈品", "name": "J70", "value": "J75"},
+				{"label": "股票/证券等", "name": "N70", "value": "N75"},
+				{"label": "其他", "name": "R70", "value": "R75"},
+			],
+			"assets_total": "B76",
+		},
 		"bio_cells": ["AA61", "AA63", "AA65", "AA67", "AA69", "AA71", "AA73", "AA75", "W77"],
 	},
 	"compact": {
@@ -75,6 +117,25 @@ const CARD_LAYOUTS := {
 			{"label": "D", "sub": "E", "parts": ["F", "G", "H", "I"], "total": "J"},
 			{"label": "O", "sub": "P", "parts": ["Q", "R", "S", "T"], "total": "U"},
 		],
+		"weapon_rows": [52, 57],
+		"weapon_cols": {
+			"name": "B", "type": "D", "skill": "E", "damage": "I",
+			"range": "K", "impale": "M", "ammo": "P", "malfunction": "R",
+		},
+		"carry_rows": [68, 76],
+		"carry_cols": {"status": "", "part": "", "name": "B", "pack": ""},
+		"cash_cells": {
+			"credit_rating": "B61",
+			"living_standard": "D61",
+			"spending": "G61",
+			"other_assets": "E61",
+			"assets_detail": "F62",
+			"cash": "I61",
+			"currency": "",
+			"living_detail": "B62",
+			"asset_rows": [],
+			"assets_total": "",
+		},
 		"bio_cells": ["N60", "N62", "N64", "N66", "N68", "N70", "N72", "N74", "L76"],
 	},
 }
@@ -197,6 +258,9 @@ static func _extract_coc_card(cells: Dictionary, layout: Dictionary, fallback_na
 			return _error("请在 XLSX 的「人物卡」填好姓名并保存后再导入。")
 	var role := str(cells.get(layout.role, "")).strip_edges()
 	var bio := _collect_bio(cells, layout.bio_cells)
+	var backstory := _extract_backstory(cells, layout.bio_cells)
+	var inventory := _extract_inventory(cells, layout)
+	var cash := _extract_cash(cells, layout)
 
 	var attributes := {}
 	var has_attributes := false
@@ -221,7 +285,12 @@ static func _extract_coc_card(cells: Dictionary, layout: Dictionary, fallback_na
 		"bio": bio,
 		"skills": skills,
 		"skills_ext": skills_ext,
+		"inventory": inventory,
 	}
+	if not cash.is_empty():
+		person["cash"] = cash
+	if not backstory.is_empty():
+		person["backstory"] = backstory
 	if has_attributes:
 		person["attributes"] = attributes
 
@@ -267,7 +336,7 @@ static func _extract_coc_skills(cells: Dictionary, layout: Dictionary, attribute
 			if ext_key.is_empty():
 				continue
 			var score := _skill_cell_value(cells, col, row)
-			if ext_key == "dodge" and score == 0 and int(attributes.get("dex", 0)) > 0 and not _has_numeric(cells, col.total + str(row)):
+			if ext_key == "dodge" and score == 0 and int(attributes.get("dex", 0)) > 0:
 				score = floori(int(attributes["dex"]) / 2.0)
 			score = clampi(score, 0, 99)
 			if skills_ext.has(ext_key):
@@ -305,11 +374,13 @@ static func _extract_key_value_card(cells: Dictionary, fallback_name: String) ->
 			return _error("请在 XLSX 的「人物卡」填好姓名并保存后再导入。")
 	var role := str(fields.get("role", fields.get("occupation", ""))).strip_edges()
 	var occupation := str(fields.get("occupation", role)).strip_edges()
+	var empty_inventory: Array[Dictionary] = []
 	var person := {
 		"name": name,
 		"role": role,
 		"bio": str(fields.get("bio", "")).strip_edges(),
 		"skills": {},
+		"inventory": empty_inventory,
 	}
 	if not occupation.is_empty():
 		person["occupation"] = occupation
@@ -352,14 +423,263 @@ static func _extract_key_value_card(cells: Dictionary, fallback_name: String) ->
 	return {"ok": true, "person": person}
 
 
+static func _clean_backstory_text(raw: Variant) -> String:
+	var text := str(raw).strip_edges()
+	if text.is_empty() or text in ["暂无", "无", "没有", "——", "-"]:
+		return ""
+	if text.begins_with("请务必在此填写背景故事"):
+		return ""
+	return text
+
+
 static func _collect_bio(cells: Dictionary, bio_cells: Array) -> String:
 	var lines := PackedStringArray()
 	for ref: String in bio_cells:
-		var text := str(cells.get(ref, "")).strip_edges()
-		if text.is_empty() or text == "暂无" or text.begins_with("请务必在此填写背景故事"):
-			continue
-		lines.append(text)
+		var text := _clean_backstory_text(cells.get(ref, ""))
+		if not text.is_empty():
+			lines.append(text)
 	return "\n".join(lines)
+
+
+static func _extract_backstory(cells: Dictionary, bio_cells: Array) -> Dictionary:
+	var story := {}
+	var count := mini(BACKSTORY_KEYS.size(), bio_cells.size())
+	for i in count:
+		var text := _clean_backstory_text(cells.get(str(bio_cells[i]), ""))
+		if not text.is_empty():
+			story[BACKSTORY_KEYS[i]] = text
+	return story
+
+
+static func _is_placeholder_text(raw: String) -> bool:
+	var text := raw.strip_edges()
+	if text.is_empty():
+		return true
+	var lower := text.to_lower()
+	if text in ["无", "暂无", "空", "空手", "徒手", "没有", "——", "—", "-", "0", "0.0", "←请选择类型", "请选择类型", "请选择", "请看【防具表】"]:
+		return true
+	return lower in ["none", "n/a", "na", "null"]
+
+
+static func _parse_item_qty(raw_name: String) -> Dictionary:
+	var text := raw_name.strip_edges()
+	var patterns := PackedStringArray([
+		"^(.*?)\\s*[×\\*]\\s*(\\d+)$",
+		"^(.*?)\\s+[xX]\\s*(\\d+)$",
+		"^(.*?)[xX](\\d+)$",
+	])
+	for idx in patterns.size():
+		var pattern: String = patterns[idx]
+		var regex := RegEx.create_from_string(pattern)
+		if regex == null:
+			continue
+		var m := regex.search(text)
+		if m == null:
+			continue
+		var base := m.get_string(1).strip_edges()
+		if base.is_empty():
+			continue
+		if idx == 2 and base.unicode_at(base.length() - 1) <= 127:
+			continue
+		return {"name": base, "qty": m.get_string(2).to_int()}
+	return {"name": text, "qty": 1}
+
+
+static func _build_inventory_entry(raw_name: String, source: String) -> Dictionary:
+	var parsed := _parse_item_qty(raw_name)
+	var item_name := str(parsed["name"]).strip_edges()
+	var qty := mini(999, int(parsed["qty"]))
+	if item_name.is_empty() or _is_placeholder_text(item_name) or qty < 1:
+		return {}
+	var entry: Dictionary = Catalog.lookup(item_name)
+	entry["name"] = item_name
+	entry["qty"] = qty
+	if str(entry.get("slot", "")).strip_edges().is_empty():
+		entry["slot"] = "tool"
+	if not source.is_empty():
+		entry["source"] = source
+	return entry
+
+
+static func _parse_weapon_damage(raw_dmg: String) -> Dictionary:
+	var cleaned := raw_dmg.strip_edges().to_lower().replace(" ", "")
+	if cleaned.is_empty() or _is_placeholder_text(cleaned):
+		return {}
+	var has_db := cleaned.contains("db")
+	var first_tier := cleaned.get_slice("/", 0)
+	first_tier = first_tier.replace("+半db", "").replace("+db", "").replace("+燃烧", "").replace("+眩晕", "")
+	if Combat.valid_dice_expr(first_tier):
+		return {"damage": first_tier, "db": has_db}
+	var dice_re := RegEx.create_from_string("^(\\d+d\\d+(?:[+-]\\d+)?)")
+	if dice_re != null:
+		var m := dice_re.search(first_tier)
+		if m != null:
+			var candidate := m.get_string(1)
+			if Combat.valid_dice_expr(candidate):
+				return {"damage": candidate, "db": has_db}
+	return {"db": has_db} if has_db else {}
+
+
+static func _map_weapon_skill(raw_skill: String) -> String:
+	var normalized := _normalize_label(raw_skill)
+	if normalized.is_empty() or _is_placeholder_text(normalized):
+		return ""
+	if WEAPON_SKILL_ALIASES.has(normalized):
+		return str(WEAPON_SKILL_ALIASES[normalized])
+	var lower := normalized.to_lower()
+	if WEAPON_SKILL_ALIASES.has(lower):
+		return str(WEAPON_SKILL_ALIASES[lower])
+	var fallback := _match_skill_key(normalized, "")
+	if fallback in ["brawl", "throw", "firearms"]:
+		return fallback
+	return ""
+
+
+static func _parse_impale_flag(raw_impale: String) -> Variant:
+	var flag := raw_impale.strip_edges()
+	if flag in ["✓", "√", "穿", "是", "true", "TRUE"]:
+		return true
+	if flag in ["×", "X", "x", "钝", "否", "false", "FALSE"]:
+		return false
+	return null
+
+
+static func _extract_inventory(cells: Dictionary, layout: Dictionary) -> Array[Dictionary]:
+	var items: Array[Dictionary] = []
+	var w_rows: Array = layout.get("weapon_rows", [])
+	var w_cols: Dictionary = layout.get("weapon_cols", {})
+	if w_rows.size() == 2 and not w_cols.is_empty():
+		for row in range(int(w_rows[0]), int(w_rows[1]) + 1):
+			var raw_name := str(cells.get(str(w_cols.name) + str(row), "")).strip_edges()
+			if _is_placeholder_text(raw_name):
+				var raw_type := str(cells.get(str(w_cols.type) + str(row), "")).strip_edges()
+				if _is_placeholder_text(raw_type) or raw_type in ["肉搏", "冷兵器", "常规武器", "火器", "枪械", "投掷"]:
+					continue
+				raw_name = raw_type
+			var entry := _build_inventory_entry(raw_name, "weapon")
+			if entry.is_empty():
+				continue
+			entry["slot"] = "weapon"
+			var mapped_skill := _map_weapon_skill(str(cells.get(str(w_cols.skill) + str(row), "")))
+			if not mapped_skill.is_empty():
+				entry["skill"] = mapped_skill
+			elif str(entry.get("skill", "")).is_empty():
+				entry["skill"] = "brawl"
+			var parsed_dmg := _parse_weapon_damage(str(cells.get(str(w_cols.damage) + str(row), "")))
+			if parsed_dmg.has("damage"):
+				entry["damage"] = str(parsed_dmg["damage"])
+			if parsed_dmg.has("db"):
+				entry["db"] = bool(parsed_dmg["db"])
+			var impale_val: Variant = _parse_impale_flag(str(cells.get(str(w_cols.impale) + str(row), "")))
+			if impale_val is bool:
+				entry["impale"] = impale_val
+			for opt_key: String in ["range", "ammo", "malfunction"]:
+				var col_letter := str(w_cols.get(opt_key, ""))
+				if not col_letter.is_empty():
+					var val := str(cells.get(col_letter + str(row), "")).strip_edges()
+					if not _is_placeholder_text(val):
+						entry[opt_key] = val
+			items.append(entry)
+
+	var c_rows: Array = layout.get("carry_rows", [])
+	var c_cols: Dictionary = layout.get("carry_cols", {})
+	if c_rows.size() == 2 and not c_cols.is_empty():
+		var name_col := str(c_cols.get("name", ""))
+		var status_col := str(c_cols.get("status", ""))
+		var part_col := str(c_cols.get("part", ""))
+		var pack_col := str(c_cols.get("pack", ""))
+		if not name_col.is_empty():
+			for row in range(int(c_rows[0]), int(c_rows[1]) + 1):
+				var raw_item := str(cells.get(name_col + str(row), "")).strip_edges()
+				var entry := _build_inventory_entry(raw_item, "carried")
+				if entry.is_empty():
+					continue
+				if not status_col.is_empty():
+					var status := str(cells.get(status_col + str(row), "")).strip_edges()
+					if not _is_placeholder_text(status):
+						entry["status"] = status
+				if not part_col.is_empty():
+					var part := str(cells.get(part_col + str(row), "")).strip_edges()
+					if not _is_placeholder_text(part):
+						entry["location"] = part
+				items.append(entry)
+		if not pack_col.is_empty():
+			for row in range(int(c_rows[0]), int(c_rows[1]) + 1):
+				var raw_pack := str(cells.get(pack_col + str(row), "")).strip_edges()
+				var entry := _build_inventory_entry(raw_pack, "backpack")
+				if entry.is_empty():
+					continue
+				entry["location"] = "背包"
+				items.append(entry)
+	return items
+
+
+static func _format_clean_number(raw: String) -> String:
+	var text := raw.strip_edges()
+	if text.is_valid_float():
+		var f := text.to_float()
+		if floorf(f) == f:
+			return str(int(f))
+	return text
+
+
+static func _extract_cash(cells: Dictionary, layout: Dictionary) -> Dictionary:
+	var cfg: Dictionary = layout.get("cash_cells", {})
+	if cfg.is_empty():
+		return {}
+	var result := {}
+	for key: String in ["credit_rating", "living_standard", "spending", "living_detail"]:
+		var ref := str(cfg.get(key, ""))
+		if ref.is_empty():
+			continue
+		var val := str(cells.get(ref, "")).strip_edges()
+		if not val.is_empty():
+			result[key] = val
+
+	var currency_ref := str(cfg.get("currency", ""))
+	var currency := str(cells.get(currency_ref, "")).strip_edges() if not currency_ref.is_empty() else ""
+	var cash_ref := str(cfg.get("cash", ""))
+	var raw_cash := str(cells.get(cash_ref, "")).strip_edges() if not cash_ref.is_empty() else ""
+	if not raw_cash.is_empty():
+		if not currency.is_empty() and not raw_cash.contains(currency):
+			result["cash"] = "%s %s" % [raw_cash, currency]
+		else:
+			result["cash"] = raw_cash
+	if not currency.is_empty():
+		result["currency"] = currency
+
+	var asset_parts := PackedStringArray()
+	for field_key in ["other_assets", "assets_detail"]:
+		var ref := str(cfg.get(field_key, ""))
+		if ref.is_empty():
+			continue
+		var text := str(cells.get(ref, "")).strip_edges()
+		if text.is_empty() or _is_placeholder_text(text):
+			continue
+		if text in ["请在这里详述你的资产", "可以在此简易描述资产说明~"]:
+			continue
+		asset_parts.append(text)
+	for row_cfg: Dictionary in cfg.get("asset_rows", []):
+		var item_name := str(cells.get(str(row_cfg.get("name", "")), "")).strip_edges()
+		var item_val := str(cells.get(str(row_cfg.get("value", "")), "")).strip_edges()
+		if _is_placeholder_text(item_name):
+			continue
+		var clean_val := _format_clean_number(item_val)
+		if not clean_val.is_empty() and not _is_placeholder_text(clean_val) and clean_val.to_float() > 0.0:
+			asset_parts.append("%s(%s)" % [item_name, clean_val])
+		else:
+			asset_parts.append(item_name)
+	if not asset_parts.is_empty():
+		result["assets"] = "；".join(asset_parts)
+
+	var total_ref := str(cfg.get("assets_total", ""))
+	if not total_ref.is_empty():
+		var total_raw := str(cells.get(total_ref, "")).strip_edges()
+		var after_full := total_raw.get_slice("：", total_raw.get_slice_count("：") - 1)
+		var num_str := after_full.get_slice(":", after_full.get_slice_count(":") - 1).strip_edges()
+		if num_str.is_valid_float() and num_str.to_float() > 0.0:
+			result["assets_total"] = int(floorf(num_str.to_float()))
+	return result
 
 
 static func _first_positive(cells: Dictionary, refs: Array) -> int:

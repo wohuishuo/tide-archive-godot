@@ -7,6 +7,8 @@ const PENDING := "user://investigation.save.tmp"
 const VERSION := 1
 const MAX_SAVE_BYTES := 32 * 1024 * 1024
 const DIGEST_BYTES := 32
+const THUMB_WIDTH := 200
+const THUMB_HEIGHT := 120
 # Four bounded fingerprints of payloads whose v1 envelope shape is known valid.
 # Every use still reads and hashes the actual file; timestamps are never trusted.
 static var _valid_fingerprints: Dictionary = {}
@@ -48,6 +50,60 @@ static func write_slot(story: Dictionary, snapshot: Dictionary, slot: int = 0) -
 	if commit_error == OK:
 		_valid_fingerprints[primary] = expected_digest
 	return commit_error
+
+
+static func write_slot_extras(slot: int, thumbnail: Image, meta: Dictionary = {}) -> void:
+	if not _valid_slot(slot):
+		return
+	if thumbnail != null and not thumbnail.is_empty():
+		var img := thumbnail.duplicate() as Image
+		if img.get_width() != THUMB_WIDTH or img.get_height() != THUMB_HEIGHT:
+			img.resize(THUMB_WIDTH, THUMB_HEIGHT, Image.INTERPOLATE_BILINEAR)
+		var png_bytes := img.save_png_to_buffer()
+		if not png_bytes.is_empty():
+			var tp := _thumb_path(slot)
+			var f := FileAccess.open(tp, FileAccess.WRITE)
+			if f != null:
+				f.store_buffer(png_bytes)
+				f.flush()
+				f.close()
+	var info := meta.duplicate(true)
+	if not info.has("saved_at"):
+		info["saved_at"] = Time.get_datetime_string_from_system(false, true).replace("T", " ").left(16)
+	var mf := FileAccess.open(_meta_path(slot), FileAccess.WRITE)
+	if mf != null:
+		mf.store_string(JSON.stringify(info))
+		mf.flush()
+		mf.close()
+
+
+static func read_thumbnail(slot: int) -> Texture2D:
+	if not _valid_slot(slot):
+		return null
+	var path := _thumb_path(slot)
+	if not FileAccess.file_exists(path):
+		return null
+	var bytes := FileAccess.get_file_as_bytes(path)
+	if bytes.is_empty():
+		return null
+	var img := Image.new()
+	if img.load_png_from_buffer(bytes) != OK or img.is_empty():
+		return null
+	return ImageTexture.create_from_image(img)
+
+
+static func read_slot_detail(slot: int = 0) -> Dictionary:
+	var summary := read_summary(slot)
+	if summary.is_empty():
+		return {}
+	var detail := summary.duplicate(true)
+	var mpath := _meta_path(slot)
+	if FileAccess.file_exists(mpath):
+		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(mpath))
+		if parsed is Dictionary:
+			for k: Variant in (parsed as Dictionary):
+				detail[k] = (parsed as Dictionary)[k]
+	return detail
 
 
 static func read_slot(slot: int = 0) -> Dictionary:
@@ -93,6 +149,14 @@ static func _valid_slot(slot: int) -> bool:
 
 static func _slot_path(slot: int) -> String:
 	return SLOT if slot == 0 else "user://investigation.slot%d.save" % slot
+
+
+static func _thumb_path(slot: int) -> String:
+	return "user://save_thumb_slot%d.png" % slot
+
+
+static func _meta_path(slot: int) -> String:
+	return "user://save_meta_slot%d.json" % slot
 
 
 static func _verify_pending(path: String, expected_digest: PackedByteArray, payload: PackedByteArray) -> bool:
