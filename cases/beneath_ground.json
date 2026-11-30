@@ -1,0 +1,4031 @@
+{
+ "id": "beneath_ground",
+ "title": "地面之下",
+ "subtitle": "北境黑松林 · 一九九八年寒冬",
+ "description": "暴雪夜，北境冷杉林深处的一座孤立猎人木屋传出失联警报。七旬老猎人被弩箭射杀在沙发上，先行潜查的女探员腰斩爬出木屋中央的四米砖石深井。顺着染血绳梯下潜三十米，你将在血污祭坛、白霜冷库、铜栏囚笼与枯骨王座之间，拆解地上邪教与地底王国的百年交易链，以及秘密机构深埋卷宗里的冰冷指令。",
+ "briefing": "一九九八年腊月廿一，强暴雪即将切断北境七号林道。伊故海档案处急调四人外勤组以联邦探员名义赶赴卡特木屋，核查五小时前失联的先行探员克拉拉·万斯。务必在山路彻底封雪前带回有效物证与生还者，并留意随队人员手中并未写进简报的秘密指令。",
+ "entry": "trail_arrival",
+ "starting_sanity": 75,
+ "field_rules": true,
+ "pack_slots": 5,
+ "loadout": true,
+ "clock_start": "20:15",
+ "default_minutes": 10,
+ "time_limit": 360,
+ "music": "beneath_ground_theme",
+ "ko_scene": "ending_ko_fallen",
+ "mad_scene": "ending_mad_crawl",
+ "portraits": {
+  "伊伦": "npc_bg_ilun",
+  "乔·晨星": "npc_bg_joe",
+  "德克特": "npc_bg_deckard",
+  "卡尔·文斯": "npc_bg_mercenary",
+  "凯恩主管": "npc_bg_director",
+  "食尸鬼之王": "npc_bg_ghoul_king"
+ },
+ "chapter_recaps": {
+  "第一幕：暴雪林道与木屋血案": "你在大雪封山前赶到北境木屋，发现七旬老猎人被近距弩箭射杀，先行探员克拉拉却在爬出四米深井时惨遭腰斩。从冷却约五小时的烤番薯、平齐如刀切的猎枪断口与全家福合照，你否定了情杀猜想，并顺着三十米绳梯下潜地下。",
+  "第二幕：三十米祭坛与金属通风管": "井底是一座环立执戟铁甲的血污祭坛。击退畏光的苍白畸变体并用草木灰显影血槽后，散落的拍立得照片揭开了六米着甲巨怪与养殖场的惨景。为甩脱黑液复生的古铁甲胄，全队搭人梯爬进三米高的积灰通风管道潜行前进。",
+  "第三幕：反抗军石室、冷库与囚笼": "你跌入百年前从内侧封死的反抗军避难室，破译《王的背叛》与《灼光真言》石碑并收起未氧化的无锈铜锭。推门踏入冰冻肉库后，伊伦一度精神崩溃高喊狂奔，被众人用丝巾和绷带按住；肉堆下那支五小时前磨损的手电终于串起克拉拉的下井轨迹。乔·晨星无声割喉三米屠夫后，你们在铜笼里找到了被寒鸦结社骗来的幸存佣兵卡尔。",
+  "第四幕：王殿决战、塌方与安全屋": "绕过四甲长戟幽廊，小队在食尸鬼王殿发动火油与大口径强袭。巨怪临死挥骨刀斩断乔·晨星左小臂；众人拼死缝合断臂，伤口却吞噬王血异化出惨白骨刺。暗门启开加密账本与金砖的同时，地底迎来二十五分钟大塌方。重返雪地并面对两天后安全屋里冷面女上司凯恩的审讯，此行留下的账本、铜锭与骨刺将决定全队的终局。"
+ },
+ "contacts": [
+  {
+   "id": "ilun",
+   "name": "伊伦"
+  },
+  {
+   "id": "joe",
+   "name": "乔·晨星"
+  },
+  {
+   "id": "deckard",
+   "name": "德克特"
+  },
+  {
+   "id": "carl",
+   "name": "卡尔·文斯"
+  }
+ ],
+ "equipment": [
+  {
+   "id": "sawed_shotgun",
+   "name": "锯短双管霰弹枪",
+   "slot": "weapon",
+   "skill": "firearms",
+   "damage": "2d6+2",
+   "impale": true,
+   "fight_bonus": 20,
+   "description": "12号锯短双管霰弹枪，近距离十米内火力极为凶猛，能轻易撕开厚皮与轻甲（射击，伤害 2d6+2，可贯穿）。"
+  },
+  {
+   "id": "butcher_cleaver",
+   "name": "无锈重型肢解屠刀",
+   "slot": "weapon",
+   "skill": "brawl",
+   "damage": "1d8+2",
+   "impale": true,
+   "fight_bonus": 15,
+   "description": "冷库墙角拾获的重型屠刀，擦拭一新且刃口极锐，劈砍人体或甲缝毫不卷刃（斗殴，伤害 1d8+2，可贯穿）。"
+  },
+  {
+   "id": "molotov_flask",
+   "name": "烈酒自制燃烧瓶",
+   "slot": "weapon",
+   "skill": "throw",
+   "damage": "2d6",
+   "impale": false,
+   "fight_bonus": 15,
+   "description": "用木屋橱柜私酒、撕碎布巾与防水火柴合成的简易火焰瓶，能重创畏光或包裹黑色菌丝的地下生物（投掷，伤害 2d6）。"
+  },
+  {
+   "id": "bronze_cauldron_shield",
+   "name": "古青铜三足厚鼎",
+   "slot": "armor",
+   "guard": 3,
+   "description": "古代反抗军石室留下的重铸三足青铜小鼎，内壁留有干涸暗血，厚重壁胎危急时可挡下利爪与骨刃劈斩（护甲减伤 3）。"
+  },
+  {
+   "id": "unrusted_ingot_focus",
+   "name": "无锈异质铜锭",
+   "slot": "tool",
+   "skill_tags": [
+    "occult",
+    "history",
+    "reason"
+   ],
+   "minutes_saved": 5,
+   "description": "历经数百年仍未生铜绿的高韧性暗红金属锭，表面微震能与《灼光真言》石碑产生声光共鸣。"
+  },
+  {
+   "id": "arctic_torch",
+   "name": "冷库耐寒军用强光手电",
+   "slot": "tool",
+   "skill_tags": [
+    "spot_hidden",
+    "listen",
+    "track",
+    "observe"
+   ],
+   "minutes_saved": 5,
+   "description": "壳体刻有特殊内部编号、五小时前刚在冷库遗落的防爆强光电筒，在浓雾与粉尘中穿透力极强。"
+  },
+  {
+   "id": "ash_pouch",
+   "name": "壁炉草木灰纸袋",
+   "slot": "tool",
+   "skill_tags": [
+    "spot_hidden",
+    "navigate",
+    "occult"
+   ],
+   "minutes_saved": 5,
+   "description": "装满干燥细白草木灰的防水纸袋，既可撒入暗槽显影血祭刻纹，也能抛向风口探测地底气流走向。"
+  },
+  {
+   "id": "field_trauma_kit",
+   "name": "战地缝合急救盒",
+   "slot": "medical",
+   "heal": 5,
+   "charges": 2,
+   "skill_tags": [
+    "first_aid",
+    "medicine"
+   ],
+   "description": "配齐军用皮肤吻合钉、无菌纱布与肾上腺素的急救箱（可用 2 次，每次恢复至多 5 HP）。"
+  }
+ ],
+ "deductions": [
+  {
+   "id": "ded_surface_timeline",
+   "title": "木屋双死者时间差真相",
+   "text": "把床头柜里的老猎人全家福、女尸身上的联邦探员证件以及沙发男尸太阳穴上的近距弩箭伤摆在一起后，荒唐的猜想不攻自破：女探员克拉拉绝非屋主情妇。老猎人卡特先遭外部人类凶手用静音猎弩近距离爆头灭口；随后潜回的克拉拉在四米竖井口遭遇地底怪物截杀，被硬生生腰斩扯断后爬上地板断气。",
+   "requires_all": [
+    "老猎人与家人的旧合照",
+    "女探员克拉拉·万斯的残破证件",
+    "老猎人太阳穴的近距弩箭伤"
+   ],
+   "clue": "推论：女探员并非屋主亲属，而是地表弩手与地底怪物先后作案下的先行受害者"
+  },
+  {
+   "id": "ded_five_hour_overlap",
+   "title": "五小时前重合轨迹",
+   "text": "木屋壁炉里冷却约五小时的烤番薯，与冷库冻肉堆里那支同样留下五小时前新鲜磨损痕迹的耐寒军用手电严丝合缝地对上了。五小时前卡特仍活着在炉边烤火，甚至接应过下井的克拉拉；克拉拉曾独自穿到冷库和养殖场，拍下六米巨怪的惨状后一路往回逃生。",
+   "requires_all": [
+    "壁炉里冷却约五小时的烤番薯",
+    "冷库中五小时前磨损的军用强光手电",
+    "拍立得照片里的六米巨怪与铁笼养殖场"
+   ],
+   "clue": "推论：五小时前曾有人抵达冷库与木屋之间，克拉拉曾下探底层养殖场并尝试逃返地面"
+  },
+  {
+   "id": "ded_kingdom_economy",
+   "title": "百年圈养—收割交易网",
+   "text": "古代反抗军石碑控诉“王将我等当作牲畜圈养”，雇佣兵卡尔供出地面邪教“寒鸦结社”长期高薪骗人入井送命，再加上那块百年不锈的异质铜锭，地下世界的运转逻辑已一览无余：邪教持续向地底食尸鬼之王输送活口充作肉食与供体，以换取深渊特有的高韧金属与禁忌秘术。",
+   "requires_all": [
+    "反抗军石板：王圈养人类作牲畜",
+    "雇佣兵卡尔供述的寒鸦结社邪教骗局",
+    "百年未氧化的无锈异质铜锭"
+   ],
+   "clue": "推论：地面邪教寒鸦结社百年来持续诱骗活人充当食尸鬼之王的肉食与供体并换取异质铜锭"
+  },
+  {
+   "id": "ded_light_weakness",
+   "title": "王甲破防与灼光真言",
+   "text": "猎枪枪管被一刃斩断、切口平整如镜，印证了王座暴君手里的白骨利刃削铁如泥；可古代避难室留下的《灼光真言》石碑同样道出了地底盲眼群落的死穴——长期蛰伏黑暗的生物表皮与甲缝黑液极度畏惧特定频率的强光聚焦与高温烈焰，突袭破甲正需由此入手。",
+   "requires_all": [
+    "断管猎枪如刀切般平整的截口",
+    "秘术石板：灼光驱暗仪式"
+   ],
+   "clue": "推论：王的骨刃可斩断精钢但极度畏惧聚焦灼光与高温火油突袭"
+  },
+  {
+   "id": "ded_agency_conspiracy",
+   "title": "深井项目与上层黑幕",
+   "text": "把冷库五小时前重合轨迹、王座后暗室查获的寒鸦结社加密账本以及德克特怀中那份密令拼合成一条完整暗线后，答案令人齿冷：凯恩主管与伊故海高层早在数年前便知晓地底黑液与无锈铜锭的存在。克拉拉只是第一批探路弃子，而派你们顶着暴雪下井，真正意图是用行动组替上头扫清阻力并带回王血与异化适配数据。",
+   "requires_all": [
+    "推论：五小时前曾有人抵达冷库与木屋之间，克拉拉曾下探底层养殖场并尝试逃返地面",
+    "王座暗室查获的寒鸦结社与伊故海加密账本",
+    "德克特随身携带的零号优先回收密令"
+   ],
+   "clue": "推论：冷面女上司早知地底真相，派遣小队实为清理现场并测试王血与无锈铜回收"
+  }
+ ],
+ "timeline": [
+  {
+   "at": "20:30",
+   "title": "暴雪吞没车辙",
+   "text": "林海风势骤强，积雪在十五分钟内彻底抹平来时吉普车辙，木屋外气温跌破零下二十度。"
+  },
+  {
+   "at": "21:00",
+   "title": "短波信道断联",
+   "text": "高空暴雪静电彻底屏蔽了加密无线电中继频段，随身手台只剩下断续沙沙白噪。"
+  },
+  {
+   "at": "21:30",
+   "title": "竖井寒潮倒灌",
+   "text": "三十米地底的潮湿冷气顺着四米竖井口直冲上来，带出陈年腐朽木屑与浓重铁锈味。",
+   "sanity": -1
+  },
+  {
+   "at": "22:00",
+   "title": "冷库机组熄火",
+   "text": "地底深处传来一声沉闷柴油发电机爆响，随即便是一片失去机械低嗡的沉重死黑。"
+  },
+  {
+   "at": "22:30",
+   "title": "养殖场夜间躁动",
+   "text": "底层岩窟隐约响起指甲连续刮挠铜栅栏的刺耳摩擦声，那些退化的人类影轮廓开始不安游走。",
+   "sanity": -2
+  },
+  {
+   "at": "23:00",
+   "title": "远林红光一闪",
+   "text": "五百米外冷杉山脊夜空升起一枚暗红色老式信号弹，旋即熄灭在暴雪尽头，邪教外围清道夫已悄然撤离山林。",
+   "clue": "山脊方向一闪而逝的邪教撤离信号灯"
+  },
+  {
+   "at": "23:30",
+   "title": "郡警林道受阻",
+   "text": "北境七号林道一棵被大雪压断的老云杉横封路面，赶来核查报警的地方郡警巡逻车被迫停在山脚。"
+  },
+  {
+   "at": "00:05",
+   "title": "木屋东檐雪崩",
+   "text": "厚重积雪压垮猎人木屋东侧老旧屋檐，沉重撞击声透过岩层一路传到地下深处。"
+  }
+ ],
+ "events": [
+  {
+   "id": "ev_frost_bite",
+   "title": "窗框冰棱坠裂",
+   "text": "檐角半尺长的冰锥猛地折断砸在木窗框上，碎冰混着冷风灌进领口，令人肩颈猛然一颤。",
+   "sanity": -1
+  },
+  {
+   "id": "ev_raven_tracks",
+   "title": "雪层下的半枚军靴印",
+   "text": "在木屋背风台阶的硬雪壳底，你用靴尖拨开浮雪，露出一只不同于猎人软皮靴的制式重军靴深印。",
+   "clue": "雪层深处残留的另一双非猎人军靴印"
+  },
+  {
+   "id": "ev_radio_static",
+   "title": "手台漏出的半声喘息",
+   "text": "挂在腰间的加密手台忽然在静电干扰里蹦出半秒女声急喘，仔细再听却只剩冰冷空频嘶鸣。",
+   "sanity": -2
+  },
+  {
+   "id": "ev_warm_ashes",
+   "title": "炉边余温定神",
+   "text": "你蹲在壁炉边缘搓了搓僵硬的手指，残灰底下尚留一丝未散尽的暖意，令慌乱的心跳逐渐放缓。",
+   "sanity": 2
+  },
+  {
+   "id": "ev_broken_lock_scrap",
+   "title": "门闩内侧旧撬痕",
+   "text": "用手电斜照木屋大门铜插销背面，能看清几道已经发黑氧化的旧钢丝刮痕，显是前几日便遭人潜入过。",
+   "clue": "木屋门闩内侧留有几日前被强撬的旧划痕"
+  },
+  {
+   "id": "ev_wolf_howl",
+   "title": "雪林惊鸦",
+   "text": "黑松林梢猛地炸起一大群黑鸦，扑棱翅膀掠过低矮云层，刺耳哑叫一路远去。",
+   "sanity": -1
+  },
+  {
+   "id": "ev_ceiling_drip",
+   "title": "滴落肩头的黑液",
+   "text": "一滴冷得像冰水的黑褐色粘液正巧从穹顶岩缝滴在衣领上，抹开时竟拉出半寸细韧丝线。",
+   "sanity": -2
+  },
+  {
+   "id": "ev_duct_echo",
+   "title": "铁皮深处的窒息呜咽",
+   "text": "紧贴通风管内壁向前挪动时，前方金属岔道猛地撞来两声短促沙哑的抽泣，随即消散在灰尘里。",
+   "sanity": -2
+  },
+  {
+   "id": "ev_spent_brass",
+   "title": "石缝里的九毫米弹壳",
+   "text": "祭坛砖缝积水旁躺着一枚踩扁的9毫米黄铜弹壳，底火击针压痕崭新，显是克拉拉撤退途中仓促击发留下的。",
+   "clue": "祭坛石缝里克拉拉遗落的九毫米空弹壳"
+  },
+  {
+   "id": "ev_tobacco_scent",
+   "title": "半支干燥香烟",
+   "text": "德克特一言不发地掰下半支干烟递过来用打火机点着，辛辣烟草味盖过潮湿腐臭，替你稳住了发颤的指尖。",
+   "sanity": 2
+  },
+  {
+   "id": "ev_bone_rattle",
+   "title": "壁龛甲胄的轻颤",
+   "text": "经过一尊铁甲雕像背后时，头盔面甲缝隙内部突然传来干枯指骨轻敲铁皮的“咯嗒”一声，像有人在甲壳里转身。",
+   "sanity": -2
+  },
+  {
+   "id": "ev_brass_tag",
+   "title": "冷库沟里的编号铜牌",
+   "text": "冷库排水铁篦子缝隙卡着一枚磨光小铜牌，上面冷冰冰敲着三组钢印编号，与失踪通缉卷宗里的日期一致。",
+   "clue": "排水沟里捞出的邪教供体编号铜牌"
+  },
+  {
+   "id": "ev_throne_breath",
+   "title": "石柱后背的沉重呼吸",
+   "text": "靠近王殿前廊时，厚重石门另一头传来宛如破风箱拉扯的巨大吐息声，脚下碎石跟着微震两下。",
+   "sanity": -3
+  },
+  {
+   "id": "ev_falling_pebbles",
+   "title": "簌簌落下的碎石灰粉",
+   "text": "头顶岩拱突然掉落一把干石灰渣，砸在手电玻璃罩上啪啪作响，整片地下大厅的承重正在悄悄松动。",
+   "sanity": -1
+  },
+  {
+   "id": "ev_frenzied_crawl",
+   "title": "贴墙掠过的无目剪影",
+   "text": "手电余光扫过几十米外石柱阴影时，两道四肢极度修长的苍白人影正反折着关节爬上岩壁，眨眼没入黑洞。",
+   "sanity": -2
+  },
+  {
+   "id": "ev_gold_glint",
+   "title": "石基缝里的金光一角",
+   "text": "王座阶梯侧翼崩裂的砖角底下露出一寸沉郁亮黄的金属边棱——那不是铜锭，而是一块实打实的无印金砖。",
+   "clue": "王座基石裂缝里卡着一块未标记金砖"
+  },
+  {
+   "id": "ev_joe_tremor",
+   "title": "晨星特工的指节异动",
+   "text": "乔·晨星忽然死死按住自己左小臂内侧，青筋在寒冷空气里绷得像铁丝，喉咙里挤出一声压抑的喘息。",
+   "sanity": -2
+  },
+  {
+   "id": "ev_cold_air_updraft",
+   "title": "上方吹来的雪风",
+   "text": "一缕带着松脂与冻雪清香的强风顺着竖井主风道卷下来，瞬间吹散鼻端腐臭，让人狠狠清醒过来。",
+   "sanity": 2
+  }
+ ],
+ "characters": [
+  {
+   "id": "tom_smith",
+   "name": "汤姆·史密斯",
+   "role": "外勤行动组特勤",
+   "occupation": "私家侦探与特勤",
+   "bio": "伊故海行动四科资深外勤，内部代号“渡鸦”。你曾参与北欧海难与多项异常现场收容任务，习惯在案发现场就地取材收集酒精、纱布与拆解枪械痕检。账面上积压了三十多天从未放行的行政休假，你只想把这趟雪林差事干完，找个冰湖安安静静钓两周鱼。",
+   "backstory": "前警队重案刑警转任秘密调查局特勤，随身携带定制大口径穿甲左轮、特勤开锁拨片与战地缝合针钉。",
+   "hp": 12,
+   "san": 75,
+   "mp": 15,
+   "luck": 45,
+   "cash": 240,
+   "attributes": {
+    "str": 55,
+    "con": 65,
+    "siz": 60,
+    "dex": 70,
+    "app": 50,
+    "int": 80,
+    "pow": 75,
+    "edu": 70
+   },
+   "skills": {
+    "observe": 65,
+    "reason": 72,
+    "resolve": 75,
+    "fight": 62,
+    "agility": 68
+   },
+   "skills_ext": {
+    "spot_hidden": 65,
+    "listen": 60,
+    "library_use": 45,
+    "occult": 25,
+    "cthulhu_mythos": 5,
+    "history": 30,
+    "psychology": 58,
+    "persuade": 52,
+    "fast_talk": 45,
+    "intimidate": 60,
+    "charm": 35,
+    "stealth": 58,
+    "dodge": 60,
+    "climb": 55,
+    "jump": 50,
+    "swim": 45,
+    "brawl": 55,
+    "throw": 52,
+    "firearms": 68,
+    "first_aid": 62,
+    "medicine": 20,
+    "locksmith": 55,
+    "mechanical_repair": 52,
+    "navigate": 55,
+    "track": 58
+   },
+   "inventory": [
+    {
+     "id": "heavy_revolver",
+     "name": "定制 .454 大口径左轮",
+     "qty": 1,
+     "slot": "weapon",
+     "skill": "firearms",
+     "damage": "1d10+2",
+     "impale": true,
+     "description": "装填重型穿甲弹的大口径左轮手枪，后坐力猛烈但穿透极高（伤害 1d10+2，可贯穿）。"
+    },
+    {
+     "id": "tactical_parka",
+     "name": "内衬防刺厚皮夹克",
+     "qty": 1,
+     "slot": "armor",
+     "guard": 2,
+     "description": "外勤定制耐磨防寒厚皮夹克，内衬防刺织物，挡住寒风与近身利爪撕扯（减伤 2）。"
+    },
+    {
+     "id": "lockpick_forensic_kit",
+     "name": "特勤撬锁与痕检工具袋",
+     "qty": 1,
+     "slot": "tool",
+     "skill_tags": [
+      "locksmith",
+      "spot_hidden",
+      "mechanical_repair",
+      "observe"
+     ],
+     "minutes_saved": 5,
+     "description": "高精度开锁拨片、放大镜与弹道标尺组，成功时提升检定品质并省时 5 分钟。"
+    },
+    {
+     "id": "field_trauma_kit",
+     "name": "战地缝合急救盒",
+     "qty": 1,
+     "slot": "medical",
+     "heal": 5,
+     "charges": 2,
+     "skill_tags": [
+      "first_aid",
+      "medicine"
+     ],
+     "description": "配齐军用皮肤吻合钉、无菌纱布与止血粉的应急药盒（2 次，每次至多恢复 5 HP）。"
+    },
+    {
+     "id": "tungsten_flashlight",
+     "name": "防爆钨丝强光手电",
+     "qty": 1,
+     "slot": "tool",
+     "skill_tags": [
+      "spot_hidden",
+      "track",
+      "navigate"
+     ],
+     "minutes_saved": 5,
+     "description": "强聚光钨丝手电筒，刺透雪幕与三十米地底冷雾。"
+    }
+   ]
+  },
+  {
+   "id": "emma_loveforce",
+   "name": "艾玛·乐福斯",
+   "role": "现场勘察与博物顾问",
+   "occupation": "民俗鉴证学者",
+   "bio": "长期受雇于北美多家博物馆与特殊专案组的年轻现场勘察员。你不靠蛮力硬撼，却有一双能从冷透的番薯余温、草木灰纹与擦伤手电推断精确时间差的毒辣眼睛，外加惊人的临场好运。随身总备着相机、短钢撬棍、长丝巾与防风火柴。",
+   "backstory": "博物学与民俗考古双修的外勤专家，曾独立协助联邦部门追踪多起偏远林区古迹盗掘与失踪案。",
+   "hp": 11,
+   "san": 65,
+   "mp": 13,
+   "luck": 80,
+   "cash": 200,
+   "attributes": {
+    "str": 45,
+    "con": 55,
+    "siz": 55,
+    "dex": 65,
+    "app": 65,
+    "int": 75,
+    "pow": 65,
+    "edu": 80
+   },
+   "skills": {
+    "observe": 74,
+    "reason": 75,
+    "resolve": 64,
+    "fight": 52,
+    "agility": 64
+   },
+   "skills_ext": {
+    "spot_hidden": 72,
+    "listen": 58,
+    "library_use": 70,
+    "occult": 55,
+    "cthulhu_mythos": 4,
+    "history": 62,
+    "psychology": 65,
+    "persuade": 68,
+    "fast_talk": 58,
+    "intimidate": 35,
+    "charm": 60,
+    "stealth": 56,
+    "dodge": 58,
+    "climb": 52,
+    "jump": 48,
+    "swim": 45,
+    "brawl": 45,
+    "throw": 50,
+    "firearms": 60,
+    "first_aid": 60,
+    "medicine": 35,
+    "locksmith": 40,
+    "mechanical_repair": 45,
+    "navigate": 62,
+    "track": 64
+   },
+   "inventory": [
+    {
+     "id": "compact_pistol",
+     "name": "9mm 半自动警用手枪",
+     "qty": 1,
+     "slot": "weapon",
+     "skill": "firearms",
+     "damage": "1d8",
+     "impale": true,
+     "description": "轻巧可靠的 9 毫米半自动随身手枪，狭窄通道出枪迅速（伤害 1d8，可贯穿）。"
+    },
+    {
+     "id": "shearling_field_jacket",
+     "name": "羊羔毛厚皮探险夹克",
+     "qty": 1,
+     "slot": "armor",
+     "guard": 2,
+     "description": "厚羊羔毛衬里防寒皮夹克，护住肩背并卸去撞击（减伤 2）。"
+    },
+    {
+     "id": "survey_camera_kit",
+     "name": "防冻拍立得与物证取样袋",
+     "qty": 1,
+     "slot": "tool",
+     "skill_tags": [
+      "spot_hidden",
+      "history",
+      "occult",
+      "reason"
+     ],
+     "minutes_saved": 5,
+     "description": "极寒防冻拍立得与无菌采样袋组，辅助碑刻复核与物证留档。"
+    },
+    {
+     "id": "utility_crowbar",
+     "name": "短钢撬棍与防风火柴组",
+     "qty": 1,
+     "slot": "tool",
+     "skill_tags": [
+      "locksmith",
+      "mechanical_repair",
+      "climb"
+     ],
+     "minutes_saved": 5,
+     "description": "高碳钢短撬棍与防水火柴盒，适于别门撬箱与攀爬借力。"
+    },
+    {
+     "id": "silk_scarf_medkit",
+     "name": "应急药盒与长条厚丝巾",
+     "qty": 1,
+     "slot": "medical",
+     "heal": 4,
+     "charges": 2,
+     "skill_tags": [
+      "first_aid"
+     ],
+     "description": "含镇静嗅盐、弹性纱布与一条结实厚丝巾，兼顾外伤止血与紧急约束（2 次，每次至多恢复 4 HP）。"
+    }
+   ]
+  }
+ ],
+ "timed_tasks": [
+  {
+   "id": "task_blizzard_window",
+   "title": "暴雪封路前携证撤离北境林道",
+   "start_scene": "cabin_porch",
+   "deadline": "23:30",
+   "warn_minutes": 35,
+   "expire_scene": "blizzard_road_cut"
+  },
+  {
+   "id": "task_tunnel_collapse",
+   "title": "地底王殿塌方三十米绝命撤离",
+   "minutes": 25,
+   "warn_minutes": 8,
+   "expire_scene": "ending_entombed_below"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "trail_arrival",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "风雪界碑",
+   "place": "北境七号林道 · 20:15",
+   "objective": "整顿装备并抵达木屋门廊",
+   "art": "bg_blizzard_trail",
+   "mood": "calm",
+   "speaker": "德克特",
+   "personalize": true,
+   "text": "[[title:第一幕 · 暴雪林道与木屋血案]][[bgm:beneath_ground_theme]][[amb:bell_wind]][[sfx:chapter_card]]暴雪在八点过后越刮越狠，防汛吉普的铁质防滑链在冻硬车辙里嘎吱空转，熄火停在林道界碑旁。\n\n推开车门一瞬间，零下二十度的碎雪粒子顺着防寒大衣领口直往里钻。你（{{name}}，{{role}}）按紧胸袋里的行动简报：先行外勤克拉拉·万斯五小时前在前方孤屋断联。\n\n[[show:npc_bg_deckard:right]]德克特缩着脖子往冻僵的指缝连哈白气，拉开车尾器材箱把一把锯短双管霰弹枪抛给站在雪地里的乔·晨星，唇角仍叼着半支没点着的烟。\n\n「别光顾着抱怨天气了，我怀里那本假联邦探员证都快冻成脆塑料。」他抬下巴指指黑松林豁口透出的微弱窗灯，「前头五十米就是卡特木屋，伊伦举强光手电打头阵。」\n\n[[hide:all]]厚重军靴踩进齐踝积雪发出咯吱闷响，林梢卷下的风雪正迅速吞平身后来时车辙，山道封死前必须尽快拿下线索与生还者。",
+   "choices": [
+    {
+     "label": "从吉普器材箱顺手补配【锯短双管霰弹枪】，随后顶风走近木屋",
+     "to": "cabin_porch",
+     "equip": "sawed_shotgun",
+     "minutes": 5,
+     "start_task": "task_blizzard_window",
+     "repeat_text": "枪带已扣牢在肩上，你顶着斜吹的雪粒子再度走向木屋前廊。"
+    },
+    {
+     "label": "保留随身原配装备减轻负重，快速顶风行进至木屋廊下",
+     "to": "cabin_porch",
+     "minutes": 5,
+     "repeatable": true,
+     "start_task": "task_blizzard_window",
+     "repeat_text": "你压低帽檐穿过风口，三两步便重新站回木屋避风的屋檐底下。"
+    }
+   ]
+  },
+  {
+   "id": "cabin_porch",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "孤屋雪廊",
+   "place": "老猎人木屋前廊",
+   "objective": "勘察木屋外围并设法破门入室",
+   "art": "bg_blizzard_trail",
+   "mood": "tense",
+   "speaker": "调查记录",
+   "event": true,
+   "event_pool": [
+    "ev_frost_bite",
+    "ev_wolf_howl",
+    "ev_radio_static"
+   ],
+   "text": "踩上咯吱作响的门阶才看清，这栋原木猎屋比档案照里更冷清破败。檐槽垂满半尺长的灰白冰锥，原木缝隙塞满发黑冻苔，门口台阶上只剩下你们四个人踩出来的脚窝。\n\n[[show:npc_bg_joe:left]]乔·晨星戴着战术手套试拧老式黄铜把手，沉重门板纹丝未动，倒把门缝干灰震落一小片。「锁死了。外面挂着铜锁，里头插销也别上了一半。」\n\n[[hide:all]]伊伦拧暗钨丝电筒档位免得光束打太远惹眼，快速扫过外墙四周：西侧屋檐码着过冬劈柴，北墙背风窝凹着浅雪沟，右侧结霜窗格则隐约漏出沉暗室内轮廓。\n\n谁也不知道门板后面藏着伏击者还是机关陷阱，进屋前多花几分钟摸清外围留痕总没错。",
+   "choices": [
+    {
+     "label": "检查门口干柴堆，拣几根结实木棍备作探路工具",
+     "to": "cabin_woodpile",
+     "minutes": 5,
+     "once": true,
+     "repeat_text": "干柴堆里还算干燥的几根硬松木已经被你们拣走了。"
+    },
+    {
+     "label": "【追踪/侦查】绕到屋北背风雪地，辨认五小时前残留的靴印与拖拽痕",
+     "to": "cabin_tracks_snow",
+     "minutes": 10,
+     "check": {
+      "skill": "track",
+      "difficulty": "regular",
+      "fail": "cabin_tracks_snow",
+      "pushable": true,
+      "push_fail": "tracks_frostbite_fail",
+      "great": {
+       "clue": "雪层深处残留的另一双非猎人军靴印",
+       "text": "【高阶成功】你在硬雪壳底拨出半枚制式重军靴印，鞋跟朝屋后山脊斜切而去，绝非老猎人的软皮靴。"
+      },
+      "alternatives": [
+       {
+        "skill": "spot_hidden",
+        "label": "【侦查】拨开积雪细察台阶边缘压痕",
+        "difficulty": "regular",
+        "minutes": 10,
+        "to": "cabin_tracks_snow",
+        "fail": "cabin_tracks_snow"
+       },
+       {
+        "skill": "navigate",
+        "label": "【导航】结合风向判断足迹掩埋时段",
+        "difficulty": "regular",
+        "minutes": 10,
+        "to": "cabin_tracks_snow",
+        "fail": "cabin_tracks_snow"
+       },
+       {
+        "skill": "observe",
+        "label": "【观察】整体扫视林缘进出路线",
+        "difficulty": "hard",
+        "minutes": 10,
+        "to": "cabin_tracks_snow",
+        "fail": "cabin_tracks_snow"
+       }
+      ]
+     },
+     "repeat_text": "屋北那几处被暴雪掩平的凹坑已经核查完毕，没必要再在风口多冻十分钟。"
+    },
+    {
+     "label": "【侦查】先贴近木窗擦开冰霜，压低身形窥视屋里动静",
+     "to": "cabin_window_peep",
+     "minutes": 5,
+     "check": {
+      "skill": "spot_hidden",
+      "difficulty": "regular",
+      "fail": "cabin_window_peep",
+      "great": {
+       "clue": "木窗外沿有数日前强行撬拨的旧痕",
+       "text": "【高阶成功】借着手电余光，你顺带看清窗框漆皮底下有一道氧化发黑的旧铁棍撬痕，至少留于数日之前。"
+      }
+     },
+     "repeat_text": "窗玻璃上的冰霜刚才已经擦出一个巴掌大的孔，屋里依然没有活物走动。"
+    },
+    {
+     "label": "设法打开正门或潜入木屋室内",
+     "to": "cabin_door_entry",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "你收拢肩头再度靠近紧闭的正门锁孔。"
+    }
+   ]
+  },
+  {
+   "id": "cabin_woodpile",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "冻柴堆与木棍",
+   "place": "木屋西檐柴棚",
+   "objective": "收好木棍回到门廊",
+   "art": "bg_blizzard_trail",
+   "mood": "calm",
+   "speaker": "伊伦",
+   "clue": "木屋檐下备有长木棍与整整齐齐的冬柴",
+   "text": "戴着厚鹿皮手套拨开柴棚顶层半寸干雪，底下规规整整码着半人高的白桦与硬松劈柴，木心微黄散发干爽树脂香，没有任何受潮发黑的霉点。\n\n备下这么足的燃料与引火松明，说明屋主原打算在深山安安静静猫完这整个寒冬，绝非仓皇收拾行李出逃。\n\n[[show:npc_bg_ilun:right]]伊伦弯腰抽选出两根臂膀粗细、长度足有一米多的实心白桦棍分递过来一根，起雾的眼镜片反着冷白雪光。\n\n「先拿着吧。待会儿进门不管遇到黑洞、绊线还是未知陷阱，抡木棍试探深浅总比拿手电筒和手臂直接往里伸划算得多。」[[hide:all]]\n\n你把木棍卡进战术背包外侧织带，抬头瞟了一眼铁皮烟囱——风雪早就倒灌进冷管，头顶没有半丝炭火暖烟。",
+   "choices": [
+    {
+     "label": "带着结实木棍退回前廊",
+     "to": "cabin_porch",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "你拎着白桦木棍重新站回大门台阶前。"
+    }
+   ]
+  },
+  {
+   "id": "cabin_tracks_snow",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "雪下靴印",
+   "place": "木屋北侧林缘",
+   "objective": "记下雪地时段判断并返回正门",
+   "art": "bg_blizzard_trail",
+   "mood": "eerie",
+   "speaker": "乔·晨星",
+   "event": true,
+   "event_pool": [
+    "ev_raven_tracks",
+    "ev_frost_bite"
+   ],
+   "text": "[[show:npc_bg_joe:left]]木屋北侧一排高大冷杉被积雪压得低垂地面，狂风把碎雪卷进屋脚，堆起一道齐腰高的硬雪埂。乔·晨星半蹲下身，拿枪托小心刮去表层虚雪，拇指捏碎底下一层冻脆的硬壳。\n\n「地表的明面足印早被暴雪彻底填平了。按这阵子降雪堆叠的速度估算，至少五小时前这里就没再有人往外踏过一步。」\n\n他抬手朝黑松林边缘冷暗树影点了两下，语气沉稳冷峻：「不过墙根背风处的老雪壳踩得很深，窗台下方雪地还隐约凹着一道狭长拖痕——行凶者或先前进过屋的人，在雪势彻底变猛以前便已撤回深林。」\n\n[[hide:all]]寒风裹着冰碴抽在脸上生疼，腕表秒针已经跳向八点二十五分，外围已再无残印可追，必须马上破门入内。",
+   "choices": [
+    {
+     "label": "记下雪层时段信息，返回木屋前廊",
+     "to": "cabin_porch",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "风雪越来越密，你顺着自己踩出的脚窝折回屋檐下。"
+    }
+   ]
+  },
+  {
+   "id": "tracks_frostbite_fail",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "寒风灼面",
+   "place": "木屋北侧雪窝",
+   "objective": "退回檐下暖手并入屋",
+   "art": "bg_blizzard_trail",
+   "mood": "tense",
+   "speaker": "调查记录",
+   "damage": [
+    1,
+    2
+   ],
+   "sanity_loss": [
+    1,
+    2
+   ],
+   "text": "[[sfx:hurt]][[flash:white]]为了在厚雪壳底下摸出完整靴印的去向，你摘下手套强行拨开齐膝冻雪往冷杉林缘再深翻了十几米。冷雪瞬间灌进袖口与鞋帮，十指迅速冻得青白发僵，彻底失去痛觉前后的精准分寸。\n\n前脚忽然踩空滑进一条暗藏排水雪沟，整个人失去重心斜摔下来，右手腕重重磕在冻如生铁的枯树桩棱上！皮肉立时刮出一道渗血挫口，刺痛钻进腕骨。\n\n等德克特跑过来骂着把你拽上坡顶，刚才挖开那条雪沟已经被狂雪再次填平，白白添了冻伤挫伤也没留住清晰拓印。\n\n回到木屋屋檐背风处搓暖了紫红的掌指，你把冻僵的袖口拍净雪渣，再次把枪套扣紧——外围再怎么翻查也不如直接进门看得真切。",
+   "choices": [
+    {
+     "label": "甩去手套上的雪碴，退回廊下准备进门",
+     "to": "cabin_porch",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "你搓着红肿的手背重新站定在木屋门口。"
+    }
+   ]
+  },
+  {
+   "id": "cabin_window_peep",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "结霜的窗棂",
+   "place": "木屋外窗台",
+   "objective": "共享窗内目击情报并进门",
+   "art": "bg_blizzard_trail",
+   "mood": "eerie",
+   "speaker": "伊伦",
+   "sanity_loss": [
+    1,
+    3
+   ],
+   "clue": "窗玻璃内见沙发男尸、腰斩女尸与四米破洞",
+   "text": "[[sfx:dread]]你抬起厚袖口狠狠揩掉玻璃窗外沿凝结的厚白冰霜，把强光手电筒紧贴玻面斜打进木屋内部。冷白光柱撕开暗影的一息间，凑在窗前的几个人后背同时僵住。\n\n正对壁炉的旧布艺沙发上歪倒着一名七十岁上下的老男人尸体，脑门旁冻硬的暗红脑髓溅出半片地板；客厅中央地板赫然破开一个直径足有四米的黑洞，洞边爬伏着半截身穿便服的女性残躯，下身不知所踪！\n\n[[show:npc_bg_ilun:right]]伊伦捂住鼻口贴近耳畔压低嗓音，气声打着抖：「千万别发出大动静……屋里有没有凶手蹲着？看这副撕裂惨象，绝对不是普通强盗干出来的！」[[hide:all]]\n\n你迅速拧灭手电贴墙根退回大门一侧，低声向乔和德克特比出屋里的双重惨状。",
+   "choices": [
+    {
+     "label": "返回门前决定开锁或强攻进入",
+     "to": "cabin_door_entry",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "全员已拔出武器警戒，随时准备破门而入。"
+    },
+    {
+     "label": "先退回屋檐整理状态",
+     "to": "cabin_porch",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "你靠回屋檐柱旁再次确认了随身装具。"
+    }
+   ]
+  },
+  {
+   "id": "cabin_door_entry",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "反锁的木门",
+   "place": "木屋正门前",
+   "objective": "打开门锁进入木屋现场",
+   "art": "bg_blizzard_trail",
+   "mood": "tense",
+   "speaker": "德克特",
+   "text": "[[sfx:revolver_cock]]乔·晨星端平短管霰弹枪单膝抵死门框左侧盲区，德克特缩身靠紧右门柱朝你抬了抬眉梢。\n\n这扇厚松木门配的是上世纪七十年代的旧式黄铜弹子锁，锁孔周围圈着一圈发绿铜锈，门缝背后还别住了一小段老木插销。更棘手的是门廊檐角顶上堆着数百斤随风摇晃的积雪，一旦破门震动过猛就会整片滑砸下来。\n\n伊伦把亮度降到最低靠过来遮风：「老式铜锁芯虽然受了寒气，里面的弹簧没准一拨就开。」\n\n用精密拨片静默开锁能最大限度保住室内微痕并避免惊动潜伏者；当然也能直接拿蛮力强行踹开门框或拆掉侧窗翻进去。",
+   "choices": [
+    {
+     "label": "【撬锁】蹲身凑近锁孔，用精密拨片静默起开铜锁（推荐技术开锁）",
+     "to": "cabin_hub",
+     "minutes": 5,
+     "check": {
+      "skill": "locksmith",
+      "difficulty": "regular",
+      "fail": "cabin_door_sprain",
+      "pushable": true,
+      "push_fail": "cabin_door_sprain",
+      "great": {
+       "clue": "木屋铜锁从外侧锁死且锁芯留有极新油渍",
+       "text": "【高阶成功】两根钢片轻拨不到三秒，老旧锁簧咔哒弹开，没有惊动半点门灰；指尖还沾到一丝昨晚新抹上去的枪油。"
+      },
+      "alternatives": [
+       {
+        "skill": "str",
+        "label": "【力量】沉肩直接踹碎门栓闯入",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "cabin_hub",
+        "fail": "cabin_door_sprain"
+       },
+       {
+        "skill": "climb",
+        "label": "【攀爬】撬松侧窗扣攀窗翻进客厅",
+        "difficulty": "regular",
+        "minutes": 10,
+        "to": "cabin_hub",
+        "fail": "cabin_door_sprain"
+       },
+       {
+        "skill": "mechanical_repair",
+        "label": "【机械维修】卸下外露门轴插销拆门",
+        "difficulty": "regular",
+        "minutes": 10,
+        "to": "cabin_hub",
+        "fail": "cabin_door_sprain"
+       }
+      ]
+     },
+     "repeat_text": "木屋老锁已经打开，推门即可直入室内。"
+    },
+    {
+     "label": "退回前廊再做外围排查",
+     "to": "cabin_porch",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "你退后两步让开门口，再次打量门廊四周。"
+    }
+   ]
+  },
+  {
+   "id": "cabin_door_sprain",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "撞裂的门框",
+   "place": "木屋门框边",
+   "objective": "捂着伤处踏入木屋",
+   "art": "bg_blizzard_trail",
+   "mood": "tense",
+   "speaker": "乔·晨星",
+   "damage": [
+    1,
+    3
+   ],
+   "text": "[[shake]][[sfx:hurt]]凝进铜锁芯的冰碴彻底卡死了两根钢拨片，强拧之下差点崩断片头！你收回工具退后一步，卯足气力沉肩抬脚狠踹门栓。\n\n「砰」地一声脆响，木屑夹雪碴四下炸飞，老旧门框连着内侧木插销整条撕断。厚门扇狠狠回弹撞上你的左肩与手腕，震得骨节酸痛难忍，屋檐积雪也轰隆隆滑砸了门口半堆。\n\n伊伦赶紧凑上前借风帽遮住风雪帮你揉松发麻的锁骨，德克特则用枪口拨开挂满白霜的旧布门帘。\n\n门后寒风吹开地面冻尘，屋里并没有人冲出来。乔·晨星借着惯性抢进门内迅速划亮光柱扫视两遍，回头压嗓说道：「屋里没有喘气的活物。迈步小心脚下，血渍早就冻硬了。」",
+   "choices": [
+    {
+     "label": "忍住肩痛举起手电踏进木屋中央",
+     "to": "cabin_hub",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "破开的门洞灌进冷风，你迈步跨进昏暗木屋。"
+    }
+   ]
+  },
+  {
+   "id": "cabin_hub",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "血腥木屋中央",
+   "place": "猎人木屋室内",
+   "objective": "勘验木屋现场证物并查明四米竖井",
+   "art": "bg_cabin_interior",
+   "mood": "eerie",
+   "speaker": "调查记录",
+   "event": true,
+   "event_pool": [
+    "ev_warm_ashes",
+    "ev_broken_lock_scrap",
+    "ev_radio_static"
+   ],
+   "inspection": [
+    {
+     "title": "壁炉余灰与烤番薯",
+     "text": "左侧砖石壁炉虽已熄灭，灰烬深处却还埋着两枚表皮焦黑的烤番薯，能测算生还者离炉时间。",
+     "at": [
+      0.18,
+      0.56
+     ],
+     "choice": 1
+    },
+    {
+     "title": "敞开的木制武器柜",
+     "text": "墙角猎枪架敞开着，地板躺着半截被齐整切断的枪管，断面在手电下泛着异常冷光。",
+     "at": [
+      0.82,
+      0.45
+     ],
+     "choice": 0
+    },
+    {
+     "title": "四米破洞与粗麻绳梯",
+     "text": "屋子中央松木板被从井口边缘掀裂，露出深达三十米的青石砌竖井和一段后挂上去的绳梯。",
+     "at": [
+      0.52,
+      0.72
+     ],
+     "choice": 6
+    }
+   ],
+   "text": "[[amb:ambience]]大门完全敞开后，屋内积蓄已久的冻铁腥与干血臭迎面撞来。漫过客厅松木板的血液早就凝结成暗紫色薄冰壳，硬靴踩过时发出碎玻璃般的脆响。\n\n四道钨丝强光交错扫亮全屋布局：左面贴墙砌着一座冷透的砖石壁炉与半敞木橱柜；右侧卧房木门虚掩，床铺被翻扯了一半；墙角橡木武器柜大门敞亮。\n\n[[show:npc_bg_ilun:right]]伊伦拿手袖死死掩住鼻梁，嗓音憋在毛衣高领里发紧：「两个死者的死法天差地别……就凭地板血壳冻成这副硬度，出事少说有四五个小时了。」\n\n[[hide:all]]最叫人喉头发紧的，是客厅正中地板整片缺失后露出的**四米宽砖石大洞**——一段粗麻绳梯绷紧边缘，直坠向地面以下的无底黑暗。",
+   "choices": [
+    {
+     "label": "【侦查】检查墙角武器柜与地上断管猎枪的截口",
+     "to": "cabin_weapon_rack",
+     "minutes": 10,
+     "check": {
+      "skill": "spot_hidden",
+      "difficulty": "regular",
+      "fail": "cabin_weapon_rack",
+      "great": {
+       "clue": "断枪截面粘着非铁质的惨白骨屑微粒",
+       "text": "【高阶成功】你凑近端详镜面般的钢截面，在膛线边沿挑起一粒比指甲盖还小的惨白钙质粉末——那是高密度生物骨刃留下的。"
+      }
+     },
+     "repeat_text": "武器柜前的断管猎枪你已经翻看清楚，截面平整得叫人发慌。"
+    },
+    {
+     "label": "查看砖石壁炉内的草木灰与焦黑烤番薯",
+     "to": "cabin_fireplace",
+     "minutes": 5,
+     "once": true,
+     "repeat_text": "壁炉余灰冷透了，里头烤番薯的时间推算和灰烬袋都已收好。"
+    },
+    {
+     "label": "【侦查】搜查里间卧铺床底、枕被及倾倒的床头柜",
+     "to": "cabin_bedroom",
+     "minutes": 10,
+     "check": {
+      "skill": "spot_hidden",
+      "difficulty": "regular",
+      "fail": "cabin_bedroom",
+      "pushable": true,
+      "push_fail": "cabin_bedroom_dust",
+      "great": {
+       "clue": "床头柜夹层藏着老猎人的林区租地旧契约",
+       "text": "【高阶成功】掀开木抽屉底板时，你多摸出一张泛黄契约——老猎人早年是替某个林区隐秘社团看守“井口禁地”的守门人。"
+      }
+     },
+     "repeat_text": "床垫下与床头柜的合照和烟蒂都已核验完成。"
+    },
+    {
+     "label": "勘验沙发上的老猎人男性尸体（检查死因与随身物）",
+     "to": "cabin_male_corpse",
+     "minutes": 10,
+     "once": true,
+     "repeat_text": "老猎人卡特的死因与口袋烟盒早已记在笔录上。"
+    },
+    {
+     "label": "勘验四米洞旁的腰斩女尸与血迹路线",
+     "to": "cabin_female_corpse",
+     "minutes": 10,
+     "once": true,
+     "repeat_text": "克拉拉残缺的遗体和证件夹就在冷风吹拂的洞边，没必要再掀开伤处。"
+    },
+    {
+     "label": "翻找木屋厨房橱柜，收集私酒、布巾与火柴",
+     "to": "cabin_pantry",
+     "minutes": 5,
+     "once": true,
+     "repeat_text": "橱柜里有用的烈酒、布巾和火柴刚才都已经扫荡干净。"
+    },
+    {
+     "label": "凑到四米地洞边缘，试探绳梯与井深",
+     "to": "cabin_shaft_edge",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "寒风不停从四米石井底下往上冒，绳梯紧绷着悬向三十米漆黑深处。"
+    },
+    {
+     "label": "【案情推论】汇总木屋死者身份与时间矛盾，召集团队对证",
+     "to": "cabin_deduce_surface",
+     "minutes": 5,
+     "deduce": "ded_surface_timeline"
+    }
+   ]
+  },
+  {
+   "id": "cabin_weapon_rack",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "断管猎枪",
+   "place": "木屋墙角武器柜",
+   "objective": "带着武器截面疑点回到木屋中央",
+   "art": "bg_cabin_interior",
+   "mood": "tense",
+   "speaker": "乔·晨星",
+   "clue": "断管猎枪如刀切般平整的截口",
+   "text": "这台老式松木武器柜原先可以竖放三支长猎枪，如今架槽空落落堆着积灰，唯独柜底木垫上横卧着一把断作两段的12号双管猎枪。\n\n[[show:npc_bg_joe:left]]乔·晨星小心拾起滚落在旁的半截枪管，捏近强光束前左右细看半分钟，素来镇定冷硬的眉角渐渐绷成一道深纹。\n\n「绝不是受潮膛炸。劣质枪管炸膛的话，钢片一定会像开花一样向外撕卷翻起。」他指尖擦过冷滑截面：\n\n「你瞧这道断口——平齐光亮得像被刀一气呵成抹断，厚实合金钢筒壁连一丁点折弯凹痕都不存在！」[[hide:all]]究竟地底什么生物或利器能正面切碎精钢猎枪？你把这处疑点牢牢记进勘验页。",
+   "choices": [
+    {
+     "label": "记住这记骇人切面特征，回到木屋中央",
+     "to": "cabin_hub",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "你把断枪摆回原位标记好，转身返回屋心。"
+    }
+   ]
+  },
+  {
+   "id": "cabin_fireplace",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "凉透的番薯与灰烬",
+   "place": "木屋砖石壁炉",
+   "objective": "收起草木灰样本并返回中央",
+   "art": "bg_cabin_interior",
+   "mood": "calm",
+   "speaker": "伊伦",
+   "clue": "壁炉里冷却约五小时的烤番薯",
+   "text": "砖石壁炉早就不见半点火星，炭床只积了厚厚一层轻飘飘的白灰。你摘下一只手套用木片挑开干灰底层，触碰炭芯竟还残留着极其微弱的温差，灰塘正中静静卧着两枚烤至皮皱发焦的紫皮番薯。\n\n掰开番薯剖面比对手指触感温度与木屋暴雪降温曲线估算：**烤熟停止添柴、屋主离席的那一刻，正好卡在大约五个小时之前！**\n\n[[show:npc_bg_ilun:right]]「五小时前这里绝对还有活人烤好了晚饭准备开动……」伊伦取出一只干净防水牛皮纸袋摊平。\n\n「顺手抓一袋干净白草木灰带上吧，下边万一碰上被黑血糊住的仪式刻线或者要试洞底气流，灰粉干撒上去非常趁手。」[[hide:all]]",
+   "choices": [
+    {
+     "label": "用防水纸袋装好一包干燥【壁炉草木灰纸袋】，返回客厅中央",
+     "to": "cabin_hub",
+     "take": "ash_pouch",
+     "minutes": 5,
+     "repeat_text": "你拎着装好的草木灰袋回到木屋中央。"
+    },
+    {
+     "label": "不额外占背包空位，记下五小时冷却时间后返回",
+     "to": "cabin_hub",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "确认完五小时前的炭火节点后，你起身回到木屋大厅。"
+    }
+   ]
+  },
+  {
+   "id": "cabin_bedroom",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "床底烟头与全家福",
+   "place": "木屋里间卧铺",
+   "objective": "带上全家福情报回到客厅",
+   "art": "bg_cabin_interior",
+   "mood": "eerie",
+   "speaker": "德克特",
+   "clue": "老猎人与家人的旧合照",
+   "text": "迈进里屋卧房，你用力把厚实的格纹褥单与发硬棉垫整张掀翻查底——床板下没有血迹或暗门，仅靠墙脚滚着四五截嚼扁滤嘴的香烟蒂，咬痕走向一模一样，应是同一烟客留下的生活习惯。\n\n顺着窗棱冻霜细细摸了一圈，老木窗插销扣得死紧，屋子外层并没有人从卧房侧翻墙闯入的鞋印。\n\n再伸手探进侧翻的松木床头柜抽屉底端，厚羊毛长袜底下压着一只裂开斜角玻璃面的木相框。抽出来擦去浮灰，相纸上站着一位银发壮硕的老猎人，笑容满面地搂着老伴和一双儿女。\n\n[[show:npc_bg_deckard:right]]德克特接过去朝客厅中央大洞方向歪了歪头：「眼眶、发色、岁数没有一处能重合。外面地上那半截女尸压根不是他的枕边人。」[[hide:all]]",
+   "choices": [
+    {
+     "label": "收起照片关键特征，返回大厅核对尸体",
+     "to": "cabin_hub",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "你把全家福正面扣回抽屉保存，转身走出卧室。"
+    }
+   ]
+  },
+  {
+   "id": "cabin_bedroom_dust",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "腐朽木箱划伤",
+   "place": "木屋卧铺床底",
+   "objective": "草草止血后带走照片情报",
+   "art": "bg_cabin_interior",
+   "mood": "tense",
+   "speaker": "调查记录",
+   "damage": [
+    1,
+    2
+   ],
+   "clue": "老猎人与家人的旧合照",
+   "text": "[[sfx:hurt]]为了把被倒翻床架卡死在木板暗格缝底下的硬木相框扯出来，你不由分说把右手探入木框缝使劲一拔！没料到木夹板底端倒露出一枚生锈弯钉，尖头狠狠拉破了你的掌背油皮。\n\n渗出来的几颗鲜血滴进陈年褥垫旧絮里迅速发黑，你也顺手翻开柜脚压扁的烟盒确认老猎人正是老牌烟民。\n\n忍住辣痛把相框硬拽出来后，碎玻璃底那张老猎人与妻子儿女在夏日木屋前的合影清楚无比：外间洞口那位穿风衣的女性绝对不是老猎人亲属。\n\n德克特递来一片随身碘伏纸巾让你压住伤口：「先包上吧，老房子里的铁锈最容易感染。至少这下能彻底删掉情杀那条废思路了。」",
+   "choices": [
+    {
+     "label": "确认相片不是客厅女尸，返回木屋中央",
+     "to": "cabin_hub",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "你握着包住伤口的布条退回客厅。"
+    }
+   ]
+  },
+  {
+   "id": "cabin_male_corpse",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "沙发上的老猎人",
+   "place": "木屋客厅布艺沙发",
+   "objective": "记录男尸死因与时间后返回",
+   "art": "bg_cabin_interior",
+   "mood": "eerie",
+   "speaker": "伊伦",
+   "clue": "老猎人太阳穴的近距弩箭伤",
+   "text": "瘫死在旧布艺沙发背上的老人年约七十，骨架结实但双颊干瘪，微胖腰身裹着洗旧的法兰绒格衫。掰开老人冰冷僵硬的右掌，虎口与食指外缘积着常年摸握猎枪磨出来的硬厚老茧。\n\n顺手检查老人外衣内袋，果不其然翻出半盒压扁的滤嘴香烟，牌子跟卧铺床底扫出来的烟蒂完全吻合——死者即是卡特本人无疑。\n\n[[show:npc_bg_ilun:right]]伊伦打亮灯柱侧照老人头颅右侧太阳穴，指尖悬在伤口半寸前停住：「这绝非手枪创口！没有黑圈也没有烧焦粉末，是一个手指粗的棱形贯通窟窿——**他是被人用重型十字弩近距一箭爆头灭口的**，连弩箭都被凶手干脆拔走了！」[[hide:all]]\n\n尸僵比壁炉彻冷还早一两个钟头。也就是说，老猎人死于人类杀手潜杀，与那女尸绝非一伙凶徒所为。",
+   "choices": [
+    {
+     "label": "记录下“人类冷兵器近距狙杀”疑点，回到屋内中央",
+     "to": "cabin_hub",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "你轻手盖上老猎人敞开的羊毛领口，退回中央位置。"
+    }
+   ]
+  },
+  {
+   "id": "cabin_female_corpse",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "洞口半截探员",
+   "place": "四米地洞边缘血泊",
+   "objective": "检视女尸证件与爬行血路",
+   "art": "bg_cg_cabin_hole",
+   "cg": "bg_cg_cabin_hole",
+   "mood": "danger",
+   "speaker": "调查记录",
+   "sanity_loss": [
+    4,
+    10
+   ],
+   "clue": "女探员克拉拉·万斯的残破证件",
+   "text": "[[cg:bg_cg_cabin_hole]][[flash:red]][[shake]][[sfx:sanity_drop]]蹲到四米破洞边缘凝固暗红血冰旁时，即便是老练的刑侦老兵也会胃部骤缩——那具身穿深色风衣的女性遗体竟然只有上半截留在木屋地板上。\n\n腰部以下截断得惨不忍睹，断裂内脏和碎毛衣冻僵在松木板上，截口布满野兽强行拽扯撕开的锯齿状裂纹。仔细分辨地面血迹，更让人脊髓发紧的是：**血痕又薄又长，沿着四米竖井绳梯顶阶一路爬进屋中心才最终流干断气！**\n\n你压住反胃戴上手套翻开她浸满血冰的暗袋，抽出一只染血的黑色牛皮证件夹——**联邦调查局外勤探员克拉拉·万斯**！照片与脸庞严丝合缝，显是在四小时前独自下井潜查时惨遭撕裂，临死还拼命爬上绳梯把警报留在地表！",
+   "choices": [
+    {
+     "label": "合上染血证件夹，带着震惊退回中央整理思路",
+     "to": "cabin_hub",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "地洞寒雾拍在脸上，你强迫自己把视线从那半截遗体上移开。"
+    }
+   ]
+  },
+  {
+   "id": "cabin_pantry",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "私酒与火柴橱柜",
+   "place": "木屋厨房木橱",
+   "objective": "合成燃烧瓶或备足消耗品",
+   "art": "bg_cabin_interior",
+   "mood": "calm",
+   "speaker": "调查记录",
+   "text": "拉开壁炉左侧那座厨房老杉木橱柜，老猎人囤积的生活物资保存得异常整齐：两罐头盒军粮、几瓶无标签自酿高度数谷物私酒、三大盒防潮硫磺长火柴，外加一叠洗得起毛的纯棉白方巾。\n\n高达六十多度的高度数私酒既能拿来在紧急负伤时浇洗清创，扯几条干棉布死塞进酒瓶颈口并粘上一盒防水火柴，在漆黑地下迎战披甲或畏火的怪物时就是一颗极具威力的即燃燃烧瓶。\n\n乔·晨星靠在厨房门框旁瞄了一眼：「下面情况不明，我向来习惯就地取材，带着这东西不会吃亏。」\n\n旁边的伊伦忍不住皱起鼻子：「千万装进防震夹层……要是攀绳梯时不小心摔碎在身上，浇了一身烈酒可算不上什么好兆头。」",
+   "choices": [
+    {
+     "label": "就地取材：用私酒、布巾与火柴合制【烈酒自制燃烧瓶】装进背包",
+     "to": "cabin_hub",
+     "take": "molotov_flask",
+     "minutes": 5,
+     "repeat_text": "合成好的燃烧瓶已经卡死在战术挂袋里，不会渗漏。"
+    },
+    {
+     "label": "只带几盒防风火柴照亮，不携带易碎玻璃瓶下井",
+     "to": "cabin_hub",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "你抓了两盒防水火柴揣进兜里，转身离开厨房。"
+    }
+   ]
+  },
+  {
+   "id": "cabin_shaft_edge",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "投木测深",
+   "place": "四米砖石竖井口",
+   "objective": "测算竖井深度或沿梯下潜",
+   "art": "bg_cg_cabin_hole",
+   "mood": "eerie",
+   "speaker": "伊伦",
+   "text": "手电筒白光压过四米宽破洞边缘照进去，射出不到三十英尺便被井下飘升起来的灰蒙冷雾吃掉大半。扫过周边井壁，青灰条石严丝合缝垒成直筒竖井——这井绝对修造于百年前，只不过顶封木板被炸药与铁撬整块掀翻了。\n\n一条粗过拇指的现代麻绳软梯靠两枚膨胀钢锥牢牢铆死在客厅主横梁木上，稳稳当当直垂进看不见底的漆黑下面。\n\n在不知道底下是深水坑还是尖刺陷阱前，抓起木棍往下投测是最稳妥的办法。\n\n乔·晨星把枪背紧，低头盯着井口发白的霜气提醒一句：「扔棍子听回声时别把脑袋探太出去，谁知道底下暗处是不是蹲着会抓人的玩意儿。」",
+   "choices": [
+    {
+     "label": "【聆听/投掷】扔下一根干木棍默数下坠回响时间，测算井底深度",
+     "to": "shaft_descent_ready",
+     "minutes": 5,
+     "check": {
+      "skill": "listen",
+      "difficulty": "regular",
+      "fail": "shaft_descent_ready",
+      "great": {
+       "clue": "木棍回响测出三十米井深",
+       "text": "【高阶成功】两秒多后下面传来“啪”的一声清脆断响，回音空旷——下方不仅足有三十米深，而且厅堂极其宽阔。"
+      },
+      "alternatives": [
+       {
+        "skill": "observe",
+        "label": "【观察】测算手电光斑衰减与绳梯垂长",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "shaft_descent_ready",
+        "fail": "shaft_descent_ready"
+       },
+       {
+        "skill": "throw",
+        "label": "【投掷】精准竖直掷下硬木段听清落点",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "shaft_descent_ready",
+        "fail": "shaft_descent_ready"
+       },
+       {
+        "skill": "navigate",
+        "label": "【导航】按重力落时与气压差推算竖井深度",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "shaft_descent_ready",
+        "fail": "shaft_descent_ready"
+       }
+      ]
+     },
+     "clue": "木棍回响测出三十米井深",
+     "repeat_text": "三十米深度已经大致有数，绳梯承重也无隐患。"
+    },
+    {
+     "label": "先折回木屋中央继续整理或合成推论",
+     "to": "cabin_hub",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "你站起身退离湿滑的井边，回到客厅中央。"
+    }
+   ]
+  },
+  {
+   "id": "cabin_deduce_surface",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "案情对证会",
+   "place": "木屋炉火残灰旁",
+   "objective": "追问德克特细节并下井",
+   "art": "bg_cabin_interior",
+   "mood": "tense",
+   "speaker": "德克特",
+   "text": "[[sfx:inference]]把床头柜全家福特征、女尸染血证件和老猎人太阳穴上的菱形弩箭孔洞挨个摆回桌边对照，屋里原本迷雾重重的双重命案立刻撕开一角真相。\n\n老猎人是被人类杀手贴窗用冷兵器狙杀的；而身穿便服秘密入室追案的联邦女探员克拉拉，则是在三十米深井下方被非人怪物追猎撕裂，拼死爬回地板断气。\n\n[[show:npc_bg_deckard:right]]德克特盯着桌上那张泛白证件夹，喉结微动，用指甲刮着烟盒包装纸冷声敷衍：「部门之间沟通不畅、各自派探员撞线不算稀罕事。既然人死在井口，线索自然都在三十米底下。」[[hide:all]]\n\n伊伦把证件夹交回你手中，眼神在德克特与那口漆黑深井之间来回转了一瞬，却终究没当场点破话里的漏洞。",
+   "choices": [
+    {
+     "label": "【心理学】紧盯德克特躲闪的眼尾，试探上头是否还另有隐秘命令",
+     "to": "shaft_descent_ready",
+     "minutes": 5,
+     "check": {
+      "skill": "psychology",
+      "difficulty": "regular",
+      "fail": "shaft_descent_ready",
+      "great": {
+       "clue": "德克特在隐瞒某项“优先回收样本”的暗令",
+       "text": "【高阶成功】德克特摸烟盒的指节瞬间顿住半拍——他绝非只是普通外勤传话筒，上头塞在他怀里的一定还有别的回收令。"
+      }
+     },
+     "trust": {
+      "deckard": -1
+     },
+     "repeat_text": "德克特避开目光把烟叼回嘴角，摆手催促下井。"
+    },
+    {
+     "label": "不再试探队友，整备绳索准备顺四米洞口下潜",
+     "to": "shaft_descent_ready",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "全员检查完弹药与照明，聚拢到四米竖井口旁。"
+    }
+   ]
+  },
+  {
+   "id": "shaft_descent_ready",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "绳梯垂降前",
+   "place": "四米地洞上方",
+   "objective": "分配照明顺序并垂降进入地下",
+   "art": "bg_cg_cabin_hole",
+   "mood": "tense",
+   "speaker": "伊伦",
+   "text": "四米阔洞底下不断抽上来带着潮湿腐木味的阴凉穿堂风，将悬空的麻绳梯吹得微晃。你弯腰用双手大力抽扯两下钉进主梁的攀岩钢锥，粗绳股丝毫未见松脱，足以安稳承住全副武装的四名探员逐一下井。\n\n光柱往下直刺，约莫十米深后砖壁突然拓宽开去，一圈圈螺旋砌砖往下延伸到黑暗尽头，全然是百年前专业匠人的工程手笔。\n\n[[show:npc_bg_ilun:right]]伊伦旋紧大功率钨丝手电开关朝下方笔直打去一道冷光：「爬绳梯两只手都要扣紧木档，没空端电筒！我在上头先把亮光给你们铺直了，等第一梯落脚安全再往下跟。」\n\n[[hide:all]]乔·晨星反手背紧锯短霰弹枪站在梯口掩护四周，众人依次吸满一口冷空气准备抓梯向下。",
+   "choices": [
+    {
+     "label": "抓紧湿冷麻绳，第一位踏上绳梯开始下潜",
+     "to": "interlude_five_hours_ago",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "你呼出一口白气，踏住第一档浸冰的木踏板。"
+    }
+   ]
+  },
+  {
+   "id": "interlude_five_hours_ago",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "里篇·五小时前",
+   "place": "暴雪木屋（五小时前）",
+   "objective": "回溯五小时前被掩埋的雪夜瞬息",
+   "art": "bg_dossier_flashback",
+   "mood": "eerie",
+   "speaker": "旁白记录",
+   "text": "[[fade:black]][[bgm:none]][[amb:bell_wind]][[title:里篇 · 五小时前]][[wait:0.8]]夜色刚罩住黑松林时，狂雪还没有完全埋死门外林道。\n\n七十岁的卡特蹲在火舌跳跃的砖石壁炉旁，搓掉掌心厚茧上的泥灰，亲手把两枚洗净的紫皮番薯仔细拨进通红炭灰深处，又顺手点了一支同牌香烟坐在老沙发上守炉。\n\n同一时刻的屋外雪林黑暗里，披着墨黑防风连帽斗篷的来人半跪进北侧墙角背风雪影，扣开静音猎弩弦机，通过准星冷冷咬死了屋窗内老人低垂的右太阳穴。\n\n几乎就在弩箭离弦、老猎人无声歪倒的这一分钟，三十米地下刺骨白霜弥漫的冷库肉堆间，一束军用强光手电猛地摔落冻冰中再未有人捡起。",
+   "choices": [
+    {
+     "label": "【回到当下】握紧麻绳，沿竖井梯阶向下攀降三十米",
+     "to": "shaft_descent",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "过往画面如雪片散尽，掌心粗糙麻绳的冰冷刺痛将你拽回井中。"
+    }
+   ]
+  },
+  {
+   "id": "shaft_descent",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "垂降三十米",
+   "place": "百年砖石竖井半空",
+   "objective": "平稳降至三十米地下井底",
+   "art": "bg_cg_cabin_hole",
+   "mood": "tense",
+   "speaker": "乔·晨星",
+   "text": "[[bgm:beneath_ground_theme]][[amb:bell_cave]]粗麻绳梯外表包着一层地面雪水滴漏凝成的滑冰碴，脚底硬橡胶军靴每次踩实木档都咯吱发响。越往三十米深渊底部挪去，木屋顶上的风雪呼号越发微弱，取而代之的是砖石井壁不断渗出的阴湿苔藓味和生铁冷气。\n\n下降至约莫二十米深处时，上方伊伦手电光已经够不着井底。借着自个头灯微光，底下宽阔空腔内传出极空旷清脆的滴水回音——下面不仅通风干爽，空间还比屋子本身大得吓人。\n\n手腕吊得酸胀，身后绳梯紧跟着传来同伴顺梯滑降的抖动，你深吸一口微冷湿气准备一口气落到井底最末那段砖面。",
+   "choices": [
+    {
+     "label": "【攀爬/敏捷】稳稳换手扣死绳节，一口气降落到三十米井底",
+     "to": "altar_landing",
+     "minutes": 10,
+     "check": {
+      "skill": "climb",
+      "difficulty": "regular",
+      "fail": "shaft_slip_bruise",
+      "pushable": true,
+      "push_fail": "shaft_slip_bruise",
+      "alternatives": [
+       {
+        "skill": "dex",
+        "label": "【敏捷】灵巧踩稳湿滑木档顺绳快速下滑",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "altar_landing",
+        "fail": "shaft_slip_bruise"
+       }
+      ]
+     },
+     "repeat_text": "你稳稳踩实最后两步绳档，双靴踏在了潮湿地下石砖上。"
+    }
+   ]
+  },
+  {
+   "id": "shaft_slip_bruise",
+   "chapter": "第一幕：暴雪林道与木屋血案",
+   "title": "井壁滑坠",
+   "place": "竖井底部十米处",
+   "objective": "强忍擦伤整队探查井底",
+   "art": "bg_cg_cabin_hole",
+   "mood": "danger",
+   "speaker": "乔·晨星",
+   "damage": [
+    2,
+    4
+   ],
+   "text": "[[shake]][[sfx:hurt]]距离底部还剩最末五六档时，木横杠表面吸饱了地下暗水变得油滑如冰！左靴刚踩下就猛地向前溜脱，整个人重心一倾直往下空滑坠。\n\n生死一瞬你双臂猛夹紧粗麻绳硬扛摩擦制动，左肩却避不开一截外凸青砖棱，隔着厚皮防寒衣重重刮撞砸青肩膀，两只掌心也被粗绳磨出一片火辣血痕！\n\n滑落地砖的闷响刚停，头顶上还啪啪砸落两块被绳梯震散的冻湿碎砖，正好擦着你的头盔帽檐摔碎在脚旁。\n\n连滑三米多后“咚”地摔进井底碎砖灰层里，好在底砖干燥没藏暗刺。头上紧接着传来乔·晨星低声急询，确认尚能举枪还击后其余三人才逐一滑降至身旁。",
+   "choices": [
+    {
+     "label": "揉了揉发麻的肩骨，举起手电环顾井底大厅",
+     "to": "altar_landing",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "全员已安全降至三十米深处，立刻展开警戒。"
+    }
+   ]
+  },
+  {
+   "id": "altar_landing",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "碎棍与左右岔道",
+   "place": "三十米竖井底石砖",
+   "objective": "确认地下呼吸条件并探查祭坛大厅",
+   "art": "bg_altar_hall",
+   "mood": "eerie",
+   "speaker": "调查记录",
+   "text": "[[title:第二幕 · 三十米祭坛与金属通风管]][[bgm:beneath_ground_theme]][[amb:bell_cave]][[sfx:chapter_card]]四人依次脚踏井底冰凉石砖后，大伙第一反应都是深吸一口气测试换气状况——出乎预料的是，地底三十米处不但不憋闷缺氧，反而能感到隐蔽穿堂风顺着壁隙缓缓流通，只是肺叶满是潮湿泥土、生铁锈与隔夜干血的混杂味道。\n\n低头拧亮强光扫过脚边碎石，木屋扔下来的那根粗白桦木棍早已摔断成整整齐齐两截，恰好卡磕在一块微微凸起的青石砖棱旁。顺手捡起两截断木插进背包侧袋防身，全队迅速摆好戒备阵型。\n\n交叉光柱同时撕开浓稠地底黑雾，露出一座十米挑高的恢弘灰岩穹顶大厅。正前方向左右各自劈出一条漆黑石廊：左路幽暗冷寂毫无动静，右侧地砖却笔直拖着一道干涸暗红的血路，正从大厅中央圆台延向远方。",
+   "choices": [
+    {
+     "label": "踩着断木边沿举枪戒备，打亮手电细察整座祭坛大厅",
+     "to": "altar_hall_hub",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "手电光束重新收拢到祭坛中央与四周四尊立像上。"
+    }
+   ]
+  },
+  {
+   "id": "altar_hall_hub",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "四尊执戟雕像",
+   "place": "地底祭坛大厅中央",
+   "objective": "勘察祭坛雕像、灰槽刻纹及遗落物品",
+   "art": "bg_altar_hall",
+   "mood": "eerie",
+   "speaker": "伊伦",
+   "event": true,
+   "event_pool": [
+    "ev_ceiling_drip",
+    "ev_spent_brass",
+    "ev_bone_rattle"
+   ],
+   "inspection": [
+    {
+     "title": "圆形石砌血槽祭坛",
+     "text": "厅心石坛布满放射状凹槽与锐利爪痕，撒上干燥灰粉即可看清当年献祭图解。",
+     "at": [
+      0.48,
+      0.74
+     ],
+     "choice": 1
+    },
+    {
+     "title": "砖缝旁的相机遗物包",
+     "text": "祭坛南侧黑影里跌落着一只摔裂的防冻拍立得相机、几张血污相片与掉匣手枪。",
+     "at": [
+      0.28,
+      0.8
+     ],
+     "choice": 2
+    },
+    {
+     "title": "三米高壁铁皮通风口",
+     "text": "右侧岩壁离地三米处嵌着一块积满厚灰的镀锌金属方格栅，高度刚好容人搭梯翻入。",
+     "at": [
+      0.84,
+      0.22
+     ],
+     "choice": 0
+    }
+   ],
+   "text": "强光灯扫清大厅四隅，队伍每个人都停下了脚步：圆厅正中央砌着一座半人高的石制仪式祭坛，周边四角则严严实实矗立着四尊两米多高的古老全身铁甲，铁拳紧攥长柄重戟指向厅心。\n\n铁甲接缝里暗暗塞满发亮的黑褐色粘稠丝膜；而祭坛边缘青石砖上布满一道道比钢凿切得还锐利深长的爪挠抓痕！抬头扫向右侧高墙，离地约三米处嵌着一扇积了厚灰的方形镀锌铁皮通风口。\n\n[[show:npc_bg_ilun:right]]伊伦打亮钨丝手电慢慢绕着圆台走半圈，语气紧绷到极致：「石板表面全用红赭与血垢刻着古旧仪轨线条……那几尊拿长戟的铁家伙最好别乱触碰，先查清图解和地上的落物再说！」[[hide:all]]",
+   "choices": [
+    {
+     "label": "走近四隅执戟铁甲，试着卸下一杆长戟防身并警戒暗影",
+     "to": "altar_statues_probe",
+     "minutes": 5,
+     "once": true,
+     "repeat_text": "雕像手里那几杆重长戟沉重异常，先前已经惊动过暗影里的东西。"
+    },
+    {
+     "label": "俯身查验祭坛中央刻纹，撒下草木灰显影血槽并细搜近处角落",
+     "to": "altar_carving_ash",
+     "minutes": 10,
+     "once": true,
+     "repeat_text": "草木灰显影出的血祭绑缚图案已经完整临摹记在心里。"
+    },
+    {
+     "label": "走近祭坛南侧暗角，拾起那台掉落的拍立得相机与手枪检查相片",
+     "to": "altar_polaroid_camera",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "拍立得遗物就在南侧砖缝旁，拿起来翻看那叠血污相片。"
+    }
+   ]
+  },
+  {
+   "id": "altar_statues_probe",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "震响的铁戟",
+   "place": "祭坛东侧甲胄旁",
+   "objective": "判断黑暗里的扑袭方位",
+   "art": "bg_altar_hall",
+   "mood": "danger",
+   "speaker": "乔·晨星",
+   "text": "[[sfx:dread]]乔·晨星走近东侧那尊高大铁甲试着拔出铁手套里扣住的重长戟想充当近战长器，不料戟杆滑沉得超乎预料，「哐当」一声狠狠砸摔在下方青石砖上！\n\n刺耳金铁脆响沿着大厅四壁轰隆撞开，四尊本来一动不动的铁甲竟同步咔哒响起机括细震，连脖子都僵硬地偏转半寸！几乎同一刹那，右侧那条拖着暗红血路的走廊深处猛然传出一阵利爪刨抓石砖的疾速沙沙声！\n\n黑暗里有活物被灯光和金属撞响彻底激怒，正贴地朝大厅飞扑而来！[[show:npc_bg_joe:left]]乔·晨星果断丢下长戟抄稳锯短双管霰弹枪护在身前：「靠拢背靠背，先听清楚那东西从哪一侧冲出来！」[[hide:all]]",
+   "choices": [
+    {
+     "label": "【聆听】屏息辨别爪音回响方位，抢先抬枪迎击黑暗扑袭",
+     "to": "altar_ghoul_combat_prep",
+     "minutes": 5,
+     "check": {
+      "skill": "listen",
+      "difficulty": "regular",
+      "fail": "altar_ghoul_ambushed",
+      "great": {
+       "clue": "地底潜行畸变体畏惧强光直照且沿右侧血路突进",
+       "text": "【高阶成功】你听出那团呼吸贴着右墙低伏潜行、遇手电强光便会嘶鸣退缩，立刻喊破方位抢占了射击先手！"
+      },
+      "alternatives": [
+       {
+        "skill": "spot_hidden",
+        "label": "【侦查】抢先扫射光柱捕捉暗处反光眼窝",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "altar_ghoul_combat_prep",
+        "fail": "altar_ghoul_ambushed"
+       },
+       {
+        "skill": "stealth",
+        "label": "【潜行】压低光束悄无声息闪至石柱侧翼",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "altar_ghoul_combat_prep",
+        "fail": "altar_ghoul_ambushed"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "altar_ghoul_combat_prep",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "暗影里的苍白利爪",
+   "place": "祭坛东侧通道口",
+   "objective": "击毙或摆脱扑袭的苍白食尸鬼",
+   "art": "bg_altar_hall",
+   "mood": "danger",
+   "speaker": "乔·晨星",
+   "text": "[[bgm:danger]][[sfx:revolver_cock]]强光手电束一稳准稳地追死十米开外扑出黑雾的高瘦轮廓！\n\n白光下，那生物浑身光秃毫无毛发、皮肤惨白得像泡过福尔马林的死鱼，修长扭曲的四肢十指前端弹出半尺长弯爪，受强光直射时猛地发出刺耳嘶鸣并偏开眼窝。\n\n空气瞬间绷成一根紧弦，脚下碎石被它猛蹬踏出清脆爆裂声。乔·晨星拉响击锤抢上前步掩护队友：「这玩意畏光，但已经在十米杀伤区里发狂扑上来了！集火照胸膛打，压不住就往三米高通风口撤！」\n\n伊伦把亮度调至最爆闪档位死死盯死它面部，德克特也在另一侧抬枪压低扳机，一场遭遇战已经避无可避。",
+   "choices": [
+    {
+     "label": "【战斗】开火迎击扑来的苍白潜行食尸鬼",
+     "to": "altar_ghoul_dead",
+     "minutes": 10,
+     "combat": {
+      "enemy": {
+       "name": "苍白潜行食尸鬼",
+       "hp": 12,
+       "brawl": 48,
+       "dodge": 30,
+       "damage": "1d6",
+       "armor": 0
+      },
+      "win": "altar_ghoul_dead",
+      "lose": "ending_ko_fallen",
+      "flee": "altar_duct_flee",
+      "flee_skills": [
+       "climb",
+       "stealth",
+       "dodge",
+       "agility"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "altar_ghoul_ambushed",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "错失先机",
+   "place": "祭坛东侧暗角",
+   "objective": "硬扛偷袭爪击并反杀怪物",
+   "art": "bg_altar_hall",
+   "mood": "danger",
+   "speaker": "调查记录",
+   "damage": [
+    2,
+    3
+   ],
+   "text": "[[bgm:danger]][[shake]][[flash:red]][[sfx:hurt]]空旷的石厅把利爪刮地的响动混成一团乱七八糟的回音！就在你抬手将光束扫向左边立柱暗角时，右侧腥风骤至，一道惨白瘦长的影鬼贴砖斜扑而来。\n\n尖利弯爪带着沉猛怪力撕开皮衣肩袖，火辣血口瞬间渗透保暖内衬！若非乔·晨星果断斜跨半步举起霰弹轰偏它后续扑咬，这下绝不止轻伤了事。\n\n你咬死牙关稳住脚步抬起武器，绝不能让这只地下畸变体在近身绕后！\n\n肩头顺着裂口渗出的热血已经滴到手套护腕上，伊伦咬牙把强光束重新甩正照刺怪物双颚，全队同时顶着扑杀开火反扑！\n\n德克特反手甩出两发点射逼退怪物扑击势头，石柱后面的阴影顿时被枪口火光割成碎影。",
+   "choices": [
+    {
+     "label": "【战斗】捂住肩头伤势举枪迎战苍白潜行食尸鬼",
+     "to": "altar_ghoul_dead",
+     "minutes": 10,
+     "combat": {
+      "enemy": {
+       "name": "苍白潜行食尸鬼",
+       "hp": 12,
+       "brawl": 48,
+       "dodge": 30,
+       "damage": "1d6",
+       "armor": 0
+      },
+      "win": "altar_ghoul_dead",
+      "lose": "ending_ko_fallen",
+      "flee": "altar_duct_flee",
+      "flee_skills": [
+       "climb",
+       "dodge",
+       "agility",
+       "stealth"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "altar_ghoul_dead",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "退化的面孔",
+   "place": "祭坛东侧血泊",
+   "objective": "勘验怪物尸身并继续搜查祭坛",
+   "art": "bg_altar_hall",
+   "mood": "eerie",
+   "speaker": "调查记录",
+   "sanity_loss": [
+    1,
+    4
+   ],
+   "clue": "地下怪物实为人类长期退化异变体",
+   "text": "[[bgm:beneath_ground_theme]][[sfx:gunshot]]轰然爆响的霰弹与手枪弹在近距掀翻了那头畸变体的胸骨，热腾腾黑血喷洒满地砖，怪物抽搐几下再不起身。奇异的是，随着它咽气，大厅四角那四尊蠢蠢欲动的铁甲雕像也咔哒退回原位不动了。\n\n你拎出备用的白桦断木棍戳向尚存余温的尸体肌肉——触手居然和正常人体温一模一样！电筒光线紧逼上那张令人作呕的扭曲脸庞：眼眶退化成两层没有瞳仁的灰膜，鼻翼萎缩为两个竖窄小孔，犬齿暴长如狼。\n\n[[show:npc_bg_ilun:right]]伊伦捂着嘴巴偏过视线：「这东西以前根本就是人类……物理肉身没脱离常规生物极限，可这底下的环境把活人彻底异化了。」[[hide:all]]",
+   "choices": [
+    {
+     "label": "记下“退化人类”尸检发现，返回祭坛中央查明剩余线索",
+     "to": "altar_hall_hub",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "你跨过苍白畸变体的尸体，重新打量整座血污祭坛。"
+    }
+   ]
+  },
+  {
+   "id": "altar_carving_ash",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "灰烬显影的祭仪",
+   "place": "圆形石祭坛中央",
+   "objective": "辨识显影刻图并查看遗落相机",
+   "art": "bg_altar_hall",
+   "mood": "eerie",
+   "speaker": "伊伦",
+   "clue": "祭坛石缝里的血祭捆绑图解",
+   "text": "[[sfx:clue]]蹲在圆形祭坛青石砖上，你掏出木屋壁炉里装着干燥草木灰的防水纸袋（或改以强光贴砖打侧光），轻轻往浅刻几何缝隙洒下一半细白灰粉，随后用吹气吹净表层浮粉。\n\n石缝轮廓瞬间鲜明得扎眼——圆台中心密密麻麻刻着一幅连续图解：**用鲜血涂满活人手足与躯干，再反手捆成一团摆放在圆坛中央充作祭品**；周围石面每一记抓痕都如锋锐刻刀般扎进硬岩。\n\n整块圆形青石沿边刻槽居然全朝正中央微斜，方便黏稠血液顺纹汇拢到中心凹槽；德克特蹲在一旁拿手套捻起干硬血垢，神色铁青。\n\n[[show:npc_bg_ilun:right]]正在扫撒余灰之际，伊伦指着石坛南侧一块翘起的碎砖惊呼出声：「看那阴影缝里！底下掉着一台相机和一把手枪！」[[hide:all]]",
+   "choices": [
+    {
+     "label": "走过去拾起南侧石砖上的相机与掉落手枪检查相册",
+     "to": "altar_polaroid_camera",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "你跨过圆台石纹走向南侧砖缝旁那只旧相机包。"
+    },
+    {
+     "label": "先退回祭坛大厅枢纽核对四周情况",
+     "to": "altar_hall_hub",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "记下献祭仪式线图后，你先回大厅中央确认队友状态。"
+    }
+   ]
+  },
+  {
+   "id": "altar_polaroid_camera",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "血污拍立得照片",
+   "place": "祭坛南侧石砖旁",
+   "objective": "忍受惊骇看清照片并应对甲胄苏醒",
+   "art": "bg_altar_hall",
+   "mood": "danger",
+   "speaker": "调查记录",
+   "sanity_loss": [
+    4,
+    12
+   ],
+   "clue": "拍立得照片里的六米巨怪与铁笼养殖场",
+   "text": "[[flash:red]][[shake:strong]][[sfx:sanity_drop]][[sfx:dread]]砖缝阴影里跌落着一把空仓挂机的9毫米警用手枪，旁边摔裂取景窗的防水拍立得包里滑出四五张沾血暗红显影纸。\n\n借着手电亮光掀开第一张相片，胃部猛地缩紧如坠冰窖——镜头拍的是一片阴暗地下养殖场，成排铜笼关着数十头和刚才一样的惨白无毛生物，笼角还缩着个双手死抠栏杆、早已陷入疯癫的正常男人！\n\n翻到最底下那张更是撞得颅骨嗡嗡作响：**一头高达六米、披挂皮革与骨片护甲的恐怖无毛巨怪正拎起同类在血堆里一点点撕碎虐杀！**就在你们手指发僵的一刻，身后铁甲同时发出嘎吱迈步声！",
+   "choices": [
+    {
+     "label": "收好这几张要命的拍立得照片，迅速抬头防备苏醒的铁甲",
+     "to": "altar_armor_awaken",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "四隅锈铁甲胄关节的黑液正在涌动，根本容不得片刻发呆！"
+    }
+   ]
+  },
+  {
+   "id": "altar_armor_awaken",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "黑液蠕动",
+   "place": "祭坛大厅四隅",
+   "objective": "击碎甲胄或抢攀三米高通风口",
+   "art": "bg_altar_hall",
+   "mood": "danger",
+   "speaker": "德克特",
+   "text": "[[bgm:danger]][[show:npc_bg_deckard:right]]这一次并非暗处怪物惊动，四尊贴墙立着的古老全身铁甲接缝竟齐齐渗出大量油亮黑褐色菌丝胶质，平举长戟朝中央众人迈步围拢！\n\n「它们走得比人慢一半，可四面堵起来大厅里根本没掩体防长戟合围！」德克特拔枪对准最近那尊铁甲，目光急速撇向右侧三米高墙。\n\n「要么掏出重型火器直接打碎一尊试试底细，要么趁合围还没拢死，立刻冲去墙根搭人梯爬进那条三米高通风管！」\n\n石厅角落泛起刺鼻的陈腐机油与腥粘胶味，乔·晨星顺手从腰侧拉出一把备弹随时准备接应掩护，生死一线全看此刻决策。[[hide:all]]",
+   "choices": [
+    {
+     "label": "举起大口径枪械迎战最近一尊黑液铁甲，探清它的内部结构",
+     "to": "altar_armor_combat_scene",
+     "minutes": 5
+    },
+    {
+     "label": "不跟重甲硬耗，直奔右侧墙壁三米高通风口搭人梯撤离",
+     "to": "duct_boost_climb",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "全员调转方向冲向东侧墙根的金属通风口。"
+    }
+   ]
+  },
+  {
+   "id": "altar_armor_combat_scene",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "击碎人骨铁甲",
+   "place": "祭坛西侧石柱前",
+   "objective": "击破铁甲核心后撤入通风管",
+   "art": "bg_altar_hall",
+   "mood": "danger",
+   "speaker": "乔·晨星",
+   "text": "[[sfx:gunshot]]沉重的铸铁长靴踩踏青砖一步步压近八米之内，两米长的精铁长戟横扫过来直接斩飞半边石灯座！普通手枪弹头轰在厚铁胸板上只会蹦出一串耀眼火星与跳弹。\n\n乔·晨星翻步抢进石柱侧面大喝提醒：「都贴壁防跳弹！别打厚甲片，集中火力点射它手臂肩肘渗黑液的活动连接处！」\n\n铁盔面甲窄缝里渗出浓黑细丝不断颤动，挥舞下来的长戟每一次落空都把青砖劈出半寸凹槽。\n\n这具铁甲步幅极稳却不快，只要精准击碎关键连轴就能直接撕开它的真实构造，也能见势不对立刻顺墙奔向高处管道。",
+   "choices": [
+    {
+     "label": "【战斗】集中火力轰碎黑液驱动铁甲",
+     "to": "altar_armor_shattered",
+     "minutes": 10,
+     "combat": {
+      "enemy": {
+       "name": "黑液驱动铁甲",
+       "hp": 16,
+       "brawl": 50,
+       "dodge": 20,
+       "damage": "1d8+1",
+       "armor": 3
+      },
+      "win": "altar_armor_shattered",
+      "lose": "ending_ko_fallen",
+      "flee": "duct_boost_climb",
+      "flee_skills": [
+       "climb",
+       "dodge",
+       "agility",
+       "stealth"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "altar_armor_shattered",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "试图重聚的黑液",
+   "place": "祭坛西侧碎铁堆",
+   "objective": "趁黑液尚未重组完毕抢攀通风管",
+   "art": "bg_altar_hall",
+   "mood": "tense",
+   "speaker": "调查记录",
+   "sanity_loss": [
+    1,
+    3
+   ],
+   "clue": "黑液依托人骨驱动古铁甲且具自愈力",
+   "text": "[[sfx:gunshot]][[flash:white]]大口径穿甲弹撕裂铁甲臂轴，整套百斤古铁甲瞬间砸成一摊散碎铁块！\n\n没等众人松出半口气，手电照射下碎铁堆里露出的景象让全员呼吸骤停——**生锈空铁甲内部根本没有机械发条，而是塞着一副完整发黑的人类骨架**，黑褐色生物胶质像藤蔓般包裹白骨驱动着铁器！\n\n那滩黑液混杂着铁锈发出湿滑滋响，乔·晨星立刻扯动肩带退开两步，举枪盯住碎堆不敢眨眼。\n\n更令人头皮绷裂的是，摊在砖面上的黑色黏液组织竟开始微微蠕动延展，想要重新裹拢人骨重启站起！后方另外三尊长戟甲胄已经迈近十米以内，这里绝非久留之地！",
+   "choices": [
+    {
+     "label": "不恋战，转身狂奔至墙根搭人梯钻进三米高通风管",
+     "to": "duct_boost_climb",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "你收起冒烟的枪管，冲到右侧墙壁下方仰头望向铁皮口。"
+    }
+   ]
+  },
+  {
+   "id": "duct_boost_climb",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "三米人梯",
+   "place": "祭坛墙根通风口下",
+   "objective": "全员合作攀入三米高金属管道",
+   "art": "bg_air_duct",
+   "mood": "tense",
+   "speaker": "调查记录",
+   "text": "镶在花岗岩壁三米高处的镀锌铁皮管道足够高、足够窄，正好能把外面笨重高大的铁甲与长戟死死挡在地下！只要没有同伙互相搭托，那些骨节僵直的铁家伙绝对攀不上来。\n\n全队立刻贴墙站定配合：一人弯腰扎稳马步在最底下托住肩脚垫高，先行攀进管道的人立刻俯身拽住下一个人的腕踝拉进铁口，再由乔·晨星最后垫脚借力翻上。\n\n伊伦把背包抱在胸前死死抓稳上方横棱：「别担心卡包，管口比肩宽足足多出两拳！」\n\n身后长戟金属鞋尖已经敲响最后五米青砖，冷风顺着戟刃掠起，手脚动作必须又稳又快！",
+   "choices": [
+    {
+     "label": "【攀爬/力量】迅速配合搭起人梯，无声敏捷拽着队友翻进金属管道",
+     "to": "duct_crawl_entry",
+     "minutes": 5,
+     "check": {
+      "skill": "climb",
+      "difficulty": "regular",
+      "fail": "duct_climb_scrape",
+      "pushable": true,
+      "push_fail": "duct_climb_scrape",
+      "great": {
+       "clue": "通风口格栅螺丝早被内部人力拆松",
+       "text": "【高阶成功】你第一个抓住管口便摸出格栅螺丝是从里面卸松的——全员不到半分钟便零声响滑入管内，底下的铁甲彻底丢失目标！"
+      },
+      "alternatives": [
+       {
+        "skill": "str",
+        "label": "【力量】扎稳马步直接将同伴高举过肩送入",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "duct_crawl_entry",
+        "fail": "duct_climb_scrape"
+       },
+       {
+        "skill": "jump",
+        "label": "【跳跃】助跑踩墙借力直接扣住管口边缘翻上",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "duct_crawl_entry",
+        "fail": "duct_climb_scrape"
+       },
+       {
+        "skill": "agility",
+        "label": "【敏捷】灵巧蹬墙接力无声钻入管道",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "duct_crawl_entry",
+        "fail": "duct_climb_scrape"
+       }
+      ]
+     },
+     "repeat_text": "全员已翻上三米高的通风管道并扣合挡板。"
+    },
+    {
+     "label": "不急于求快，互相死扯腰带按部就班逐个爬进铁管（耗费较多时间且易磕刮）",
+     "to": "duct_climb_scrape",
+     "minutes": 10,
+     "repeatable": true,
+     "repeat_text": "众人互相拽稳腰带缓慢缩入三米高的铁皮口内。"
+    }
+   ]
+  },
+  {
+   "id": "duct_climb_scrape",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "铁皮巨响",
+   "place": "通风管入口边缘",
+   "objective": "忍痛向管道深处匍匐撤离",
+   "art": "bg_air_duct",
+   "mood": "tense",
+   "speaker": "调查记录",
+   "damage": [
+    1,
+    3
+   ],
+   "text": "[[shake]][[sfx:hurt]]最后把断后同伴拉上来的一瞬间，粘满泥浆的军靴底狠狠踏滑！锈穿半边的铁皮管口吃不住剧震猛然向下翻卷，锐利铁片顺着你的前臂外侧刮出一条火辣血痕。\n\n哐啷巨响瞬间在大厅穹顶来回碰撞。所幸追上来的几尊长戟甲胄卡死在三米墙下，举长戟胡乱戳刺却够不着管道内侧，仅砸崩了两块墙边水泥。\n\n尖锐的铁戟刃尖顺着管口边缘刮出刺耳金鸣，冷风里还夹着底下黑液粘连青砖的湿重摩擦声。\n\n你们死命捂紧淌血小臂，憋住痛哼连爬带挪缩出十余米，才靠在灰尘堆里缓缓调整好心跳。",
+   "choices": [
+    {
+     "label": "捂紧渗血的小臂，打亮手电沿着积灰管道向前爬",
+     "to": "duct_crawl_entry",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "远离管口后，众人放轻呼吸顺着狭长铁管往里潜行。"
+    }
+   ]
+  },
+  {
+   "id": "duct_crawl_entry",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "积灰铁皮管",
+   "place": "高处镀锌通风管道",
+   "objective": "顺管道向前探明地下分区",
+   "art": "bg_air_duct",
+   "mood": "eerie",
+   "speaker": "调查记录",
+   "event": true,
+   "event_pool": [
+    "ev_duct_echo",
+    "ev_tobacco_scent"
+   ],
+   "text": "[[bgm:beneath_ground_theme]][[amb:ward_pipes]]四壁生满斑驳锈点的方形镀锌铁管里积着足有半寸厚陈年灰尘，膝盖和手肘压下去便印出一条笔直滑痕——这里早有几十年没爬过活人了。\n\n挪过第二道折角铁管时，一个古怪无比的事实猛然跳出来：**这条管道竟然专门焊得刚好够成年人背着装备匍匐穿行**。常规通风工程断不会留出这么宽裕的尺寸，分明是当年在此做苦工的工匠有意偷偷铺设出来的逃生暗脉！\n\n身后伊伦摘下挂胸前的强光灯咬住电筒尾绳放低亮度，前方几十米长管微震不断传回奇怪抽风啸音。\n\n再往黑处挪出十几米远，铁管底板陡然透出一格惨白如霜、冰冷刺骨的寒光。",
+   "choices": [
+    {
+     "label": "关掉手电放慢肘膝擦响，悄声匍匐接近前方亮着冷光的铁栅格",
+     "to": "interlude_zero_order",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "你压低身子向渗出冷雾的格栅处挪去。"
+    }
+   ]
+  },
+  {
+   "id": "interlude_zero_order",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "里篇·零号密令",
+   "place": "保密档案室（出发前两小时）",
+   "objective": "揭开德克特与冷面女上司的私下约定",
+   "art": "bg_dossier_flashback",
+   "mood": "eerie",
+   "speaker": "凯恩主管",
+   "clue": "德克特随身携带的零号优先回收密令",
+   "text": "[[fade:black]][[bgm:none]][[amb:ambience]][[sfx:dread]][[title:里篇 · 零号密令]][[wait:0.8]][[show:npc_bg_director:right]]暴雪出发前两个钟头，总部无窗保密档案室里只亮着一盏幽暗绿罩台灯。\n\n穿墨黑双排扣风衣的凯恩主管修长指尖往前轻推，两枚伪造联邦调查局银盾徽章连同一只铅封微缩胶卷盒，滑过深胡桃木桌停在德克特手边。\n\n「不要让史密斯或艾玛碰见克拉拉·万斯的原始调度密电。那姑娘下井已满五小时，多半早已遇难。」\n\n德克特默不作声把微缩胶卷盒塞进防弹背心暗袋，手指搭上伪造银盾时，墙角加密传真机仍在咔哒吐着黑松林雪情简报。\n\n她面无表情翻开乔·晨星的旧年体检档案：「要是地下真有未氧化铜锭与活体样本，不惜损耗优先回收；顺便留意晨星特工接触同源血脉的生理异变——这是指令。」[[hide:all]]",
+   "choices": [
+    {
+     "label": "【回到当下】爬抵通风栅格上方，隔着缝隙俯瞰下层冷光",
+     "to": "duct_freezer_grate",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "管道冰冷的铁皮把膝盖磨得生疼，下方冷雾正从铁栅升起。"
+    }
+   ]
+  },
+  {
+   "id": "duct_freezer_grate",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "格栅下的冷库",
+   "place": "冷库上方通风铁栅",
+   "objective": "压低呼吸侦察冷库危险后决定绕行",
+   "art": "bg_cg_butcher_freezer",
+   "cg": "bg_cg_butcher_freezer",
+   "mood": "danger",
+   "speaker": "调查记录",
+   "sanity_loss": [
+    1,
+    4
+   ],
+   "text": "[[bgm:eerie]][[cg:bg_cg_butcher_freezer]][[sfx:sanity_drop]]刺骨白雾不断从脚底方孔铁栅栏往管里冒。你伏平身子用戴手套的指尖轻轻拨开积灰往下方窥探半眼，头皮一瞬间凉透半截！\n\n那下方竟然是一座挂满粗钢滑轨的大型工业冷库，冰蓝冷光照射着成排不锈钢铁钩——钩上赫然悬吊着无数冷冻人体组织和断肢；而冻雾案台阴影之间，一头**高达三米、无毛光秃的畸形巨型屠夫**正反手拖曳一柄泛着寒芒的宽大剁肉刀来回踱步！\n\n不锈钢冷钩相互磕碰发出缓慢脆响，冻雾里那张没有唇瓣的灰白面孔偶尔抽搐般仰起半寸，正好掠过头顶铁栅缝隙。\n\n一旦惊动或从这格栅掉下去，正好坠进屠夫的刀锋之下！幸好前方两步远还有一条避开格栅的拐角暗管。",
+   "choices": [
+    {
+     "label": "一动不动屏息后退半步，小声提醒后排队友绕走前方岔道",
+     "to": "duct_fork_junction",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "你指了指前方避开格栅的支管示意众人绕道。"
+    },
+    {
+     "label": "冒险借着下方蓝白冷光举起相机拍下一张俯视取证照再走",
+     "to": "duct_fork_junction",
+     "minutes": 5,
+     "once": true,
+     "clue": "通风管偷拍到的三米无毛屠夫与冷库肉钩照片",
+     "sanity_loss": [
+      1,
+      2
+     ],
+     "repeat_text": "照片已经拍进防冻胶片里，没必要再对准屠夫停留。"
+    }
+   ]
+  },
+  {
+   "id": "duct_fork_junction",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "管道双岔口",
+   "place": "通风管道深处分叉",
+   "objective": "辨听两条支管动静决定去向",
+   "art": "bg_air_duct",
+   "mood": "tense",
+   "speaker": "伊伦",
+   "text": "屏息爬过冷库铁栅十几米远后，黑暗铁管再度劈成两条方向截然不同的岔道：直走那条壁板凹凸粗糙，焊缝钉得极匆忙潦草；向右转的支管却做得严丝合缝，管壁光滑得映出一星冷光。\n\n[[show:npc_bg_ilun:right]]伊伦在身后轻扯住你的作战靴跟，气声贴在管道内壁发颤：「外表规整反倒可能是通往活人区或屠宰点……先屏气仔细听清两边动静，千万别走岔！」\n\n前方黑暗管口时不时顺风送回细小震颤，却因金属壁不断反射混响变得极难直接分辨源头；德克特把枪托横卡管壁以免滑退，侧耳等你的最终判断。[[hide:all]]",
+   "choices": [
+    {
+     "label": "【聆听/侦查】贴紧铁管侧壁细辨左右两条管道的回声与做工差异",
+     "to": "duct_quiet_path",
+     "minutes": 5,
+     "check": {
+      "skill": "listen",
+      "difficulty": "regular",
+      "fail": "duct_wrong_drop",
+      "great": {
+       "clue": "右管通往惨叫不断的囚笼屠宰区而直行管直通死寂旧屋",
+       "text": "【高阶成功】右侧精致管深处夹杂着压抑痛苦的人类惨叫和铁锁拖地声；而正前方这条粗糙暗管尽头没有半点活物动静，稳妥得多！"
+      },
+      "alternatives": [
+       {
+        "skill": "spot_hidden",
+        "label": "【侦查】借微光查看两侧灰尘擦痕与施工年代",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "duct_quiet_path",
+        "fail": "duct_wrong_drop"
+       },
+       {
+        "skill": "track",
+        "label": "【追踪】辨别近期风道积灰扰动方向",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "duct_quiet_path",
+        "fail": "duct_wrong_drop"
+       },
+       {
+        "skill": "observe",
+        "label": "【观察】综合气流温度择取稳妥出口",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "duct_quiet_path",
+        "fail": "duct_wrong_drop"
+       }
+      ]
+     },
+     "repeat_text": "直行这条粗糙死寂的旧通道明显更加安全。"
+    },
+    {
+     "label": "赌一把直接向右拐进做工精致的右侧通道",
+     "to": "duct_wrong_drop",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "duct_quiet_path",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "无声的直道",
+   "place": "粗糙通风支管尽头",
+   "objective": "从安全风口降落进入下方石室",
+   "art": "bg_air_duct",
+   "mood": "calm",
+   "speaker": "调查记录",
+   "text": "听清右侧精致管道里时断时续传来的凄惨哀号之后，全队一致放弃冒险右拐，压低肩背顺着粗糙匆忙焊出的直管闷头向前蠕行。\n\n这段窄道几乎没有任何现代排风装置，铁管接缝处塞满干燥麻絮与灰团，爬行几十米没撞见半个岔口与铁栅。\n\n十余米外管壁陡然空落，原本堵口的铁皮格栅早就锈塌不见。往出口下方一照，下面是一间落满数百年积灰的干燥封闭石室，地面安静极了，连一星喘息风声都听不见。\n\n乔·晨星探出半个头扫过四角暗影，回头打了个安全确认手势，示意众人趁着下方没有巡逻赶紧轻声落地。",
+   "choices": [
+    {
+     "label": "逐个扶住边沿轻声落进下方积灰石屋",
+     "to": "bunker_skeletons",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "众人轻手落进古旧石屋，扬起一片细灰。"
+    }
+   ]
+  },
+  {
+   "id": "duct_wrong_drop",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "坠入屠宰盲区",
+   "place": "冷库外侧暗廊",
+   "objective": "趁屠夫未转身抢逃或硬拼脱身",
+   "art": "bg_air_duct",
+   "mood": "danger",
+   "speaker": "乔·晨星",
+   "damage": [
+    2,
+    4
+   ],
+   "text": "[[shake]][[sfx:hurt]]右侧做工精细的镀锌管壁看似牢靠，底板长期贴近低温潮气早就锈脆得像纸壳！\n\n众人刚爬出三米不到，「咔嚓——哗啦！」整块锈铁底板连同你们几个一齐狠狠塌摔进冷库外侧冰冷的砖廊，膝骨与臀部摔砸青肿、痛得倒抽凉气。\n\n碎裂铁片砸在地上弹跳不休，伊伦跌掉的手电顺砖地滑滚两米才卡死在一块墙凸旁。\n\n乔·晨星滚翻半圈就地半跪拉响滑套推弹上膛，德克特一把扯起摔懵的伊伦，三人背靠冷砖贴墙紧盯正前方门扇。\n\n三十米外一扇厚铁门应声弹开半分，随白霜卷来的还有宽刃重屠刀刮过青砖面的尖啸——那头三米无毛屠夫已提刀寻声冲了过来！",
+   "choices": [
+    {
+     "label": "【潜行/闪避】趁雾气未散拉起队友贴墙滚进旁边那条通风盲道",
+     "to": "duct_escape_dash",
+     "minutes": 5,
+     "check": {
+      "skill": "stealth",
+      "difficulty": "regular",
+      "fail": "butcher_ambush_early",
+      "pushable": true,
+      "push_fail": "butcher_ambush_early",
+      "alternatives": [
+       {
+        "skill": "dodge",
+        "label": "【闪避】在铁钩影里急滚闪入检修风道",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "duct_escape_dash",
+        "fail": "butcher_ambush_early"
+       }
+      ]
+     }
+    },
+    {
+     "label": "退无可退，干脆在侧廊原地迎战这头三米屠夫！",
+     "to": "butcher_ambush_early",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "duct_escape_dash",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "盲区潜行脱离",
+   "place": "管道检修暗门",
+   "objective": "钻入反抗军旧石室避险",
+   "art": "bg_air_duct",
+   "mood": "tense",
+   "speaker": "乔·晨星",
+   "text": "[[show:npc_bg_joe:left]]生死的半秒差距里，乔·晨星一把死按住腰间差点叮当撞响的金属弹匣扣，伸长胳膊拽紧你的战术领口滚进铁货架背后那道隐蔽检修暗口！\n\n几乎就在你们收脚闭门的下一息，提着沾血重斧的三米巨型无毛轮廓咚咚踏过五米外的拐角，塌陷鼻孔抽嗅半天，终被冷库机组排风噪音诱往另一头。\n\n你们蜷在货架夹缝间紧捂口鼻直到门外金属靴步彻底远去，伊伦掌心的冷汗把电筒防滑胶全洇透了。\n\n你们不敢歇气半分，顺着直管连滚带爬缩入通往古老封堵避难石室的安全风道。[[hide:all]]",
+   "choices": [
+    {
+     "label": "轻脚落进安全积灰石屋喘息整顿",
+     "to": "bunker_skeletons",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "甩开屠夫巡逻后，众人顺利坠进了封堵密室。"
+    }
+   ]
+  },
+  {
+   "id": "butcher_ambush_early",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "提前惊动屠夫",
+   "place": "冷库外侧过道",
+   "objective": "击败屠夫或夺路滚入暗门",
+   "art": "bg_cg_butcher_freezer",
+   "mood": "danger",
+   "speaker": "调查记录",
+   "text": "[[bgm:danger]][[shake]]厚重铁门轰然撞墙弹开，高达三米、光头苍白的巨型畸变屠夫喉咙滚出野兽低吼，反手抡起挂满暗红肉屑的宽大屠刀迎头劈斩而来！\n\n冰冷铁钩顺着它的肩风哐当乱晃，浑浊惨白的眼窟死死锁住地面摔倒的人影。廊道滑湿且后退无门，退一步便是几十米深井。\n\n它双脚重踏石砖迸起碎冰碴，胸膛厚皮下隐约隆起错位的骨甲，寻常手枪弹丸只怕根本咬不透这身粗皮！\n\n要么全队立刻站稳脚跟拔枪顶住近距劈杀硬拼放倒它，要么趁空隙滚进检修暗风道避过锋芒。乔·晨星已把霰弹推膛架死身前，只听你一声招呼！",
+   "choices": [
+    {
+     "label": "【战斗】正面迎战冷库三米重斧屠夫",
+     "to": "freezer_post_combat",
+     "minutes": 10,
+     "combat": {
+      "enemy": {
+       "name": "三米重斧屠夫",
+       "hp": 19,
+       "brawl": 56,
+       "dodge": 32,
+       "damage": "1d8+2",
+       "armor": 1
+      },
+      "win": "freezer_post_combat",
+      "lose": "ending_ko_fallen",
+      "flee": "duct_escape_dash",
+      "flee_skills": [
+       "dodge",
+       "stealth",
+       "agility",
+       "climb"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "altar_duct_flee",
+   "chapter": "第二幕：三十米祭坛与金属通风管",
+   "title": "狼狈脱身进管",
+   "place": "通风管入口内侧",
+   "objective": "顺通风管道避开底层追击",
+   "art": "bg_air_duct",
+   "mood": "tense",
+   "speaker": "德克特",
+   "text": "[[bgm:beneath_ground_theme]][[show:npc_bg_deckard:right]]趁着大厅里那只畏光苍白怪物被强光与烟雾呛得偏头退缩的一瞬间，德克特果断揽起队友一把奔向东侧墙根，连拖带架把全员接连送进了离地三米高的镀锌铁管。\n\n下面大厅随即传回四尊长戟重甲踢翻砖块的闷重追响，却再够不着离地三米的管道口。虽然匆忙撤离没能在血污祭坛留足时间翻看散落遗物，但起码枪弹消耗极少、人人性命周全。\n\n乔·晨星最后扣回管口百叶挡板，听见铁戟擦着外壁划过三寸外时，全队背靠积灰管壁齐齐呼出白气。\n\n眼前管道直插地下更深处，趁喘匀了这口气继续前进吧。[[hide:all]]",
+   "choices": [
+    {
+     "label": "在灰尘里调整呼吸，沿着金属通风管继续向前匍匐",
+     "to": "duct_crawl_entry",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "全员整理呼吸向管道深处爬去。"
+    }
+   ]
+  },
+  {
+   "id": "bunker_skeletons",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "绿锈短剑与骸骨",
+   "place": "古代避难石室地面",
+   "objective": "确认密室安全并排查古人遗物",
+   "art": "bg_rebel_bunker",
+   "mood": "calm",
+   "speaker": "调查记录",
+   "text": "[[title:第三幕 · 反抗军石室、冷库与囚笼]][[bgm:beneath_ground_theme]][[amb:bell_cave]][[sfx:chapter_card]]顺着通风缺口滑落进下方封闭石屋的瞬间，防寒军靴没入半寸厚干燥松软的数百年积灰之中。整间石室原本砌有一扇高阔坚固的铁包木门，如今却被人从**内侧**用八九块百斤大条石与腐木横梁死死抵实。\n\n门后角落摔碎了几只早年的粗陶贮水大罐；再往通风口正底端照过去，干冷石砖壁倚坐着三具早就风化如白石灰的古代战士骨架——指骨仍紧扣几把覆满绿铜锈的残损短剑，胸甲烂成碎屑，显是水粮用尽后活活困死在这间自己封死的屋子里。\n\n[[show:npc_bg_ilun:right]]伊伦拿袖口擦亮金属眼镜片上的尘灰半跪到石桌前，钨丝光柱落在桌面正中两块厚实灰石板上：「这里不是随便搭出来的储藏洞——是几百年前反抗地底暴政的一处秘密避难基地！」[[hide:all]]",
+   "choices": [
+    {
+     "label": "四下警戒确认再无活物，围拢到石室中央细察遗留石碑与器物",
+     "to": "bunker_hub",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "干灰飘落的古避难室安静得只能听见手电微鸣。"
+    }
+   ]
+  },
+  {
+   "id": "bunker_hub",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "封死的避难密室",
+   "place": "古代反抗军石室中央",
+   "objective": "破译石板、搜集古物并清理封门杂物",
+   "art": "bg_rebel_bunker",
+   "mood": "calm",
+   "speaker": "伊伦",
+   "event": true,
+   "event_pool": [
+    "ev_tobacco_scent",
+    "ev_bone_rattle"
+   ],
+   "inspection": [
+    {
+     "title": "《王的背叛》刻字石板",
+     "text": "北侧立石用粗糙楔形刻痕记录了古人为何宁可堵死门窗也不肯屈服的血泪原因。",
+     "at": [
+      0.45,
+      0.58
+     ],
+     "choice": 0
+    },
+    {
+     "title": "无锈铜锭与三足青铜鼎",
+     "text": "角落杂物堆里摆着一只盛过干涸红血的厚重铜鼎，与一块数百年未生绿锈的诡异铜锭。",
+     "at": [
+      0.66,
+      0.64
+     ],
+     "choice": 2
+    },
+    {
+     "title": "绿锈残甲古人骸骨",
+     "text": "通风口底下倚着三具反抗军遗骸，印证当年通道正是为了向外传递求援才刻意修宽。",
+     "at": [
+      0.22,
+      0.7
+     ],
+     "choice": 1
+    }
+   ],
+   "text": "难得有这间密实石室把外面凶恶怪物隔开，众人终于能稍稍放平急促呼吸。石案中央一左一右压着一大一小两块极沉重的灰岩刻板：轻薄些那块密密麻麻凿满古体文字和人形跪拜图；厚重另一块则画满发散光柱与奇特手印。\n\n[[show:npc_bg_deckard:right]]德克特磕掉半寸烟灰，用枪管拨了拨门前碎石：「考古和神秘学文献是你们俩看家本事，趁眼下还算清静赶紧辨透上面写什么。我和乔先去试着挪开门口那些重条石，瞧瞧门轴究竟朝里拉还是朝外推。」\n\n[[hide:all]]角落那三具古代战士的白骨默默倚靠在石墙边，空洞眼窝正对石台，像是在无声等待后来者解开他们临终遗留的秘密。",
+   "choices": [
+    {
+     "label": "【历史/神秘学】研读《王的背叛》反抗铭文石板",
+     "to": "bunker_tablet_rebel",
+     "minutes": 10,
+     "check": {
+      "skill": "history",
+      "difficulty": "regular",
+      "fail": "bunker_tablet_rebel",
+      "pushable": true,
+      "push_fail": "bunker_light_backlash",
+      "great": {
+       "clue": "反抗军早已察觉地面上有内鬼长期配合地下王权收割人类",
+       "text": "【高阶成功】你认出碑角一排被刻意凿去半边的辅注：除了地下怪物，地面早有一支披黑羽袍的结社替王看守井口！"
+      },
+      "alternatives": [
+       {
+        "skill": "occult",
+        "label": "【神秘学】从仪式符号体例拆解古碑语义",
+        "difficulty": "regular",
+        "minutes": 10,
+        "to": "bunker_tablet_rebel",
+        "fail": "bunker_tablet_rebel"
+       },
+       {
+        "skill": "library_use",
+        "label": "【图书馆使用】按古典语序结构比对译文",
+        "difficulty": "regular",
+        "minutes": 10,
+        "to": "bunker_tablet_rebel",
+        "fail": "bunker_tablet_rebel"
+       },
+       {
+        "skill": "reason",
+        "label": "【推理】结合骨骸姿势与图解逆推文意",
+        "difficulty": "regular",
+        "minutes": 10,
+        "to": "bunker_tablet_rebel",
+        "fail": "bunker_tablet_rebel"
+       }
+      ]
+     },
+     "repeat_text": "那段控诉“王将我等视作牲畜圈养”的碑文已经铭记在案。"
+    },
+    {
+     "label": "【神秘学/推理】参悟另一块厚重石板上的《灼光真言》驱暗秘仪",
+     "to": "bunker_tablet_light",
+     "minutes": 10,
+     "check": {
+      "skill": "occult",
+      "difficulty": "regular",
+      "fail": "bunker_light_backlash",
+      "pushable": true,
+      "push_fail": "bunker_light_backlash",
+      "great": {
+       "clue": "灼光真言可配合强光手电与无锈铜在实战瞬间击穿王的皮甲护膜",
+       "text": "【高阶成功】你不仅悟透了声光共振节拍，更看出只要以强光手电与无锈金属共鸣折射，能在王殿迎敌时彻底灼破黑液皮甲！"
+      },
+      "alternatives": [
+       {
+        "skill": "reason",
+        "label": "【推理】解析几何线条背后的聚光折射原理",
+        "difficulty": "regular",
+        "minutes": 10,
+        "to": "bunker_tablet_light",
+        "fail": "bunker_light_backlash"
+       },
+       {
+        "skill": "history",
+        "label": "【历史】从古代祭司驱暗文献里寻出对照音律",
+        "difficulty": "hard",
+        "minutes": 10,
+        "to": "bunker_tablet_light",
+        "fail": "bunker_light_backlash"
+       },
+       {
+        "skill": "edu",
+        "label": "【教育】凭物理学与光学通识梳理聚焦步骤",
+        "difficulty": "regular",
+        "minutes": 10,
+        "to": "bunker_tablet_light",
+        "fail": "bunker_light_backlash"
+       }
+      ]
+     },
+     "repeat_text": "《灼光真言》的音节和反射聚光步骤你已经摸透了。"
+    },
+    {
+     "label": "【侦查】搜查密室储物角落，检验那口青铜血鼎与古金属锭",
+     "to": "bunker_cauldron_ingot",
+     "minutes": 5,
+     "check": {
+      "skill": "spot_hidden",
+      "difficulty": "regular",
+      "fail": "bunker_cauldron_ingot",
+      "great": {
+       "clue": "无锈铜锭侧壁刻有与伊故海机密卷宗同款的星纹印戳",
+       "text": "【高阶成功】翻过金属锭底部时，你的手指摸到一个与总部分级档案袋封蜡一模一样的菱形徽记——伊故海早就接触过这种东西！"
+      }
+     },
+     "repeat_text": "那块百年未锈的铜锭和古代青铜血鼎已查验妥当。"
+    },
+    {
+     "label": "清理门后杂物堆，准备推开封死的古铁门离开石室",
+     "to": "bunker_door_clear",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "石块已经清出一条过道，众人在门前站定。"
+    }
+   ]
+  },
+  {
+   "id": "bunker_tablet_rebel",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "《王的背叛》石碑",
+   "place": "反抗军石室北壁",
+   "objective": "记录古碑仇恨训诫并返回石室中央",
+   "art": "bg_rebel_bunker",
+   "mood": "eerie",
+   "speaker": "伊伦",
+   "clue": "反抗军石板：王圈养人类作牲畜",
+   "text": "[[sfx:clue]][[show:npc_bg_ilun:right]]抽出随身软毛小刷子清理掉深槽尘垢后，你和伊伦借着钨丝强光逐行拼译出北壁石碑的楔形铭文。每一记刻凿都极深重，透着刻石人绝望不甘的烈火恨意：\n\n「王欺骗了所有人。他骗我们为他筑起地下城、流尽最后一滴汗血，转身却践踏誓约把我们当成卑贱奴仆，每天从笼里拖走同袍充当他餐桌上的肉食，当作两脚牲畜般世代圈养！」\n\n「哪怕封死门户饿毙石屋，我们也要通过通风口把这份血仇传给后来的活人！」伊伦指腹沿碑面微微发颤：「居然真有一座绵延百年的地下王国……」\n\n德克特凑过手电筒扫照碑铭右下角一排残缺短线——那是百年前反抗者用指甲强行抠凿出来的通风管暗道记号。[[hide:all]]",
+   "choices": [
+    {
+     "label": "把石碑证言抄入笔记，转身继续排查密室其余物品",
+     "to": "bunker_hub",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "你合上笔记本，回到石台中央。"
+    }
+   ]
+  },
+  {
+   "id": "bunker_tablet_light",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "《灼光真言》残碑",
+   "place": "石室中央石案",
+   "objective": "记熟灼光真言并回到石室枢纽",
+   "art": "bg_rebel_bunker",
+   "mood": "tense",
+   "speaker": "伊伦",
+   "clue": "秘术石板：灼光驱暗仪式",
+   "text": "[[sfx:inference]][[show:npc_bg_ilun:right]]在伊伦半信半疑转为满脸震撼的注视中，你沿着厚重石板背面密布的几何螺旋光路反推出底层规律——这并不是瞎编的迷信画符，而是一套精密至极的**声光共振驱暗秘术**！\n\n「你看这三圈交角：只要念准低频喉音，再以高能手电与未氧化铜锭折射汇聚光束，便能引动灼烧强光将长期匿于地底的活性黑液皮甲瞬间烧焦崩解！」\n\n话音刚落，石案一角几粒细微银粉在钨丝光束斜切下跳出两星脆亮火花，连乔·晨星都凝重地往后退了半步。\n\n伊伦把手里那支军用钨丝手电死攥得指节发白：「原本还当这种超自然法门骗小孩子都不信……如今我们算握住一根破甲奇兵了。」[[hide:all]]",
+   "choices": [
+    {
+     "label": "牢牢记下灼光共振要诀，返回石室枢纽",
+     "to": "bunker_hub",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "你默念了一遍共振节拍，转身看回石室其余角落。"
+    }
+   ]
+  },
+  {
+   "id": "bunker_light_backlash",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "神经灼痛",
+   "place": "石室案台前",
+   "objective": "压住眩晕勉强收拢碑文残片",
+   "art": "bg_rebel_bunker",
+   "mood": "danger",
+   "speaker": "伊伦",
+   "damage": [
+    1,
+    2
+   ],
+   "sanity_loss": [
+    2,
+    4
+   ],
+   "clue": "反抗军石板：王圈养人类作牲畜",
+   "text": "[[flash:white]][[sfx:sanity_drop]]你不甘心就此作罢，硬咬牙根凑近石碑强行梳理那些扭曲交叠的共振纹路。不料手电强光刚好斜切进石板缝隙嵌着的几粒亮银矿物晶屑，一道刺眼白芒直贯眼底视神经！\n\n刀割般的剧烈额痛轰然炸进太阳穴，两条温热鼻血滴落石面。伊伦慌忙伸手按灭手电扶住摇晃的你——复杂驱暗口诀终究散失了最核心半句，幸好顺着前文脉络还是勉强摸清了“王将人类视作牲畜圈养”的历史事实。\n\n乔·晨星递过来半块干净冷纱布按在鼻梁下：「行了，没必要硬拼脑神经去解这鬼石头。保住视力和脑子清醒，待会儿硬开路还有硬仗要打。」",
+   "choices": [
+    {
+     "label": "擦去鼻血稳住心跳，回到石室中央",
+     "to": "bunker_hub",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "眩晕渐退后，你缓步回到众人身旁。"
+    }
+   ]
+  },
+  {
+   "id": "bunker_cauldron_ingot",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "无锈铜锭与三足青铜鼎",
+   "place": "石室储物废墟角",
+   "objective": "收起关键异质金属与古铜鼎防具",
+   "art": "bg_rebel_bunker",
+   "mood": "eerie",
+   "speaker": "德克特",
+   "clue": "百年未氧化的无锈异质铜锭",
+   "text": "[[sfx:clue]]翻遍壁角氧化烂成渣的古代器具后，你摸出一口尺寸恰似小号炖锅的三足古青铜鼎——奇怪的是鼎腹内壁沾着厚厚一层干硬暗红血痂，明显用来承装祭坛仪式鲜血。\n\n[[show:npc_bg_deckard:right]]然而真正让德克特瞳孔骤缩蹲下身拿在手心仔细盘看的，是铜鼎底座底下压住的那一块长方暗红金属：**几百年地底湿气浸泡，这块金属表皮连一星绿铜锈都不曾长出，拿刀刃刮敲发出极其脆亮的震音，韧度惊人！**\n\n「绝对不是常规冶炼铜矿……能跟石碑共振，带回总部也绝对是最高密级样本。那尊厚青铜小鼎倒够沉够硬，真打起来拎着护住胸膛比防刺衣还抗砍！」[[hide:all]]",
+   "choices": [
+    {
+     "label": "收起【无锈异质铜锭】入包（重要证物，可共鸣石碑并省时 5 分钟）",
+     "to": "bunker_cauldron_ingot",
+     "take": "unrusted_ingot_focus",
+     "minutes": 5,
+     "repeat_text": "无锈铜锭已经稳妥装进防水样本袋里。"
+    },
+    {
+     "label": "拎起并装备【古青铜三足厚鼎】充当重型盾甲（护甲减伤 3）",
+     "to": "bunker_cauldron_ingot",
+     "equip": "bronze_cauldron_shield",
+     "minutes": 5,
+     "once": true,
+     "repeat_text": "厚重的三足青铜鼎护具已经扣紧在前臂和胸侧。"
+    },
+    {
+     "label": "物资齐备，转身回到石室中央准备清理出口",
+     "to": "bunker_hub",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "你拍了拍手上陈年灰尘，返回门口与队友会合。"
+    }
+   ]
+  },
+  {
+   "id": "bunker_door_clear",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "从内侧封死的门",
+   "place": "石室锈铁门内侧",
+   "objective": "谨慎稳住腐朽门板探听门外状况",
+   "art": "bg_rebel_bunker",
+   "mood": "tense",
+   "speaker": "调查记录",
+   "text": "全队合力抬开顶死大门内框的沉重青石垛与朽木料，门缝灰尘落尽之后，众人立刻看出了古怪——门口根本没有朝里推的门止条，**这扇门原本就是“往外推开”的，几百年前反抗军却拼死从里面拿大石把它死死顶住！**\n\n门外边究竟蹲守着什么恐怖，才逼得一屋子人宁可活活饿毙也不愿开门？\n\n乔·晨星蹲身用小撬棍抠出嵌死门槛的碎石渣，几粒黑锈铁屑顺着指缝簌簌滚下；整扇门板沉重得像一块铸铁盾墙。\n\n刚抽掉最后两块撑脚方木，失去合页抓力的百斤铁包木大门顿时嘎吱发颤，像一整块摇晃的巨型铁板般缓慢向门外倾塌过去！",
+   "choices": [
+    {
+     "label": "【力量/体格】全员搭手死死拉住门框边沿，轻手将门板贴墙稳妥放倒",
+     "to": "bunker_door_brace",
+     "minutes": 5,
+     "check": {
+      "skill": "str",
+      "difficulty": "regular",
+      "fail": "bunker_door_crash",
+      "pushable": true,
+      "push_fail": "bunker_door_crash",
+      "great": {
+       "clue": "石室外侧冷风强抽，紧邻地下大型冷库",
+       "text": "【高阶成功】众人齐心把老门无声放平在灰堆里，没有震起半点回响。一阵白霜寒气扑鼻而入，门外没有伏兵！"
+      },
+      "alternatives": [
+       {
+        "skill": "brawl",
+        "label": "【斗殴】用肩腰稳住发力点卸力控稳门板",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bunker_door_brace",
+        "fail": "bunker_door_crash"
+       },
+       {
+        "skill": "con",
+        "label": "【体质】死撑肌肉耐力缓慢卸下重门",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bunker_door_brace",
+        "fail": "bunker_door_crash"
+       },
+       {
+        "skill": "dex",
+        "label": "【敏捷】卡准合页脱位刹那斜接门扇",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bunker_door_brace",
+        "fail": "bunker_door_crash"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bunker_door_brace",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "倾倒的腐朽铁门",
+   "place": "石室门框外沿",
+   "objective": "稳步跨过门框踏入冷库",
+   "art": "bg_rebel_bunker",
+   "mood": "tense",
+   "speaker": "乔·晨星",
+   "text": "百斤铁门总算被全队合力拉住，稳稳贴在墙根灰层上放倒，没砸出半星多余回音。乔·晨星立刻滑步抵住门框侧翼举枪戒备，伊伦压低电筒光束顺地面往外扫照过去。\n\n漆黑门槛外并没有恶兽迎面撞来，倒是陡然涌进一股刺骨寒冷到让人牙齿打战的干白霜气！地面冷石板渗满凝水白霜，寒潮瞬间灌透裤管——前头绝对连着一间极大极冷的空间。\n\n门框下方几道陈年刀砍印记还死死卡在铁皮边沿，当年守在石室外面追猎反抗者的怪物绝不是善茬。\n\n几排冷白雾气飘过门槛，众人立刻拉高大衣绒领，把手指挪进冰凉扳机护圈做好随时交火的准备。",
+   "choices": [
+    {
+     "label": "举枪戒备，迈过门槛进入寒冷空间",
+     "to": "interlude_sealed_door",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "你越过放平的旧门板，步入门外冰冷黑暗。"
+    }
+   ]
+  },
+  {
+   "id": "bunker_door_crash",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "铁门重砸石砖",
+   "place": "石室门槛外缘",
+   "objective": "持枪警戒震响后的冰冷门外",
+   "art": "bg_rebel_bunker",
+   "mood": "danger",
+   "speaker": "调查记录",
+   "damage": [
+    1,
+    2
+   ],
+   "text": "[[shake]][[sfx:hurt]]几百年前的铸铁门轴早就彻底锈酥！手指刚稍稍一松，整扇百斤大门猛然脱框斜砸下去，“咣当——轰！”狠狠磕碎在门外石沿上，连带你的小臂手腕都被铁框刮蹭出一道青紫瘀伤。\n\n沉闷巨响顺着前方漆黑空间炸得嗡嗡作响。全队立刻翻身贴死墙根拔枪上膛屏息数了十秒——古怪的是门外居然没有半个脚步扑过来，唯有足以冻彻骨头的寒白冷气卷地涌进石屋。\n\n伊伦手忙脚乱抓起一把冷灰盖灭地上弹飞的几枚碎铜钉，直到门外依旧只剩冷风机运转嗡响，全队才松开紧咬的后槽牙。\n\n乔·晨星低声嘀咕了一句：「难道外头是个无人看守的冰窟？」话虽如此，每个人的呼吸早已在白霜里绷紧了弦。",
+   "choices": [
+    {
+     "label": "强忍手背疼痛，端稳手电跨出这扇尘封百年的铁门",
+     "to": "interlude_sealed_door",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "门外刺骨的白霜寒气逼着众人加快迈出门槛。"
+    }
+   ]
+  },
+  {
+   "id": "interlude_sealed_door",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "里篇·封门之钉",
+   "place": "百年石室门口（过去）",
+   "objective": "跨越时空听见冷库门外的刮擦声",
+   "art": "bg_dossier_flashback",
+   "mood": "eerie",
+   "speaker": "旁白记录",
+   "text": "[[fade:black]][[bgm:none]][[amb:bell_cave]][[title:里篇 · 封门之钉]][[wait:0.8]]百年前最后一点油灯火苗彻底熄灭前夕，浑身挂满绿锈断甲的年轻石匠用鲜血淋漓的手指，把最末两根粗铁楔木死死钉入外推大门门框死缝。\n\n门板外那片没有阳光的寒冰走廊里，沉重铁链拖磨地砖的尖啸反复徘徊了三天三夜；紧接着门外传来宽刃重屠刀一刀刀刮擦生铁门的毛骨悚然摩擦声。\n\n直到外面吃人不吐骨头的食尸鬼终于寻着新牲口撤往深处，门内那堆啃光最后半块皮革的残骸也再没有发出一点声音。\n\n石匠靠坐回黑灰角落闭上眼，胸口一点点冷下去。先民死守石室的绝望回声逐渐沉散——下一秒钟，同一片冰霜冷气、工业冷风机低嗡与铁钩滑轨吱呀声，严丝合缝地罩到了你们自己头上。",
+   "choices": [
+    {
+     "label": "【回到当下】手电束撕开白霜，看清门外景象",
+     "to": "freezer_entry",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "冷气冻结了睫毛，手电扫亮前方成排铁钩。"
+    }
+   ]
+  },
+  {
+   "id": "freezer_entry",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "刺骨冷库与无头残骸",
+   "place": "地下大型血肉冷库",
+   "objective": "面对眼前惨景并护住濒临崩溃的队友",
+   "art": "bg_cg_butcher_freezer",
+   "cg": "bg_cg_butcher_freezer",
+   "mood": "danger",
+   "speaker": "调查记录",
+   "sanity_loss": [
+    1,
+    6
+   ],
+   "text": "[[bgm:investigation_tense]][[cg:bg_cg_butcher_freezer]][[flash:red]][[shake:strong]][[sfx:sanity_drop]]手电强光破开扑面的刺骨冷雾后，四道电筒光齐齐钉在了天花板滑轨上——刚才那间古代避难石室外面，竟然改建连着一座**大型地下冻肉冷库**！\n\n十几排覆满厚霜的不锈钢铁钩从顶部成排垂下，每一支冷冰冰弯钩上都挂着经过肢解冷冻的**人类残缺躯干、大腿与胸腔组织**！冰渣堆满的不锈钢案台和周转箱里塞得满溢，却诡异地看不到一颗人类头颅。\n\n冰冻内脏和霜雪粘在一起泛出惨灰光泽。刺鼻血冰腥直冲额头，紧接着身后传来伊伦一声压抑不住的猛烈干呕！\n\n「别乱动！把灯光移开那些钩子！」乔低喝一声伸手想去扶人，却已经慢了半步。",
+   "choices": [
+    {
+     "label": "立刻回头看住浑身剧颤、眼睛直勾勾盯着肉钩的伊伦",
+     "to": "freezer_ilun_madness",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "伊伦呼吸瞬间乱成一团，眼看就要失控狂奔！"
+    }
+   ]
+  },
+  {
+   "id": "freezer_ilun_madness",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "失控的学者",
+   "place": "冷库肉钩过道",
+   "objective": "及时压制失控狂喊的伊伦以免惊动门外屠夫",
+   "art": "bg_cg_butcher_freezer",
+   "mood": "danger",
+   "speaker": "伊伦",
+   "text": "[[show:npc_bg_ilun:right]][[sfx:heartbeat]]「呕——！滚开！！滚开啊，污垢的爬行者！！」\n\n伊伦原本强装镇定的学者理智在冻肉钩前彻底轰塌！他双瞳骤然失焦发直，眼镜歪斜挂在鼻尖，死命怀抱那把9毫米警用手枪推开护栏，不顾一切朝冷库北端那扇厚金属出口狂冲出去！\n\n冻成冰壳的布袋接连被他急喘带倒在铁案脚边，冷库门外立刻有沉钝沉重的铁链擦砖停下倾听动静。\n\n「快摁住他！他手里拎着上了膛的枪！」德克特压低嗓门惊叫。失控高喊在冷库铁皮墙面撞出震耳回音——隔着一墙之外极可能正守着刚才格栅下那头三米巨型无毛屠夫！\n\n必须马上扑过去死拉住他、堵住嘴巴、拿丝巾绷带控稳他！[[hide:all]]",
+   "choices": [
+    {
+     "label": "【力量/斗殴】扑上去反剪双臂死死捂嘴，配合丝巾与纱布束缚安抚（防惊警）",
+     "to": "freezer_ilun_restrained",
+     "minutes": 5,
+     "check": {
+      "skill": "str",
+      "difficulty": "regular",
+      "fail": "freezer_noise_alert",
+      "pushable": true,
+      "push_fail": "freezer_noise_alert",
+      "great": {
+       "clue": "伊伦短暂发狂期间下意识指认了冷库出口门后沉重的打鼾呼吸声",
+       "text": "【高阶成功】你一招精准锁肩将伊伦按跪在地，没有发出一声多余撞响，同时借他剧颤指尖所指锁定了右侧厚门外的动静！"
+      },
+      "alternatives": [
+       {
+        "skill": "brawl",
+        "label": "【斗殴】利落压制腕关节堵嘴摁住避免暴走",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "freezer_ilun_restrained",
+        "fail": "freezer_noise_alert"
+       },
+       {
+        "skill": "first_aid",
+        "label": "【急救】以压迫穴位与急救绷带迅速遮眼镇定",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "freezer_ilun_restrained",
+        "fail": "freezer_noise_alert"
+       },
+       {
+        "skill": "psychology",
+        "label": "【心理学】低声呼唤亲人名字拉回他的现实锚点",
+        "difficulty": "hard",
+        "minutes": 5,
+        "to": "freezer_ilun_restrained",
+        "fail": "freezer_noise_alert"
+       }
+      ]
+     },
+     "trust": {
+      "ilun": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "freezer_noise_alert",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "惊醒的铁门阴影",
+   "place": "冷库出口铁门前",
+   "objective": "迎战冲入冷库的三米无毛屠夫",
+   "art": "bg_cg_butcher_freezer",
+   "mood": "danger",
+   "speaker": "乔·晨星",
+   "sanity_loss": [
+    1,
+    2
+   ],
+   "text": "[[bgm:danger]][[shake]][[sfx:hurt]]混乱拉扯之间，脚跟绊翻了墙根一排装满碎冰的不锈钢接血桶，「哗啦咣当」一路翻滚撞击在北头铁门上！\n\n伊伦虽被乔·晨星手疾眼快勒颈塞进丝巾拽回肉架盲区，出口那扇厚铁门已经从外面猛然撞墙弹开——**三米高、皮肤苍白皱瘪的无毛屠夫挥动重斧杀进白霜雾中**！\n\n它双肩几乎刮着门框两沿挤进冻室，腥红舌苔贴着暴突犬齿卷出粘稠冻涎，两只无瞳白眶正正钉在你们身上！\n\n白霜被那具庞大身躯撞得翻滚乱涌，厚重剁骨刀刃带起尖利冷风横劈向最近一排肉钩！狭窄冷库根本无处退避，全队只能拉响枪栓顶住重斧硬生生开火放倒这头怪物！",
+   "choices": [
+    {
+     "label": "【战斗】掩护发狂队友，开火迎战冷库三米重斧屠夫",
+     "to": "freezer_post_combat",
+     "minutes": 10,
+     "combat": {
+      "enemy": {
+       "name": "三米重斧屠夫",
+       "hp": 19,
+       "brawl": 56,
+       "dodge": 32,
+       "damage": "1d8+2",
+       "armor": 1
+      },
+      "win": "freezer_post_combat",
+      "lose": "ending_ko_fallen",
+      "flee": "freezer_hub",
+      "flee_skills": [
+       "dodge",
+       "stealth",
+       "agility",
+       "climb"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "freezer_ilun_restrained",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "丝巾与绷带",
+   "place": "冷库肉案旁",
+   "objective": "稳住伊伦后搜查冷库物证",
+   "art": "bg_cg_butcher_freezer",
+   "mood": "tense",
+   "speaker": "德克特",
+   "text": "[[sfx:trust_up]]「别喊！声响会把门外怪物全招进冷库！」你一步抢到伊伦身前死死捂嘴将其摁靠冷壁，接过一条厚长丝巾稳稳堵塞入他不断干呕的口中，再取出急救箱宽卷无菌绷带蒙眼并扣实双手腕，免得他挣扎撞破肉案。\n\n[[show:npc_bg_deckard:right]]闷呜呜扭动了两下后，眼睛失明的伊伦终于垂肩坐在冷砖角喘匀呼吸。\n\n乔·晨星贴在门框内沿听了两秒，确认那排冰肉钩后面的北门外只剩绵长微鼾，这才对你们比了个平安压枪手势。\n\n德克特擦干额头汗珠走回肉案边检查冻块：「捂嘴蒙眼这招算救了命。外头八成正是处理活肉的厨房——抓紧翻找这些肉块底下藏没藏地上人留下的东西。」[[hide:all]]",
+   "choices": [
+    {
+     "label": "让乔看好闭眼喘息的伊伦，在冷库内分头搜查物证与出口",
+     "to": "freezer_hub",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "冷库白雾扑鼻，你打起精神扫视四周案台与墙壁。"
+    }
+   ]
+  },
+  {
+   "id": "freezer_hub",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "肉钩与冰渣案台",
+   "place": "地下冷库中枢",
+   "objective": "收集冷库关键物证、核对五小时时间线并侦听门外",
+   "art": "bg_cg_butcher_freezer",
+   "mood": "eerie",
+   "speaker": "调查记录",
+   "event": true,
+   "event_pool": [
+    "ev_brass_tag",
+    "ev_ceiling_drip"
+   ],
+   "text": "停摆的冷库依旧笼在刺骨白霜中，地面结了一层滑溜厚冰，每走一步都要踩实碎冰防滑。高强钨丝灯扫过成排冻结躯体之间，隐约反出一抹不同于不锈钢肉钩的哑黑金属微芒。\n\n而在冷库东北壁角铁砧底下，靠放着一柄刃口抹得雪亮却反常未沾半滴血渍的大型金属器物——先前的屠夫刚离开不久，大概去北端铁门后休息了。\n\n案台边冻着半桶来不及倒进下水道的暗红碎冰渣，墙面温度计赤红水银柱死死停在零下十二度。\n\n越过冷库尽头这扇单向厚铁大门，就能直接撞进照片里拍下的那片铁笼区域；动身前必须把这里藏住的时间线线索全部摸齐。",
+   "choices": [
+    {
+     "label": "【幸运/侦查】翻找冻肉堆与碎冰碴，看有无地上人遗留的痕迹",
+     "to": "freezer_search_torch",
+     "minutes": 10,
+     "check": {
+      "skill": "luck",
+      "difficulty": "regular",
+      "fail": "freezer_search_torch",
+      "great": {
+       "clue": "手电尾盖刻有第八档案处专属加密序列号",
+       "text": "【高阶成功】你在金属手电尾盖内槽摸出一行只有伊故海内部装备组才有的激光序列钢印——这绝对是先行探员克拉拉随身配发的物证！"
+      },
+      "alternatives": [
+       {
+        "skill": "spot_hidden",
+        "label": "【侦查】用指尖拨开结冰组织层逐格清查",
+        "difficulty": "regular",
+        "minutes": 10,
+        "to": "freezer_search_torch",
+        "fail": "freezer_search_torch"
+       }
+      ]
+     },
+     "repeat_text": "冻肉堆里那支五小时前刚磨损的军用手电已经核对妥当。"
+    },
+    {
+     "label": "绕着冷库壁角查勘案台，收集可供防身的近战重器",
+     "to": "freezer_butcher_cleaver",
+     "minutes": 5,
+     "once": true,
+     "repeat_text": "冷库壁角那把无锈重型屠刀已经被乔·晨星擦亮收好。"
+    },
+    {
+     "label": "【时间线推论】对照壁炉番薯、冷库手电与拍立得照片，还原五小时前真相",
+     "to": "freezer_deduce_timeline",
+     "minutes": 5,
+     "deduce": "ded_five_hour_overlap"
+    },
+    {
+     "label": "贴近出口那扇厚重金属大门，侦听门外动静准备离开冷库",
+     "to": "freezer_door_listen",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "你放慢呼吸将耳廓贴上了冰冷刺骨的金属大门。"
+    }
+   ]
+  },
+  {
+   "id": "freezer_search_torch",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "五小时前的手电",
+   "place": "冷库冻结组织堆旁",
+   "objective": "收回军用手电并核对时间差",
+   "art": "bg_cg_butcher_freezer",
+   "mood": "tense",
+   "speaker": "德克特",
+   "clue": "冷库中五小时前磨损的军用强光手电",
+   "text": "[[sfx:clue]]忍着刺骨冻麻拨开两层浸血白霜，指尖触到了冻肉间隙卡住的一截坚硬圆柱——扯出来竟是一支**黑色耐寒军用强光手电**！外壳磕碰摩擦出的露白刮痕极新，金属切口还没来得及被冷雾氧化蒙白。\n\n[[show:npc_bg_deckard:right]]德克特伸手捞过电筒摆出一副行家架势瞎估半天，顺嘴胡编道：「结合木屋那两具尸体凉透的程度，这玩意肯定是在八小时之内丢下来的！」\n\n你当场接回手电凑在光下比对冰碴凝结厚度——**擦伤磨损时间分毫不差就落在大约五个小时前**！刚好和木屋壁炉里烤番薯熄火的时间彻底对齐！绝不是什么巧合，克拉拉或同批先行人员五小时前曾活生生站在这座冷库里！[[hide:all]]",
+   "choices": [
+    {
+     "label": "将【冷库耐寒军用强光手电】收入随身工具袋并返回冷库中枢",
+     "to": "freezer_hub",
+     "take": "arctic_torch",
+     "minutes": 5,
+     "repeat_text": "耐寒强光手电已收入背包，准备用于后续照明与精细勘察。"
+    },
+    {
+     "label": "记下“五小时前磨损痕迹”铁证后直接回到冷库中枢",
+     "to": "freezer_hub",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "你把时间差刻在脑海里，转身回到冷库中央。"
+    }
+   ]
+  },
+  {
+   "id": "freezer_butcher_cleaver",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "寒光无锈屠刀",
+   "place": "冷库东北壁角",
+   "objective": "收起无锈屠刀武装近战力量",
+   "art": "bg_cg_butcher_freezer",
+   "mood": "tense",
+   "speaker": "乔·晨星",
+   "text": "[[show:npc_bg_joe:left]]绕着墙角挨格清查了一周，你从厚木肉墩旁那堆抹布下翻出了一柄沉重无比的**肢解大屠刀**。奇特的是整片宽刀身被人用清水拭擦得一尘不染、毫无血斑，用指节轻轻叩响刀背竟嗡嗡震鸣不绝，刀刃韧硬锐利到切铁如泥。\n\n刃背靠近刀柄处还刻着一串工整到不近人情的罗马数字编号，明显跟石室里那块百年未锈铜锭出在同一手锻炉。\n\n一旁伊伦虽被堵着嘴，看着这把冷光逼人的凶器还是忍不住缩了缩脚。而向来从不主动拾荒的乔·晨星罕见地走近两步，接过屠刀反手试了两记挥砍。\n\n「我正缺一件顺手的无声近战兵器。一墙之外要是碰上落单怪物，拿刀抹脖子比开喷子安静得多。」[[hide:all]]",
+   "choices": [
+    {
+     "label": "将另一侧备用的【无锈重型肢解屠刀】也卡入武器栏备用",
+     "to": "freezer_hub",
+     "take": "butcher_cleaver",
+     "minutes": 5,
+     "repeat_text": "重型屠刀已固定好，你们在近战上多了张稳妥底牌。"
+    },
+    {
+     "label": "交由乔·晨星贴身携带主刀，自己保留火器返回中枢",
+     "to": "freezer_hub",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "乔把屠刀收在战术背心内侧，随你退回冷库中央。"
+    }
+   ]
+  },
+  {
+   "id": "freezer_deduce_timeline",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "五小时交叉核对",
+   "place": "冷库冻肉案台旁",
+   "objective": "整队理清真相并解开伊伦约束",
+   "art": "bg_cg_butcher_freezer",
+   "mood": "eerie",
+   "speaker": "调查记录",
+   "text": "[[sfx:inference]]相隔三十米的两件证物终于在冰冷数字里严密咬合：五小时前老猎人卡特尚在炉塘烤着紫番薯，而女探员克拉拉携带同款特制防爆手电已然穿行到了这间地下冷库及养殖场拍下巨怪影像。\n\n很快地面外部突袭用静音弩箭射杀卡特并掐断了接应，陷入孤立无援的克拉拉遭怪物追捕慌不择路弃掉电筒相机狂逃回竖井，最终死在差一步就逃出生天的绳梯口！\n\n[[show:npc_bg_ilun:right]]听着你冷硬精辟的串联复盘，靠在冷柜壁旁抽气的伊伦总算镇定下眼神，眨眼摇了摇头示意自己已经清醒：「对不起……刚才吓糊涂了，出口门外是什么情况？」[[hide:all]]",
+   "choices": [
+    {
+     "label": "递水给伊伦并帮他松开绷带，走近厚重金属门外侦听动静",
+     "to": "freezer_door_listen",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "全员站位到冷库出口金属门前。"
+    }
+   ]
+  },
+  {
+   "id": "freezer_door_listen",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "门后的鼾声",
+   "place": "冷库厚金属门内侧",
+   "objective": "潜行刺杀或正面强攻打盹的屠夫",
+   "art": "bg_cg_butcher_freezer",
+   "mood": "tense",
+   "speaker": "乔·晨星",
+   "text": "把耳朵死死压向挂满薄冰的厚重金属大门，门那头出乎意料没有密集巡逻踏步声，反而传来一阵沉如拉破风箱、每隔两三秒悠长呼出的**怪物熟睡鼾声**！看来刚才在格栅底下见过的三米高无毛屠夫正歪靠在门旁柱子打盹。\n\n伊伦刚松开绷带还有些气喘，闻言悄无声息朝后退开半步让出门口主位；德克特则双手端起轻型手枪卡死斜对面墙角掩护射界。\n\n[[show:npc_bg_joe:left]]乔·晨星冷冷抽出腰间拭擦发亮的无锈重型屠刀，贴着门框缝比划了一个干净利落的抹喉动作：「它在打瞌睡。帮我拉稳大门别吱嘎叫唤，我摸过去一刀切开它的动脉与气管！」[[hide:all]]",
+   "choices": [
+    {
+     "label": "【潜行/敏捷】配合乔·晨星悄无声息推开门缝，潜行至屠夫背后一刀割喉",
+     "to": "butcher_stealth_kill",
+     "minutes": 5,
+     "check": {
+      "skill": "stealth",
+      "difficulty": "regular",
+      "fail": "freezer_combat_entry",
+      "pushable": true,
+      "push_fail": "freezer_combat_entry",
+      "great": {
+       "clue": "屠夫腰间挂着几枚养殖场铜笼备用钥匙",
+       "text": "【高阶成功】乔的刀刃如电光抹过咽喉，三米巨怪甚至连喘息都未溢出便软倒在地；你还顺手从它腰带摘下一串铜钥！"
+      },
+      "alternatives": [
+       {
+        "skill": "agility",
+        "label": "【敏捷】卡住生锈合页无声滑步贴背突袭",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "butcher_stealth_kill",
+        "fail": "freezer_combat_entry"
+       },
+       {
+        "skill": "brawl",
+        "label": "【斗殴】亲自扑上死锁喉结一刃封死气管",
+        "difficulty": "hard",
+        "minutes": 5,
+        "to": "butcher_stealth_kill",
+        "fail": "freezer_combat_entry"
+       },
+       {
+        "skill": "firearms",
+        "label": "【射击】消音器贴颅门零距离瞬间点射",
+        "difficulty": "hard",
+        "minutes": 5,
+        "to": "butcher_stealth_kill",
+        "fail": "freezer_combat_entry"
+       }
+      ]
+     },
+     "trust": {
+      "joe": 1
+     }
+    },
+    {
+     "label": "不赌潜行风险，全队抬枪齐射直接拉开门正面强攻！",
+     "to": "freezer_combat_entry",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "butcher_stealth_kill",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "颈动脉一刀切",
+   "place": "养殖场门廊暗影",
+   "objective": "解除伊伦剩余束缚并探查人类养殖场",
+   "art": "bg_human_pens",
+   "mood": "tense",
+   "speaker": "乔·晨星",
+   "text": "[[show:npc_bg_joe:left]]厚重铁门在精准承重托举下悄悄掀开一道刚好侧身穿出的缝隙。乔·晨星宛如一抹融入湿雾的阴影缓缓摸近靠柱熟睡的三米屠夫身侧，左手死死压住那张布满尖犬齿的大嘴往后扳死，右手重屠刀贴着耳根颈动脉一拉到底！\n\n气管和主动脉同时断开，巨怪张大嘴拼命想叫喊却一个音节也喷不出，唯有腥红血浆顺着指缝噗嗤滋淌在泥砖上，没两秒钟便瘫倒毙命。\n\n临死抽搐间，那双灰白大爪抓折了身旁木桩一截干朽木刺，随即轰然砸平不再动弹，连冷风机嗡鸣都没惊乱半拍。\n\n乔抽出干净袖布拭干血刃回头开口：「安全了。」大家随手替彻底清醒过来的伊伦解开丝巾，打亮强光迈向前方巨大岩窟。[[hide:all]]",
+   "choices": [
+    {
+     "label": "踏过屠夫尸体，将手电光束扫向眼前成排铁笼养殖场",
+     "to": "pens_overview",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "穿过冷库金属大门，腐臭潮湿的地下监牢在眼前铺开。"
+    }
+   ]
+  },
+  {
+   "id": "freezer_combat_entry",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "暴怒的屠夫",
+   "place": "冷库与养殖场交界处",
+   "objective": "击败挥舞重斧的三米屠夫",
+   "art": "bg_human_pens",
+   "mood": "danger",
+   "speaker": "乔·晨星",
+   "text": "[[bgm:danger]][[shake]][[sfx:gunshot]]生锈的铸铁门轴偏偏在门缝推开二寸的一刻发出一声尖锐刺耳的长响！靠柱打瞌睡的三米屠夫陡然睁开两窟混浊白翳眼眶，喉底炸出一声震耳咆哮！\n\n它浑身肌肉骤然鼓胀扑站起来，单掌抡起沾满陈年黑血渣的巨型剁骨重刀当头劈下！金属肉案被余威擦中一角当场劈飞半寸不锈钢卷边！\n\n冰冷泥砖溅起火星，屠夫肩上悬挂的串串人骨配饰叮当碰撞，死气沉沉的压迫感把退回冷库的狭窄出口彻底堵死。\n\n乔·晨星立刻翻滚避过刀风拉响枪机大喊开火迎敌，伊伦与德克特也各自贴墙举枪扣动扳机掩护全队压上！",
+   "choices": [
+    {
+     "label": "【战斗】配合小队集中火力放倒三米重斧屠夫",
+     "to": "freezer_post_combat",
+     "minutes": 10,
+     "combat": {
+      "enemy": {
+       "name": "三米重斧屠夫",
+       "hp": 19,
+       "brawl": 56,
+       "dodge": 32,
+       "damage": "1d8+2",
+       "armor": 1
+      },
+      "win": "freezer_post_combat",
+      "lose": "ending_ko_fallen",
+      "flee": "freezer_hub",
+      "flee_skills": [
+       "dodge",
+       "stealth",
+       "agility",
+       "fast_talk"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "freezer_post_combat",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "倒下的屠夫",
+   "place": "养殖场入口石廊",
+   "objective": "唤醒伊伦并调查铁笼中的幸存者",
+   "art": "bg_human_pens",
+   "mood": "eerie",
+   "speaker": "伊伦",
+   "sanity_loss": [
+    1,
+    2
+   ],
+   "text": "[[bgm:beneath_ground_theme]][[show:npc_bg_ilun:right]]在密集火力掩护与重型冷兵补刀之下，三米高的畸变苍白巨汉轰然倒砸在泥泞稻草间再不动弹。\n\n刚解开丝巾与绷带的伊伦用力甩了甩昏沉脑袋，突然低头呆望见自己胸前死死抱紧的9毫米手枪：「嘶……刚才那阵子混乱里头，我该不会失心疯拿枪顶过各位后背吧？」\n\n「没有，顶多呕吐着往门口逃罢了。」德克特朝前方抬了抬下巴，「不过瞧前面中央那个铜笼子里——居然真有个活蹦乱跳的正常人正朝咱们疯狂招手呢！看他那架势恨不得撞断栅栏。」\n\n全队抹了把汗迅速换弹警戒，顺着湿滑石砖缓步往那座铁笼围过去。[[hide:all]]",
+   "choices": [
+    {
+     "label": "走近铁栅栏前查看养殖场里面的幸存者",
+     "to": "pens_overview",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "全队保持警戒距离向中央那座铜笼靠近。"
+    }
+   ]
+  },
+  {
+   "id": "pens_overview",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "铜栏铁笼与狂躁囚徒",
+   "place": "地下人类养殖场",
+   "objective": "压制癫狂囚犯的噪响并套取供词",
+   "art": "bg_human_pens",
+   "mood": "tense",
+   "speaker": "卡尔·文斯",
+   "text": "[[show:npc_bg_mercenary:center]]几束强光柱齐齐扫过这片腥臭潮湿的天然岩窟监牢：左右两排锈铜栏笼里挤着十余名皮肤惨白、双目呆滞完全退化的人形活物，哪怕强光直刺瞳孔也毫无半点反应。\n\n唯有场地最中央一只挂着笨重黄铜弹簧大锁的方形囚笼里，关着一个胡茬满脸、眼眶充血的健壮活人！一见你们砍死了门外屠夫，他两手疯狂摇晃铁栏杆嘶叫到破音：「快救救我！救救我啊！！」\n\n旁侧两个矮笼里的苍白畸变人也被铁锁磕碰惊动，发出湿黏咔嗒的喉间抽气声，顺着锈栏伸出灰黑指节拼命抓挠。\n\n铁笼晃得像砸铜钟一样哐哐作响！如果不马上用强硬手段或心理技巧叫他立刻安静下来，北头通道很快就会引来巡逻护卫！[[hide:all]]",
+   "choices": [
+    {
+     "label": "【恐吓/说服】当面将霰弹枪推弹上膛抵近栅栏冷喝，强行令其闭嘴招供",
+     "to": "pens_interrogate_carl",
+     "minutes": 5,
+     "check": {
+      "skill": "intimidate",
+      "difficulty": "regular",
+      "fail": "pens_calm_fail",
+      "pushable": true,
+      "push_fail": "pens_calm_fail",
+      "great": {
+       "clue": "卡尔交出了一枚隐藏邪教暗哨口令铜币",
+       "text": "【高阶成功】听见枪栓“咔嚓”咬死的一瞬间，男人两腿发软彻底老实下来，颤抖着从靴筒掏出一枚寒鸦结社的接应铜币。"
+      },
+      "alternatives": [
+       {
+        "skill": "persuade",
+        "label": "【说服】压低声线亮明搜救身份劝阻其止住嘶喊",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "pens_interrogate_carl",
+        "fail": "pens_calm_fail"
+       },
+       {
+        "skill": "fast_talk",
+        "label": "【话术】谎称门外尚有巡逻兵，立刻噤声才能活命",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "pens_interrogate_carl",
+        "fail": "pens_calm_fail"
+       },
+       {
+        "skill": "psychology",
+        "label": "【心理学】拿捏求生欲精准打断其惊恐发作节拍",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "pens_interrogate_carl",
+        "fail": "pens_calm_fail"
+       }
+      ]
+     }
+    },
+    {
+     "label": "先由乔·晨星强硬抵枪逼退囚徒再逐一盘问（略耽误时间且令卡尔怀恨）",
+     "to": "pens_interrogate_carl",
+     "minutes": 10,
+     "trust": {
+      "carl": -1
+     },
+     "repeatable": true,
+     "repeat_text": "乔用枪口逼退了激动过头的囚徒，开始压低声音审讯。"
+    }
+   ]
+  },
+  {
+   "id": "pens_calm_fail",
+   "chapter": "第三幕：反抗军石室、冷库与囚笼",
+   "title": "摇笼惊警",
+   "place": "地下人类养殖场",
+   "objective": "强压恐慌迅速审问后转移",
+   "art": "bg_human_pens",
+   "mood": "danger",
+   "speaker": "德克特",
+   "text": "[[sfx:revolver_cock]][[sfx:clock_warning]]笼子里关久了的男人早已陷入半癫狂状态，压根听不进去好言相劝！他双手死抠铜栏疯狂狂摇大喊，弹簧铁锁撞在栅框上发出震耳欲聋的连串哐啷声。\n\n几乎就在数秒之后，养殖场北头两条幽黑石廊深处骤然传回一连串铁甲靴踩踏石面的急促脆响！直到乔·晨星大步贴上笼框拉响霰弹枪上膛推入实弹，黑洞洞的枪管冰冷抵住男人鼻尖，他才哆哆嗦嗦抱头蹲稳。\n\n伊伦紧紧摁着发疼的太阳穴守住冷库来路退口，同时比手势提醒全队北廊重甲巡逻兵正在逐步收窄包围距。\n\n闹剧耽误了不少宝贵时间，必须抓紧两分钟内逼问出所有底细并离开！",
+   "choices": [
+    {
+     "label": "趁北廊巡逻声还没逼近，抓住最后时间逼问囚犯来历",
+     "to": "pens_interrogate_carl",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "枪口压在眉心前，囚徒浑身发抖开口供述。"
+    }
+   ]
+  },
+  {
+   "id": "pens_interrogate_carl",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "雇佣兵的供词",
+   "place": "养殖场中央铜笼前",
+   "objective": "从卡尔口中撬出邪教内幕并决定去留",
+   "art": "bg_human_pens",
+   "mood": "tense",
+   "speaker": "卡尔·文斯",
+   "clue": "雇佣兵卡尔供述的寒鸦结社邪教骗局",
+   "text": "[[title:第四幕 · 王殿决战、塌方与安全屋]][[bgm:investigation_tense]][[sfx:chapter_card]][[show:npc_bg_mercenary:center]]冰冷的双管霰弹枪管悬停在栅栏半寸前，抖成一团的中年囚徒终于缩肩滑跪到稻草堆里，竹筒倒豆子般招出全部真相：\n\n「我说……全都说！我叫卡尔·文斯，原本是领酬金跑护卫活的雇佣兵。城里一个自称**‘寒鸦结社’**的古玩商人花大价钱骗我们小队押运秘货进北境孤屋！」\n\n「木屋沙发里死掉那七十岁老猎人卡特半年来良心不安想向郡警举报，才在昨晚被结社派来的弩手贴窗一箭爆头！我们一下竖井就被里头怪物吃光了——昨晚唯一有个自称克拉拉的女探员摸下来差点把我救走，可才撬掉半截锁芯就被大怪物冲出来追着逃上去了。」\n\n[[show:npc_bg_deckard:right]]德克特吐出一口烟雾，朝铜弹簧锁冷冷偏了偏头：「带这么个不稳定因素进里头随时能害死全队。不如先记清口供，解决前面头领、往回撤时再带走审问。」[[hide:all]]",
+   "choices": [
+    {
+     "label": "【推论】综合反抗军石碑、铜锭与卡尔供词，推导出“圈养—收割”交易网",
+     "to": "pens_interrogate_carl",
+     "minutes": 5,
+     "deduce": "ded_kingdom_economy"
+    },
+    {
+     "label": "【撬锁】不顾德克特反对，立刻用拨片起开弹簧铜锁提前救出卡尔带路",
+     "to": "pens_corridor_fork",
+     "minutes": 5,
+     "check": {
+      "skill": "locksmith",
+      "difficulty": "regular",
+      "fail": "pens_corridor_fork"
+     },
+     "clue": "已提前救出雇佣兵卡尔·文斯同行",
+     "trust": {
+      "carl": 2,
+      "deckard": -1
+     },
+     "repeat_text": "弹簧铜锁已经打开，卡尔抖着腿紧跟在队伍中段。"
+    },
+    {
+     "label": "采纳稳妥方案，记下他的口供并承诺破敌撤离时必回来砸锁带他出去",
+     "to": "pens_corridor_fork",
+     "minutes": 0,
+     "clue": "暂将卡尔留于养殖场铜笼待战后带走",
+     "trust": {
+      "deckard": 1
+     },
+     "repeatable": true,
+     "repeat_text": "你朝笼内的卡尔比了安静手势，转身走向养殖场北端双门。"
+    }
+   ]
+  },
+  {
+   "id": "pens_corridor_fork",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "双门岔路",
+   "place": "养殖场北侧分岔口",
+   "objective": "辨识双门后方凶险，避开长戟甲阵直取王殿",
+   "art": "bg_armor_corridor",
+   "mood": "eerie",
+   "speaker": "德克特",
+   "text": "穿过弥漫着稻草腐味的养殖场北侧门廊，石壁尽头一正一偏立着两扇极其厚实的包铁木门：正面那扇对着一条漫长直廊，门板厚得隔断了所有风声；左边一扇则斜通往向下一段铺满黑红污痕的石阶。\n\n手电斜扫地面，左侧石阶边沿踩着几个凌乱泥靴印与拖曳血滴——早几小时进来的前人多半走的是这边。\n\n[[show:npc_bg_deckard:right]]德克特踩灭半截烟蒂朝你们抬起左手比了个暂停手势，嗓音沉稳却暗含戒备：「这地下修得活像一座迷宫。两扇门厚得连手电都透不过半缕，先开门哪边？最好贴门听一耳朵或者留半寸缝偷看清楚，省得一脚踩进卫兵堆。」[[hide:all]]",
+   "choices": [
+    {
+     "label": "【聆听/侦查】先推开直行门半寸缝隙用强光扫探内廊状况",
+     "to": "throne_peek",
+     "minutes": 5,
+     "check": {
+      "skill": "listen",
+      "difficulty": "regular",
+      "fail": "armor_corridor_skirmish",
+      "pushable": true,
+      "push_fail": "armor_corridor_skirmish",
+      "great": {
+       "clue": "直行长廊驻守着四尊高速黑液长戟甲胄卫队",
+       "text": "【高阶成功】门缝才掀开一指，你便见直廊两侧黑液蠕动、四尊高速迈步的重甲长戟护卫正举戟转头！众人闪电合门反扣门栓，果断改走左侧石阶。"
+      },
+      "alternatives": [
+       {
+        "skill": "spot_hidden",
+        "label": "【侦查】借手电微光快速扫视直行门缝内部阴影",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "throne_peek",
+        "fail": "armor_corridor_skirmish"
+       },
+       {
+        "skill": "stealth",
+        "label": "【潜行】无声掩门窥看直廊壁龛后再悄然左拐",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "throne_peek",
+        "fail": "armor_corridor_skirmish"
+       }
+      ]
+     },
+     "repeat_text": "直行门后那四具长戟重甲已被反锁在内，你们迅速滑向左侧王殿入口。"
+    },
+    {
+     "label": "直接按直觉推门强闯直行长廊，看看里面究竟藏着什么守卫",
+     "to": "armor_corridor_skirmish",
+     "minutes": 5
+    },
+    {
+     "label": "放弃直行大门，直接压低脚步沿着左侧暗黑石阶摸去",
+     "to": "throne_peek",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "全员悄无声息贴着左墙滑行，接近王殿外廊。"
+    }
+   ]
+  },
+  {
+   "id": "armor_corridor_skirmish",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "四甲合围",
+   "place": "长戟铁甲幽廊",
+   "objective": "抵挡四具长戟甲胄突刺并甩门脱困",
+   "art": "bg_armor_corridor",
+   "mood": "danger",
+   "speaker": "乔·晨星",
+   "damage": [
+    3,
+    5
+   ],
+   "text": "[[bgm:danger]][[shake]][[flash:red]][[sfx:hurt]]直行包铁门刚向外扯开半尺，手电束直射进狭窄直廊的一刹那——走廊两侧壁龛里竟同时冲出**四尊黑液狂涌的长戟活性铁甲卫队**！\n\n这四尊禁卫速度远比祭坛那批快出一倍不止，铁靴踩过满地黑胶急步合围，四杆闪寒的长戟交错斜挑而出！锋锐戟尖狠狠划破防寒外衣肩片撕出血槽！\n\n「快关门！」乔·晨星死顶着戟杆猛轰两发大口径散弹震退领头铁甲，众人使尽全身力气将厚门反撞死死合上插死门栓，扭头扑向左侧暗石阶逃生！\n\n直到石阶往下拐出十多米听不见重戟砸门响了，众人才靠在冰冷岩壁上大口换气，庆幸方才只开了门缝半尺没有一头栽死进廊心。",
+   "choices": [
+    {
+     "label": "包扎擦伤喘息片刻，绕进左侧那扇通往幽暗穹顶的高大石门",
+     "to": "throne_peek",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "甩开直廊里的长戟甲阵后，前方露出一座宏大黑殿。"
+    }
+   ]
+  },
+  {
+   "id": "throne_peek",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "骨座上的六米巨怪",
+   "place": "食尸鬼之王殿外柱廊",
+   "objective": "完成战前战术推演并部署强袭方案",
+   "art": "bg_ghoul_throne",
+   "mood": "danger",
+   "speaker": "食尸鬼之王",
+   "sanity_loss": [
+    2,
+    5
+   ],
+   "inspection": [
+    {
+     "title": "骨座上六米食尸鬼之王",
+     "text": "六米高的无毛苍白巨怪披着风干人皮骨甲端坐高阶之上，手边横放着一柄锋利骨刀。",
+     "at": [
+      0.5,
+      0.48
+     ],
+     "choice": 1
+    },
+    {
+     "title": "王座后方错位暗门缝",
+     "text": "王座背靠的玄武岩壁留着半寸极细的接缝，隐约透出冷硬金属匣箱棱角。",
+     "at": [
+      0.76,
+      0.4
+     ],
+     "choice": 0
+    },
+    {
+     "title": "缠柱褪色探险绳",
+     "text": "高耸玄武岩柱绑着不同年代失踪探险者的旧攀岩绳残段，皆断折于半空。",
+     "at": [
+      0.3,
+      0.78
+     ],
+     "choice": 1
+    }
+   ],
+   "text": "[[bgm:eerie]][[show:npc_bg_ghoul_king:center]][[sfx:dread]]悄然拨开左侧黑石阶尽头的拱门门闩后，一片壮阔得让人窒息的地下穹顶王殿映入眼帘。\n\n十余米高的玄武岩巨柱缠满不同年代失踪探险者留下的腐朽登山绳与破旗，血污长阶正顶端耸立着一座白骨与玄武石垒起的高大王座。\n\n王座上端坐着那头曾在拍立得底片里目睹的**六米高地底食尸鬼之王**——浑身毫无毛发、惨白皮肉裹着风干人皮与黑铁骨甲，两道深凹眼窟彻底无目，犬齿狰狞外翻，一柄足以轻易劈断精钢猎枪的白骨长刃正横搁在粗巨石般的膝盖上！\n\n[[hide:all]][[show:npc_bg_joe:left]]乔·晨星藏身柱影后压低嗓音，视线稳稳锁定那尊大怪：「偷袭是放倒这玩意最省血的战术。把所有高伤大口径弹、燃烧瓶或者手里能发光克敌的法门全部准备好！」[[hide:all]]",
+   "choices": [
+    {
+     "label": "【推论】将断枪截面与《灼光真言》石碑比对，找出破甲弱点",
+     "to": "throne_peek",
+     "minutes": 5,
+     "deduce": "ded_light_weakness"
+    },
+    {
+     "label": "隐入石柱阴影，与全队敲定先手强袭部署",
+     "to": "throne_tactics",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "全员已退到柱廊暗影里压低声音定下突击手势。"
+    }
+   ]
+  },
+  {
+   "id": "throne_tactics",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "三段奇袭部署",
+   "place": "王殿石柱阴影后",
+   "objective": "发起先手奇袭并迎战食尸鬼之王",
+   "art": "bg_ghoul_throne",
+   "mood": "danger",
+   "speaker": "乔·晨星",
+   "text": "[[sfx:revolver_cock]]那头六米高、统治着整个三十米地下王国的存在此刻正闭目瘫坐在白骨王座上打盹，每一次肺部舒张都像老风箱般带出沉重腥臭回音——这是全队抢下致命第一枪的唯一机会。\n\n乔·晨星接过大口径穿甲重左轮或者稳住双管短喷架在玄武岩柱边缘，仔细瞄准高阶上那颗惨白头颅；众人各自捏紧防水火柴、自制燃烧瓶以及高亮电筒等待指令。\n\n德克特把全自动手枪扳机推上连发档位贴在另一根石柱旁，伊伦则攥稳了手里的光源。\n\n「等我枪响第一声，所有人不要停，把子弹、火油瓶、还有你们那些石板光法子全往它脸上砸！一旦砸不穿皮甲就往柱子后面躲！」",
+   "choices": [
+    {
+     "label": "【奇袭 · 灼光破甲】按《灼光真言》频闪强光并投出火油瓶灼伤王甲！",
+     "to": "king_boss_combat",
+     "minutes": 5,
+     "requires": "秘术石板：灼光驱暗仪式",
+     "check": {
+      "skill": "occult",
+      "difficulty": "regular",
+      "fail": "king_boss_combat",
+      "great": {
+       "clue": "奇袭成功：灼光与燃烧瓶重创食尸鬼之王护甲",
+       "text": "【高阶成功】强光共鸣与烈焰正中巨怪无目面颅与甲缝！半边皮革甲胄瞬间焦卷崩裂，巨怪嘶嚎滚下王座！"
+      }
+     },
+     "clue": "奇袭成功：灼光与燃烧瓶重创食尸鬼之王护甲"
+    },
+    {
+     "label": "【奇袭 · 潜行狙杀】全员屏息卡准同一秒对王颅齐射大口径枪弹与火瓶",
+     "to": "king_boss_combat",
+     "minutes": 5,
+     "check": {
+      "skill": "stealth",
+      "difficulty": "regular",
+      "fail": "king_boss_combat",
+      "alternatives": [
+       {
+        "skill": "firearms",
+        "label": "【射击】精准点射骨座巨怪颅侧弱点",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "king_boss_combat",
+        "fail": "king_boss_combat"
+       },
+       {
+        "skill": "throw",
+        "label": "【投掷】将烈酒火瓶抛掷王座正心点燃火海",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "king_boss_combat",
+        "fail": "king_boss_combat"
+       }
+      ]
+     },
+     "clue": "奇袭成功：灼光与燃烧瓶重创食尸鬼之王护甲"
+    },
+    {
+     "label": "不等繁琐配合，直接举枪开火硬撼王座巨怪！",
+     "to": "king_boss_combat",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "火光枪响同时撕裂大殿黑暗！"
+    }
+   ]
+  },
+  {
+   "id": "king_boss_combat",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "王殿死斗",
+   "place": "食尸鬼之王殿",
+   "objective": "击毙从王座扑下的六米巨怪",
+   "art": "bg_cg_king_ambush",
+   "cg": "bg_cg_king_ambush",
+   "mood": "danger",
+   "speaker": "食尸鬼之王",
+   "text": "[[bgm:danger]][[cg:bg_cg_king_ambush]][[shake:strong]][[flash:red]][[sfx:gunshot]]震耳欲聋的爆裂枪声撕碎黑暗！大口径穿甲弹正中白骨王座，直接掀碎了食尸鬼之王半边颅骨！几乎同时，破碎的烈酒燃烧瓶在王座阶前轰然燃成火墙。\n\n然而剧痛这个概念早就在它化作地下食尸鬼之王的那天起便彻底消亡了——普通9毫米手枪和散弹碎丸打在它极其厚实的皮革与骨片甲胃上，如同隔靴搔痒般被硬弹开！\n\n灼烈烈酒火舌顺着它胸前裂开的鳞缝窜烧上去，逼得这头巨兽狂抖双肩震碎半圈王座石柱，灰白岩屑劈头盖脸往下砸。\n\n这头拖着半边碎脑与黑血的六米巨怪发出震塌石粉的狂怒嘶吼，拔起那柄雪白巨骨刀纵身从王座跃下，沉重身躯直扑至众人面前不足五米的死战圈内！",
+   "choices": [
+    {
+     "label": "【战斗 · 破甲决战】趁奇袭火光与灼伤重创间隙集中集火轰穿王胸！",
+     "to": "king_severed_arm",
+     "minutes": 10,
+     "requires": "奇袭成功：灼光与燃烧瓶重创食尸鬼之王护甲",
+     "combat": {
+      "enemy": {
+       "name": "重创狂怒的食尸鬼之王",
+       "hp": 21,
+       "brawl": 60,
+       "dodge": 25,
+       "damage": "1d8+2",
+       "armor": 1
+      },
+      "win": "king_severed_arm",
+      "lose": "ending_ko_fallen",
+      "flee": "king_flee_corridor",
+      "flee_skills": [
+       "dodge",
+       "stealth",
+       "agility",
+       "climb"
+      ]
+     }
+    },
+    {
+     "label": "【战斗 · 死战】迎面承受厚甲巨怪正面压迫，死拼到底！",
+     "to": "king_severed_arm",
+     "minutes": 10,
+     "repeatable": true,
+     "combat": {
+      "enemy": {
+       "name": "地底食尸鬼之王",
+       "hp": 32,
+       "brawl": 65,
+       "dodge": 35,
+       "damage": "1d10+2",
+       "armor": 3
+      },
+      "win": "king_severed_arm",
+      "lose": "ending_ko_fallen",
+      "flee": "king_flee_corridor",
+      "flee_skills": [
+       "dodge",
+       "stealth",
+       "agility",
+       "climb"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "king_flee_corridor",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "败退的代偿",
+   "place": "王殿外石阶走廊",
+   "objective": "在岩层动摇之际抉择撤退或折返死战",
+   "art": "bg_armor_corridor",
+   "mood": "danger",
+   "speaker": "德克特",
+   "text": "[[bgm:beneath_ground_theme]][[show:npc_bg_deckard:right]]暴走的六米巨怪挥起森白长骨刃横劈过去，硬生生将一根合抱粗的玄武岩石柱腰斩崩断！碎石与火焰烟尘顿时隔断了大半个王殿通道。\n\n全队在弹雨与碎石间连滚带爬退回王殿门外石廊喘匀半口气。门内接连传出惊心动魄的岩拱裂缝声，剧烈战斗已经震松了穹顶核心支撑结构。\n\n乔·晨星吐出一口混灰唾沫，抹开脸上擦伤重新推满红壳散弹：「还剩半盒独头弹。那头大家伙半边脑袋已经被咱们打碎了，敢不敢杀回去做个了断？」\n\n此刻退路依然畅通，要么重装弹匣鼓起最后胆气杀回殿内拿下王座后证据，要么保命趁现在全速往三十米竖井撤逃。[[hide:all]]",
+   "choices": [
+    {
+     "label": "咬牙重整弹药冲回王殿完成收尾击杀！",
+     "to": "king_boss_combat",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "你拉开枪机推入满弹，再度踏入硝烟弥漫的王殿。"
+    },
+    {
+     "label": "不冒险折返，顺塌陷边缘掩护队友直接逃往三十米竖井",
+     "to": "collapse_begins",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "轰隆坍塌声逼近身后，全队转身朝竖井狂奔。"
+    }
+   ]
+  },
+  {
+   "id": "king_severed_arm",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "临死一击的骨刀",
+   "place": "王殿血石阶前",
+   "objective": "拼尽全力抢救断臂失血的乔·晨星",
+   "art": "bg_cg_king_ambush",
+   "cg": "bg_cg_king_ambush",
+   "mood": "danger",
+   "speaker": "乔·晨星",
+   "text": "[[cg:bg_cg_king_ambush]][[flash:red]][[shake:strong]][[sfx:gunshot]][[sfx:hurt]]五米咫尺之内，大口径穿甲枪弹与霰弹近射终于在食尸鬼之王胸腹轰出一个前后透光的巨大血洞！六米巨躯如崩塌铁塔般砸跪在血污石阶前，滚烫黑血夹杂脑髓漫出满阶。\n\n然而在意识完全沉没的前半秒，暴虐不甘的本能仍逼出这尊地下暴君最后一击——它猛挥右手把那柄削断猎枪的白骨刀凌空甩飞而出！\n\n[[show:npc_bg_joe:left]]惨白寒芒掠过前排，**乔·晨星整条左小臂齐肘硬生生斩断，连着手枪甩落三米外地板！**「妈的……我的手断了！」乔捂住喷泉般涌血的断臂栽进血泊，旁边的德克特手忙脚乱掏急救盒却吓得摔撒了一地！[[hide:all]]",
+   "choices": [
+    {
+     "label": "扑过去抢起乔·晨星断手与医疗吻合钉包，争分夺秒执行现场接臂缝合！",
+     "to": "king_emergency_surgery",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "血流正沿着石砖缝隙疯狂蔓延，每一秒都在夺走乔的生命！"
+    }
+   ]
+  },
+  {
+   "id": "king_emergency_surgery",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "生死缝合术",
+   "place": "王殿石阶血泊中",
+   "objective": "挽救乔·晨星性命并接回左臂",
+   "art": "bg_cg_king_ambush",
+   "mood": "danger",
+   "speaker": "伊伦",
+   "text": "[[sfx:heartbeat]][[show:npc_bg_ilun:right]]刺鼻血浆眨眼洇湿了众人防寒裤膝盖。危急关头，平日里神经敏感甚至吓到昏厥的伊伦竟出奇地镇定，一把推正沾满血点的金属眼镜扑出去抢回尚存体温的断臂，拧开烈酒瓶飞快浇净切口石灰粉！\n\n你跪在乔·晨星断肘一侧拼死勒紧弹性止血带卡死肱动脉喷血，撕开战地急救盒抓出医用皮肤吻合钉与止血钳！\n\n德克特打亮两支手电死死照定血肉模糊的断口处大喊：「血管！先扣稳主血管别叫血压直接跌穿！」\n\n乔的瞳孔已经开始扩散，四只手必须赶在心跳停摆前的生死三十秒内精准对接血管肌腱！[[hide:all]]",
+   "choices": [
+    {
+     "label": "【急救/医学】全神贯注校准断端，连打吻合钉抢救接回断臂",
+     "to": "king_blood_mutation",
+     "minutes": 5,
+     "check": {
+      "skill": "first_aid",
+      "difficulty": "regular",
+      "fail": "joe_surgery_fail",
+      "pushable": true,
+      "push_fail": "joe_surgery_fail",
+      "great": {
+       "clue": "双急救奇迹精准接回乔·晨星断臂",
+       "text": "【高阶大成功】你与伊伦配合得几乎毫厘不差！惊人的速度压住动脉喷血并吻合了主神经束，乔的脉搏在三秒后稳稳搏动起来！"
+      },
+      "alternatives": [
+       {
+        "skill": "medicine",
+        "label": "【医学】按外科清创吻合流程精准缝合血管",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "king_blood_mutation",
+        "fail": "joe_surgery_fail"
+       },
+       {
+        "skill": "dex",
+        "label": "【敏捷】稳住发抖指尖在昏暗灯下极速钉合",
+        "difficulty": "hard",
+        "minutes": 5,
+        "to": "king_blood_mutation",
+        "fail": "joe_surgery_fail"
+       },
+       {
+        "skill": "resolve",
+        "label": "【意志】顶住血腥冲击强撑至止血完成",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "king_blood_mutation",
+        "fail": "joe_surgery_fail"
+       }
+      ]
+     },
+     "trust": {
+      "joe": 2,
+      "ilun": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "joe_surgery_fail",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "残臂止血",
+   "place": "王殿血阶边缘",
+   "objective": "强压愧疚收拢证物准备撤离",
+   "art": "bg_ghoul_throne",
+   "mood": "danger",
+   "speaker": "乔·晨星",
+   "sanity_loss": [
+    2,
+    4
+   ],
+   "clue": "乔·晨星失血过重被迫截肢",
+   "text": "[[sfx:hurt]]地上泼洒的食尸鬼黑液比机油还滑！扑救衔接的紧要一刻靴底滑偏，伊伦捧着的断臂差点砸翻进黑血泥泊，接驳主动脉的黄金窗口彻底错过。\n\n迫不得已下众人只得抓起三圈尼龙止血带死死卡勒紧左肘残端强行截肢保命。乔·晨星失血惨白地靠坐在石阶前微弱呼吸，汗透重衣，截断疮面底下却暗暗窜起几条蜘蛛网似的黑红异纹。\n\n德克特替他套上备用棉背心裹住震颤肩头，沉声把刚刚截下来的黑红碎纱塞进防泄漏塑封袋锁进贴身暗袋。\n\n他疼得死咬住手套一角，眼神涣散却勉力朝王座后面偏了下头。\n\n恰在此时，白骨王座背后那整块高大玄武岩壁轰隆沉降滑开了一条隐秘石门！",
+   "choices": [
+    {
+     "label": "背起虚弱的乔·晨星，先扫一眼王座后打开的暗门宝库",
+     "to": "throne_vault_open",
+     "minutes": 5,
+     "trust": {
+      "joe": -2
+     },
+     "repeatable": true,
+     "repeat_text": "王座后开启的暗门里堆着成箱物件。"
+    }
+   ]
+  },
+  {
+   "id": "king_blood_mutation",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "骨刺异化与王血低语",
+   "place": "王殿石阶血泊中",
+   "objective": "压住惊骇处理善后并检查暗门",
+   "art": "bg_cg_king_ambush",
+   "mood": "eerie",
+   "speaker": "乔·晨星",
+   "sanity_loss": [
+    2,
+    5
+   ],
+   "clue": "乔·晨星断臂吸收王血异化出惨白骨刺",
+   "text": "[[sfx:heal]][[sfx:sanity_drop]][[show:npc_bg_joe:left]]吻合钉刚打稳最后一扣，违背医学常识的骇人一幕就在三盏强光眼皮底下发生了——断口血肉竟发出细密蠕动声自动拉拢自愈！\n\n未等你们松开压住手腕的手，乔·晨星刚接上的左手竟然脱离他本人控制猛地探向食尸鬼之王的血泊！王血被狂吸净尽的一瞬间，乔的左小臂外侧骨骼咔嚓刺破衣袖疯长，凝出了一截寒光凛凛的惨白**生物骨刺**！\n\n他摸出半盒烟，忘了左手早已变作骨刃摸不着火机，眼神沉重盯向全队：「我觉得……我对组织有很高研究价值，别杀我。」\n\n德克特默然擦燃火柴替老搭档点着香烟：「不过是环境自适应罢了。」就在此时，王座背后的石壁暗门轰隆向内滑开！[[hide:all]]",
+   "choices": [
+    {
+     "label": "【意志 · 深层探查】压住眩晕凑近检验王血共振频谱，留存详尽病理记录（极难且不可盲目孤注一掷）",
+     "to": "throne_vault_open",
+     "minutes": 5,
+     "check": {
+      "skill": "resolve",
+      "difficulty": "hard",
+      "fail": "throne_vault_open",
+      "pushable": true,
+      "push_fail": "ending_mad_crawl",
+      "great": {
+       "clue": "王血共振可与乔·晨星早年体内残留孢子完全同源嫁接",
+       "text": "【高阶成功】你忍住刺耳脑鸣记下关键同源波段——凯恩主管早知乔的体质特殊，这次派队原本就有活体测试算计！"
+      }
+     },
+     "repeat_text": "记录完王血异变特征后，你快步走向开启的王座暗室。"
+    },
+    {
+     "label": "默契收起枪口与惊骇，步入王座后刚敞开的暗门宝库搜取证据",
+     "to": "throne_vault_open",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "王座背面的厚石暗门已敞开露出内室宝库。"
+    }
+   ]
+  },
+  {
+   "id": "throne_vault_open",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "骨座后的黄金与账本",
+   "place": "王殿背后密室宝库",
+   "objective": "带走核心加密账本、组织样本并推演全案真相",
+   "art": "bg_ghoul_throne",
+   "mood": "tense",
+   "speaker": "德克特",
+   "clue": "王座暗室查获的寒鸦结社与伊故海加密账本",
+   "text": "[[sfx:clue]][[show:npc_bg_deckard:right]]石墙暗门之后藏着一座堆满陈旧战利品的深幽宝库。墙角三只砸开铜锁的厚实橡木箱里，整整齐齐码满二十多块没有任何造币厂印记的**纯金方砖**！\n\n然而真正令人呼吸冷滞的，是压在铁匣最底层的两件绝密物证：两管用专业冷链管提前封好的**食尸鬼之王活体组织样本**，以及一册密密麻麻记录着“寒鸦结社”与**伊故海第八档案处（深井项目）**数十年来暗中交付活人供体、回收无锈异质金属的**加密往来账本**！\n\n[[sfx:toast]]就在手指触及账本封皮的那一秒，头顶三十米厚的地下岩穹陡然炸出一声撕天裂地般的轰鸣——结构支撑彻底崩溃了！[[hide:all]]",
+   "choices": [
+    {
+     "label": "【终极推论】将加密账本、五小时轨迹与德克特密令串线，看破凯恩主管黑幕",
+     "to": "throne_vault_open",
+     "minutes": 0,
+     "deduce": "ded_agency_conspiracy"
+    },
+    {
+     "label": "一把抓起加密账本与王血组织瓶塞进怀里，迎着塌方冲往撤离路！",
+     "to": "collapse_begins",
+     "minutes": 0,
+     "clue": "带回王血活体样本与加密账本核心证据",
+     "start_task": "task_tunnel_collapse",
+     "repeatable": true,
+     "repeat_text": "账本与样本贴身收好，岩块正顺着石柱轰隆坠落！"
+    }
+   ]
+  },
+  {
+   "id": "collapse_begins",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "岩层崩裂倒计时",
+   "place": "崩塌边缘的王殿",
+   "objective": "在二十五分钟倒计时内完成最终带离抉择并奔向竖井",
+   "art": "bg_tunnel_collapse",
+   "mood": "danger",
+   "speaker": "乔·晨星",
+   "text": "[[bgm:task_timer]][[shake:strong]][[sfx:clock_warning]]十米高的玄武岩穹顶开始成块砸落下来，沉重王座瞬间被砸折半边靠背，漫天石粉灰尘滚滚冲向廊道！失去地下君主维持的这片古老岩窟结构，最多只够大家抢撑不到二十五分钟！\n\n[[show:npc_bg_joe:left]]乔·晨星死攥紧怀里弹袋站起身，左臂异化骨刺锋芒森白，根本没办法抓稳竖井绳梯向上攀登。\n\n远处石柱根部相继裂开深缝，冷库金属风管连带整排生锈肉钩轰隆垮进廊道，留给众人的唯一归途只剩南向竖井。\n\n「等会儿到绳梯底下我来背你！」德克特狠狠呸掉嘴里的土灰朝后路抬手——到底是要回头轰锁救出铜笼里的雇佣兵、抢捞几块黄金、配合抓一只活体样本，还是立刻全速奔命逃出去？每一分钟都在生死倒数！[[hide:all]]",
+   "choices": [
+    {
+     "label": "折返养殖场一枪轰碎弹簧铜锁，拉出雇佣兵卡尔一同跑向竖井（+5分钟）",
+     "to": "collapse_save_carl",
+     "minutes": 5,
+     "requires": "暂将卡尔留于养殖场铜笼待战后带走",
+     "start_task": "task_tunnel_collapse"
+    },
+    {
+     "label": "顶着坠石折回宝库抢捞一袋无印金砖（+10分钟，拖慢撤离节奏）",
+     "to": "collapse_grab_loot",
+     "minutes": 10,
+     "once": true,
+     "start_task": "task_tunnel_collapse"
+    },
+    {
+     "label": "按德克特所愿，顺手强行束缚带回一只惊恐逃窜的退化活体标本（+10分钟）",
+     "to": "collapse_capture_specimen",
+     "minutes": 10,
+     "once": true,
+     "start_task": "task_tunnel_collapse"
+    },
+    {
+     "label": "毫不拖延！背稳受伤的乔·晨星，直冲三十米竖井绳梯底部",
+     "to": "collapse_ladder_ascent",
+     "minutes": 5,
+     "repeatable": true,
+     "start_task": "task_tunnel_collapse",
+     "repeat_text": "全队踩着晃动的碎砖径直扑向通往木屋的绳梯。"
+    }
+   ]
+  },
+  {
+   "id": "collapse_save_carl",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "轰开弹簧铜锁",
+   "place": "摇摇欲坠的养殖场",
+   "objective": "掩护卡尔奔向三十米竖井",
+   "art": "bg_human_pens",
+   "mood": "danger",
+   "speaker": "卡尔·文斯",
+   "clue": "已提前救出雇佣兵卡尔·文斯同行",
+   "text": "[[sfx:gunshot]][[show:npc_bg_mercenary:center]]答应带一个活口离开就决不丢下！全队顶着头顶啪啪掉落的砖块石雨反冲回养殖场中央铁笼旁，拉平枪口抵近那只厚铜弹簧锁“砰！”的一声近距击碎锁芯！\n\n铁栅猛然弹开，吓得差点跪瘫在笼里的卡尔·文斯跌爬出来紧紧抓住你的大衣袖，鼻涕眼泪糊了满脸：「谢谢……谢谢长官没丢下我！只要能出去，谁问我我都一五一十作证！」\n\n剧震已掀翻侧边几只旧铜笼，失了神智的退化人类嚎叫着跟随人影乱窜出来。\n\n德克特抹了把肩灰回头喊：「快拽着他走！整片养殖场的顶梁全在掉石渣！」你们架起卡尔头也不回奔向竖井绳梯！[[hide:all]]",
+   "choices": [
+    {
+     "label": "掩护卡尔与队友冲进三十米竖井底下抢攀绳梯",
+     "to": "collapse_ladder_ascent",
+     "minutes": 5,
+     "trust": {
+      "carl": 2
+     },
+     "repeatable": true,
+     "repeat_text": "卡尔紧跟在队伍中间直奔垂落天光的绳梯。"
+    }
+   ]
+  },
+  {
+   "id": "collapse_grab_loot",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "沉重的金砖铁箱",
+   "place": "塌陷边缘的暗室宝库",
+   "objective": "背着黄金负重冲向绳梯",
+   "art": "bg_ghoul_throne",
+   "mood": "tense",
+   "speaker": "伊伦",
+   "clue": "从王座密库带出的无标记金砖",
+   "text": "[[shake]]「发财归发财，再晚两分钟谁都得给这王殿陪葬！」借着暗门尚未被顶石彻底堵死的几秒钟空当，你抓起四五块沉甸甸的纯金方砖塞满战术背包，伊伦也往防寒口袋揣了两块。\n\n金砖入手冰凉沉手，少说加了二十几斤纯铁般的死重。\n\n肩膀背带刚一受力猛然往下拽沉半寸，负重暴增让迈步速度慢了一大截。身后整座白骨王座终于在惊雷般的巨响中轰然砸埋进漫天浓灰之中。\n\n乔·晨星挥动异化左臂挡开一块碎石催促：「别再装了，前面石柱快横倒封住路口！」众人咬牙拖着沉甸甸的黄金狂奔向三十米竖井口！",
+   "choices": [
+    {
+     "label": "背负沉重金砖跑抵竖井，准备迎着塌方攀梯而上",
+     "to": "collapse_ladder_ascent",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "背包沉甸甸地坠在背后，你咬紧牙关跑到绳梯下。"
+    }
+   ]
+  },
+  {
+   "id": "collapse_capture_specimen",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "活体容器束缚",
+   "place": "烟尘漫卷的走廊",
+   "objective": "拖着活体标本直奔竖井逃生",
+   "art": "bg_human_pens",
+   "mood": "danger",
+   "speaker": "德克特",
+   "sanity_loss": [
+    1,
+    3
+   ],
+   "clue": "活捉带回地表的退化人类标本",
+   "text": "[[show:npc_bg_deckard:right]]几名因天花板连环坍塌吓得乱逃出笼的退化人类正好慌不择路撞到转角！\n\n德克特两眼精光一闪，甩手抄出备用的高强度尼龙套索凌空飞抛，精准套死其中一头体型较瘦弱的畸变体腕踝与颈口！「就带活的这一个上去！总部给完好活体标本批出来的赏格够吃三年！」\n\n那头失去视觉的活物在网绳里尖嘶翻滚，抓破德克特手背好大一块油皮才终于被死死捆成粽子。\n\n乔·晨星冷眼斜了一眼：「别让它咬破防毒袋。待会儿绳梯上谁拖着它谁垫底！」众人耗费了不少体力硬拽着这团活物一齐奔抵绳梯底部。[[hide:all]]",
+   "choices": [
+    {
+     "label": "按住挣扎不停的活体标本，随全队顺绳梯往上急攀",
+     "to": "collapse_ladder_ascent",
+     "minutes": 5,
+     "trust": {
+      "deckard": 2
+     },
+     "repeatable": true,
+     "repeat_text": "德克特死拽着套索一头，随队伍跑到竖井梯下。"
+    }
+   ]
+  },
+  {
+   "id": "collapse_ladder_ascent",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "绝壁绳梯与追爪",
+   "place": "三十米竖井绳梯中段",
+   "objective": "摆脱下方攀爬追扑的畸变体爬出地面",
+   "art": "bg_tunnel_collapse",
+   "mood": "danger",
+   "speaker": "德克特",
+   "text": "[[shake:strong]]抬头仰望，三十米高空那个直径四米的木屋破洞透进暴雪夜冷幽微光。德克特用双股军用背带把乔·晨星牢牢背紧在自己背上——小心防备那截从袖口露出的锐利左臂骨刺扎破自己肺叶，手脚并用地一格一格向上疯狂攀爬！\n\n冷风混合头顶掉下的木屋雪渣不断打在睫毛上，每往上一米整根麻绳梯都在疯狂震晃。\n\n就在这时，井底翻滚的黑灰烟尘里窜出四五头同样想逃出地狱的退化人类！它们竟沿着竖井青石壁和绳梯尾端手脚倒折着飞速爬追上来，森白爪尖差不到半尺就能钩住殿后队友的裤腿！",
+   "choices": [
+    {
+     "label": "【攀爬/力量】飞起军靴狠踢追爪同时单手拽紧绳梯狂爬冲出地面！",
+     "to": "surface_cabin_escape",
+     "minutes": 5,
+     "complete_task": "task_tunnel_collapse",
+     "check": {
+      "skill": "climb",
+      "difficulty": "regular",
+      "fail": "collapse_ladder_slip",
+      "pushable": true,
+      "push_fail": "collapse_ladder_slip",
+      "alternatives": [
+       {
+        "skill": "str",
+        "label": "【力量】咬牙一脚踹断追兵指骨稳步拉全队登顶",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "surface_cabin_escape",
+        "fail": "collapse_ladder_slip"
+       },
+       {
+        "skill": "firearms",
+        "label": "【射击】单手抓梯垂枪朝下连射震落追击怪群",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "surface_cabin_escape",
+        "fail": "collapse_ladder_slip"
+       }
+      ]
+     }
+    },
+    {
+     "label": "全员不拼险招，互扣腰绳顶着擦撞硬撑慢慢拽拉翻出洞口（耗费时间较多）",
+     "to": "collapse_ladder_slip",
+     "minutes": 10,
+     "repeatable": true,
+     "repeat_text": "全员死拽住保险腰绳硬顶着下方的抓扯艰难往洞口爬。"
+    }
+   ]
+  },
+  {
+   "id": "collapse_ladder_slip",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "绳梯断裂危机",
+   "place": "竖井上方十米半空",
+   "objective": "借乔的异化骨刺死死锚住砖缝翻出洞口",
+   "art": "bg_tunnel_collapse",
+   "mood": "danger",
+   "speaker": "乔·晨星",
+   "damage": [
+    2,
+    4
+   ],
+   "text": "[[shake:strong]][[flash:red]][[sfx:hurt]]一颗上方砸落下来的拳头大青砖精巧正中绳梯右侧主麻绳！「啪」地一声麻股绷断，半边木梯顿时失重倾斜下坠两米多！\n\n整串人腰肋猛地磕在竖井湿硬砖棱上，疼得喉头涌出一股咸甜血腥！底下那头最先追到的畸变爪指已经抓上最后一人的靴底！\n\n那头怪物的湿冷灰手死扣住伊伦靴跟疯狂下拽，德克特腾出半只左脚狠狠踏向那根扭曲腕骨，踢飞两块碎指甲。\n\n千钧一发之间，趴在德克特背上的乔·晨星暴喝一声，扬起那条森白左臂骨刺狠狠斜插进井壁条石深缝——骨刺居然吃住整队数百斤重量死死卡住下坠！众人踩住这宝贵的三秒喘息拼命手抓砖沿翻爬出木屋四米洞口！",
+   "choices": [
+    {
+     "label": "翻滚扑出破洞踩上木屋地板，拖住队友朝屋外狂奔",
+     "to": "surface_cabin_escape",
+     "minutes": 5,
+     "complete_task": "task_tunnel_collapse",
+     "repeatable": true,
+     "repeat_text": "全员浑身尘土翻出四米洞口，地面木屋正在剧震摇晃。"
+    }
+   ]
+  },
+  {
+   "id": "surface_cabin_escape",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "破雪重见警灯",
+   "place": "暴雪木屋外空地",
+   "objective": "稳住州警外围封锁线进入两天后总部汇总",
+   "art": "bg_blizzard_trail",
+   "mood": "tense",
+   "speaker": "调查记录",
+   "text": "[[bgm:beneath_ground_theme]][[amb:bell_wind]]你们跌跌撞撞冲出暴雪木屋门廊刚跨出三十余步，身后四米深井底陡然喷冲出一柱十米高灰白尘烟——老旧原木木屋伴着闷雷般的地陷剧震彻底塌垮半边，将那座地下王国深埋在三十米寒冰之下。\n\n几乎就在尘烟散尽同时，黑松林道弯口刺破雪幕驶来两辆闪烁红蓝交替警灯的州警巡逻车！几名手持扩音器的警员顶着暴雪跑近核查。\n\n全队互使眼色迅速压好长枪收紧证物袋，平静迎上去亮出伪造或加封的联邦特别行动证周旋接应。两天之后，伊故海高层动用最高权限将你们整队彻底“捞”出地方警局。",
+   "choices": [
+    {
+     "label": "随总部专车进入保密安全屋，迎接冷面女上司的最终问询",
+     "to": "interlude_red_stamp",
+     "minutes": 5,
+     "complete_task": "task_blizzard_window",
+     "repeatable": true,
+     "repeat_text": "暴雪留在七号林道后方，两天后的审讯灯已亮起。"
+    }
+   ]
+  },
+  {
+   "id": "blizzard_road_cut",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "暴雪彻底封山",
+   "place": "被积雪埋住半截的孤立木屋",
+   "objective": "在暴雪完全断路绝境下迎接寒冷终局",
+   "art": "bg_blizzard_trail",
+   "mood": "danger",
+   "speaker": "德克特",
+   "text": "[[bgm:ending_bad]][[amb:bell_wind]][[sfx:clock_warning]]腕表针面早已跨过午夜十一点半的最后窗口——强暴雪连同无数被大风刮断的老云杉彻底堵死了七号林道下山公路，郡警救援车被死死拦在二十里外的山脚雪堤前，随身手台只剩冰冷空频白噪。\n\n木屋大门已经被齐膝白雪顶住推不开半尺，壁炉内余温彻底散尽，哈出一口气便在半空冻成冰霜。\n\n[[show:npc_bg_deckard:right]]德克特把手里最后半支烟摁死在冰冻窗台上，声音透出罕见的死沉：「出不去了。东侧屋顶马上要被积雪压折，而外面黑松林里……寒鸦结社那帮拿静音弩的清道夫正贴着树影往木屋摸近。」\n\n[[hide:all]]屋中央那口四米深井口同样飘上寒潮与抓挠石壁的动静，众人背靠沙发缓缓推入最后几发子弹。",
+   "choices": [
+    {
+     "label": "死守炉边最后一星微火，迎接封山漫漫长夜",
+     "to": "ending_sealed_by_snow",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "风雪声灌满木屋裂隙，外部再无援军信号。"
+    }
+   ]
+  },
+  {
+   "id": "interlude_red_stamp",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "里篇·待命赤印",
+   "place": "安全屋档案走廊（两天后）",
+   "objective": "走入冷光审讯室迎来最后裁决",
+   "art": "bg_dossier_flashback",
+   "mood": "calm",
+   "speaker": "旁白记录",
+   "text": "[[fade:black]][[bgm:none]][[amb:ambience]][[title:里篇 · 待命赤印]][[wait:0.8]][[show:npc_bg_director:center]]北方林海的暴风雪在四十个小时以前就已经彻底晴朗放光，但这间埋在总部大楼地下二层的安全屋走廊却常年照不到半缕日照。\n\n外桌角静静躺着一叠足有两指厚的蓝色行政休假申请单——每一份都签着工整批名，偏偏全被压在最底下那份朱红封套写着“乔·晨星：深渊适应性留观期”的加急外勤派单下面。\n\n纸页边沿别着一枚尚未拆封的航空铝制物证标签，编号正是你们带出黑松林的那晚时间戳。\n\n走廊顶灯寒光映出铁门磨光的把柄，门口站岗的特工默默侧身敬礼却一言不发，视线只垂落在地板白线处。\n\n门外响起冷硬整齐的低跟黑皮鞋叩击水磨石地面声，防窥铁门随之拉开了。[[hide:all]]",
+   "choices": [
+    {
+     "label": "【进入终局裁决】直面凯恩主管的冷眼审问",
+     "to": "safehouse_debrief",
+     "minutes": 5,
+     "repeatable": true,
+     "repeat_text": "白炽顶灯下，冷面女上司缓缓翻开了你们的行动档案。"
+    }
+   ]
+  },
+  {
+   "id": "safehouse_debrief",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "冷光下的质询",
+   "place": "伊故海安全屋审讯室",
+   "objective": "提交证据与证词组合，决定小队命运",
+   "art": "bg_safehouse_interrogation",
+   "mood": "tense",
+   "speaker": "凯恩主管",
+   "text": "[[bgm:investigation_tense]][[show:npc_bg_director:center]]高瓦数惨白顶灯直照在冰冷金属桌面中央。穿那身一丝不苟黑毛呢大衣的凯恩主管端坐审讯铁椅，苍白脸庞找不出半点多余神色波动。\n\n她修长指尖轻点过桌上整齐摆开的证物密封袋与无锈铜锭，银灰色瞳孔最后像刀锋般锁死在乔·晨星缠满无菌白纱布、边缘却绷出锐利骨刺轮廓的左小臂上：\n\n「干得还算利落。不过……‘数据删除’特工，你的左手怎么变成了骨刺？」她语气平淡如核对日常报表，「把你们带回来的物证、账本和证人口供逐一报上来吧。」\n\n[[hide:all]]德克特默不作声站到审讯门角落，而伊伦双手交握在膝盖上略显紧张地望向你——全队人的前途与自由，都看此刻如何摊开这盘底牌。",
+   "choices": [
+    {
+     "label": "【真相破冰真结局】甩出卡尔口供、双份加密账本与《深井黑幕》推论反制凯恩",
+     "to": "ending_deep_truth",
+     "requires_all": [
+      "推论：冷面女上司早知地底真相，派遣小队实为清理现场并测试王血与无锈铜回收",
+      "已提前救出雇佣兵卡尔·文斯同行",
+      "乔·晨星断臂吸收王血异化出惨白骨刺"
+     ],
+     "minutes": 0
+    },
+    {
+     "label": "【灰鸦档案休假结局】交代王血异化、上交铜锭但保持克制沉默，顺势讨要积压行政休假",
+     "to": "ending_grey_clearance",
+     "requires": "乔·晨星断臂吸收王血异化出惨白骨刺",
+     "minutes": 0,
+     "repeatable": true
+    },
+    {
+     "label": "【黄金封口结局】隐瞒关键账本只呈报“矿洞坍塌”，悄悄瓜分带出的无印金砖",
+     "to": "ending_golden_silence",
+     "requires": "从王座密库带出的无标记金砖",
+     "minutes": 0
+    },
+    {
+     "label": "【零号容器结局】站队德克特并交出活体退化标本与全部血样换取高层嘉奖",
+     "to": "ending_specimen_zero",
+     "requires": "活捉带回地表的退化人类标本",
+     "requires_trust": {
+      "deckard": 1
+     },
+     "minutes": 0
+    },
+    {
+     "label": "【失控反噬结局】承认未能及时抢救乔的断臂，眼看体内失控王血彻底暴走",
+     "to": "ending_comrade_consumed",
+     "requires": "乔·晨星失血过重被迫截肢",
+     "minutes": 0
+    },
+    {
+     "label": "【兜底汇报】未备足任何反制底牌与关键物证，如实按流程交出空白口头报告",
+     "to": "ending_buried_dossier",
+     "minutes": 0,
+     "repeatable": true,
+     "repeat_text": "没有多余底牌可亮，你只能在纸上写下简短的行动经过。"
+    }
+   ]
+  },
+  {
+   "id": "ending_deep_truth",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "真相破冰 · 暗火留存",
+   "place": "安全屋之外的晴雪黎明",
+   "art": "bg_lakeside_epilogue",
+   "mood": "calm",
+   "speaker": "调查记录",
+   "ending": "真相破冰与暗火",
+   "tone": "good",
+   "choices": [],
+   "text": "[[bgm:ending_good]][[amb:bell_wind]][[sfx:toast]]当卡尔·文斯的亲笔口供录、州警外围备案回执，连同那份早已分存进秘密中继站的加密账本副本一起拍在审讯铁桌正中时，连凯恩主管都罕见地停顿了数秒翻页指尖。\n\n你直视着她冷灰色的双眼挑明底牌：克拉拉·万斯绝非偶然遇袭，而是被“深井项目”隐瞒实情送进井下探路的先行弃子。只要你们小队今夜有一人被冠以异常收容名义从安全屋抹除，整套交割账本会在天亮前直达司法督察委员会。\n\n长桌两边陷入足足一分钟的沉默僵持。凯恩最终拧紧钢笔盖，把所有人的休假批条一齐推过桌面：「很周密的自保手段。带晨星去做正规隔离医疗检查，在下一纸正当调令批出前，局里不会动你们。」\n\n两天后的雪霁黎明，冰封湖岸的木栈桥边站着劫后余生的小队成员。你们默默送别换上新身份远赴南方的卡尔登船离去；乔左手纱布底下的异变已趋于平稳——至少这一次，活人守住了活人，克拉拉的名字也不再只是冰冷白布下的一串删节号。"
+  },
+  {
+   "id": "ending_grey_clearance",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "灰鸦档案的休假",
+   "place": "雪霁冰湖岸边木栈道",
+   "art": "bg_lakeside_epilogue",
+   "mood": "calm",
+   "speaker": "凯恩主管",
+   "ending": "灰鸦档案的休假",
+   "tone": "neutral",
+   "choices": [],
+   "text": "[[bgm:ending_good]][[amb:bell_wind]][[sfx:toast]]「我也解释不清为什么，大概只能等到下一次行动才能慢慢查出原因了。」乔·晨星低头盯着自己左小臂那圈渗出淡红的纱布，以及指端之下紧绷着的一截锋利骨刺轮廓，声音沙哑却平静。\n\n凯恩主管沉默端详桌上那块百年无锈铜锭和王血样本管良久，终究合上文件夹只在汇报页签了一个勾。你顺势往后靠进审讯铁椅开口讨账：\n\n「主管，以前每次连轴外勤攒下来的行政休假份额早就严重溢出了，平均每个月只批下来一天假。这大几十天休假总不能全烂在档案柜里吧？」\n\n[[show:npc_bg_director:center]]冷面女人抬眼望过全队灰扑扑却尚算完整的四张面孔，难得放缓一寸唇角：「行。这次大家立了大功，都去放个长假歇两周吧。」\n\n[[hide:all]]放晴的北方冰湖风光极好，你真找了处毫无手机信号的木栈道边安稳钓了整整两周鱼——直到第十四天拎桶回木屋，门廊信箱底早已压着一张盖好红色紧急召回印的新委托函。"
+  },
+  {
+   "id": "ending_golden_silence",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "黄金封口协议",
+   "place": "冬日深夜公寓窗前",
+   "art": "bg_lakeside_epilogue",
+   "mood": "eerie",
+   "speaker": "调查记录",
+   "ending": "黄金封口协议",
+   "tone": "neutral",
+   "choices": [],
+   "text": "[[bgm:eerie]][[amb:ambience]][[sfx:toast]]安全屋里的结案程序走得出奇平顺——“北境偏远山林废弃古矿洞坍塌并引发沼气爆燃，先行探员因公殉职，未发现其他涉密资产遗留。”\n\n凯恩主管十分欣赏你们这支既干净利落解决麻烦、又极其清楚哪些话不该开口问的实用小队。没有人盘查你们战术背包夹层里带出来那十几块无铸印纯金方砖去了哪家地下金铺，也没有人在意养殖场铜笼里死于活埋的雇佣兵姓甚名谁。\n\n来年开春，北境七号林道山脚竖起了严密铁丝网与军管禁区牌。分到的那份厚实黄金足以替你在温暖南方湖畔购下一栋带壁炉的木屋安度余生；唯独每逢半夜炉火烧灭、灰塘凉透成白灰之时，耳膜里总清晰回响起三十米底下铜铁栅栏被人疯狂抓摇的哐当声。"
+  },
+  {
+   "id": "ending_specimen_zero",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "零号容器实验",
+   "place": "地下隔离观察廊道",
+   "art": "bg_safehouse_interrogation",
+   "mood": "eerie",
+   "speaker": "德克特",
+   "ending": "零号容器实验",
+   "tone": "neutral",
+   "choices": [],
+   "text": "[[bgm:investigation_tense]][[amb:ward_pipes]][[sfx:dread]]德克特亲手捆绑带回的活体退化人类标本，加上王血冷链管与乔·晨星左臂实时监测体征图谱，令伊故海最高管理层在七十二小时内火速签下破格特级嘉奖与巨额保密津贴。\n\n[[show:npc_bg_deckard:right]]内部庆功酒散席后的凌晨两点，德克特叼着烟领你乘货梯直降安全屋最底层走廊。暗红应急灯照亮的加厚防弹玻璃观察廊内，几块由你们带回来的同款无锈异质铜锭已被焊成铆钉镶死在钢柱四周。\n\n纯钢囚笼中蜷缩着那头无目畸变体，每当廊外响起乔·晨星独特的沉重军靴声，它便发狂扑向玻璃不断磕头嘶鸣。[[hide:all]]\n\n你们亲手毁掉了一座蛰伏在雪林之下几百年的地下暴君王国，转身却在总部的水泥黑墙内部，为更高位的掌权者续接上了第一条活体培养流水线。"
+  },
+  {
+   "id": "ending_sealed_by_snow",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "暴雪封山断联",
+   "place": "彻夜封雪的北境孤屋",
+   "art": "bg_blizzard_trail",
+   "mood": "danger",
+   "speaker": "调查记录",
+   "ending": "暴雪封山断联",
+   "tone": "bad",
+   "choices": [],
+   "text": "[[bgm:ending_bad]][[amb:bell_wind]][[sfx:clock_warning]][[sfx:dread]]午夜指针毫不留情地跨过了最后容错界线，狂虐林海的暴风雪化作一堵丈余厚的雪壁彻底把七号林道埋死。山脚驰援的郡警巡逻车困死在倒伏云杉丛里进退两难，随身加密手台早已断线成一团死白噪声。\n\n凌晨两点半壁炉最后一点微弱余温凉透之际，黑松林四面终于踏雪围拢过来十数名手持静音重型猎弩的寒鸦结社清道夫；同一秒钟，客厅正中那口四米宽竖井黑洞底下，也传上来连串令人窒息的利爪抓爬石壁声。\n\n开春冰融清障后进山寻人的林警只在半塌木屋残骸里寻获两支炸裂的随身枪械；四名精英外勤的档案在伊故海保密库内被轻描淡写归档为“冬季山林暴雪雪崩意外全员失踪”。"
+  },
+  {
+   "id": "ending_entombed_below",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "永埋三十米之下",
+   "place": "崩塌封死的三十米深渊",
+   "art": "bg_tunnel_collapse",
+   "mood": "danger",
+   "speaker": "调查记录",
+   "ending": "永埋三十米之下",
+   "tone": "bad",
+   "choices": [],
+   "text": "[[bgm:ending_bad]][[shake:strong]][[flash:black]][[sfx:dread]][[sfx:hurt]]因为贪恋暗门后无印黄金，或者在混乱撤离途中学错一步浪费掉宝贵几分钟，二十五分钟的生死倒计时在离井口最后几米处彻底归零！\n\n数十吨玄武岩穹顶块像断头铡般接连崩劈砸落下来，脆弱麻绳梯连同井口青石条框在一眨眼间拧扯粉碎。漫天呛肺岩尘堵死了最后一道手电光柱，坍塌岩隙间所剩无几的氧气被迅速榨干到尽头。\n\n整整三十米厚的冻土与花岗岩将你们彻底焊死在地面之下。地面州警拉起黄色警戒带封死了沉陷的猎人木屋；而深渊石头底下最后一阵微弱断续的叩石求救响动，也很快永久熄灭在黑暗里。"
+  },
+  {
+   "id": "ending_comrade_consumed",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "失控王血反噬",
+   "place": "封锁警戒的隔离间",
+   "art": "bg_safehouse_interrogation",
+   "mood": "danger",
+   "speaker": "乔·晨星",
+   "ending": "失控王血反噬",
+   "tone": "bad",
+   "choices": [],
+   "text": "[[bgm:ending_bad]][[flash:red]][[shake:strong]][[sfx:sanity_drop]]王殿血阶旁仓促勒紧的止血带没能拦住早已趁着切口钻进主静脉的食尸鬼王血——恰恰相反，剧烈失血与残臂痛楚反倒彻底烧毁了乔·晨星脑神经里最后一道人性抑制锁。\n\n秘密转送进安全屋隔离观察室的第一夜凌晨，全楼红色防暴警报骤然撕裂安静！待荷枪实弹的应急清场班撞开扭曲变形的防爆门时，墙面只见大片撕烂防刺衣的暗红拖痕，值班医官与试图空手安抚他的德克特横尸铁床旁。\n\n撞碎钢化玻璃窗灌进冬夜冷风，顺着安全屋后门雪地一直奔逃延伸进黑松林深处的，是一串指骨变形暴长、趾爪深深抠破冻雪的恐怖爪印。"
+  },
+  {
+   "id": "ending_buried_dossier",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "数据删除",
+   "place": "档案处黑章封存室",
+   "art": "bg_safehouse_interrogation",
+   "mood": "eerie",
+   "speaker": "凯恩主管",
+   "ending": "数据删除",
+   "tone": "bad",
+   "choices": [],
+   "text": "[[bgm:ending_bad]][[show:npc_bg_director:center]][[sfx:dread]]既没有带出能够拿捏上层的加密账本与活人口供，又两手空空交差且早已在途中失了同行信任——审讯桌上那份苍白无力的口头简报没能撑过五分钟。\n\n凯恩主管冷灰双眸毫无波澜地合上铁夹，打开漆黑沉重的红木印泥匣，抬起右手对着此行卷宗封页及所有成员的履历档案，“咚”地落下厚实黑印：**[数据删除 / EXPUNGED]**。\n\n[[hide:all]]三天之后各自收到的加密调令把全队强行拆散，发往天南地北互不通信的边缘观测哨站；克拉拉·万斯、卡特老猎人以及三十米以下那座寒冰王国，连同你们原本的姓名一起彻底被抹出历史白纸。"
+  },
+  {
+   "id": "ending_ko_fallen",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "力竭倒毙冻原",
+   "place": "寒骨冷寂的黑暗边缘",
+   "art": "bg_tunnel_collapse",
+   "mood": "danger",
+   "speaker": "调查记录",
+   "ending": "力竭倒毙冻原",
+   "tone": "bad",
+   "choices": [],
+   "text": "[[bgm:ending_bad]][[flash:red]][[sfx:hurt]]接连的骨刃劈斩、冻伤失温以及跌撞消耗终于彻底榨干了血肉躯壳最后一点气力。撕破的厚皮防寒夹克缝隙灌进刀片般的地下穿堂风，高流明钨丝手电从麻木松开的指间脱手滑落，顺着沾血青石阶梯翻滚几圈“啪”地碎灭灯罩。\n\n失血让指尖再扣不响半格扳机，冷汗顺着眉骨流进睁不开的眼睛。最后一缕意识沉散前，听不见林海风雪声了。\n\n无边沉暗迅速却毫不留情地合拢盖住视野。在耳膜彻底失去振动的前一秒，唯有队友在漫天石灰尘雾与零星枪火声里撕心裂肺却急剧遥远的呼喊，以及地底深处缓缓逼近的沉重踏步回音。"
+  },
+  {
+   "id": "ending_mad_crawl",
+   "chapter": "第四幕：王殿决战、塌方与安全屋",
+   "title": "爬回地洞深处",
+   "place": "四米砖石竖井边缘",
+   "art": "bg_cg_cabin_hole",
+   "mood": "danger",
+   "speaker": "调查记录",
+   "ending": "爬回地洞深处",
+   "tone": "bad",
+   "choices": [],
+   "text": "[[bgm:ending_bad]][[shake:strong]][[flash:white]][[sfx:sanity_drop]]接连目睹的血肉冷库、血污拍立得底片以及同僚断手狂吸王血异化，终于彻底崩碎了你颅内最后一根理智琴弦。\n\n刺耳的脑鸣轰响忽然间全部温柔退去，化作整齐低缓、像千万名先祖亲友在三十米井底齐声轻唤归家的合唱节拍。你突然清醒地觉得地面上的工作简报、行政休假和暴雪林道才是一场可笑压抑的梦魇。\n\n趁所有队友没留神的几十秒间隙，你平平静静卸下枪套、手电与笔记本整整齐齐码在松木地板沿上，朝惊骇扑来的同伴露出一丝无比平和的微笑，转身翻过破洞边缘抓紧麻绳梯一步一步爬回了黑暗最深处。"
+  }
+ ]
+}

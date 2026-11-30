@@ -19,7 +19,16 @@ EXPECTED_MUSIC = [
     "bell_theme.ogg",
     "ending_good.ogg",
     "ending_bad.ogg",
+    "western_theme.ogg",
+    "beneath_ground_theme.ogg",
+    "task_timer.ogg",
 ]
+
+SHORT_LOOP_MUSIC = {
+    "western_theme.ogg",
+    "beneath_ground_theme.ogg",
+    "task_timer.ogg",
+}
 
 EXPECTED_AMBIENCE = [
     "bell_wind.ogg",
@@ -51,6 +60,12 @@ EXPECTED_SFX = [
     "game_over.ogg",
     "toast.ogg",
     "chapter_card.ogg",
+    "gunshot.ogg",
+    "revolver_cock.ogg",
+    "page_flip_big.ogg",
+    "menu_open.ogg",
+    "save_ok.ogg",
+    "investigated.ogg",
 ]
 
 
@@ -84,6 +99,9 @@ def verify_and_report(cleanup_wavs: bool = True) -> bool:
             if "ending_" in path.name:
                 if not (20.0 <= st["duration"] <= 30.0):
                     failures.append(f"DURATION {rel}: {st['duration']:.2f}s not in 20-30s")
+            elif path.name in SHORT_LOOP_MUSIC:
+                if not (30.0 <= st["duration"] <= 60.0):
+                    failures.append(f"DURATION {rel}: {st['duration']:.2f}s not in 30-60s")
             else:
                 if not (70.0 <= st["duration"] <= 100.0):
                     failures.append(f"DURATION {rel}: {st['duration']:.2f}s not in 70-100s")

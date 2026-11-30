@@ -1,7 +1,8 @@
-"""Procedural SFX generator for Tide Archive (23 OGG effects in audio/sfx/)."""
+"""Procedural SFX generator for Tide Archive (29 OGG effects in audio/sfx/)."""
 
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -379,6 +380,158 @@ def sfx_chapter_card(seed: int = 3023) -> tuple[np.ndarray, int, bool]:
     return buf, 2, False
 
 
+def sfx_gunshot(seed: int = 3024) -> tuple[np.ndarray, int, bool]:
+    """Crisp revolver shot: explosive transient crack + short frontier canyon tail."""
+    rng = make_rng(seed)
+    dur = 0.72
+    n = int(round(dur * SR))
+    t = np.arange(n) / SR
+
+    # Instant supersonic crack + gunpowder low-mid punch
+    crack_f = 95.0 + 780.0 * np.exp(-t / 0.0045)
+    crack = osc_sine(crack_f, n) * np.exp(-t / 0.015)
+    boom_f = 48.0 + 140.0 * np.exp(-t / 0.020)
+    boom = osc_sine(boom_f, n) * np.exp(-t / 0.070)
+
+    blast_hi = biquad_df2t(noise_white(n, rng), "highpass", 1300.0, q=0.7) * np.exp(-t / 0.016)
+    blast_body = biquad_sweep(noise_pink(n, rng), "bandpass", np.linspace(1900.0, 220.0, n), q=0.85) * np.exp(-t / 0.055)
+
+    # Gentle analog tape saturation keeps crest factor controlled and thickens gunpowder punch
+    dry = np.tanh(1.65 * (0.65 * crack + 0.80 * boom + 0.75 * blast_hi + 0.90 * blast_body))
+    dry *= np.minimum(1.0, t / 0.0005)
+    buf = pan_stereo(dry, 0.0)
+
+    # Short frontier canyon slapback reflections
+    slap1 = biquad_df2t(dry, "lowpass", 1450.0, q=0.75) * np.exp(-t / 0.14)
+    slap2 = biquad_df2t(dry, "lowpass", 820.0, q=0.75) * np.exp(-t / 0.22)
+    place_event(buf, pan_stereo(slap1, -0.32), 0.072, gain=0.45)
+    place_event(buf, pan_stereo(slap2, 0.36), 0.155, gain=0.28)
+
+    buf = apply_sox_fx(buf, ["reverb", "44", "34", "68", "100", "14", "-3"], "sfx_gunshot")
+    return buf, 2, False
+
+
+def _metal_click(dur_s: float, freqs: list[float], rng: np.random.Generator, decay_s: float = 0.014) -> np.ndarray:
+    n = int(round(dur_s * SR))
+    t = np.arange(n) / SR
+    sig = np.zeros(n, dtype=np.float64)
+    for idx, f in enumerate(freqs):
+        amp = 0.65 / (1.0 + 0.55 * idx)
+        sig += amp * np.sin(2.0 * np.pi * f * t + float(rng.uniform(0, 6.28))) * np.exp(-t / (decay_s / (1.0 + 0.35 * idx)))
+    snap = biquad_df2t(noise_white(n, rng), "bandpass", freqs[-1] * 0.85, q=2.6) * np.exp(-t / (decay_s * 0.35))
+    return (sig + 0.55 * snap) * np.minimum(1.0, t / 0.0005)
+
+
+def sfx_revolver_cock(seed: int = 3025) -> tuple[np.ndarray, int, bool]:
+    """Crisp mechanical revolver hammer cock and cylinder ratchet lock."""
+    rng = make_rng(seed)
+    dur = 0.36
+    buf = np.zeros((2, int(round(dur * SR))), dtype=np.float64)
+    # 1: Pawl engage click
+    place_event(buf, pan_stereo(_metal_click(0.05, [2250.0, 3980.0, 6100.0], rng, 0.009), -0.10), 0.010, gain=0.58)
+    # 2: Cylinder ratchet teeth
+    place_event(buf, pan_stereo(_metal_click(0.04, [2850.0, 4650.0], rng, 0.006), -0.05), 0.058, gain=0.40)
+    place_event(buf, pan_stereo(_metal_click(0.04, [3100.0, 5050.0], rng, 0.006), 0.05), 0.098, gain=0.46)
+    # 3: Decisive hammer sear lock + steel frame thud
+    place_event(buf, pan_stereo(_metal_click(0.11, [1620.0, 3240.0, 5280.0], rng, 0.018), 0.08), 0.148, gain=0.95)
+    place_event(buf, pan_stereo(_wood_tap(0.07, 340.0, rng, 1100.0), 0.0), 0.148, gain=0.45)
+    buf = apply_sox_fx(buf, ["reverb", "14", "40", "42", "100", "6", "-4"], "sfx_revolver_cock")
+    return buf, 2, True
+
+
+def sfx_page_flip_big(seed: int = 3026) -> tuple[np.ndarray, int, bool]:
+    """Heavy calfskin parchment page turn, deeper and calmer than page_turn."""
+    rng = make_rng(seed)
+    dur = 0.58
+    n = int(round(dur * SR))
+    t = np.arange(n) / SR
+
+    lift = biquad_sweep(noise_pink(n, rng), "bandpass", np.linspace(380.0, 1420.0, n), q=1.15)
+    env_lift = np.exp(-((t - 0.14) / 0.075) ** 2)
+
+    whoosh = biquad_sweep(noise_brown(n, rng), "bandpass", np.linspace(220.0, 540.0, n), q=1.0)
+    env_whoosh = np.exp(-((t - 0.27) / 0.095) ** 2)
+
+    settle = biquad_sweep(noise_pink(n, rng), "bandpass", np.linspace(1180.0, 420.0, n), q=1.25)
+    env_settle = np.exp(-((t - 0.39) / 0.085) ** 2)
+
+    sig = 0.65 * lift * env_lift + 0.55 * whoosh * env_whoosh + 0.60 * settle * env_settle
+    sig *= np.minimum(1.0, t / 0.015)
+
+    buf = pan_stereo(sig, 0.0)
+    thud = biquad_df2t(_wood_tap(0.10, 195.0, rng, 560.0), "lowpass", 620.0, q=0.75)
+    place_event(buf, pan_stereo(thud, -0.08), 0.36, gain=0.42)
+    buf = apply_sox_fx(buf, ["reverb", "26", "55", "58", "100", "12", "-3"], "sfx_page_flip_big")
+    return buf, 2, False
+
+
+def sfx_menu_open(seed: int = 3027) -> tuple[np.ndarray, int, bool]:
+    """Composed aged-brass and parchment unfold for opening the pause menu."""
+    rng = make_rng(seed)
+    dur = 0.46
+    n = int(round(dur * SR))
+    buf = np.zeros((2, n), dtype=np.float64)
+
+    parchment = biquad_sweep(noise_pink(n, rng), "bandpass", np.linspace(420.0, 1360.0, n), q=1.3)
+    parchment *= adsr_env(n, 0.018, 0.09, 0.28, 0.20)
+    place_event(buf, pan_stereo(parchment, 0.0), 0.0, gain=0.52)
+
+    # Subtle brass clasp latch
+    place_event(buf, pan_stereo(_metal_click(0.06, [760.0, 1480.0, 2260.0], rng, 0.014), -0.14), 0.010, gain=0.38)
+    # Composed brass harmonic fifth (D4 -> A4), warmly filtered
+    chime = np.zeros((2, n), dtype=np.float64)
+    place_event(chime, bronze_bell_note(62, 0.38, rng, vel=0.52, pan=-0.12, distant=False), 0.018, gain=0.48)
+    place_event(chime, bronze_bell_note(69, 0.40, rng, vel=0.58, pan=0.14, distant=False), 0.082, gain=0.55)
+    chime = biquad_df2t(chime, "lowpass", 2150.0, q=0.7)
+    buf += chime
+
+    buf = apply_sox_fx(buf, ["reverb", "34", "55", "68", "100", "14", "-3"], "sfx_menu_open")
+    return buf, 2, False
+
+
+def sfx_save_ok(seed: int = 3028) -> tuple[np.ndarray, int, bool]:
+    """Gentle pocket-watch / bookmark confirmation two-tone."""
+    rng = make_rng(seed)
+    dur = 0.62
+    n = int(round(dur * SR))
+    buf = np.zeros((2, n), dtype=np.float64)
+
+    # Delicate watch clasp / bookmark tap
+    place_event(buf, pan_stereo(_metal_click(0.045, [1950.0, 3420.0], rng, 0.008), -0.08), 0.004, gain=0.28)
+    # Warm rising fifth (A4 -> E5) in soft Rhodes + muted watch chime
+    place_event(buf, fm_rhodes_note(69, 0.44, rng, vel=0.56, pan=-0.14), 0.016, gain=0.68)
+    place_event(buf, fm_rhodes_note(76, 0.52, rng, vel=0.62, pan=0.14), 0.135, gain=0.74)
+    watch_over = biquad_df2t(bronze_bell_note(88, 0.45, rng, vel=0.38, pan=0.12, distant=False), "lowpass", 3100.0, q=0.7)
+    place_event(buf, watch_over, 0.135, gain=0.34)
+
+    buf = apply_sox_fx(buf, ["reverb", "38", "60", "72", "100", "16", "-3"], "sfx_save_ok")
+    return buf, 2, False
+
+
+def sfx_investigated(seed: int = 3029) -> tuple[np.ndarray, int, bool]:
+    """Restrained paper-and-pen checkmark light tap for investigated clues."""
+    rng = make_rng(seed)
+    dur = 0.22
+    n = int(round(dur * SR))
+    buf = np.zeros(n, dtype=np.float64)
+
+    # First nib touch + short paper fiber stroke
+    tap1 = _wood_tap(0.045, 620.0, rng, 1850.0)
+    buf[int(0.006 * SR) : int(0.006 * SR) + len(tap1)] += tap1 * 0.65
+
+    stroke_n = int(0.055 * SR)
+    stroke_t = np.arange(stroke_n) / SR
+    stroke = biquad_sweep(noise_pink(stroke_n, rng), "bandpass", np.linspace(1650.0, 2450.0, stroke_n), q=1.7)
+    stroke *= adsr_env(stroke_n, 0.006, 0.015, 0.35, 0.025)
+    buf[int(0.018 * SR) : int(0.018 * SR) + stroke_n] += stroke * 0.38
+
+    # Second quick checkmark tick
+    tap2 = _wood_tap(0.050, 760.0, rng, 2100.0)
+    buf[int(0.072 * SR) : int(0.072 * SR) + len(tap2)] += tap2 * 0.52
+
+    return buf, 1, True
+
+
 SFX_LIST = [
     ("ui_hover", sfx_ui_hover, 3001),
     ("ui_click", sfx_ui_click, 3002),
@@ -403,13 +556,22 @@ SFX_LIST = [
     ("game_over", sfx_game_over, 3021),
     ("toast", sfx_toast, 3022),
     ("chapter_card", sfx_chapter_card, 3023),
+    ("gunshot", sfx_gunshot, 3024),
+    ("revolver_cock", sfx_revolver_cock, 3025),
+    ("page_flip_big", sfx_page_flip_big, 3026),
+    ("menu_open", sfx_menu_open, 3027),
+    ("save_ok", sfx_save_ok, 3028),
+    ("investigated", sfx_investigated, 3029),
 ]
 
 
-def generate_all() -> dict[str, dict[str, float]]:
+def generate_all(only: list[str] | None = None) -> dict[str, dict[str, float]]:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    only_set = set(only) if only else None
     results: dict[str, dict[str, float]] = {}
     for name, fn, seed in SFX_LIST:
+        if only_set is not None and name not in only_set:
+            continue
         audio, ch, is_short = fn(seed)
         out_path = OUT_DIR / f"{name}.ogg"
         stats = encode_mastered_ogg(
@@ -431,4 +593,7 @@ def generate_all() -> dict[str, dict[str, float]]:
 
 
 if __name__ == "__main__":
-    generate_all()
+    parser = argparse.ArgumentParser(description="Generate procedural SFX.")
+    parser.add_argument("--only", nargs="*", help="Optional SFX names to synthesize.")
+    args = parser.parse_args()
+    generate_all(only=args.only)

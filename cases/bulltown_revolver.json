@@ -1,0 +1,3899 @@
+{
+ "id": "bulltown_revolver",
+ "title": "爱与左轮诗篇·公牛镇",
+ "subtitle": "公牛镇 · 一九二六年深秋",
+ "description": "那一年秋天，公牛镇的人均收入是全州最高的。人来的时候带一个箱子，走的时候连带着自己一起装进去。警局门口贴出一张金额多到数不清零的悬赏，却没有一个本地人敢伸手去揭。你与同伴踏进这片贫瘠的灰土镇，从两辆崭新无泥的黑车与连串汤姆逊枪声里，一步步走向西北矿山深处那场“练习做人”的献祭排练。",
+ "briefing": "一九二六年深秋，矿业重镇公牛镇警局张贴天价悬赏：西北废弃矿区藏匿着连续剥离女性器官的凶徒，活要见人死要见尸。警长拒绝出借任何护具，街道上只有两辆一尘不染的黑车穿行。你须在今夜子时矿区全面封锁前查清悬赏背后的矿血黑幕，并与诡谲的旅人亚托兰斯、紫眼斗篷客 C柯 周旋，于矿底死线前抢回生路。",
+ "entry": "bt_01_bounty_crowd",
+ "starting_sanity": 75,
+ "field_rules": true,
+ "pack_slots": 5,
+ "loadout": true,
+ "clock_start": "08:30",
+ "default_minutes": 5,
+ "time_limit": 930,
+ "music": "western_theme",
+ "ko_scene": "bt_end_ko",
+ "mad_scene": "bt_end_mad",
+ "portraits": {
+  "玛莎": "npc_bt_martha",
+  "卢卡斯": "npc_bt_lucas",
+  "埃莉诺": "npc_bt_eleanor",
+  "亚托兰斯": "npc_bt_atalans",
+  "C柯": "npc_bt_cke",
+  "神秘人": "npc_bt_cke",
+  "警长": "npc_bt_sheriff"
+ },
+ "chapter_recaps": {
+  "序幕与第一幕：悬赏与黑车": "深秋清晨你聚在公牛镇警局告示板前，从抖手的矿工、撕布般的汤姆逊枪响与桌上的女性死亡名单察觉不对。酒吧外两辆无泥黑车、丢猪农夫与疲惫枪手，连同接下同一纸悬赏的亚托兰斯，把线索指往镇西荒原。",
+  "第二幕：荒原猎场与错影": "西郊猎人比赛里，戴面罩的紫眼旅人 C柯 凭非制式长枪与「摩托」「未来时间线」的暗语和亚托兰斯交锋。手枪卡壳排障、暮色猎狼与篝火肉宴后，火光拉出的两条影子短暂与本人左右颠倒，照出了非同寻常的时空裂隙。",
+  "第三幕：矿区木屋与白骨生肉": "矿区铁轨边落满弹壳与带泡沫的内伤血迹。C柯 用异星急语震昏公司安保，又以刻着暗纹的消音子弹将肺病矿工白骨生肉治愈。矿工德的士道出黑车扫射实为响彻全镇的恐吓喇叭，并执起煤油灯与矿镐带众人走入西北矿口。",
+  "第四幕：越走越深与排练场": "新木加固的矿洞口响起「一长两短」的问答回声。走过二百四十步不变的洞口光、歪斜的三线血帽与凿穿后直通猪圈的左岔，七具渗脂吊尸把道路引向四门石室——无寿星蛋糕、腹中钥匙与歌者女尸，揭穿了有人在洞底练习当正常人的惨烈排练。",
+  "第五幕：主巷道死斗与终局": "高坡尽头是多臂缝合女体与中枪只笑的斗篷模仿者，燃烧的雷管正滑向载着活女人的失控矿车。C柯 一记蓝光长枪熔断铁轨，爆光在岩壁映出三线圆环并回以一词；尘埃落定后，素衣警长带着制服队压价走来。"
+ },
+ "contacts": [
+  {
+   "id": "eleanor",
+   "name": "埃莉诺"
+  },
+  {
+   "id": "atalans",
+   "name": "亚托兰斯"
+  },
+  {
+   "id": "cke",
+   "name": "C柯"
+  },
+  {
+   "id": "sheriff",
+   "name": "警长"
+  },
+  {
+   "id": "detaxis",
+   "name": "德的士"
+  }
+ ],
+ "timeline": [
+  {
+   "at": "09:30",
+   "title": "黑车停驻酒馆",
+   "text": "街角赌场后门吵闹平息，两辆漆面锃亮的无泥黑轿车滑过街口，并排停在酒馆木栓前。"
+  },
+  {
+   "at": "11:00",
+   "title": "街头清一色连射",
+   "text": "远街传来福特引擎停顿声，紧跟着一串毫无间隔的汤姆逊扫射撕裂秋风，沿街木窗接连合死。"
+  },
+  {
+   "at": "14:00",
+   "title": "荒原红鸟放飞",
+   "text": "镇西荒原木牌方向升起数十只鲜红羽翼的猎鸟，五分钟静默过后，荒草间枪声炸成一片。"
+  },
+  {
+   "at": "17:30",
+   "title": "灰白热雾压顶",
+   "text": "秋阳沉落西北山脊，废弃矿洞方向浮起一层灰白不动的热雾，压在低矮木板房顶上方。"
+  },
+  {
+   "at": "19:30",
+   "title": "猪圈暗运麻袋",
+   "text": "酒馆拉下厚绒门帘，矿业公司的夜间卡车熄了大灯，沿着干沟往猪圈木栅后倾卸沉重麻袋。"
+  },
+  {
+   "at": "21:15",
+   "title": "黑车合围矿区",
+   "text": "两辆黑车亮起雾灯驶入矿区铁轨旁，端着汤姆逊的打手正逐排清查上锁的隔离木板房。"
+  },
+  {
+   "at": "23:15",
+   "title": "警长调队封山",
+   "text": "警长带齐穿着旧制服的警员与公司保卫集结北坡，白色强光气灯已经架在矿洞外围。"
+  }
+ ],
+ "timed_tasks": [
+  {
+   "id": "task_wasteland_lockdown",
+   "title": "封锁合围前潜入矿工木屋",
+   "start_scene": "bt_41_camp_night_watch",
+   "expire_scene": "bt_53_lockdown_breach",
+   "deadline": "21:30",
+   "warn_minutes": 20
+  },
+  {
+   "id": "task_minecart_fuse",
+   "title": "引信烧尽前截停载人矿车",
+   "start_scene": "bt_80_stitched_choir_reveal",
+   "expire_scene": "bt_85_mine_fuse_detonation",
+   "minutes": 20,
+   "warn_minutes": 5
+  }
+ ],
+ "equipment": [
+  {
+   "id": "colt_45",
+   "name": ".45(11.43mm) 左轮手枪",
+   "slot": "weapon",
+   "skill": "firearms",
+   "damage": "1d10+2",
+   "impale": true,
+   "description": "六发单动式西部重左轮，停止力惊人（射击，伤害 1d10+2，可穿刺）。"
+  },
+  {
+   "id": "double_shotgun",
+   "name": "12 号霰弹枪(双管)",
+   "slot": "weapon",
+   "skill": "firearms",
+   "damage": "4d6",
+   "impale": false,
+   "description": "近距离清场利器，木托打磨顺手，稳立击发时威力惊人（射击，伤害 4d6）。"
+  },
+  {
+   "id": "hardwood_cane",
+   "name": "包铜硬木手杖",
+   "slot": "weapon",
+   "skill": "brawl",
+   "damage": "1d6",
+   "impale": false,
+   "description": "既是支撑跛腿的旅途手杖，危急时也能抡起格挡砸击（斗殴，伤害 1d6）。"
+  },
+  {
+   "id": "trench_coat",
+   "name": "厚呢侦探风衣",
+   "slot": "armor",
+   "guard": 1,
+   "description": "洗得发旧的深褐呢料风衣，内袋装着烟盒与笔记本（减伤 1）。"
+  },
+  {
+   "id": "concealed_vest",
+   "name": "夹层暗衬防弹马甲",
+   "slot": "armor",
+   "guard": 4,
+   "description": "藏在条纹西装内里的重帆布夹钢片护甲，警局绝不外借的保命硬货（减伤 4）。"
+  },
+  {
+   "id": "kerosene_lantern",
+   "name": "防风煤油提灯",
+   "slot": "tool",
+   "skill_tags": [
+    "spot_hidden",
+    "track",
+    "observe"
+   ],
+   "minutes_saved": 5,
+   "description": "加厚玻璃罩矿用防风提灯，在潮湿巷道内提供稳定暖黄照明并加快搜查。"
+  },
+  {
+   "id": "pocket_watch_notes",
+   "name": "黄铜怀表与笔记",
+   "slot": "tool",
+   "skill_tags": [
+    "spot_hidden",
+    "psychology",
+    "navigate"
+   ],
+   "minutes_saved": 5,
+   "description": "差点拿去当铺换面包的老怀表与硬皮笔记，记满嫌疑人与古怪符号。"
+  },
+  {
+   "id": "lockpick_wires",
+   "name": "双股开锁铁丝套件",
+   "slot": "tool",
+   "skill_tags": [
+    "locksmith"
+   ],
+   "minutes_saved": 5,
+   "description": "两根韧钢拨片与扭矩扳手，专攻老式挂锁与新换的弹子锁芯。"
+  },
+  {
+   "id": "gunsmith_toolkit",
+   "name": "枪械与机械维修箱",
+   "slot": "tool",
+   "skill_tags": [
+    "mechanical_repair",
+    "firearms"
+   ],
+   "minutes_saved": 5,
+   "description": "皮卷里的短撬刀、黄铜冲子与擦枪油布，拆螺栓和排卡壳一样顺手。"
+  },
+  {
+   "id": "field_first_aid",
+   "name": "随身急救纱布包",
+   "slot": "medical",
+   "heal": 4,
+   "charges": 2,
+   "skill_tags": [
+    "first_aid"
+   ],
+   "description": "含止血绷带、碘酒棉片与镇痛药粉，可紧急救治 2 次（每次恢复至多 4 点生命）。"
+  }
+ ],
+ "deductions": [
+  {
+   "id": "ded_loudspeaker",
+   "title": "枪声不是屠杀，是全镇的喇叭",
+   "text": "把警局窗外那串清一色汤姆逊连射，与隔离木屋里德的士说出的镇压经过并排摆上桌面后，真相一目了然：那伙开黑车的人根本没遭遇还击。他们开着福特对着半空扫射，不是为了消灭谁，而是当着全镇、警局与矿工的面吹响喇叭——随时能来，随时能杀。",
+   "requires_all": [
+    "警局听见连串纯正的汤姆逊扫射",
+    "矿工德的士证实车队对着半空扫射威慑"
+   ],
+   "clue": "推论：黑车与汤姆逊枪声是公司控制矿工与镇民的公开喇叭"
+  },
+  {
+   "id": "ded_pigpen_supply",
+   "title": "猪圈暗道与黑车补给线",
+   "text": "酒馆门口挨打被扔出去的汉子抱怨猪被人偷了，而矿洞左岔凿穿山腹后，外头正是围着木栅栏的猪圈与两道崭新无泥的黑车轮胎印。矿业公司一方面在镇上包庇白领、欺压失主，另一方面借这条隐蔽坡道把偷来的牲口与无依无靠的女性秘密送入废矿深处。",
+   "requires_all": [
+    "酒馆门口丢猪汉遭矿业白领挑衅反被扔出",
+    "矿洞左岔凿穿后直通堆满黑车胎痕的猪圈"
+   ],
+   "clue": "推论：矿业公司暗中盗运牲畜与孤身女性送入矿道充作活祭"
+  },
+  {
+   "id": "ded_rehearsal_purpose",
+   "title": "无寿星的生日与练习做人",
+   "text": "洞顶七具抽干鲜血、靠自身油脂润滑铁轨的吊尸只是序曲。四号门后几间石室根本不是凶手炫耀恶趣味的陈列馆：缺失五件器官拼成的蛋糕没有寿星座位，腐烂贵妇握刀叉切牛排且腹中藏匙，女尸仰头唱曲而老妇旁听——洞底的怪物在用活人与死人的躯壳排练如何吃饭、唱歌、过生日，排练如何当一个正常人。",
+   "requires_all": [
+    "四门房间内摆设生日器官蛋糕却无寿星座位",
+    "七具倒吊尸体的油脂正润滑着矿洞主轨道"
+   ],
+   "clue": "推论：井底存在正在利用活体器官排练人类日常的异常存在"
+  },
+  {
+   "id": "ded_three_line_rift",
+   "title": "圆内三线与拟态斗篷的真相",
+   "text": "篝火旁 C柯 与亚托兰斯短暂错位的双影、矿井走了两百四十步仍不见缩小的洞口光、永远画不圆的三线圆环与自动聚形的骨粉，共同指向同一处时空裂隙。地底存在不仅模仿死去的女人，更透过裂隙照见了 C柯 的跨界轮廓——主巷道尽头那个披着同款斗篷与面罩、中弹不流血只冷笑的人，正是它排练出的时空赝品。",
+   "requires_all": [
+    "篝火火光下C柯与亚托兰斯的影子短暂错位",
+    "无论怎么画都歪斜的三线圆环与骨粉阵型"
+   ],
+   "clue": "推论：矿底裂隙扭曲了时空并正在模仿C柯的轮廓制造使者"
+  }
+ ],
+ "events": [
+  {
+   "id": "ev_black_nails",
+   "title": "洗不掉的黑泥",
+   "text": "路边一名老矿工蹲在木阶下磕烟袋，指甲缝里嵌死洗不掉的铁灰煤垢，抬头望向警局铜门时手指止不住发颤。",
+   "sanity": -1
+  },
+  {
+   "id": "ev_watch_skip",
+   "title": "怀表秒针轻跳",
+   "text": "口袋里的黄铜怀表突然发出极轻的卡顿声，指针在同一个刻度原地连震两下才继续往前走。",
+   "sanity": -2
+  },
+  {
+   "id": "ev_torn_ledger",
+   "title": "风吹过的半截运单",
+   "text": "一页撕碎的矿业公司运货副单贴着鞋底滑过，上面用蓝铅笔圈着「西北废洞木料加固·八车」。",
+   "clue": "街角拾获废洞木料加固运单"
+  },
+  {
+   "id": "ev_blood_coin",
+   "title": "吧台底的暗红硬币",
+   "text": "柜台桌腿缝里卡着一枚一角硬币，边缘黏着干发黑的红渍，不知是哪位昨晚被拖出去的赌徒落下的。",
+   "sanity": -1
+  },
+  {
+   "id": "ev_hound_bark",
+   "title": "猎犬对着空地低吠",
+   "text": "荒原拴在木桩上的两头猎犬突然朝西北方没人的灰草丛压低脊背连声低嗥，毛发全竖了起来。",
+   "sanity": -2
+  },
+  {
+   "id": "ev_purple_ember",
+   "title": "火堆里跳出紫火星",
+   "text": "枯木爆开一粒火星，那点光落进泥地时不是橘红，而是像玻璃反光一样的暗紫色，一闪就灭。",
+   "sanity": -2
+  },
+  {
+   "id": "ev_warm_brass",
+   "title": "鞋底踩热的新弹壳",
+   "text": "矿区枕木旁滚出半颗刚退膛没多久的.45黄铜弹壳，指腹摸上去还带着一丝火药呛味与余温。",
+   "clue": "矿区枕木旁刚退膛的热弹壳"
+  },
+  {
+   "id": "ev_sandwiches_warm",
+   "title": "纸包三明治稳住胃袋",
+   "text": "你借着歇脚撕开油纸咬了一大口火腿三明治，干硬的面包与咸肉片压住了胃里翻涌的寒意。",
+   "sanity": 2
+  },
+  {
+   "id": "ev_scratch_wood",
+   "title": "木板上的指甲沟痕",
+   "text": "矿屋门框内侧齐腰处留下五道并排的抓痕，木刺翻卷朝外，指甲断片还嵌在干燥木纹里。",
+   "sanity": -2
+  },
+  {
+   "id": "ev_two_short_pipe",
+   "title": "铁轨传来一长两短",
+   "text": "风从废洞口灌出来时，生锈铁轨深处贴着地面震动了三下：长鸣一声，随后两记短促敲击。",
+   "sanity": -2
+  },
+  {
+   "id": "ev_cart_07",
+   "title": "锈成暗红的七号车牌",
+   "text": "倒翻在岔道边的破矿车铁皮挂着「07」号白漆牌，车厢内壁沾满干涸的黏稠油渍。",
+   "clue": "脱轨七号矿车内壁的黏稠脂痕"
+  },
+  {
+   "id": "ev_water_pitch",
+   "title": "落水音调失常",
+   "text": "岩顶滴下的冷水砸在左侧铁轨上响得清脆，落在右侧那段湿轨上却闷得像滴进厚棉花里。",
+   "sanity": -2
+  },
+  {
+   "id": "ev_porcelain_shard",
+   "title": "半片描金白瓷碟",
+   "text": "石室门槛角落踩碎了半块精细的白瓷甜点碟，碟背印着昂贵的东岸瓷窑戳记。",
+   "clue": "石室门槛踩碎的上流瓷窑甜点碟"
+  },
+  {
+   "id": "ev_cigarette_butt",
+   "title": "墙根按扁的烟头",
+   "text": "你在岩壁凹槽里摸到半截熟悉的烟屁股——不知是谁先来踩过点，又在黑暗里站了很久。",
+   "sanity": 1
+  }
+ ],
+ "characters": [
+  {
+   "id": "martha",
+   "name": "玛莎",
+   "role": "私家侦探",
+   "occupation": "私家侦探",
+   "portrait": "npc_bt_martha",
+   "bio": "你做私家侦探有些年头，靠接委托吃饭。信用等级二十，意思是你这个月要是接不到活，下个月就得把怀表拿去当掉。你知道一张悬赏贴在墙上没人揭，只有两种可能：钱是假的，或者命是真的。",
+   "backstory": "常年在西部小城奔波查案，习惯把烟盒和硬皮笔记本贴身揣在内袋，把可疑人名与日期按序号抄成短账。右手时刻按在左轮木柄上，相信微颤的手指胜过任何嘴硬的辩解。",
+   "hp": 11,
+   "san": 65,
+   "mp": 13,
+   "luck": 55,
+   "cash": 20,
+   "attributes": {
+    "str": 50,
+    "con": 55,
+    "siz": 55,
+    "dex": 60,
+    "app": 55,
+    "int": 70,
+    "pow": 65,
+    "edu": 65
+   },
+   "skills": {
+    "observe": 60,
+    "reason": 55,
+    "resolve": 55,
+    "fight": 50,
+    "agility": 60
+   },
+   "skills_ext": {
+    "spot_hidden": 60,
+    "listen": 50,
+    "library_use": 50,
+    "occult": 60,
+    "cthulhu_mythos": 5,
+    "history": 40,
+    "psychology": 50,
+    "persuade": 50,
+    "fast_talk": 45,
+    "intimidate": 45,
+    "charm": 35,
+    "stealth": 55,
+    "dodge": 50,
+    "climb": 40,
+    "jump": 45,
+    "swim": 30,
+    "brawl": 50,
+    "throw": 35,
+    "firearms": 50,
+    "first_aid": 45,
+    "medicine": 15,
+    "locksmith": 31,
+    "mechanical_repair": 25,
+    "navigate": 45,
+    "track": 50
+   },
+   "inventory": [
+    {
+     "name": ".45(11.43mm) 左轮手枪",
+     "qty": 1,
+     "slot": "weapon",
+     "skill": "firearms",
+     "damage": "1d10+2",
+     "impale": true,
+     "description": "随身陪伴多年的单动式点四五左轮，多数时候朝天鸣响吓人，真拔枪时一样稳。"
+    },
+    {
+     "name": "厚呢侦探风衣",
+     "qty": 1,
+     "slot": "armor",
+     "guard": 1,
+     "description": "挡风耐磨的深褐呢风衣，内袋别着烟盒与火柴（减伤 1）。"
+    },
+    {
+     "name": "黄铜怀表与硬皮笔记",
+     "qty": 1,
+     "slot": "tool",
+     "skill_tags": [
+      "spot_hidden",
+      "psychology",
+      "navigate"
+     ],
+     "minutes_saved": 5,
+     "description": "还没送进当铺的旧怀表和记案笔记本，记着「3. 警长、亚托兰斯、矿工」。"
+    },
+    {
+     "name": "双股开锁铁丝套件",
+     "qty": 1,
+     "slot": "tool",
+     "skill_tags": [
+      "locksmith"
+     ],
+     "minutes_saved": 5,
+     "description": "藏在袖口夹层的细钢拨丝，偶尔会崩断在锈死的大锁芯里。"
+    },
+    {
+     "name": "随身急救纱布包",
+     "qty": 1,
+     "slot": "medical",
+     "heal": 3,
+     "charges": 2,
+     "skill_tags": [
+      "first_aid"
+     ],
+     "description": "碘酒、绷带与几片硬糖（治疗 2 次，每次至多恢复 3 点生命）。"
+    }
+   ]
+  },
+  {
+   "id": "lucas",
+   "name": "卢卡斯",
+   "role": "富家旅人",
+   "occupation": "独立旅人",
+   "portrait": "npc_bt_lucas",
+   "bio": "你顶着一头扎眼的长橙发与沉重黑眼圈，后脑随手扎起一撮头发。格纹裤配条纹外套实在难看，你却把重金购置的暗衬护甲与三件家伙藏在里头。你瘸了一条腿，走不快，但站定开枪时手比谁都稳。",
+   "backstory": "优渥家族里第一次独自出门旅行的枪械痴迷者——按你自己的话说，「每一把枪都是老婆，刚买的左轮是小老婆」。原本只想问路，却因为夜里怕黑决定顺手把镇上的麻烦一块解决。",
+   "hp": 13,
+   "san": 70,
+   "mp": 14,
+   "luck": 65,
+   "cash": 260,
+   "attributes": {
+    "str": 55,
+    "con": 70,
+    "siz": 60,
+    "dex": 40,
+    "app": 55,
+    "int": 80,
+    "pow": 70,
+    "edu": 75
+   },
+   "skills": {
+    "observe": 60,
+    "reason": 72,
+    "resolve": 70,
+    "fight": 75,
+    "agility": 40
+   },
+   "skills_ext": {
+    "spot_hidden": 60,
+    "listen": 60,
+    "library_use": 55,
+    "occult": 25,
+    "cthulhu_mythos": 0,
+    "history": 50,
+    "psychology": 70,
+    "persuade": 55,
+    "fast_talk": 40,
+    "intimidate": 35,
+    "charm": 45,
+    "stealth": 40,
+    "dodge": 35,
+    "climb": 25,
+    "jump": 25,
+    "swim": 35,
+    "brawl": 45,
+    "throw": 35,
+    "firearms": 75,
+    "first_aid": 50,
+    "medicine": 20,
+    "locksmith": 25,
+    "mechanical_repair": 70,
+    "navigate": 60,
+    "track": 45
+   },
+   "inventory": [
+    {
+     "name": "12 号霰弹枪(双管)",
+     "qty": 1,
+     "slot": "weapon",
+     "skill": "firearms",
+     "damage": "4d6",
+     "impale": false,
+     "description": "猎鸟、猎狼与打固定靶从不失手的「大老婆」，准星擦得亮晶晶。"
+    },
+    {
+     "name": ".45(11.43mm) 左轮手枪",
+     "qty": 1,
+     "slot": "weapon",
+     "skill": "firearms",
+     "damage": "1d10+2",
+     "impale": true,
+     "description": "贴身备用的新枪，偶有卡壳小脾气，全靠一双修枪巧手摆平。"
+    },
+    {
+     "name": "夹层暗衬防弹马甲",
+     "qty": 1,
+     "slot": "armor",
+     "guard": 4,
+     "description": "缝在条纹西装内衬的厚钢片帆布护甲，连公牛镇警长都没见过这稀罕物（减伤 4）。"
+    },
+    {
+     "name": "枪械与机械维修箱",
+     "qty": 1,
+     "slot": "tool",
+     "skill_tags": [
+      "mechanical_repair",
+      "firearms"
+     ],
+     "minutes_saved": 5,
+     "description": "靴筒小刀与全套枪机拆装工具，能把卡死铁栓四颗螺栓无声卸下来。"
+    },
+    {
+     "name": "随身急救纱布包",
+     "qty": 1,
+     "slot": "medical",
+     "heal": 4,
+     "charges": 2,
+     "skill_tags": [
+      "first_aid"
+     ],
+     "description": "装满高价外科绷带与止血粉的小皮囊（治疗 2 次，每次至多恢复 4 点生命）。"
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "bt_01_bounty_crowd",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "告示板上的零",
+   "place": "公牛镇主街 · 警局门口",
+   "objective": "打探无人敢揭的天价悬赏",
+   "art": "bt_town_board",
+   "mood": "calm",
+   "personalize": true,
+   "event": true,
+   "event_pool": [
+    "ev_black_nails",
+    "ev_torn_ledger"
+   ],
+   "text": "[[bgm:western_theme]][[amb:bell_wind]][[show:npc_bt_martha:left]]那一年秋天，公牛镇的人均收入是全州最高的。这话不是镇公所的宣传，是矿业公司的账房先生拿着笔，一笔一笔算出来的。\n\n矿石从西北边的山肚子里挖出来，装上矿车，推出洞口，倒进火车皮，运走。钱流回来，流进公司，流进警局，流进酒吧后面那两辆黑色的车。\n\n镇子长在贫瘠的土地上。土是灰的，种不出什么，养不了几头牲畜。人是一批一批迁来的，因为山里有矿。来的时候带一个箱子，走的时候连带着自己一起装进去。\n\n就在这么个地方，出了一件重磅炸药筒般的怪事——警局门口的告示板上贴了一张纸。悬赏金额后面跟的零，够一个人端着法国红酒、抽着亚历山大港雪茄、切着荷兰牛排享用一生。\n\n你（{{name}}，{{role}}）挤进二十来人的圈子。过惯清贫日子的镇民像饿狼般盯着那张纸，看，指，低声说话，却没有一个人伸手去揭。悬赏没人接，只有两种可能：钱是假的，或者命是真的。",
+   "choices": [
+    {
+     "label": "【侦查】在人群里锁定真正下过矿的矿工脸孔（可改用观察/追踪）",
+     "to": "bt_02_miner_hand",
+     "minutes": 5,
+     "repeat_text": "你又扫了一遍围观镇民的袖口与鞋底，没再发现第二张肯开口的老矿工面孔。",
+     "check": {
+      "skill": "spot_hidden",
+      "difficulty": "regular",
+      "fail": "bt_03_atalans_entrance",
+      "great": {
+       "clue": "街角矿工磨损鞋底与单侧低肩劳损",
+       "text": "矿工的脸最好认。你一眼锁住指甲缝里洗不掉的黑泥、一边低下去的肩膀，还有磨得只剩薄薄一层的鞋底。"
+      },
+      "alternatives": [
+       {
+        "skill": "observe",
+        "label": "【观察】留意谁站在上风口悄悄打量警局木门",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_02_miner_hand",
+        "fail": "bt_03_atalans_entrance"
+       },
+       {
+        "skill": "track",
+        "label": "【追踪】顺着煤灰鞋印找出刚从矿区下来的人",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_02_miner_hand",
+        "fail": "bt_03_atalans_entrance"
+       }
+      ]
+     }
+    },
+    {
+     "label": "暂不凑近搭话，站在公告板外围先看清整条街的动静",
+     "to": "bt_03_atalans_entrance",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_02_miner_hand",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "端着满杯水的手",
+   "place": "警局木栏外侧",
+   "speaker": "玛莎",
+   "objective": "试探矿工讳莫如深的畏惧",
+   "art": "bt_town_board",
+   "mood": "tense",
+   "text": "[[show:npc_bt_martha:left]]玛莎做私家侦探有些年头，信用等级二十，意思是要是这个月接不到活，下个月就得把怀表拿去当掉。她淡淡瞟了人群边缘那个矿工一眼，走过去从外套内袋摸出烟盒抽出一支递过去：「嗨，老兄。这事儿挺怪啊。」\n\n矿工接了烟，凑到她划燃的火苗上深深吸了一口，灰土脸色才松快半分。「谢了，老妹。」他往警局那边抬了抬下巴，「老妹你有所不知啊，咱们这里那个人，一直都以铁血和没人性闻名。」\n\n「哪位？」玛莎把火柴甩灭在指尖。「就是那位大人啊。」矿工压低喉咙，用夹着烟蒂的那只手指了指警局那扇沉甸甸的木门。\n\n你没有盯他的脸，视线刻意落向他指路的手。那只手在指向警局的时候抖了一下。抖得很有控制，像一个人正端着满杯的水走路，生怕洒出一滴。",
+   "choices": [
+    {
+     "label": "【心理学】紧盯他控制发抖的指节，套出「那位大人」的真实份量",
+     "to": "bt_03_atalans_entrance",
+     "minutes": 5,
+     "repeat_text": "矿工早已缩进人群后头，只留下一地被鞋底碾灭的烟灰。",
+     "check": {
+      "skill": "psychology",
+      "difficulty": "regular",
+      "fail": "bt_03_atalans_entrance",
+      "pushable": true,
+      "push_fail": "bt_03_atalans_entrance",
+      "great": {
+       "clue": "矿工对警长控抖的真切恐惧",
+       "text": "他不是在抱怨一个苛刻的上司。他是真的怕，怕到不敢直呼其名，怕到只可意会不敢言传。"
+      }
+     }
+    },
+    {
+     "label": "道声谢不再逼问，记住他颤抖的指尖先退回街沿",
+     "to": "bt_03_atalans_entrance",
+     "clue": "矿工指警局时手抖得极有分寸",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_03_atalans_entrance",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "我来接",
+   "place": "公牛镇主街 · 赌场与警局之间",
+   "speaker": "亚托兰斯",
+   "objective": "留意高调入局的黑衣女人",
+   "art": "bt_town_board",
+   "mood": "tense",
+   "text": "[[hide:all]][[show:npc_bt_atalans:right]][[wait:0.4]]就在众人低声议论悬赏真伪之时，人群外有人决定实践出真知。「我来接。别人不接我来接。」淡淡女音里透着十分的从容不迫。\n\n所有人齐刷刷回头望过去，神情活像在打量一位突然站上街心的喜剧演员。一个女人踏着锃亮皮靴从街对面走来：黑皮衣配齐膝黑丝与短皮裤，一顶黑圆顶帽恰好压住她沾染泥土的红褐长发。\n\n她走路的样子不像这镇上的人，步伐稳健又带着几分傲气，活像从一张旧画上撕下来贴在街面。可她脸颊留着刚被人推出来的印子，手背蹭破了皮。街角赌场门还敞着，里头有人喊下一把，门口泥坑留着人体压印。\n\n她却全不管，径直穿过人群，身上泥水擦过旁人衣角，动作微妙得旁人都没发觉自己替她擦了衣裳。走过告示板时她高调推门进了警局。玛莎把烟按在墙上骂了句：「该死。」",
+   "choices": [
+    {
+     "label": "目光扫向告示板侧后方另两位格格不入的外乡人",
+     "to": "bt_04_party_pact",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_04_party_pact",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "三条线的草稿",
+   "place": "告示板侧后方",
+   "speaker": "埃莉诺",
+   "objective": "与卢卡斯、埃莉诺结成调查小组",
+   "art": "bt_town_board",
+   "mood": "calm",
+   "text": "[[hide:all]][[show:npc_bt_lucas:left]][[show:npc_bt_eleanor:right]]人群外面还站着两个人。卢卡斯站在告示板侧后方，拄着一根手杖，橙色长发在秋光里格外扎眼，黑眼圈沉沉的，后脑随手扎起一撮头发。他穿得比全镇任何人都干净，衣服料子不差，却拿格纹裤子配条纹外套，两种条纹互相打架。他是第一次独自出门旅游，来镇上不到三小时，本来只是打算问路。\n\n另一个是埃莉诺，靠着木墙抱紧手臂，皮手提包挎在肘弯里。「要看看吗，各位？」她盯着悬赏看了很久，眼底露出深深的担忧，「都高额委托了，任务难度想必也挺高吧。不怕吗？」\n\n玛莎走回来把烟头弹进路边泥坑，用信任度满满的嗓音开口：「我就是靠接案子生活的，这可难不倒我——小卢你从现在开始就跟着我吧。」可能是察觉吹牛过了头，她顿了顿，「虽然我也是头一次来这镇上。」\n\n「如果这事不早点解决，晚上大概都不敢出门了。」卢卡斯抱臂点头。埃莉诺在皮包里摸出手帕捏了捏又塞回去。踏进警局前，本子新页记下三个名字：警长、亚托兰斯、矿工。最后一行写着数字：3。",
+   "choices": [
+    {
+     "label": "与卢卡斯、埃莉诺互留照应，推开警局铜把手木门",
+     "to": "bt_05_station_threshold",
+     "trust": {
+      "eleanor": 1
+     },
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_05_station_threshold",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "指挥室般的低气压",
+   "place": "警局前厅门廊",
+   "objective": "侧耳捕捉门廊内外的异响",
+   "art": "bt_sheriff_office",
+   "mood": "tense",
+   "text": "[[bgm:investigation_tense]][[hide:all]][[sfx:chapter_card]][[wait:0.4]]警局的门是老式双开厚木门，两只铜把手早被来往手掌磨得发亮，门框漆皮却起着干燥翘卷的裂纹。\n\n三个人一脚踏进去，屋里的空气就变了。不是秋凉的冷，而是一种实实在在被压住的感觉，活像推门走进一间正开着战时高级会议的指挥室，连靴跟落地板都不敢重。\n\n走廊木墙刷着发黄油漆，墙角摆着几只积灰铜痰盂，门内光线比室外街面暗了整整两度。\n\n屋里的声响很杂。左手值班房里两个白发老头正在边嚼午饭边说话，门外远街隐隐呼啸过黑色汽车引擎，远处山坡底下还像有人在有节奏地重敲铁器。玛莎在门口站了一秒，把耳朵侧过去。",
+   "choices": [
+    {
+     "label": "【聆听】屏息分辨屋里杂音与窗外街道动静（支持观察/侦查）",
+     "to": "bt_06_ford_gunfire",
+     "minutes": 5,
+     "repeat_text": "窗外引擎已经远去，街角只剩下干风卷过木廊的沙沙声。",
+     "check": {
+      "skill": "listen",
+      "difficulty": "regular",
+      "fail": "bt_07_old_deputies",
+      "pushable": true,
+      "push_fail": "bt_08_deputies_slip",
+      "great": {
+       "clue": "枪响后的人群短促惊呼与金属弹壳落音",
+       "text": "你不仅认出那台熟悉的福特引擎，更听清扫射间隙里众人短促失措的惊呼与弹壳坠地的脆响。"
+      },
+      "alternatives": [
+       {
+        "skill": "observe",
+        "label": "【观察】从玻璃倒影与老警神情反推窗外车影",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_06_ford_gunfire",
+        "fail": "bt_07_old_deputies"
+       },
+       {
+        "skill": "spot_hidden",
+        "label": "【侦查】紧盯窗玻璃震颤频率判断远处火力方向",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_06_ford_gunfire",
+        "fail": "bt_07_old_deputies"
+       }
+      ]
+     }
+    },
+    {
+     "label": "不去细听窗外杂音，径直走去左手边那间老警值班室",
+     "to": "bt_07_old_deputies",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_06_ford_gunfire",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "撕开厚布的连射",
+   "place": "警局前厅窗侧",
+   "speaker": "卢卡斯",
+   "objective": "辨认窗外清一色的枪声",
+   "art": "bt_sheriff_office",
+   "mood": "danger",
+   "clue": "警局听见连串纯正的汤姆逊扫射",
+   "sanity_loss": [
+    1,
+    2
+   ],
+   "text": "[[sfx:gunshot]][[wait:0.2]][[sfx:gunshot]][[shake]][[show:npc_bt_eleanor:right]]卢卡斯把重心稳稳挪到手杖上，侧耳细辨——先是福特发动机的声音从街的另一头过来，骤然停住。这样的引擎声他再熟悉不过。\n\n然后是枪声。不是一声。是连续的一串，中间几乎没有间隔，像有人在半空生生撕开一块很厚的粗布。没有手枪，也没有步枪，从头到尾只有清一色的汤姆逊冲锋枪。\n\n奇怪的是，这串猛烈火网中间听不出半点还击的声音。埃莉诺吓得下意识把皮包死死抱紧，她听清了枪声后面紧贴的那一层声音——人在叫。不是惨叫，是那种被吓坏的、短促的、很多人同时发出的喊叫，随后金属弹壳哗啦落地。",
+   "choices": [
+    {
+     "label": "记住这串绝无还击的枪声节奏，转头走向值班老警的桌面",
+     "to": "bt_07_old_deputies",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_07_old_deputies",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "铁皮饭盒与旧左轮",
+   "place": "警局值班室",
+   "speaker": "老警员",
+   "objective": "从两名老警口中套出案情",
+   "art": "bt_sheriff_office",
+   "mood": "tense",
+   "event": true,
+   "event_pool": [
+    "ev_watch_skip",
+    "ev_torn_ledger"
+   ],
+   "text": "[[hide:all]][[show:npc_bt_eleanor:left]]左手值班房恰好能监视整座警局。门口坐着两个全白头发的老头，旧警服扣子扣到最上面一颗，漆面掉了一半；枪套虽然磨损褪色，露出半截的左轮枪柄却擦得一丝不苟、反着亮光。两人面前摆着铁皮饭盒，边吃边小声嘀咕。\n\n见你们进来，其中一个发型时髦的老头轻佻一笑打破安静：「怎么，现在看美人也有错了？」旁边那位低头死憋着笑，肩膀一抖一抖，眼神分明在说「老兄咱们打个赌你还真凑上去搭话啊」。\n\n「你们居然还能笑得出来，」埃莉诺看着两个老顽童，「枪声你们听见没有？」「老人家耳背，听不见。」老人慢悠悠晃晃勺子，另一个这回干脆笑出了声。玛莎把手撑上桌沿：「老先生，我这名私家侦探就想接这案子。」埃莉诺也踏前一步：「让我来吧，你这样不太礼貌。」",
+   "choices": [
+    {
+     "label": "【话术】让埃莉诺柔声套话，眼睛看着对方稳住节奏（多技能）",
+     "to": "bt_09_station_desk",
+     "minutes": 5,
+     "repeat_text": "两名老警正低头埋进铁皮饭盒扒饭，不愿再多透露半句。",
+     "check": {
+      "skill": "fast_talk",
+      "difficulty": "regular",
+      "fail": "bt_11_atalans_bow",
+      "pushable": true,
+      "push_fail": "bt_08_deputies_slip",
+      "great": {
+       "clue": "老警亲口承认受害者清一色均为女性",
+       "text": "埃莉诺声音很软、手按在包上，手心冷汗出卖了紧张。老人恋恋不舍把目光从她手腕移回眼里，长叹道：「各行各业都有，可清一色全是女的。详细去问木门里那位。」"
+      },
+      "alternatives": [
+       {
+        "skill": "persuade",
+        "label": "【说服】以分担外乡巡查重担为由恳请前辈指点迷津",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_09_station_desk",
+        "fail": "bt_11_atalans_bow"
+       },
+       {
+        "skill": "charm",
+        "label": "【取悦】借微笑与顺从夸赞老警多年镇守镇子的资历",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_09_station_desk",
+        "fail": "bt_11_atalans_bow"
+       },
+       {
+        "skill": "intimidate",
+        "label": "【恐吓】冷脸拍桌点出外头黑车扫射与警局失职嫌疑",
+        "difficulty": "hard",
+        "minutes": 5,
+        "to": "bt_09_station_desk",
+        "fail": "bt_08_deputies_slip"
+       }
+      ]
+     }
+    },
+    {
+     "label": "【侦查】趁老头被埃莉诺引开注意力，迅速扫视桌面与墙上地图",
+     "to": "bt_09_station_desk",
+     "minutes": 5,
+     "repeat_text": "桌上的名单与墙角裂纹你已一清二楚，再翻容易当场翻脸。",
+     "check": {
+      "skill": "spot_hidden",
+      "difficulty": "regular",
+      "fail": "bt_11_atalans_bow",
+      "pushable": true,
+      "push_fail": "bt_08_deputies_slip"
+     }
+    },
+    {
+     "label": "懒得跟老油条磨嘴皮，直视紧闭的里间木门等候传唤",
+     "to": "bt_11_atalans_bow",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_08_deputies_slip",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "闭紧的铁饭盒",
+   "place": "警局值班室",
+   "speaker": "老警员",
+   "objective": "承受失误后果并等候木门开启",
+   "art": "bt_sheriff_office",
+   "mood": "tense",
+   "sanity_loss": [
+    1,
+    2
+   ],
+   "text": "[[sfx:trust_down]][[hide:all]]你的追问显然踩过了线。方才还在嬉皮笑脸互相打趣的两个老头瞬间拉下嘴角，啪嗒一声把铁皮饭盒扣得严严实实，勺子也收进饭兜。\n\n「外乡人懂什么公牛镇的规矩，」头发时髦那位抬手摩挲枪套边缘露出的左轮木柄，嗓音冷硬下来，「想挣那笔刀口舔血的美金，就自己长脚去找那位大人问，别在这儿探老头子的口风。」\n\n穿堂风从门底钻过值班桌脚，卷起地上半张泛黄旧悬赏单。你低头瞄见一角，上面几个早被划掉的外乡赏金猎人名字落款，离今天不过区区两周。\n\n埃莉诺手心渗出细汗，赶紧拉扯你的大衣袖角退后半步。两个老人闭目养神再不看人，白白耗去十五分钟僵持，里间那扇厚木门门锁总算喀嚓转响。",
+   "choices": [
+    {
+     "label": "压住火气站直身子，看清木门后走出来的人",
+     "to": "bt_11_atalans_bow",
+     "trust": {
+      "eleanor": -1
+     },
+     "minutes": 15,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_09_station_desk",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "红圈地图与打字机名单",
+   "place": "警局值班室角落",
+   "objective": "记录警局桌面暗藏的死亡档案",
+   "art": "bt_sheriff_office",
+   "mood": "tense",
+   "clue": "警局红圈矿图与全女性死亡打字机名单",
+   "text": "[[sfx:clue]][[show:npc_bt_martha:left]]趁着两个老头注意力被岔开，你借着压低帽檐迅速把值班室里里外外扫过一圈，记牢每一处异常陈设。\n\n屋里一张桌，两把椅，墙上挂着镇区地图，地图西北边废弃矿区那一块被人拿红钢笔重重圈了出来，圈旁还划着一串日期。\n\n桌上叠着一厚沓白纸，上面全是用打字机齐整敲出的女性姓名，每一行末尾都标注着「已死亡」——既没有籍贯，也没有死因。\n\n玻璃窗关得严实，斜挂一道旧裂纹。屋里再无别人，唯独两扇关着的门对着过道——一扇包铁，一扇厚木。木门脚边还摆着一只半满的铁丝废纸篓。",
+   "choices": [
+    {
+     "label": "趁木门尚未完全推开，顺手瞟向木门脚边揉皱的废纸条（里线切面）",
+     "to": "bt_10_inner_ledger",
+     "minutes": 5,
+     "once": true
+    },
+    {
+     "label": "见好就收收回视线，迎向刚刚推开的里间木门",
+     "to": "bt_11_atalans_bow",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_10_inner_ledger",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "里篇 · 禁止剖验密条",
+   "place": "警局木门边暗影",
+   "speaker": "里线残片",
+   "objective": "收起揉皱的矿业公司便条",
+   "art": "bt_sheriff_office",
+   "mood": "eerie",
+   "clue": "公司严禁对女性死者作尸检的密条",
+   "text": "[[fade:black]][[title:里篇·未寄出的禁令]][[wait:0.6]][[sfx:page_flip_big]][[hide:all]]你弯腰假装重新系紧靴带，指尖借袖摆遮掩快速抻平废纸篓顶上半张沾着咖啡渍的揉皱纸条。抬头印着矿业公司会计室的淡蓝章戳，钢笔字迹写得潦草却冷硬：\n\n「名录内所列女性尸身严禁入殓前剖验。一切抚恤与余款照旧经由两辆黑车夜间交割，耗损按第三年旧账核销。若有外地赏金客起疑追问，切记不留任何书面记录。」\n\n那段话末尾还画着道斜勾，写着一笔含糊人名缩写与矿井编号。难怪外面死了这么多女人却半份案宗都见不着！\n\n刚把纸条飞快按回篓底，里屋木门轴便发出吱呀轻响，一双擦得锃亮的长皮靴稳稳跨过门槛。",
+   "choices": [
+    {
+     "label": "不动声色直起腰，迎上踏出木门的女赌徒",
+     "to": "bt_11_atalans_bow",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_11_atalans_bow",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "从画里走出的骑士礼",
+   "place": "警局办公室门前",
+   "speaker": "亚托兰斯",
+   "objective": "掂量亚托兰斯入局的真意图",
+   "art": "bt_sheriff_office",
+   "mood": "tense",
+   "text": "[[bgm:investigation_tense]][[hide:all]][[show:npc_bt_atalans:right]]里间木门推开了。那个穿黑皮衣的女人走出来，眉毛高扬，嘴唇往外撇着，眼里闪着光——那种光不像开心，像人刚从赌场柜台领了一大笔筹码，还没出门就在盘算下一把押多少。\n\n「这位女士，」玛莎上前搭腔，「你也来接门口那张招工单？那位是警长吗？」「是的，我准备好了。」她回答得像解算术题一样轻松，摆摆手笑道，「我本来就是这镇上的人，接这活自然是迫于生计罢了。」\n\n听说你们也是同行，她利落摘下黑圆顶帽行了一记骑士礼：「幸会幸会，请多多关照。我是亚托兰斯。」玛莎暗自嘀咕：这女人莫非是从哪个戏剧班子里跑出来的？",
+   "choices": [
+    {
+     "label": "【心理学】细审她行礼的架势与举手投足的违和感",
+     "to": "bt_12_sheriff_office",
+     "minutes": 5,
+     "repeat_text": "亚托兰斯早已戴回圆顶帽靠到墙边，饶有兴致地等看里头戏码。",
+     "check": {
+      "skill": "psychology",
+      "difficulty": "regular",
+      "fail": "bt_12_sheriff_office",
+      "great": {
+       "clue": "亚托兰斯绝非缺钱而是受过旧贵族礼仪训练的寻乐者",
+       "text": "这个动作太熟了，熟到不像在演，倒像打小练出来的家规。她一举一动都透着上流社会的老练阅历，根本不屑拿命换钱——唯一的解释，她是来找乐子的。"
+      },
+      "alternatives": [
+       {
+        "skill": "resolve",
+        "label": "【意志】顶住她咄咄逼人的审视目光判断其真实胆魄",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_12_sheriff_office",
+        "fail": "bt_12_sheriff_office"
+       },
+       {
+        "skill": "history",
+        "label": "【历史】辨认这记古式骑士脱帽礼所属的欧洲旧世家规制",
+        "difficulty": "hard",
+        "minutes": 5,
+        "to": "bt_12_sheriff_office",
+        "fail": "bt_12_sheriff_office"
+       }
+      ]
+     }
+    },
+    {
+     "label": "压下腹诽回她一个生硬点头，听从屋里男人的传唤进门",
+     "to": "bt_12_sheriff_office",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_12_sheriff_office",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "那位大人",
+   "place": "警长办公室",
+   "speaker": "警长",
+   "objective": "从警长口中打听案情与护具下落",
+   "art": "bt_sheriff_office",
+   "mood": "tense",
+   "text": "[[hide:all]][[show:npc_bt_sheriff:center]][[sfx:revolver_cock]][[wait:0.4]]「外面那三位进来吧。」中年男人沉稳的嗓音叫进了众人。屋里摆设极简，只有一桌一椅，墙上挂着镇区地图。他穿深色素外套，没挂徽章没配肩章，胡须修得一丝不苟，腰间右手最顺滑处垂着左轮。这就是警长。\n\n「连环杀人犯躲进废弃矿区了，」警长直奔主题，「那矿区因瓦斯泄露封了三四年。你们活要见人死要见尸。死者统一先被钝器敲昏，再剥离某种器官——有时一样，有时不一样。没有案情记录，也没有尸检报告。」\n\n卢卡斯向前迈半步：「警局能借用或租借防弹衣和头盔吗？」警长静了足足两秒：「防弹衣是什么？」你们外套底下一层厚实的暗衬各自心照不宣。警长随即冷笑着转望埃莉诺：「镇上枪店自己买。不过你不妨想想，穿了护具后内脏碎裂而死，是不是比一枪打死更痛苦？贯穿伤起码痛快。」\n\n「这场景挺狰狞的。」埃莉诺低声缩了缩脖子。",
+   "choices": [
+    {
+     "label": "【心理学】在警长说出「贯穿伤起码痛快」时紧盯他的手指与呼吸",
+     "to": "bt_14_gunshop_side",
+     "minutes": 5,
+     "repeat_text": "警长面无表情合上文件夹，示意众人自己去镇上枪店置办行头。",
+     "check": {
+      "skill": "psychology",
+      "difficulty": "regular",
+      "fail": "bt_13_sheriff_read_fail",
+      "pushable": true,
+      "push_fail": "bt_13_sheriff_read_fail",
+      "great": {
+       "clue": "警长刻意引导外乡人无甲入矿的冰冷算计",
+       "text": "他的呼吸一丝没乱，手指稳得可怕——他压根不希望赏金猎人穿着能保命的家伙活着走回地面。"
+      }
+     }
+    },
+    {
+     "label": "【说服】顺着「镇上枪店」问清出借路费或补给批条（可改用恐吓）",
+     "to": "bt_14_gunshop_side",
+     "minutes": 5,
+     "check": {
+      "skill": "persuade",
+      "difficulty": "hard",
+      "fail": "bt_13_sheriff_read_fail",
+      "alternatives": [
+       {
+        "skill": "intimidate",
+        "label": "【恐吓】挑明外头悬赏没人敢揭，没有装备绝不空手下井",
+        "difficulty": "hard",
+        "minutes": 5,
+        "to": "bt_14_gunshop_side",
+        "fail": "bt_13_sheriff_read_fail"
+       }
+      ]
+     }
+    },
+    {
+     "label": "不再和这尊铁板多缠，记下案情直接退出警局",
+     "to": "bt_15_saloon_outside",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_13_sheriff_read_fail",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "折纸极整齐的手",
+   "place": "警长办公室",
+   "speaker": "警长",
+   "objective": "从警长冷压下脱身",
+   "art": "bt_sheriff_office",
+   "mood": "tense",
+   "text": "[[show:npc_bt_sheriff:center]]你看他的时候，警长正低头把桌上的一张白纸对折起来。折痕压得像尺子比过一样整齐，指腹掠过纸边不轻不重。\n\n他的指节一分都没有抖，胸口呼吸节奏连一寸都没变。你从那张削瘦冷峻的脸上读不出任何心虚或隐瞒，反倒被那双冷灰色眼珠盯得肩背渐渐发沉。\n\n屋里安静得只剩挂钟滴答走字。埃莉诺偷偷咽了口唾沫，攥在包带上的指尖泛白；一旁的卢卡斯默默换手扶稳了拐杖。\n\n警长把折好的纸塞回抽屉锁住，抬手挥退外乡客：「要买护具就自己去镇口枪店。或者去酒吧里撞撞运气——天黑之前，我想看见人或尸体。」",
+   "choices": [
+    {
+     "label": "先拐去警长提到的镇口枪店看看有什么能用的家什",
+     "to": "bt_14_gunshop_side",
+     "before": "11:00",
+     "minutes": 10,
+     "repeatable": true
+    },
+    {
+     "label": "直接穿过浓雾走向街角那家喧闹的酒吧",
+     "to": "bt_15_saloon_outside",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_14_gunshop_side",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "枪店柜台下的铁灯",
+   "place": "公牛镇枪械五金铺",
+   "objective": "检查口径弹药并试着淘换防风提灯",
+   "art": "bt_town_board",
+   "mood": "calm",
+   "text": "[[hide:all]][[sfx:revolver_cock]]镇上的枪店缩在木棚街角，柜台里擦油的左轮、马林杠杆步枪与双管短霰弹摆得整整齐齐。可一听说你们刚从警局揭了那张悬赏单，老店主眼皮都没抬，冷哼一声报出市价三倍的黑心高价。\n\n「矿主早把镇上的铅弹与黑火药包圆了，外乡人想买家伙，先拿金牙来换。」店主敲着黄铜秤盘，眼神却往街对面警局方向飘了一眼，压根不敢多留你们说话。\n\n卢卡斯隔着条纹西装拍了拍自己早备好的暗衬防弹甲，笑而不语。玛莎则把目光落向柜台最角落积灰的矿用货堆：那里正立着一盏加厚玻璃罩「防风煤油提灯」。\n\n她晃了晃灯座，里头灯油沉甸甸地响了一圈。「别光盯着枪看，待会儿进了没日头的矿洞，这盏罩子灯比多塞两颗空尖弹管用百倍。」",
+   "choices": [
+    {
+     "label": "掏出五块现钞买下「防风煤油提灯」（工具，强化侦查与追踪判定）",
+     "to": "bt_15_saloon_outside",
+     "take": "kerosene_lantern",
+     "minutes": 5
+    },
+    {
+     "label": "【话术】拿警长委任当幌子问老板多打听两句矿区黑幕（可改用机械维修）",
+     "to": "bt_15_saloon_outside",
+     "minutes": 5,
+     "check": {
+      "skill": "fast_talk",
+      "difficulty": "regular",
+      "fail": "bt_15_saloon_outside",
+      "great": {
+       "clue": "枪店老板证实近两月只有黑车人批量采购大口径子弹",
+       "text": "老板压低嗓子冷笑：「警局老爷们早不领官饷配弹啦，这镇上光买冲锋枪子弹的，全归黑车那几尊煞神。」"
+      },
+      "alternatives": [
+       {
+        "skill": "mechanical_repair",
+        "label": "【机械维修】顺手借柜台油布校紧左轮弹巢间隙",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_15_saloon_outside",
+        "fail": "bt_15_saloon_outside"
+       }
+      ]
+     }
+    },
+    {
+     "label": "摸清价码不再耽搁，直接折返酒馆街口",
+     "to": "bt_15_saloon_outside",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_15_saloon_outside",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "两辆没有泥的黑车",
+   "place": "酒吧门前泥街",
+   "objective": "查明酒吧门外异状与被扔出的汉子",
+   "art": "bt_saloon_street",
+   "mood": "tense",
+   "event": true,
+   "event_pool": [
+    "ev_blood_coin",
+    "ev_black_nails"
+   ],
+   "text": "[[bgm:western_theme]][[hide:all]][[show:npc_bt_lucas:left]]上午十点。街上的晨雾散了一半，西北矿区山梁的方向仍有一层灰白东西浮在铁皮屋顶上方，迎着太阳一动不动。街心泥槽被早班运货骡车压出深辙，踩上去直往靴底渗冷水。\n\n酒吧门口躺着一个人——不是躺着，是刚被扔出来，还在泥里打滚。体型壮硕，满脸斗殴印子，鼻子下面一片红。他撑着手肘想爬起来，撑了两次没撑起来。门里站着酒保，正拿块布极慢地擦手。\n\n街上来来往往一部分是接活赏金客，一部分是附近的猎人，路过门口那人时没有一个人停步，见怪不怪。玛莎在门口站住，视线却死盯住街边停着的两辆黑轿车：车漆崭新，四只轮胎沟里连半点泥都没有。\n\n泥滩里那汉子终于扶着拴马木桩喘过一口气，手指死死抠进树皮里。玛莎悄悄朝前蹭了半步，隔着两丈远都能听见黑轿车引擎盖底下冷铁散热的咔哒轻响——这破落矿镇上可没几个人养得起这种体面车。",
+   "choices": [
+    {
+     "label": "趁门口还没人盯着，先贴近两辆漆面崭新的黑轿车窥探车厢（可选调查）",
+     "to": "bt_15b_black_car_inspect",
+     "minutes": 5
+    },
+    {
+     "label": "【侦查】蹲下核对无泥车胎纹并走上前扶起泥里的汉子",
+     "to": "bt_16_pig_farmer_talk",
+     "minutes": 5,
+     "repeat_text": "黑色轿车的无泥轮胎仍冷冰冰停在木桩边，等着里面的主人随时走出来。",
+     "check": {
+      "skill": "spot_hidden",
+      "difficulty": "regular",
+      "fail": "bt_16_pig_farmer_talk",
+      "great": {
+       "clue": "黑车极新且镇上唯有矿业公司养得起双车排场",
+       "text": "这镇上买得起车的人不多；买得起两辆一模一样、且刷得像刚出厂一样停在酒吧门口的，全镇只有矿业公司。"
+      }
+     }
+    },
+    {
+     "label": "玛莎拍拍卢卡斯：「队里只有你一名男同志，过去把话套出来。」",
+     "to": "bt_16_pig_farmer_talk",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_15b_black_car_inspect",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "玻璃窗后的灰麻袋",
+   "place": "「生锈马刺」酒吧外车旁",
+   "objective": "趁车上打手还在酒吧里，摸清这两辆黑车的来路与用途",
+   "art": "bt_saloon_street",
+   "mood": "tense",
+   "text": "[[sfx:clue]][[hide:all]][[show:npc_bt_martha:left]]两辆黑色福特轿车并排停在酒吧木廊外，漆面黑亮得能照出玛莎压低的帽檐。车头水箱护栅还余着微温，显然刚从硬石山道开下来没多久，连挡泥板内侧都被人仔细用水冲过。\n\n驾驶座空着，脚垫上却丢着半截没抽完的雪茄，烟灰掉进一只印着红十字的铁皮药箱旁。玛莎拿手背挡住太阳光往暗色后窗里一瞧，立刻屏住呼吸——\n\n后排座椅被人拆掉了，地板上横着三口加厚帆布麻袋，旁边的钢爪撬棍上还缠着半截扯断的麻绳。袋口虽用铜丝拧死，布面上却洇出一块块不规则的暗褐潮印。",
+   "choices": [
+    {
+     "label": "【潜行】弯腰绕到车尾，偷看牌照封泥与后备箱扣锁（可改用侦查）",
+     "to": "bt_16_pig_farmer_talk",
+     "minutes": 5,
+     "check": {
+      "skill": "stealth",
+      "difficulty": "regular",
+      "fail": "bt_16_pig_farmer_talk",
+      "great": {
+       "clue": "黑车后排拆除且挂着矿业公司专车铜牌",
+       "text": "后备箱锁扣下挂着矿业公司内部铜号牌，车尾钢板弹簧被重物压得死死贴近轮拱。"
+      },
+      "alternatives": [
+       {
+        "skill": "spot_hidden",
+        "label": "【侦查】借系鞋带假动作摸查轮胎泥垢并掂量底盘负重",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_16_pig_farmer_talk",
+        "fail": "bt_16_pig_farmer_talk"
+       }
+      ]
+     }
+    },
+    {
+     "label": "赶在酒吧木门再次推开前退开两步，转身走去扶起泥滩里的汉子",
+     "to": "bt_16_pig_farmer_talk",
+     "clue": "黑车拆除后排座椅并装载渗血重型帆布袋",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_16_pig_farmer_talk",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "偷猪与白领",
+   "place": "酒吧门外木阶",
+   "speaker": "丢猪农夫",
+   "objective": "厘清壮汉挨打扔出的来龙去脉",
+   "art": "bt_saloon_street",
+   "mood": "tense",
+   "clue": "酒馆门口丢猪汉遭矿业白领挑衅反被扔出",
+   "text": "[[sfx:clue]][[show:npc_bt_lucas:left]]卢卡斯拄着手杖走过去把人架起来，顺便扫了一眼那人的鞋——是一双干重活的胶底鞋，鞋头早裂开了大口。「这位先生，您还好吗？您看起来也不像会主动惹事的，是发生了什么才会不得不这么做呢？」\n\n那人朝泥水里吐出一口带血丝的唾沫，拿粗糙袖口胡乱擦了把挂彩的下巴：「我在里头跟人诉苦，说我养的猪让人给偷光了。然后对面一直拿话嘲讽我，我就冲上去跟他打起来了。」\n\n「那对方怎么没被赶出来呢？按理来说你们是一起打架的啊。」卢卡斯才问完这句，那汉子咬紧牙根闷下头，指节捏得咯嘣作响，死活不肯再开口说话了。\n\n玛莎顺手递给他半块干手帕，眼神越过他肩头飘向酒吧玻璃窗。隔着厚窗帘，只隐约看得见里面几张西装肩背正举杯碰盏，连椅背都没歪一下。",
+   "choices": [
+    {
+     "label": "【心理学】追问为何一起打架却只把他一个人丢出门外（可改用说服）",
+     "to": "bt_17_black_car_gunmen",
+     "minutes": 5,
+     "check": {
+      "skill": "psychology",
+      "difficulty": "regular",
+      "fail": "bt_17_black_car_gunmen",
+      "great": {
+       "clue": "矿业公司白领无需还手便可借酒保清人",
+       "text": "你看出来了：先动手的是这个壮汉，对面那位根本没有还手。对面穿干净袖口的白衬衫，是矿业公司的白领。有钱人不需要还手，酒保知道该扔谁。"
+      },
+      "alternatives": [
+       {
+        "skill": "persuade",
+        "label": "【说服】塞两角烟钱让他说清白领的来头与猪圈方位",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_17_black_car_gunmen",
+        "fail": "bt_17_black_car_gunmen"
+       }
+      ]
+     }
+    },
+    {
+     "label": "退让半步给酒吧门口腾路，因为旋转木门正巧又推开了",
+     "to": "bt_17_black_car_gunmen",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_17_black_car_gunmen",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "像下班一样的枪手",
+   "place": "酒吧门外街沿",
+   "speaker": "卢卡斯",
+   "objective": "辨认黑衣汤姆逊三人组",
+   "art": "bt_saloon_street",
+   "mood": "tense",
+   "clue": "汤姆逊黑车枪手神情疲惫如轮班工人",
+   "text": "[[hide:all]][[show:npc_bt_lucas:left]][[sfx:clue]]酒吧的门又开了。三个人鱼贯走出，清一色黑衣黑帽，前后两人怀里端着沉重汤姆逊冲锋枪，第三个空手走在正中，帽檐压得极低。\n\n他们脚步很快，神色却一点不急，像赶着回家下班。脸上没有半分凶相，反是一种很具体的疲惫——眼皮沉沉垂着，下巴松弛，肩膀往前塌，活像连轴转了十二个小时刚下工的矿场工人。\n\n他们甚至没多看泥坑里挨打的壮汉一眼，靴子踩过湿木板连声响都一样轻。\n\n三人拉开车门钻进门外那两辆黑轿车开走了。卢卡斯站在原地盯着车尾灰烟：「可能这群人，就是咱们在警察局听到的汤姆逊扫射声的主人们。大家还是小心点比较好。」",
+   "choices": [
+    {
+     "label": "拍拍外套下三件硬家伙压压惊，推开酒吧大门走进去填肚子",
+     "to": "bt_18_saloon_inside",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_18_saloon_inside",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "小丑、同情与上瘾",
+   "place": "酒吧大厅木桌",
+   "speaker": "亚托兰斯",
+   "objective": "观察酒馆众生相并备妥下井干粮",
+   "art": "bt_saloon_interior",
+   "mood": "calm",
+   "text": "[[hide:all]][[show:npc_bt_atalans:right]][[show:npc_bt_eleanor:left]]卢卡斯本劝女士去正规餐馆，亚托兰斯一句「那我们也进去」直接推门落座。门里酒客齐齐抬头——一半人用看小丑的眼神盯她，一半人眼里带着同情。两种眼神同现，只证明大伙儿都认识她，且知道她的底细。\n\n你们挑了张不太扎眼的角桌，卢卡斯点来四份各种口味的三明治和清水。「够我吃到吐，」埃莉诺嘴上嘀咕，手里还是细心拿油纸分成三包塞在包里笔记本旁边，生怕压坏。「下矿洞总得带干粮。」\n\n亚托兰斯嚼了很久才吞下最后小半片三明治：「我是来历练的，从小衣食无忧，对钱没什么概念。」",
+   "choices": [
+    {
+     "label": "【心理学】盯着她擦破的手背和泥衣领看透那句「历练」",
+     "to": "bt_19_bartender_whisper",
+     "minutes": 5,
+     "repeat_text": "酒保拎着抹布在吧台边晃过，眼神隐隐往你们这桌瞟。",
+     "check": {
+      "skill": "psychology",
+      "difficulty": "regular",
+      "fail": "bt_19_bartender_whisper",
+      "great": {
+       "clue": "亚托兰斯的挥霍与接案实为对危险上瘾",
+       "text": "她说的全是实话，一句谎都没有。一个连钱是什么概念都不知道的阔小姐，被赌场扔出去还在手背破皮时接悬赏——这不叫落魄。这叫上瘾。"
+      }
+     }
+    },
+    {
+     "label": "留意端着盘子贴过来的酒保，听清他压低嗓门的警告",
+     "to": "bt_19_bartender_whisper",
+     "minutes": 5,
+     "repeatable": true
+    },
+    {
+     "label": "直接冷脸逼向邻桌那个白领帮闲打探矿区偷运细节",
+     "to": "bt_20_saloon_brawl_risk",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_19_bartender_whisper",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "擦抹布下的低语",
+   "place": "酒吧木桌旁",
+   "speaker": "酒保",
+   "objective": "从酒保含糊的叮嘱里扣出有用情报",
+   "art": "bt_saloon_interior",
+   "mood": "tense",
+   "text": "[[hide:all]][[show:npc_bt_lucas:left]]酒保端着热茶与三明治餐盘走过来放稳时，故意弯下脊背拿脏抹布多擦了半秒木桌边沿。他趁周围没熟人注意这边，偏着嘴唇极低地朝着卢卡斯耳朵吐出一句紧绷的忠告。\n\n那几声字句又干又急，混在吧台另一头撞酒杯的哄笑里差点散成白烟。\n\n你拿肘关节稳稳压住油渍桌面，借着伸手拎锡皮冷水壶的一刹那，把半边耳朵顺着吵嚷人声往酒保方才转身留下的方向挪去——那几声沙哑口音还挂在木柱间没散净。\n\n卢卡斯当时正低头拿手杖勾稳椅腿，一时没能听真切，抬起脸刚想开口追问，那个精明的酒保却已经直起腰干脆利落转身走回了昏暗吧台后面。\n\n堂里好几桌醉汉敲酒杯猜拳吆喝得正响，唯有凑得最近那一瞬能勉强捞住几个快要散掉的字眼。",
+   "choices": [
+    {
+     "label": "【聆听】借着前倾端水杯的一瞬捉住酒保未咽回的半句实话（多技能）",
+     "to": "bt_21_saloon_aftermath",
+     "minutes": 5,
+     "repeat_text": "酒保已经缩回柜台阴影里擦酒杯，任谁眼神扫过去也不再抬头。",
+     "check": {
+      "skill": "listen",
+      "difficulty": "regular",
+      "fail": "bt_21_saloon_aftermath",
+      "pushable": true,
+      "push_fail": "bt_20_saloon_brawl_risk",
+      "great": {
+       "clue": "酒保暗中提示公司夜间沿西北旧铁轨外运货箱",
+       "text": "你一字不漏听清了：「别在黑夜走西北老铁轨，先去荒原猎人赛找向导或盯清那伙外地奇人。」"
+      },
+      "alternatives": [
+       {
+        "skill": "fast_talk",
+        "label": "【话术】迅速站起身顺手递去一枚银元套出后半句忠告",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_21_saloon_aftermath",
+        "fail": "bt_21_saloon_aftermath"
+       },
+       {
+        "skill": "charm",
+        "label": "【取悦】让埃莉诺借添热水微笑拉住酒保多聊两句",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_21_saloon_aftermath",
+        "fail": "bt_21_saloon_aftermath"
+       }
+      ]
+     }
+    },
+    {
+     "label": "不去追拦酒保，听周边猎人议论镇西的猎人比赛",
+     "to": "bt_21_saloon_aftermath",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_20_saloon_brawl_risk",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "翻倒的酒桌（冲突）",
+   "place": "酒吧木桌区",
+   "speaker": "醉酒帮闲",
+   "objective": "摆平挑衅的矿业公司护院打手",
+   "art": "bt_saloon_interior",
+   "mood": "danger",
+   "text": "[[bgm:danger]][[sfx:revolver_cock]][[shake]][[hide:all]]你追问的声调惹毛了邻桌正喝着劣质威士忌的矿业公司跟班。那大汉骂咧咧一脚踹翻长木凳，黑皮靴踩进泼洒的酒水里，指着亚托兰斯的泥外套狂笑，伸出糙手就要拽你领口。\n\n「又来了几个不懂公牛镇规矩的外乡穷鬼！今天让你也尝尝门外泥水坑是什么滋味！」邻桌另外两个醉醺醺的矿业帮闲也顺势起哄堵死了通道。\n\n亚托兰斯坐在桌角慢悠悠转着空酒杯看戏，连指尖都没动一下。玛莎右手已经贴在大衣内袋左轮木柄上，卢卡斯稳稳攥紧了硬木手杖铜头。\n\n酒馆里瞬间静了半拍，酒保缩回柜台底下。不放倒或吓退这头拦路熊，今儿休想体面走出大门。",
+   "choices": [
+    {
+     "label": "【战斗】动手放翻扑过来的矿业帮闲（可选择拔枪或搏击，支持撤离）",
+     "to": "bt_21_saloon_aftermath",
+     "combat": {
+      "enemy": {
+       "name": "矿业公司醉酒帮闲",
+       "hp": 9,
+       "brawl": 42,
+       "dodge": 25,
+       "damage": "1d4"
+      },
+      "win": "bt_21_saloon_aftermath",
+      "lose": "bt_21_saloon_aftermath",
+      "flee": "bt_21_saloon_aftermath",
+      "flee_skills": [
+       "dodge",
+       "stealth"
+      ]
+     }
+    },
+    {
+     "label": "【恐吓】慢条斯理拨开左轮击锤顶住对方腰眼逼退众人",
+     "to": "bt_21_saloon_aftermath",
+     "minutes": 5,
+     "check": {
+      "skill": "intimidate",
+      "difficulty": "regular",
+      "fail": "bt_21_saloon_aftermath"
+     }
+    }
+   ]
+  },
+  {
+   "id": "bt_21_saloon_aftermath",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "干粮收包与荒原风声",
+   "place": "酒吧后门出口",
+   "speaker": "玛莎",
+   "objective": "确认西郊猎人比赛为下一站",
+   "art": "bt_saloon_interior",
+   "mood": "calm",
+   "text": "[[bgm:western_theme]][[hide:all]][[show:npc_bt_martha:left]]酒馆总算消停下来。埃莉诺捏了捏包里用白纸仔细包好的三明治干粮，确定没被刚才的推搡挤成一团，又从兜里摸出手帕擦净钢笔尖，顺手把水壶塞好。\n\n卢卡斯整理好微皱的条纹外套，确认隐藏在衣料底下的厚实家伙样样安稳，手杖敲在木地板上发出笃笃脆响。亚托兰斯则伸懒腰站起身，拍掉皮衣肘弯的木屑。\n\n「我可不是来度假的，」玛莎把剩下的烟盒拍回大衣内袋，目光透过蒙尘玻璃窗望向西方，「我是靠接案子吃饭、实打实来挣钱的。大伙儿都提到了荒原那场猎人比赛，去那边肯定能撞出更多真线索。」",
+   "choices": [
+    {
+     "label": "整装推开酒馆侧门，迎着西北大风走向镇西荒原",
+     "to": "bt_22_town_exit_road",
+     "minutes": 10,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_22_town_exit_road",
+   "chapter": "序幕与第一幕：悬赏与黑车",
+   "title": "镇西灰土路",
+   "place": "公牛镇西郊路口",
+   "objective": "离开小镇前往荒原猎场",
+   "art": "bt_town_dusk",
+   "mood": "calm",
+   "event": true,
+   "event_pool": [
+    "ev_watch_skip",
+    "ev_sandwiches_warm"
+   ],
+   "text": "[[amb:bell_wind]][[fade:black]][[wait:0.4]]出了镇子往西走，风势陡然猛烈起来。卷起的灰土和干沙扑在脸上带着碱味，大衣衣摆被刮得啪啪乱甩，连呼吸都像咽了把干灰。\n\n脚下的车辙印越来越浅，两侧尽是贫瘠龟裂的荒土与枯死沙棘。还没等干冷秋风把小镇酒馆里的麦芽酒味和铁锈味从衣服上吹干净，路边就冒出一块歪斜钉在风化木桩上的白漆木牌。\n\n牌面上用粗笔写着「猎人比赛」四个大字，底下一道长长箭头，越过矮枯灌木丛直指苍茫荒原深处。远处隐隐飘来几声猎犬吠叫与试枪清脆响声。\n\n马靴踩进半化半干的土块里咯吱作响。卢卡斯停步回头望了一眼：公牛镇低矮的木棚屋顶沉在灰蒙蒙的尘雾里，唯独警局屋顶烟囱还冒着一小缕笔直的黑烟，三人扯紧衣领并肩走进冷风。",
+   "choices": [
+    {
+     "label": "顺着木牌箭头拐入荒原猎场外围",
+     "to": "bt_23_wasteland_sign",
+     "minutes": 15,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_23_wasteland_sign",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "猎人比赛的帐篷",
+   "place": "镇西荒原外缘",
+   "objective": "打量荒原猎场里各路古怪来客",
+   "art": "bt_wasteland_camp",
+   "mood": "calm",
+   "event": true,
+   "event_pool": [
+    "ev_hound_bark",
+    "ev_purple_ember"
+   ],
+   "text": "[[bgm:western_theme]][[amb:bell_wind]][[sfx:chapter_card]][[hide:all]]顺着箭头踏上荒原，空地上支起一顶硕大的帆布大帐篷。帐篷外面拴着十几匹高头大马、两辆敞篷卡车，还有一群狂吠刨土的猎犬。\n\n空气里混杂着马粪草料、枪油与干木柴烟味，四周几十号穿着皮背心与马靴的猎手都在忙着喂狗、擦枪、往帆布腰带里一颗颗塞进铜壳子弹，人声沸腾。\n\n埃莉诺揪着披肩紧跟在后头，小声念叨这阵仗像赶集一般热闹。\n\n玛莎在场地边缘稳住脚步，扫了一整圈。就在喧闹人群的最边角，偏偏站着一个彻底不动的人——披着厚斗篷，戴着面罩，肩上扛着一杆步枪，仰着头专心看天。",
+   "choices": [
+    {
+     "label": "【侦查】越过人群锁定角落那名披斗篷的怪客与他肩上的枪",
+     "to": "bt_24_stranger_sighting",
+     "minutes": 5,
+     "repeat_text": "那个披斗篷的家伙正垂眼擦拭肩头长枪，没再仰头望天。",
+     "check": {
+      "skill": "spot_hidden",
+      "difficulty": "regular",
+      "fail": "bt_29_contest_register",
+      "great": {
+       "clue": "斗篷神秘人所背步枪枪管过长且机匣样式不属于当代",
+       "text": "走近几步才看清那把枪——根本不是猎枪！枪管比猎枪长出半截，机匣样式也古怪极了，像某种军械却又不像见过的任何一种。"
+      },
+      "alternatives": [
+       {
+        "skill": "observe",
+        "label": "【观察】先看场上猎手反应，揪出最格格不入的那一个",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_24_stranger_sighting",
+        "fail": "bt_29_contest_register"
+       }
+      ]
+     }
+    },
+    {
+     "label": "先不搭理怪人，径直走到遮阳伞下的报名桌前打听赛制",
+     "to": "bt_29_contest_register",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_24_stranger_sighting",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "仰望天空的紫眼人",
+   "place": "猎场东侧草坡",
+   "speaker": "猎场管理员",
+   "objective": "靠近那名唱歌的神秘旅人搭话",
+   "art": "bt_wasteland_camp",
+   "mood": "eerie",
+   "text": "[[show:npc_bt_cke:right]]「那是谁？」玛莎歪头询问一旁擦汗的管理员。管理员拿铅笔指指角落撇嘴：「就那个神秘人啊！天天站那儿不动弹，不是在唱 Only you～，就是唱一些外语怪歌，有时还神经兮兮念叨什么嘟嘟嘟大大。」\n\n连旁边的拴马柱都快被猎手挤满了，唯独那斗篷人身侧空出三步没人愿挨近。\n\n你们走近几步，刚要看清那把沉重步枪的金属机匣，面罩遮挡之上恰巧露出两只眼睛。紫色的——不是浅褐色瞳仁在秋天日头底下偶尔反出的暗紫，是纯粹透亮的紫。\n\n更骇人的是，就在他转过头说话前的一刹那，那对紫眼珠里时不时闪过一道极锐利的高光，简直像玻璃镜片反射了一下太阳光。",
+   "choices": [
+    {
+     "label": "走上前递去一支香烟，顺势打听这个古怪旅人的底细",
+     "to": "bt_25_stranger_smoke",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_25_stranger_smoke",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "摩托与版权",
+   "place": "猎场东侧草坡",
+   "speaker": "神秘人",
+   "objective": "从神秘人怪诞的措辞里探听来历",
+   "art": "bt_wasteland_camp",
+   "mood": "eerie",
+   "text": "[[show:npc_bt_cke:right]]「兄弟，你这身衣服实在太酷了。我们外地来的，头一回看猎人比赛。」玛莎摸出一支烟递过去。「谢谢，我不吸烟。」声音从面罩布后头出来，极轻，也极平。\n\n「兄弟，打哪来的？也是这镇上的人？」「我是旅行者。」紫眼人目不转睛望回天空，「去寻找属于我的摩托。因为有了摩托，我就能写《摩托日记》，还不会被人举报侵犯版权。」\n\n玛莎夹烟的手僵在半空。「摩托？那是什么？」「就是某个医学博士骑着摩托和朋友绕着南美洲用的交通工具。」「版权？」「对不起，」玛莎摇摇头，「我实在听不懂你在说什么。」",
+   "choices": [
+    {
+     "label": "【心理学】紧盯面罩上方那对闪烁的紫眼试图读出真伪（可改用神秘学）",
+     "to": "bt_26_atalans_clash",
+     "minutes": 5,
+     "repeat_text": "笔记页角已经草草记下两行字：「摩托。版权。」后头画着大问号。",
+     "check": {
+      "skill": "psychology",
+      "difficulty": "hard",
+      "fail": "bt_26_atalans_clash",
+      "pushable": true,
+      "push_fail": "bt_28_eavesdrop_caught",
+      "alternatives": [
+       {
+        "skill": "occult",
+        "label": "【神秘学】推敲这番夹带「时间」与「旅者」的异端黑话",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_26_atalans_clash",
+        "fail": "bt_26_atalans_clash"
+       }
+      ]
+     }
+    },
+    {
+     "label": "把烟点着吸上一口，默默在笔记本上写下「摩托。版权。？」",
+     "to": "bt_26_atalans_clash",
+     "clue": "神秘旅人反复提及摩托与版权等异世字眼",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_26_atalans_clash",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "旧画古董与游侠",
+   "place": "荒原帐篷后侧",
+   "speaker": "亚托兰斯",
+   "objective": "偷听亚托兰斯与神秘人的私下交锋",
+   "art": "bt_wasteland_camp",
+   "mood": "tense",
+   "text": "[[show:npc_bt_atalans:left]][[show:npc_bt_cke:right]]这时候亚托兰斯从背后晃过来，脸上挂着的悠闲表情刷地裂了。「去你的，那个摩托日记故事看傻了吧你？披条斗篷蹲在草里，真当自己在荒原演铁血游侠呢。」\n\n那个人猛转过身：「哎，你这家伙怎么敢这么跟我说话？穿一身哥特旧衣裳，不知情的还当你是文艺复兴前后流窜出来的老古董！」「哈，别以为穿得怪一点就能跟我比。」\n\n亚托兰斯走近，直接凑到斗篷人耳朵边上说话。卢卡斯侧身把耳朵调过去却只听见满耳风声——他耳朵本来就不大好。玛莎背过身假装看远处靶位，往侧边悄悄挪了半步。",
+   "choices": [
+    {
+     "label": "【聆听】借背身看靶位的姿势偷听两人压在风里的暗语（多技能）",
+     "to": "bt_27_secret_whisper",
+     "minutes": 5,
+     "repeat_text": "两人已经各自偏开脸不再交谈，只剩风沙拍打篷布。",
+     "check": {
+      "skill": "listen",
+      "difficulty": "regular",
+      "fail": "bt_28_eavesdrop_caught",
+      "pushable": true,
+      "push_fail": "bt_28_eavesdrop_caught",
+      "alternatives": [
+       {
+        "skill": "stealth",
+        "label": "【潜行】贴着拴马桩影悄无声息摸近半步听清对话",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_27_secret_whisper",
+        "fail": "bt_28_eavesdrop_caught"
+       },
+       {
+        "skill": "spot_hidden",
+        "label": "【侦查】借远处反光观察两人的口型与嘴角动向",
+        "difficulty": "hard",
+        "minutes": 5,
+        "to": "bt_27_secret_whisper",
+        "fail": "bt_28_eavesdrop_caught"
+       }
+      ]
+     }
+    },
+    {
+     "label": "不趟这浑水，退回帐篷报名处专心研究猎人赛规则",
+     "to": "bt_29_contest_register",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_27_secret_whisper",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "未来的时间线",
+   "place": "荒原拴马桩旁",
+   "speaker": "神秘人",
+   "objective": "记下跨越时间线的恐怖对话",
+   "art": "bt_wasteland_camp",
+   "mood": "eerie",
+   "clue": "C柯与亚托兰斯存在跨越时间线的家族宿怨",
+   "sanity_loss": [
+    1,
+    2
+   ],
+   "text": "[[sfx:clue]][[sfx:sanity_drop]][[show:npc_bt_atalans:left]][[show:npc_bt_cke:right]]风间隙里，几句冰冷交锋字字清晰钻入耳膜。神秘人压着嗓子警告：「你别以为你是……就能肆意妄为。只要我想，只需要用枪在天上开一枪，你和你的家人都会灰飞烟灭。」\n\n亚托兰斯嘴角扬起：「是的呢，怎么不是。你的儿女在未来的时间线里霸占了我家人的东西，还把我们家改得面目全非。这本就不是秘密。」「可我们不是该演成普通人吗？一上来揭穿我干吗？」\n\n「只是想到你有这种闲情演这些，替你浪费的时间可惜。」「没事，我时间多的是。」停了一下，神秘人问：「那你一起去旅游吗？」「去啊，怎么了？」「没什么。」神秘人把枪从肩上放下来，就这么顺理成章加入了队伍。",
+   "choices": [
+    {
+     "label": "强压住背脊窜起的寒意，合上写着「摩托。版权。」的笔记前往报名处",
+     "to": "bt_29_contest_register",
+     "trust": {
+      "atalans": 1,
+      "cke": 1
+     },
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_28_eavesdrop_caught",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "镜面一样的紫眼",
+   "place": "荒原帐篷侧",
+   "speaker": "神秘人",
+   "objective": "在紫眼的冷冽反光下稳住心神",
+   "art": "bt_wasteland_camp",
+   "mood": "eerie",
+   "sanity_loss": [
+    2,
+    3
+   ],
+   "text": "[[flash:white]][[sfx:sanity_drop]][[show:npc_bt_cke:right]]正待凝神去抓后半句，一阵大风吹斜草叶把话音全数卷散。面罩上的两只紫眼却恰恰偏转过来，正对上你的视线。\n\n那两道紫光后头什么都没有——没有情绪，没有温度，甚至没有普通人的瞳孔收缩，活像两面冷冰冰的镜子，在秋阳下刺得眼仁隐隐生疼。\n\n周围热闹的猎犬吠叫与谈笑都在那一瞬被隔在了耳朵外头，手指按上枪套才觉出指背微微发凉。等视线重新聚焦回帐篷区，掌心早已被冷汗湿透。\n\n你下意识摸向腰侧怀表核对走针，银壳指针却卡停了一瞬才啪地跳过去。埃莉诺在旁吓得吸了口凉气，两人随即各自散开，神秘人扛起步枪跟上了队尾。",
+   "choices": [
+    {
+     "label": "揉了揉发酸的太阳穴，顺道前往遮阳伞报名处打听情况",
+     "to": "bt_29_contest_register",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_29_contest_register",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "遮阳伞下的账本",
+   "place": "荒原比赛报名处",
+   "speaker": "猎场管理员",
+   "objective": "报名参赛并向管理员打听公牛镇生计",
+   "art": "bt_wasteland_camp",
+   "mood": "calm",
+   "text": "[[bgm:western_theme]][[hide:all]]报名处摆在一把大遮阳伞下面。穿得挺体面的登记员衬衫袖口夹着金属夹子，桌上摊开一本厚册子。「首先你需要一把上好的猎枪，其次要有精准的枪法。」他上下打量玛莎一眼，「女士也要下场？嗯……倒也不是不行，只是没先例。」\n\n「今天怎么定胜负？」登记员指指后场铁笼：「先猎红鸟，放飞五分钟后开打带回一只算晋级；趁天光正好加赛固定靶；傍晚再猎郊狼。一等奖两头牛加一匹马，二等奖两头牛，三等奖一头牛和一头猪。」\n\n「那矿上的人除了挖矿还靠什么糊口？」他合上册子笑笑：「有养些牲畜和种地，可惜土太薄了，少得很。哦对了值得一提的是——比赛完今天打猎的所得物，全都会是今晚的晚餐。」\n\n「对了，别嫌奖金里那头猪寒碜。」登记员压低半截下巴，钢笔帽朝荒原东边的木桩栅栏一点，「今年全镇的肥猪都金贵得很，谁家圈里少一头，警长都要过问半天呢。」",
+   "choices": [
+    {
+     "label": "绕到遮阳伞后方拴狗木桩，跟牵猎犬的老人打听荒原西北坡动静（可选）",
+     "to": "bt_29b_hound_kennel",
+     "minutes": 5
+    },
+    {
+     "label": "交上报名名额拎起枪械，迎向第一场猎红鸟比赛",
+     "to": "bt_30_bird_hunt",
+     "minutes": 20,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_29b_hound_kennel",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "不敢朝西北吠的猎犬",
+   "place": "荒原后场拴犬木桩",
+   "speaker": "老训犬手",
+   "objective": "从猎犬异常表现中打听西北矿区近况",
+   "art": "bt_wasteland_camp",
+   "mood": "tense",
+   "text": "[[sfx:clue]][[hide:all]][[show:npc_bt_eleanor:left]]拴犬区绑着七八条瘦骨嶙峋的猎狐犬，个个喉咙里挤着低沉呜咽，尾巴紧紧夹在后腿缝里。哪怕老训犬手把整盆带血的碎羊肝端到鼻尖前，几条狗也只敢朝东南方向缩着打转。\n\n埃莉诺蹲下试着伸手去顺最边上那条老猎犬的背毛，手刚碰过去，老狗浑身硬得跟铁板一块，偏头死死盯着西北山坡上不肯散的灰白雾团，却连半声汪都不敢叫出口。\n\n老训犬手甩了口烟丝苦笑：「别逗它们了姑娘。上礼拜追伤狼跑过西北废矿渣堆的两条头犬，爬回来以后连生肉都不肯咬，整宿对着矿棚方向抖腿——那里头可不是狼窝。」",
+   "choices": [
+    {
+     "label": "【说服】递给老汉一根卷烟，套问矿渣堆那边夜里到底运过什么（可选）",
+     "to": "bt_30_bird_hunt",
+     "minutes": 5,
+     "check": {
+      "skill": "persuade",
+      "difficulty": "regular",
+      "fail": "bt_30_bird_hunt",
+      "great": {
+       "clue": "猎犬惧怕西北废矿堆并见过蒙帆布车夜间倒灰土",
+       "text": "老头压低帽檐挤出半句实话：「半夜三点常有蒙着黑帆布的大车往旧坑倒生石灰和湿草席，臭得连秃鹫都不落。」"
+      }
+     }
+    },
+    {
+     "label": "谢过老训犬手提枪返回放飞线，赶第一声开赛哨音",
+     "to": "bt_30_bird_hunt",
+     "clue": "西北废矿区连猎犬都惧怕不敢靠近",
+     "minutes": 15,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_30_bird_hunt",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "鲜红得不合时节的鸟",
+   "place": "荒原放飞区",
+   "objective": "在猎鸟赛中展露枪法或盯紧神秘人动作",
+   "art": "bt_wasteland_camp",
+   "mood": "tense",
+   "text": "[[sfx:gunshot]][[wait:0.3]][[sfx:gunshot]][[show:npc_bt_lucas:left]]下午，比赛开始了。工作人员手里提着铁丝笼站在荒原不同方位。笼子里的鸟全是红的——一种极其鲜艳的红，红得一点不像这个干枯秋天该有的颜色。\n\n哨响，笼门打开，红鸟振翅乱飞，五分钟之内不许开枪。冷风刮过秃草坡，几十团鲜红羽毛直扑灰白秋空，在稀薄日头底下宛如溅开半空的大滴鲜血。\n\n五分钟一过，整片荒原枪声响成一片。卢卡斯举起枪——他这辈子摸过的枪比他见过的人还多。他瘸了一条腿，走不快，但站着不动的时候，他的手比谁都稳。\n\n可玛莎没去看卢卡斯，她把目光死死锁定在第一个举起步枪的神秘人身上。",
+   "choices": [
+    {
+     "label": "【射击】站稳重心一枪击落高空红鸟，同时盯住神秘人开火（可改用侦查）",
+     "to": "bt_31_bird_hit_great",
+     "minutes": 20,
+     "repeat_text": "红鸟早已悉数落入猎袋，围观猎手正赶往靶场准备下一轮。",
+     "check": {
+      "skill": "firearms",
+      "difficulty": "regular",
+      "fail": "bt_32_bird_miss",
+      "great": {
+       "clue": "神秘人的异界机械眼与超时代后坐力步枪",
+       "text": "红鸟在半空盘旋一圈带着那身鲜红直坠下去！余光也死死捕捉到：那家伙举枪瞄准时眼睛一直在闪，枪口极其缓慢微调，开火后的后坐力震得衣料抖幅远超常枪！"
+      },
+      "alternatives": [
+       {
+        "skill": "spot_hidden",
+        "label": "【侦查】暂不争先，死死盯住神秘人瞄准开火的微动作",
+        "difficulty": "regular",
+        "minutes": 20,
+        "to": "bt_31_bird_hit_great",
+        "fail": "bt_32_bird_miss"
+       }
+      ]
+     }
+    },
+    {
+     "label": "留着子弹节省精力，跟着队伍稳步转往固定靶场",
+     "to": "bt_33_target_duel",
+     "minutes": 20,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_31_bird_hit_great",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "通向另一个世界的眼睛",
+   "place": "荒原猎鸟落点",
+   "speaker": "卢卡斯",
+   "objective": "消化刚才那记违背常理的射击细节",
+   "art": "bt_wasteland_camp",
+   "mood": "eerie",
+   "clue": "神秘人的异界机械眼与超时代后坐力步枪",
+   "text": "[[sfx:clue]][[show:npc_bt_lucas:left]][[show:npc_bt_martha:right]]把红鸟捡回来交给管理员，恭喜声报出第十三个晋级名额。其他人只看见一个人举起枪、然后一只鸟掉下来；卢卡斯却看清了全程。\n\n「他瞄准的时候眼睛一直在闪，」卢卡斯压低嗓音，眼神沉下来，「不是眨，是持续地、有节奏地发亮。枪口也在几乎看不出来的幅度下自己微调，等开火后那道光才灭。后坐力从衣服抖动来看，比世上任何步枪都凶得多。这是当代枪支能做的吗？」\n\n玛莎望着斗篷客收枪的背影缓缓说道：「所以有可能，他的眼睛通向另一个世界。」",
+   "choices": [
+    {
+     "label": "将这条骇人观察记入笔记，步行转往下午固定靶比赛场地",
+     "to": "bt_33_target_duel",
+     "minutes": 15,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_32_bird_miss",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "惊飞的红羽",
+   "place": "荒原放飞区",
+   "objective": "擦掉脸面遗憾赶赴下一轮",
+   "art": "bt_wasteland_camp",
+   "mood": "tense",
+   "text": "[[hide:all]]枪口偏了一线，铅弹只削断两根鲜红尾羽，那只红鸟骤然折翼窜入远坡灌木丛没了影。远处响起别的猎手得手的欢呼声，衬得手里发烫的空枪膛分外冷清。\n\n等回过神想去盯神秘人怎么打，人家早已从容收枪领了头名木牌，站在帐篷阴凉处仰头看云，连肩头斗篷都没沾半星火药灰。\n\n风里散着几声连发留下的硝烟灰。卢卡斯倒是顺手打下了一只肥红鸟塞进猎袋，走来拍拍你肩头：「别急，活鸟乱扑腾，固定靶可不会长翅膀飞走。」\n\n周围一群老猎手打着哈哈扛着猎枪朝靶场那头聚过去，埃莉诺悄悄走来安慰了两句。固定靶加赛的木靶架已经排开在风里，正好扳回一局。",
+   "choices": [
+    {
+     "label": "咬牙收枪稳住呼吸，在固定靶项目把场子找回来",
+     "to": "bt_33_target_duel",
+     "minutes": 15,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_33_target_duel",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "手枪卡壳",
+   "place": "荒原固定靶场",
+   "objective": "及时排障保住手枪速射名次",
+   "art": "bt_wasteland_camp",
+   "mood": "tense",
+   "text": "[[sfx:revolver_cock]][[shake]][[show:npc_bt_lucas:left]]午后固定靶加赛紧锣密鼓开打——先打霰弹枪，再换手枪，全程卡表计时。荒原风向飘忽不定，远处一排刷白石灰的木靶在枯草风里微微晃动。\n\n第一轮霰弹枪打得干脆利落，铅霰砸得木靶接连炸飞木屑。可换到手枪连射时，扳机突然死死咬住——手枪卡壳出问题了！铁弹壳死死斜卡在抛壳窗铜钩下，滑套退了一半卡死在导轨正中。\n\n围观的几个当地牛仔抱起双臂吹起不怀好意的口哨，裁判拇指正往秒表归零钮上压。拐杖在松软泥地上又猛地一滑，必须立刻摸出病灶把枪拆通打完！",
+   "choices": [
+    {
+     "label": "【机械维修】翻转枪身卸下弹匣/退弹，盲拨枪机排除卡滞（多技能）",
+     "to": "bt_34_gun_wives",
+     "minutes": 15,
+     "repeat_text": "枪械早已清理完好，固定靶架正被人撤出空地。",
+     "check": {
+      "skill": "mechanical_repair",
+      "difficulty": "regular",
+      "fail": "bt_35_target_mishap",
+      "pushable": true,
+      "push_fail": "bt_35_target_mishap",
+      "alternatives": [
+       {
+        "skill": "int",
+        "label": "【智力】靠直觉灵感瞬间辨明卡弹位置顺手拨正击锤",
+        "difficulty": "regular",
+        "minutes": 15,
+        "to": "bt_34_gun_wives",
+        "fail": "bt_35_target_mishap"
+       },
+       {
+        "skill": "agility",
+        "label": "【敏捷】稳住手杖重心强行抖腕震松阻铁完成补射",
+        "difficulty": "hard",
+        "minutes": 15,
+        "to": "bt_34_gun_wives",
+        "fail": "bt_35_target_mishap"
+       }
+      ]
+     }
+    },
+    {
+     "label": "放弃最后一轮手枪计时直接认输，专心备战傍晚猎郊狼",
+     "to": "bt_36_coyote_dusk",
+     "minutes": 15,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_34_gun_wives",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "大老婆与小老婆",
+   "place": "荒原固定靶场",
+   "speaker": "卢卡斯",
+   "objective": "领走第三名牛与香肠并听段冷笑话",
+   "art": "bt_wasteland_camp",
+   "mood": "calm",
+   "text": "[[sfx:gunshot]][[sfx:toast]][[show:npc_bt_martha:right]][[show:npc_bt_lucas:left]]你清楚问题出在哪儿——把枪翻过来卸开结构，手指伸进枪机里利落拨了两下，重新装好抬手清靶！最后三发全数咬进靶心红圈，裁判掐表报出第三名！奖品是一头活牛外加一大挂熏得油亮的香肠。\n\n卢卡斯面不改色地把香肠一根根塞进帆布包：「全牛宴。」一旁的玛莎看得直啧舌，抱着双臂打量这位平时连衣服都不会搭的少爷：「所以小卢是在富豪家里练出这手神枪法的？」\n\n「其实是对枪械着了魔，」卢卡斯一本正经答道，「每一把枪都是老婆。」玛莎愣了下：「那刚买的那把左轮也是老婆吗？」「小老婆。」",
+   "choices": [
+    {
+     "label": "把香肠也分进帆布干粮袋，迎着暮色准备傍晚的猎郊狼",
+     "to": "bt_36_coyote_dusk",
+     "trust": {
+      "eleanor": 1
+     },
+     "minutes": 20,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_35_target_mishap",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "发烫的枪膛",
+   "place": "荒原固定靶场",
+   "objective": "裹好夹伤的手指赶赴黄昏围猎",
+   "art": "bt_wasteland_camp",
+   "mood": "danger",
+   "damage": [
+    1,
+    2
+   ],
+   "text": "[[sfx:hurt]][[hide:all]]慌乱间手指被死死咬住的金属构件狠狠夹破了皮，火药热烟呛得眼角发酸，拐杖彻底砸进泥巴里。裁判按下怀表叹气摇头，固定靶计时成绩归零，白白丢掉了第三名那挂熏香肠和整头活牛的彩头。\n\n等卢卡斯从你手里接过发烫枪身敲出卡死铜壳，隔壁赛道早已欢呼着牵走那头系红绳的奖品壮牛，连半截香肠皮都没留下来。\n\n玛莎看着狼狈收枪的模样忍不住摇摇头，却也没多讽刺什么。埃莉诺赶紧跑上来摸出干净手帕替你按住渗血虎口，北边枯草坡拉出越来越冷的长影，下一轮可要伏在草窝里猎咬人的真郊狼了。",
+   "choices": [
+    {
+     "label": "忍着指缝辣痛收枪起身，随众人潜伏进傍晚草丛猎郊狼",
+     "to": "bt_36_coyote_dusk",
+     "minutes": 20,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_36_coyote_dusk",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "冷露草丛里的狼径",
+   "place": "荒原西侧枯草坡",
+   "objective": "在黑夜视线受阻时凭经验猎获郊狼",
+   "art": "bt_wasteland_camp",
+   "mood": "tense",
+   "text": "[[bgm:eerie]][[amb:bell_wind]][[hide:all]]猎郊狼在傍晚开始。西边天幕红得发黑，转眼就彻底暗透。荒原没有半盏路灯，只剩远处大帐篷那边还亮着几盏昏黄摇晃的汽灯，在寒风里像几点飘零火星。\n\n众人各自散开趴进半人高的干枯草堆。眼睛在这个昏暗光线下根本看不见狼影，草叶上凝出的冰冷露水一点点渗进裤腿，冻得膝盖和小腿生疼发木。\n\n左轮冰冷的钢枪管贴着掌心，连同肘底潮湿砂砾一起往上渗寒气。远处大营地隐约飘来几声试枪脆响，随后又是压顶的荒原长风，吹得枯草梢低头折腰。\n\n熬着性子一动不动趴了一个多钟头，耳边只剩风吹枯梗的沙沙响。你忽然想明白了一件事：不需要看见狼——只需要算准狼会打哪儿过，等草自己动起来。",
+   "choices": [
+    {
+     "label": "【体质】硬扛冷露伏草不动，凭判断等草动的一瞬开枪（多技能）",
+     "to": "bt_38_campfire_feast",
+     "minutes": 45,
+     "repeat_text": "草坡上的狼踪早被众人清理干净，营地中央已经架起熊熊篝火。",
+     "check": {
+      "skill": "con",
+      "difficulty": "regular",
+      "fail": "bt_37_coyote_cold_fail",
+      "pushable": true,
+      "push_fail": "bt_37_coyote_cold_fail",
+      "great": {
+       "clue": "黑夜荒原中精确伏击的郊狼路线图",
+       "text": "等了很久，前头三步野草一晃——枪声炸开，一头壮硕郊狼应声扑倒！干脆漂亮的一枪叫周围几名老猎手竖起拇指。"
+      },
+      "alternatives": [
+       {
+        "skill": "track",
+        "label": "【追踪】摸黑沿浅沟爪痕算出郊狼下山饮水的必经兽道",
+        "difficulty": "regular",
+        "minutes": 45,
+        "to": "bt_38_campfire_feast",
+        "fail": "bt_37_coyote_cold_fail"
+       },
+       {
+        "skill": "firearms",
+        "label": "【射击】听风辨位抢先盲射草丛晃动处击倒夜狼",
+        "difficulty": "hard",
+        "minutes": 45,
+        "to": "bt_38_campfire_feast",
+        "fail": "bt_37_coyote_cold_fail"
+       }
+      ]
+     }
+    },
+    {
+     "label": "不想冻伤筋骨，提前起身撤回亮着火光的营地帐篷",
+     "to": "bt_38_campfire_feast",
+     "minutes": 30,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_37_coyote_cold_fail",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "草茬里的寒气",
+   "place": "荒原西侧枯草坡",
+   "objective": "拖着僵冷双腿回到营地取暖",
+   "art": "bt_wasteland_camp",
+   "mood": "tense",
+   "damage": [
+    1,
+    2
+   ],
+   "text": "[[sfx:hurt]]冰凉露水把衣裤浇得又沉又僵，鼻尖都冻得没了知觉。等来等去，反倒从侧背顺风草坡蹿过一头狂奔的瘦野狼！\n\n仓促转身甩枪时，干硬沙棘草茬划破掌心和腕骨，猎物转眼溜进黑土沟没了影，只留下一串急促奔逃的碎土响。风哨穿过荒原洼地刮得牙关打颤，远方帐篷灯影也跟着昏昏晃了一阵。\n\n玛莎走过来拍了拍你肩上的草屑：「行了，没打着算它跑得快。」亚托兰斯早提着枪先一步走回营地中央。\n\n你活动着冻麻的膝盖扶杖站起，迎着夜风搓热僵硬手指，只见营地中央已经燃起冲天烈火，烤肉与啤酒的焦香正随夜风飘过来。",
+   "choices": [
+    {
+     "label": "一瘸一拐摸回营地篝火边烘烤衣角",
+     "to": "bt_38_campfire_feast",
+     "minutes": 15,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_38_campfire_feast",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "篝火旁的叉菜大战",
+   "place": "荒原营地篝火旁",
+   "speaker": "玛莎",
+   "objective": "留意篝火对面那对怪人的异常反光与轮廓",
+   "art": "bt_wasteland_camp",
+   "mood": "calm",
+   "event": true,
+   "event_pool": [
+    "ev_purple_ember",
+    "ev_sandwiches_warm"
+   ],
+   "text": "[[bgm:eerie]][[amb:ambience]][[show:npc_bt_atalans:left]][[show:npc_bt_cke:right]]夜里主办方把当天打到的猎物全做了。狼皮剥下来一排摊晒在帐篷外的木架上，夜风一吹就晃。中央火堆旁，牛肉、猪肉、烤鸟与香肠一锅接一锅端出，长桌堆满面包土豆、煮豆子和大桶啤酒。玛莎在裤腿上擦擦手低下头：「感谢主的恩赐，同时也感谢小卢的好枪法。」\n\n火光另一边，神秘人拉着亚托兰斯走到旁边桌角。一开始两人互相叉菜，客气得完全不像下午还在互骂的人。随后菜差点掉地，叉子撞作一团，接着彻底不演了——整盘炖菜甩到对方脸上，桌底下两双脚互相猛踢，最后两人一路打着滚跌进黑草丛。\n\n那是一场荒诞的踩鞋子大战、往衣服上吐口水大战与互打巴掌大战。等管理员听到动静凑近时，只看见神秘人骑在亚托兰斯身上，一只手高高扬着正要往下扇，停在半空又缓缓落下来——落在她脸上，却不是巴掌。",
+   "choices": [
+    {
+     "label": "【神秘学】别盯他们打闹的动作，抽支烟冷眼扫向火光拖出的影子（可改用侦查）",
+     "to": "bt_39_shadow_mismatch",
+     "minutes": 10,
+     "repeat_text": "火光拉出的长影已经恢复正常，那两人各自拍净草屑坐回长凳。",
+     "check": {
+      "skill": "occult",
+      "difficulty": "regular",
+      "fail": "bt_41_camp_night_watch",
+      "pushable": true,
+      "push_fail": "bt_39_shadow_mismatch",
+      "alternatives": [
+       {
+        "skill": "spot_hidden",
+        "label": "【侦查】盯紧篝火烈焰背面地面的光影轮廓变化",
+        "difficulty": "regular",
+        "minutes": 10,
+        "to": "bt_39_shadow_mismatch",
+        "fail": "bt_41_camp_night_watch"
+       },
+       {
+        "skill": "psychology",
+        "label": "【心理学】看穿那场看似胡闹打架底下真正的试探频率",
+        "difficulty": "hard",
+        "minutes": 10,
+        "to": "bt_39_shadow_mismatch",
+        "fail": "bt_41_camp_night_watch"
+       }
+      ]
+     }
+    },
+    {
+     "label": "懒得管两个疯子在草丛折腾，抓紧吃饱休息准备夜探矿区",
+     "to": "bt_41_camp_night_watch",
+     "minutes": 10,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_39_shadow_mismatch",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "对不上的两条影子",
+   "place": "荒原营地篝火背光处",
+   "objective": "目睹超常时空影错位并决定是否深究",
+   "art": "bt_wasteland_camp",
+   "cg": "bt_cg_campfire_shadows",
+   "mood": "eerie",
+   "clue": "篝火火光下C柯与亚托兰斯的影子短暂错位",
+   "sanity_loss": [
+    2,
+    3
+   ],
+   "text": "[[cg:bt_cg_campfire_shadows]][[flash:white]][[sfx:sanity_drop]][[wait:0.5]]你做查案这一行有些年头，见过无数解释不通的邪门事，学会的办法永远是：解释不通就先记下来，别急着下结论。你点了一支烟，视线没有落在他们的动作上，而是越过去盯住他们的影子。\n\n火光在两人身后拉出两条极长的影子。影子也在动，但和真人的动作完全对不上！不是慢半拍，是截然相反——人往左倾，影子往右歪；人高高抬起手臂，影子反而往回猛缩。\n\n那错位持续了一两秒，随后倏忽对上。你把烟从嘴边拿下来看了很久又放回去，谁也没告诉，只在笔记本上写下一行字：「火。影子。对不上。」",
+   "choices": [
+    {
+     "label": "合上本子趁夜色未散，悄悄凑近余烬边听两人最后半分钟私语（开启里线）",
+     "to": "bt_40_inner_shadow",
+     "minutes": 10,
+     "once": true
+    },
+    {
+     "label": "把秘密压进心底不去惊动他们，带队整理装具准备前往西北矿区",
+     "to": "bt_41_camp_night_watch",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_40_inner_shadow",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "里篇 · 错位之影的私约",
+   "place": "熄灭半边的篝火堆侧",
+   "speaker": "亚托兰斯",
+   "objective": "破译两人在公牛镇汇合的真正节点",
+   "art": "bt_cg_campfire_shadows",
+   "cg": "bt_cg_campfire_shadows",
+   "mood": "eerie",
+   "clue": "公牛镇西北矿区下存在吸引跨界者的三线裂隙坐标",
+   "text": "[[fade:black]][[title:里篇·错位之影]][[wait:0.6]][[sfx:inference]][[show:npc_bt_atalans:left]][[show:npc_bt_cke:right]]火堆快塌进灰烬时，亚托兰斯慢条斯理抹去颊边菜渍，黑圆顶帽在余烬红光里压出一道冷硬帽檐。紫眼旅人站在一臂开外，斗篷下摆纹丝不动。\n\n「别绕弯子了，你挑在公牛镇落脚不光是为了找摩托车。」亚托兰斯勾起嘴角，「西北那口废矿底下那条线又松动了，对不对？里头的东西已经在照着外边来过的人影往外试探了。」\n\n神秘人没有辩解，镜面似的紫眸深处划过一丝冷光：「既然你也闻着坐标跑来添乱，一会儿进了洞就盯好你自己的影子和枪——别叫底下的模仿货抢先一步爬上地面。」",
+   "choices": [
+    {
+     "label": "记牢这句警告悄然退回队伍，准备即刻进军西北矿区",
+     "to": "bt_41_camp_night_watch",
+     "trust": {
+      "atalans": 1,
+      "cke": 1
+     },
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_41_camp_night_watch",
+   "chapter": "第二幕：荒原猎场与错影",
+   "title": "夜风逼近西北矿山",
+   "place": "荒原营地北口",
+   "objective": "清点弹药干粮，赶在黑车封锁前潜入矿区木屋",
+   "art": "bt_wasteland_camp",
+   "mood": "tense",
+   "text": "[[cg:clear]][[hide:all]][[bgm:task_timer]][[sfx:clock_warning]][[wait:0.4]]夜幕彻底压了下来。远方公牛镇通往矿山的土路上晃起两道雪亮轿车灯柱，正贴着盘山弯道缓缓上爬，在黑夜里拉出两道冷光。\n\n篝火已经压成一摊暗红余炭，荒原晚风吹得油布帐篷呼呼作响。远方镇口警局隐约飘来半声闷雷似的散枪响，随风碎在干草梢头。\n\n埃莉诺抱紧塞着油纸包三明治和笔记的手提包，悄悄压平翘起的包盖；卢卡斯仔细掰开双管霰弹枪检查过两发实弹再咔哒合紧，亚托兰斯弹掉皮衣肘部泥屑，紫眼旅人拎起长枪站定队尾。\n\n要是等公司黑车在 21:30 彻底封死矿区铁轨与隔离木板房，外乡人想再悄无声息接近矿洞可就难了！必须在车队合围之前抢步赶到矿区！",
+   "choices": [
+    {
+     "label": "【限时行动】全速摸往西北矿区铁轨，赶在 21:30 封锁合围前探查隔离木屋",
+     "to": "bt_42_mine_surface",
+     "start_task": "task_wasteland_lockdown",
+     "minutes": 30,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_42_mine_surface",
+   "chapter": "第三幕：矿区木屋与白骨生肉",
+   "title": "铁轨边的弹壳与血沫",
+   "place": "西北矿区地面轨道旁",
+   "objective": "查明矿区作业异常并应对公司安保",
+   "art": "bt_mine_quarters",
+   "mood": "tense",
+   "event": true,
+   "event_pool": [
+    "ev_warm_brass",
+    "ev_scratch_wood"
+   ],
+   "text": "[[bgm:investigation_tense]][[amb:bell_wind]][[sfx:chapter_card]][[hide:all]]从镇子往西北爬坡先到矿区上面。装满灰黑矿石的铁矿车一辆接一辆被人拉出来，哐当倒空在栈桥底下，再默默推回洞里去。\n\n推车的矿工浑身裹满干灰，热汗从煤尘底下流下来，在下巴和脖颈冲出一道一道惨白水痕。他们谁也不跟谁说话，拉车迈步的节奏齐整得吓人，像一场不需要任何人挥棒指挥的哑巴合唱。\n\n玛莎在生锈铁轨边站定低头：泥土里踩进成片铜弹壳，有的生满绿锈，有的还带新火药味。碎石边还落着一摊摊带泡沫的内伤血——不是划破手脚流出来的红血，是从嘴和鼻子里硬咳出来的。",
+   "choices": [
+    {
+     "label": "先拐进轨旁无人看守的铁皮秤房，偷翻地面矿工派工簿（可选调查）",
+     "to": "bt_42b_mine_office",
+     "minutes": 10
+    },
+    {
+     "label": "【侦查】蹲下分拣新旧弹壳口径与血沫喷溅方向（可改用医学）",
+     "to": "bt_43_company_guard",
+     "minutes": 10,
+     "repeat_text": "轨道边弹壳已被你们踩记住分布，前头矿区保安已经迎面走近。",
+     "check": {
+      "skill": "spot_hidden",
+      "difficulty": "regular",
+      "fail": "bt_43_company_guard",
+      "great": {
+       "clue": "矿区铁轨旁的大量弹壳与咳血泡沫",
+       "text": "这片弹壳全出自点四五冲锋枪，呈扇面洒在矿工棚前方的空地上，显然不久前这里刚爆发过一阵武装驱散。"
+      },
+      "alternatives": [
+       {
+        "skill": "medicine",
+        "label": "【医学】检验血沫气泡确认这是重击胸肋兼肺疾诱发的内出血",
+        "difficulty": "regular",
+        "minutes": 10,
+        "to": "bt_43_company_guard",
+        "fail": "bt_43_company_guard"
+       }
+      ]
+     }
+    },
+    {
+     "label": "低声记下「这里出过事」，起身迎向走过来的制服安保",
+     "to": "bt_43_company_guard",
+     "clue": "矿区铁轨旁的大量弹壳与咳血泡沫",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_42b_mine_office",
+   "chapter": "第三幕：矿区木屋与白骨生肉",
+   "title": "铁皮秤房的派工薄",
+   "place": "矿区地磅铁皮小屋",
+   "objective": "翻查地面派工簿与夜间封锁领料单，摸清矿区停产内幕",
+   "art": "bt_mine_quarters",
+   "mood": "tense",
+   "text": "[[sfx:page_flip_big]][[hide:all]][[show:npc_bt_martha:left]]趁着那队哑巴矿工低头推车拐过堆栈木棚，玛莎矮身溜进铁轨西侧一间半敞门的地磅秤房。屋里生着一只冷掉的煤铁炉，桌上摊着厚厚的油布派工簿，旁边摆着两盒未开封的铜钥匙坯。\n\n卢卡斯站在门缝后替她望风，指尖稳稳按在手杖黄铜柄头。玛莎拿铅笔尾端快速挑开一页页沾满灰手指印的考勤表，眉头忽然拧成死结——\n\n最近半个月里，三号与四号深井的早晚班签字栏全是同一支红铅笔补画的连环对勾。原本应贴矿灯领取牌的钉板全空着，反倒多出十几张「隔离木屋加领石灰粉与铁链」的急件领条。",
+   "choices": [
+    {
+     "label": "【侦查】细看领料单末尾的签名笔迹与日期涂改（可选）",
+     "to": "bt_43_company_guard",
+     "minutes": 5,
+     "check": {
+      "skill": "spot_hidden",
+      "difficulty": "regular",
+      "fail": "bt_43_company_guard",
+      "great": {
+       "clue": "矿业公司半月前起大量领用生石灰与铁链封锁木屋",
+       "text": "签批人把「消杀生石灰八百磅」的领条折角压在账本夹层，落款日期正好与第一名外乡赏金客失踪重合。"
+      }
+     }
+    },
+    {
+     "label": "把派工簿原样压回桌角，退回铁轨正路迎上走来的矿区安保",
+     "to": "bt_43_company_guard",
+     "clue": "矿区半月来无人下井却大量领用生石灰与铁链",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_43_company_guard",
+   "chapter": "第三幕：矿区木屋与白骨生肉",
+   "title": "大脑过载",
+   "place": "矿区铁轨检查口",
+   "speaker": "神秘人",
+   "objective": "摆平阻拦外乡人的矿业公司安保",
+   "art": "bt_mine_quarters",
+   "mood": "tense",
+   "text": "[[show:npc_bt_cke:right]][[show:npc_bt_eleanor:left]]「这里出过事。」玛莎话音未落，一个穿深蓝矿业公司制服的男人迎面踱过来。他手里拎着包铁木警棍，腰间挂着铜哨，开口便是一句硬邦邦的：「没事，不让看。」\n\n卢卡斯往前迈了半步试着亮派头：「我们是警局那边过来的。」「证件。」卢卡斯把手伸进口袋摸了摸，又空着手抽出来——他那身在镇上还算体面的料子，在这座拿子弹说话的矿区里什么都不是。\n\n卢卡斯看玛莎一眼，玛莎看神秘人一眼。神秘人往前踏了半步站到安保正对面，开口吐出一段话——说得极快极轻，根本不是英语，也不是世上任何一种听过的语言，简直像把十几个词死死压在一处从牙缝挤出来。安保睁大眼睛，瞳孔猛然散开。",
+   "choices": [
+    {
+     "label": "静看神秘人压低声音继续吐字，放任那名安保当场晕厥过去",
+     "to": "bt_45_quarters_row",
+     "trust": {
+      "cke": 1
+     },
+     "sanity_loss": [
+      1,
+      1
+     ],
+     "minutes": 5,
+     "once": true
+    },
+    {
+     "label": "【话术】抢在神秘人放倒对方前扯出警长名头糊弄安保放行（多技能）",
+     "to": "bt_45_quarters_row",
+     "minutes": 10,
+     "check": {
+      "skill": "fast_talk",
+      "difficulty": "regular",
+      "fail": "bt_44_guard_clash",
+      "pushable": true,
+      "push_fail": "bt_44_guard_clash",
+      "alternatives": [
+       {
+        "skill": "persuade",
+        "label": "【说服】塞两张零钞声称只是去木板房寻失散亲戚",
+        "difficulty": "regular",
+        "minutes": 10,
+        "to": "bt_45_quarters_row",
+        "fail": "bt_44_guard_clash"
+       },
+       {
+        "skill": "stealth",
+        "label": "【潜行】打手势带队绕开探照灯柱翻过货堆摸向木屋排",
+        "difficulty": "regular",
+        "minutes": 10,
+        "to": "bt_45_quarters_row",
+        "fail": "bt_44_guard_clash"
+       }
+      ]
+     }
+    },
+    {
+     "label": "懒得废话也不信怪招，直接拎手杖亮家伙硬闯过去",
+     "to": "bt_44_guard_clash",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_44_guard_clash",
+   "chapter": "第三幕：矿区木屋与白骨生肉",
+   "title": "铁轨边的警棍（冲突）",
+   "place": "矿区铁轨旁",
+   "speaker": "矿业安保",
+   "objective": "击倒或甩开吹哨扑来的安保",
+   "art": "bt_mine_quarters",
+   "mood": "danger",
+   "text": "[[bgm:danger]][[sfx:revolver_cock]][[shake]][[hide:all]]「哪儿来的外乡骗子，敢往矿业公司禁地里闯！」安保撕破嗓子摘下腰间铜哨就要塞进嘴里，右手包铁警棍裹着冷风朝肩窝猛劈过来。\n\n绝不能让他把矿坡上的枪手喊下来！这家伙膀大腰圆，警棍铁箍扫风作响；远处高坡探照灯正来回掠过铁皮堆栈，多拖半分钟便会把黑车和汤姆逊全数招来。\n\n你们背靠生锈铁矿车拉开架势——玛莎伸手拔出点四五左轮压低枪口，卢卡斯拐杖抵住铁轨凹槽借力，大拇指啪地拨开双管霰弹枪保险，冷冷盯住安保膝盖。\n\n埃莉诺拽紧背包缩到矿车铁轮后头，这一仗必须趁着风声大作在几回合内干脆放翻他，或者闪进木屋排阴影脱身。",
+   "choices": [
+    {
+     "label": "【战斗】迎击「矿业公司安保」（近战或射腿制服，支持闪避潜行撤离）",
+     "to": "bt_45_quarters_row",
+     "minutes": 15,
+     "combat": {
+      "enemy": {
+       "name": "矿业公司安保",
+       "hp": 11,
+       "brawl": 50,
+       "dodge": 35,
+       "damage": "1d6"
+      },
+      "win": "bt_45_quarters_row",
+      "lose": "bt_45_quarters_row",
+      "flee": "bt_45_quarters_row",
+      "flee_skills": [
+       "dodge",
+       "stealth"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bt_45_quarters_row",
+   "chapter": "第三幕：矿区木屋与白骨生肉",
+   "title": "钉死木条的矮板房",
+   "place": "矿工宿舍区",
+   "speaker": "埃莉诺",
+   "objective": "听声找出被强行锁闭的病患木屋",
+   "art": "bt_mine_quarters",
+   "mood": "tense",
+   "text": "[[bgm:investigation_tense]][[hide:all]][[show:npc_bt_eleanor:left]]倘若刚才是神秘人开口，那安保只晃了一下、警棍掉地、人仰面栽倒晕死。埃莉诺惊得捂嘴问：「他怎么了？」「大脑过载。」神秘人云淡风轻地说，连衣袖都没乱半分。\n\n众人绕过晕倒在碎石边的安保，顺着矿区边上那排工人住的低矮木板房一间间仔细看过去。大多屋子黑灯瞎火，门槛堆着破矿靴与煤渣。\n\n走到最末一间时脚步停住——那屋子的木窗被人从外面用粗木条钉得死紧，大门还落了沉锁。透过木板缝隙，里头正传来撕心裂肺的咳声，咳得极深，每一次咳都叫人觉出里面那副脊背狠狠弓起，像是要把什么东西从身体最深处掏出来。",
+   "choices": [
+    {
+     "label": "【聆听】贴近木缝细辩屋里究竟关了几个活人、有无守卫（可改用观察）",
+     "to": "bt_46_cabin_lock",
+     "minutes": 5,
+     "repeat_text": "木屋里只剩下孤零零一个人憋不住的喘咳声，没有旁人守卫。",
+     "check": {
+      "skill": "listen",
+      "difficulty": "regular",
+      "fail": "bt_46_cabin_lock",
+      "great": {
+       "clue": "隔离木屋内仅有一名咳血重病矿工",
+       "text": "屋里只有一道沉重喘息，没有武器碰撞或第二人的脚步声——是个被独自反锁在内等死的矿工。"
+      },
+      "alternatives": [
+       {
+        "skill": "observe",
+        "label": "【观察】从钉木条的新旧钉头判断门封了几天",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_46_cabin_lock",
+        "fail": "bt_46_cabin_lock"
+       }
+      ]
+     }
+    },
+    {
+     "label": "不再耽搁，蹲下察看木门上挂着的那把粗铁锁",
+     "to": "bt_46_cabin_lock",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_46_cabin_lock",
+   "chapter": "第三幕：矿区木屋与白骨生肉",
+   "title": "四颗螺栓",
+   "place": "隔离木屋门前",
+   "speaker": "卢卡斯",
+   "objective": "无声破开木门免得惊动矿区黑车",
+   "art": "bt_mine_quarters",
+   "mood": "tense",
+   "text": "[[hide:all]][[show:npc_bt_lucas:left]][[show:npc_bt_atalans:right]]木屋门上扣着一把沉重的老式铁挂锁。玛莎蹲下去瞧了半晌，从袖口摸出两根开锁细铁丝捅进锁孔拧了一下——「啪」的一声轻响，细钢丝竟直挺挺断在了锁芯里！\n\n玛莎气得压嗓咒骂：「见鬼，真想直接拿枪一枪崩掉这把铁锁！」\n\n「动静太大，会把矿坡上的汤姆逊全招来。」有人摇摇头拦住。「我有机械维修，我能拆。」卢卡斯拄拐蹲下去，从靴筒抽出一把精巧小刀，对准铁门搭扣上那四颗露出半截的螺栓。\n\n「不大。」他边拧边说道，手稳得连半颗铁屑都没掉在地上。亚托兰斯抱着胳膊立在他背后冷眼旁观：「适当远离里面那个。避免传染。」",
+   "choices": [
+    {
+     "label": "【机械维修】用靴筒小刀一颗颗无声卸下锁扣四颗螺栓（多技能）",
+     "to": "bt_48_cabin_inside",
+     "minutes": 5,
+     "repeat_text": "门锁早已拆开，木门虚掩着透出屋内微暗的寒气。",
+     "check": {
+      "skill": "mechanical_repair",
+      "difficulty": "regular",
+      "fail": "bt_47_lock_jam_fail",
+      "pushable": true,
+      "push_fail": "bt_47_lock_jam_fail",
+      "great": {
+       "text": "四颗螺栓一颗接一颗顺畅拧落掌心，拧到最后一颗，厚木门板悄无声息向内松开了。"
+      },
+      "alternatives": [
+       {
+        "skill": "locksmith",
+        "label": "【锁匠】另换备用拨片清出断丝，强行挑开老锁弹片",
+        "difficulty": "hard",
+        "minutes": 10,
+        "to": "bt_48_cabin_inside",
+        "fail": "bt_47_lock_jam_fail"
+       },
+       {
+        "skill": "str",
+        "label": "【力量】用肩胛抵紧木框硬生生拔松整片朽木门栓",
+        "difficulty": "regular",
+        "minutes": 10,
+        "to": "bt_48_cabin_inside",
+        "fail": "bt_47_lock_jam_fail"
+       }
+      ]
+     }
+    },
+    {
+     "label": "不耐烦细拆螺栓，直接拿枪托猛砸门鼻硬闯进去",
+     "to": "bt_47_lock_jam_fail",
+     "minutes": 10,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_47_lock_jam_fail",
+   "chapter": "第三幕：矿区木屋与白骨生肉",
+   "title": "崩响的铁栓",
+   "place": "隔离木屋门前",
+   "objective": "担下强撬耗时与划伤推门而入",
+   "art": "bt_mine_quarters",
+   "mood": "danger",
+   "damage": [
+    1,
+    2
+   ],
+   "text": "[[sfx:hurt]][[shake]]最下面那颗生锈铁螺栓拧到一半死死咬住滑了牙，折刀片差点崩飞。眼看远处盘山公路的汽车灯正往这头扫过来，你们只得改用枪托抵死门环连木带铁狠命砸去！\n\n「哗啦」一声刺耳木裂响，整片铁搭扣连带半尺朽木茬崩落在地，飞溅出来的尖木刺在手背划开一道火辣辣的血口。\n\n门框背面沾着早年喷溅上去的发暗血点，惊醒的几只干瘪苍蝇嗡地钻进领口。玛莎把枪口往前压低三寸，卢卡斯甩了甩发麻的手指头，示意大家紧贴墙根别喘粗气。\n\n多亏夜晚矿山大风把半截声响卷散在半空，没立刻招来大队人马，可这么折腾一通却白白耗掉了十五分钟紧要时间。",
+   "choices": [
+    {
+     "label": "顾不得擦血，推门闪身挤进黑暗木屋",
+     "to": "bt_48_cabin_inside",
+     "minutes": 15,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_48_cabin_inside",
+   "chapter": "第三幕：矿区木屋与白骨生肉",
+   "title": "没有药的隔离室",
+   "place": "隔离木板房内部",
+   "speaker": "病重矿工",
+   "objective": "勘察屋内陈设并救治发灰咳血的矿工",
+   "art": "bt_quarantine_cabin",
+   "mood": "eerie",
+   "text": "[[hide:all]][[amb:echo_water]][[show:npc_bt_martha:left]]门开了。屋里的味道先扑出来——不是臭，是干燥、发甜、混杂着旧棉布与药粉的古怪味道。可扫一眼整间屋子，连半粒药都没有：只有一张光床板、一只铁皮桶、一只粘着干糊状物的破碗，墙角放着烧完灯芯的煤油灯。\n\n钉死木条的窗户玻璃上印满乱七八糟的手印。床板上那男人抬起头，脸是灰的，眼睛红得吓人，干裂嘴唇粘着血痂：「我得病了，咳咳……你不会真的认为我看得起病吧？」\n\n玛莎回头看了卢卡斯一眼。卢卡斯摸出钱包，玛莎抽了五块钱递过去：「老兄，去看看病吧。正好我们想向你打听点事。」",
+   "choices": [
+    {
+     "label": "【侦查】核对空药瓶、玻璃掌印与碗底残渣判断他被关了几天（可改用急救）",
+     "to": "bt_49_miner_testimony",
+     "minutes": 5,
+     "check": {
+      "skill": "spot_hidden",
+      "difficulty": "regular",
+      "fail": "bt_49_miner_testimony",
+      "great": {
+       "clue": "木屋窗玻璃拍满矿工临死前求救的手印",
+       "text": "这间屋子压根不是治病隔离，窗户从外头用铁钉砸死，是让他活活闷死在黑屋里的。"
+      },
+      "alternatives": [
+       {
+        "skill": "first_aid",
+        "label": "【急救】喂他两口清水垫稳枕头，缓解喉头撕裂咳血",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_49_miner_testimony",
+        "fail": "bt_49_miner_testimony"
+       }
+      ]
+     }
+    },
+    {
+     "label": "按住他剧烈颤抖的肩膀，直接打听矿上和废矿坑究竟出了什么事",
+     "to": "bt_49_miner_testimony",
+     "trust": {
+      "detaxis": 1
+     },
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_49_miner_testimony",
+   "chapter": "第三幕：矿区木屋与白骨生肉",
+   "title": "枪声是全镇的喇叭",
+   "place": "隔离木板房内部",
+   "speaker": "病重矿工",
+   "objective": "拼出汤姆逊枪声威慑真相与废矿位置",
+   "art": "bt_quarantine_cabin",
+   "mood": "tense",
+   "clue": "矿工德的士证实车队对着半空扫射威慑",
+   "text": "[[sfx:clue]][[show:npc_bt_eleanor:left]]矿工死死盯着五块钱看了好久。「你们真是好心人。上边先生说怕传染别人先隔离……咳！」一口带血浓痰咳在地上，亚托兰斯一把抓紧玛莎胳膊将她往后拖。\n\n「矿上工钱太低大伙儿便反抗，可来了一伙人开车端枪哒哒哒往天扫，大家吓散了。要是死了伤了没够钱……咳咳咳！」他狂咳着从床板滑跪下去。\n\n玛莎站着没动。警局里听见那串只有一种枪、没有还击的声音骤然打通——那根本不是屠杀，那是喇叭！对着天扫射，是为了让全镇听见这伙人随时能来。真正杀人的从不需要开那么多枪。\n\n「废弃矿坑就在小镇西北边顺路牌进去……」矿工刚张口想提矿坑里的怪事，却陡然哑声，因为神秘人已经站到了他正面前。",
+   "choices": [
+    {
+     "label": "【推论】当场拼合「警局单调扫射」与「矿工证言」看穿黑车喇叭本质",
+     "to": "bt_49_miner_testimony",
+     "deduce": "ded_loudspeaker",
+     "minutes": 5
+    },
+    {
+     "label": "急忙上前拦住站在床前的紫眼神秘人：「兄弟，别冲动！」",
+     "to": "bt_50_cke_miracle",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_50_cke_miracle",
+   "chapter": "第三幕：矿区木屋与白骨生肉",
+   "title": "白骨生肉与「叫姐妹」",
+   "place": "隔离木板房内部",
+   "speaker": "C柯",
+   "objective": "目睹黑纹消音枪重塑血肉并记住「C柯」之名",
+   "art": "bt_quarantine_cabin",
+   "cg": "bt_cg_bone_regrowth",
+   "mood": "eerie",
+   "clue": "C柯的黑纹消音弹能让死者白骨生肉",
+   "sanity_loss": [
+    3,
+    5
+   ],
+   "text": "[[cg:bt_cg_bone_regrowth]][[sfx:gunshot]][[flash:white]][[shake:strong]][[show:npc_bt_cke:center]]神秘人手持一把极像 1911 的枪，枪管前多了一截黑色消音器。他摸出几颗近乎黑的暗色子弹——表面密布极细纹路像刻上去的字——压进弹匣拉响套筒，枪口抵住矿工胸口。「没事的，这样倒反解脱了。」矿工抬头。\n\n「但是我是贪心的人。」神秘人把整个弹匣一口气清空！枪声很闷，像极远的地方在拍手。几秒内，矿工皮肤骤然塌瘪、肌肉脱水收紧变白干裂，整个人在床板上化作一具白骨骷髅！\n\n随后，白骨表面长出薄组织、血管与皮肉，从苍白泛粉再回到健康蜡黄！矿工清亮地抬眼，干净咳了一声半点痰也没有。神秘人扯下面罩露出一张女人面孔：「叫姐妹，我不想演了。我叫 C柯。」",
+   "choices": [
+    {
+     "label": "【意志】顶住白骨生肉的反常冲击认下「C柯」这名同伴（可改用神秘学）",
+     "to": "bt_51_spatial_tear",
+     "minutes": 5,
+     "check": {
+      "skill": "pow",
+      "difficulty": "regular",
+      "fail": "bt_51_spatial_tear",
+      "alternatives": [
+       {
+        "skill": "occult",
+        "label": "【神秘学】辨识那几发黑纹子弹竟是改写生死的异世铸件",
+        "difficulty": "hard",
+        "minutes": 5,
+        "to": "bt_51_spatial_tear",
+        "fail": "bt_51_spatial_tear"
+       }
+      ]
+     }
+    },
+    {
+     "label": "喉头发干点点头，低声复述一遍：「你的真名叫 C柯，对吗。」",
+     "to": "bt_51_spatial_tear",
+     "trust": {
+      "cke": 1
+     },
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_51_spatial_tear",
+   "chapter": "第三幕：矿区木屋与白骨生肉",
+   "title": "空气里抠出的洞",
+   "place": "隔离木板房内部",
+   "speaker": "C柯",
+   "objective": "目睹 C柯撕裂空间并收留痊愈的矿工",
+   "art": "bt_quarantine_cabin",
+   "mood": "eerie",
+   "clue": "C柯能在空中抠开无血的异空间孔洞",
+   "sanity_loss": [
+    1,
+    3
+   ],
+   "text": "[[cg:clear]][[sfx:sanity_drop]][[show:npc_bt_cke:center]]C柯转过身对着床板上仍在发愣的汉子：「去吧。你没必要受这个的，走吧。」男人愣了半天：「可是我又能去哪？」C柯没有回答，只说保重。\n\n「跟着我们吧，」玛莎接上话茬，「我们要去查案，得了钱咱们分。」「你们？」C柯嘴角轻挑：「嗯，没错，我们。」\n\n她抬起手在半空比划了一下——不是画圈，是抠，活像在一块布上生生抠了个黑洞，接着把头伸了进去！众人眼睁睁看到洞里悬着一具脖颈空空没有头的身体，断口平整看得见内里组织，却没有半滴血。几秒后她缩回头来：「完事之后，我会把你送去一个完全的地方。」",
+   "choices": [
+    {
+     "label": "稳住发麻的头皮，等痊愈的矿工报上名字并一起整备",
+     "to": "bt_52_detaxis_joins",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_52_detaxis_joins",
+   "chapter": "第三幕：矿区木屋与白骨生肉",
+   "title": "我叫德的士",
+   "place": "隔离木板房门口",
+   "speaker": "德的士",
+   "objective": "完成潜入并由向导德的士领路下矿",
+   "art": "bt_quarantine_cabin",
+   "mood": "calm",
+   "text": "[[bgm:investigation_tense]][[hide:all]][[sfx:trust_up]]那个男人站在床板边，对着刚才虚空孔洞消失的那片位置看了很久，很久。方才还在肋骨间作祟的撕裂痛感和憋闷肺喘已经消失得无影无踪，呼吸滚烫而平稳。\n\n他终于吐出一口气站直身子，一步步走到木屋墙角，稳稳抓起那盏熄灭却依然结实的煤油灯，又拎起靠墙立着的沉重双尖矿镐。「我叫德的士。」他沉声报出名字，眼神比外头黑夜还要醒。\n\n玛莎拧亮怀表对准门缝瞄过表盘，时辰正一格格逼近封锁死限。德的士反手将矿镐搭上肩头，一靴踩熄地上半截烟头，打手势带大伙儿贴着煤灰堆往后院摸去。\n\n就在此时，山坡远方的矿区公路晃来两柱雪亮大灯，公司巡夜黑车正在调头。幸好你们抢在封锁合围前救下了这位熟悉废矿每一条岩缝的向导。",
+   "choices": [
+    {
+     "label": "趁黑车还未搜到木屋区，先从窗隙窥探封锁线外头谁在发号施令（里线切面）",
+     "to": "bt_54_inner_rehearsal",
+     "complete_task": "task_wasteland_lockdown",
+     "trust": {
+      "detaxis": 2
+     },
+     "minutes": 5,
+     "once": true
+    },
+    {
+     "label": "由德的士打头阵，立即避开公路摸向西北废弃矿坑口",
+     "to": "bt_55_mine_trail_prep",
+     "complete_task": "task_wasteland_lockdown",
+     "trust": {
+      "detaxis": 2
+     },
+     "minutes": 10,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_53_lockdown_breach",
+   "chapter": "第三幕：矿区木屋与白骨生肉",
+   "title": "黑车合围的枪火（超时）",
+   "place": "矿区木板房外围",
+   "speaker": "C柯",
+   "objective": "在黑车探照灯与汤姆逊火网下硬杀出重围",
+   "art": "bt_mine_quarters",
+   "mood": "danger",
+   "damage": [
+    2,
+    3
+   ],
+   "text": "[[bgm:danger]][[sfx:gunshot]][[shake:strong]][[flash:red]][[show:npc_bt_cke:center]]二十一点三十分到了！两辆漆黑福特轿车碾过碎石堵死矿工矮屋排口，雪亮大灯横扫过来，汤姆逊子弹劈头盖脸削碎木屋檐板，飞木屑瞬间在几人肩臂刮开几道血痕！\n\n危急关头，一直沉默立在阴影里的紫眼旅人拔出那支装了黑色消音器的手枪，抬腕精准连点两发——左侧车灯啪地炸成漆黑！她扯掉面罩露出一张女人面孔，顺势从木屋里抢救出刚刚止住咳血的矿工向导。\n\n「叫我 C柯 就好，别在这儿发愣！」她冲众人厉喝一句，「这人叫德的士，往西北坡那口废弃矿洞全速冲进去，快！」",
+   "choices": [
+    {
+     "label": "顶着冷风与弹雨撤进西北矿道阴影，检查随身伤药整备入洞",
+     "to": "bt_55_mine_trail_prep",
+     "clue": "矿工德的士证实车队对着半空扫射威慑",
+     "trust": {
+      "detaxis": 1
+     },
+     "minutes": 15,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_54_inner_rehearsal",
+   "chapter": "第三幕：矿区木屋与白骨生肉",
+   "title": "里篇 · 封锁线外的夜账",
+   "place": "矿区转运道口暗影",
+   "speaker": "里线残片",
+   "objective": "窃听公司会计与黑车司机的暗交割",
+   "art": "bt_saloon_street",
+   "mood": "eerie",
+   "clue": "公司白领与黑车夜间将猪圈活物送进四门新锁区",
+   "text": "[[fade:black]][[title:里篇·封锁线外]][[wait:0.6]][[sfx:inference]][[hide:all]]隔着五十步干草坡，两辆漆面锃亮的黑轿车停在矿道岔路边怠速嗡鸣。车旁站着那位白日里在酒吧现身过、袖口永远干净得像没沾过土的矿业公司白领账房。\n\n他踩在轿车铁踏板上俯过身，冲手端汤姆逊、眼皮疲惫耷拉着的黑衣枪手低声叮嘱：「今晚猪圈栅栏后头新截下来的那批货送下井以后，别忘了派人把第四号房门外新换的那把弹子锁芯再紧一圈。」\n\n白领压低嗓子冷笑一声：「长官说过了，明天一早就要彻底收网。今晚放进西北矿口那几个外乡赏金客，要是能自己摸到深处再也爬不出来最好——省得局里多费口舌发那笔大美钞。」",
+   "choices": [
+    {
+     "label": "牢记「猪圈货」「新换弹子锁」两句暗语，退回队伍赴西北矿坑口",
+     "to": "bt_55_mine_trail_prep",
+     "minutes": 10,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_55_mine_trail_prep",
+   "chapter": "第三幕：矿区木屋与白骨生肉",
+   "title": "新木加固的废矿口",
+   "place": "西北废弃矿坑外",
+   "objective": "整顿伤势与随身装备，踏入废弃矿洞",
+   "art": "bt_mine_entrance",
+   "mood": "eerie",
+   "text": "[[bgm:eerie]][[sfx:dread]][[amb:echo_water]][[hide:all]][[show:npc_bt_martha:left]][[show:npc_bt_lucas:right]]顺着西北边老旧路牌一路摸上冷风呼啸的山坡，终于站在那座传言早在三四年前便因瓦斯泄露彻底废掉的矿坑正门前。头顶残破铁牌上「四号主巷禁入」六个红漆字早被风沙磨得斑驳脱皮。\n\n一打照面，几个人立刻瞧出了极其古怪的违和之处：这座荒废矿区的入口居然被人重新加固过。用的不是矿上那种正规的工字矿柱支撑，而是临时拖来的粗大原木斜顶在岩口，接口处密密缠满亮晶晶的新铁丝。\n\n木头茬口还发着新鲜松木黄，根本没被雨水泡黑——既防洞口塌死，又特意稳稳留出了供人进出的高度。脚边煤渣里印着几排湿漉漉的胶靴泥印，全都单向朝洞内深处走去。\n\n下洞前大家不再耽搁，借着岩壁挡风重新清点了一遍手头弹药、煤油提灯与随身伤药。",
+   "choices": [
+    {
+     "label": "趁还未进洞若身上带伤，先用随身伤药紧急包扎处理（消耗 1 次治疗）",
+     "to": "bt_55_mine_trail_prep",
+     "treat": true,
+     "minutes": 5
+    },
+    {
+     "label": "压低声音示意全员禁声，迈步贴近湿冷黑洞口：「先听。」",
+     "to": "bt_56_mine_mouth",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_56_mine_mouth",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "一长，两短",
+   "place": "废弃矿洞口",
+   "speaker": "玛莎",
+   "objective": "辨识洞底吹出来的奇怪节奏",
+   "art": "bt_mine_entrance",
+   "mood": "eerie",
+   "event": true,
+   "event_pool": [
+    "ev_two_short_pipe",
+    "ev_water_pitch"
+   ],
+   "text": "[[bgm:eerie]][[amb:echo_water]][[sfx:chapter_card]][[hide:all]][[show:npc_bt_martha:left]]「先听。」玛莎在洞口站住，闭上眼睛。\n\n潮湿、铁锈和深井底下的凉风从洞里涌出来。压在风下面的，还有别的声音——低语。不是一个人在说话，是很多人同时用极低的音量说话，声音叠在一块分不出词句，偏偏带着铁打的节奏：一长，两短。停。一长，两短。停。\n\n玛莎默数了七遍，七遍分毫不差。第八遍它变了——没有更快，也没有更慢，而是变得更近了，像有人一边说话一边往洞口走！还夹着敲击——一下，一下，一下，像人用指甲敲一块玻璃；还有挠——爪子慢条斯理挠玻璃，不急，很慢，很有节奏。",
+   "choices": [
+    {
+     "label": "【聆听】贴着岩壁辨认爪痕节奏并回想典籍里相似的呼唤（可改用神秘学）",
+     "to": "bt_57_first_echo_san",
+     "minutes": 5,
+     "repeat_text": "风里的「一长两短」依旧稳稳拍打着洞口空气，等候迈进黑暗里的回答。",
+     "check": {
+      "skill": "listen",
+      "difficulty": "regular",
+      "fail": "bt_57_first_echo_san",
+      "great": {
+       "clue": "洞底存在正以一长两短的频率发出等待回应的讯号",
+       "text": "这绝非风声回荡！长短音节之间藏着极冷的停顿，分明是在等矿洞外头的生人做出应答。"
+      },
+      "alternatives": [
+       {
+        "skill": "occult",
+        "label": "【神秘学】推敲过往诡案记录里这种节奏究竟意味着什么",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_57_first_echo_san",
+        "fail": "bt_57_first_echo_san"
+       }
+      ]
+     }
+    },
+    {
+     "label": "睁开眼睛打起精神，试着琢磨这阵节奏究竟想干嘛",
+     "to": "bt_57_first_echo_san",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_57_first_echo_san",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "它在等你回答",
+   "place": "废弃矿洞门槛",
+   "speaker": "玛莎",
+   "objective": "稳住初次面对非人之物的理智震荡",
+   "art": "bt_mine_entrance",
+   "mood": "danger",
+   "sanity_loss": [
+    3,
+    5
+   ],
+   "text": "[[flash:red]][[shake:strong]][[sfx:sanity_drop]][[sfx:heartbeat]]玛莎做过太多案子。她见过墙上画满怪符号，见过谷仓里摆满白骨，见过农夫妻子用长钉把自己钉死在门框上。那些最后都能在案卷里找到解释。可这一次不一样——脑子里浮现的是一句不知什么时候听过的话：\n\n「它不是要杀你。它是在等你回答。」\n\n她的手猛然抖了起来！耳朵里骤然炸起一种极高、持续不断的尖鸣，像有人往她脑子里放了一只蝉！视野往两边生生塌落，洞口形状变了——不是圆，也不是方，是一种叫不出名字的形状。强逼自己闭眼再睁，才恢复正常。耳鸣仍在，她把双手插进外套口袋握紧左轮枪柄：「里面有什么东西。」",
+   "choices": [
+    {
+     "label": "【意志】狠闭双眼强压颅内蝉鸣，逼迫视野恢复正常（可改用理智检定）",
+     "to": "bt_58_tunnel_240_steps",
+     "minutes": 5,
+     "check": {
+      "skill": "pow",
+      "difficulty": "regular",
+      "fail": "bt_58_tunnel_240_steps",
+      "pushable": true,
+      "push_fail": "bt_58_tunnel_240_steps",
+      "alternatives": [
+       {
+        "skill": "sanity",
+        "label": "【理智】凭办案老手习惯先记下异状，把恐惧往外推",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_58_tunnel_240_steps",
+        "fail": "bt_58_tunnel_240_steps"
+       }
+      ]
+     }
+    },
+    {
+     "label": "低声吐出一句「里面有什么东西」，迈步踏进黑洞",
+     "to": "bt_58_tunnel_240_steps",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_58_tunnel_240_steps",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "两百四十步不变的洞光",
+   "place": "废矿主隧道前段",
+   "speaker": "玛莎",
+   "objective": "察觉矿道内的空间尺度异常",
+   "art": "bt_mine_entrance",
+   "mood": "eerie",
+   "sanity_loss": [
+    1,
+    2
+   ],
+   "text": "[[hide:all]][[amb:echo_water]][[sfx:dread]]矿洞里的路，脚下全是锈得发红的铁轨，好多段早断了。头顶岩石湿漉漉一直滴水，水滴砸在铁轨上的音调和别处全不一样。左右木柱长满黑色斑点——一种霉菌，长得像皮肤上淤青。\n\n德的士走最前，左手举煤油灯、右手握紧矿镐。灯光只够照五步远，五步以外漆黑。玛莎默数步子，数到一百二十步抬头一望，德的士仍在前面五步；又数了一百二十步，他还是在前面五步！\n\n「德的士，我们走了多久了？」「……不知道。」她停下回头看去——走了整整两百四十步，背后洞口那片天光虽然很小，大小却居然跟刚踏进洞口时一模一样，一寸都没有缩。",
+   "choices": [
+    {
+     "label": "压下不适不再数步，拎亮提灯俯身搜查拐角碎石堆",
+     "to": "bt_59_blood_miner_cap",
+     "clue": "矿洞内步行两百四十步后洞口光线尺度未缩",
+     "minutes": 10,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_59_blood_miner_cap",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "圆内三线的矿工帽",
+   "place": "矿道拐角石堆",
+   "speaker": "德的士",
+   "objective": "辨识浸血矿工帽背面的神秘印记",
+   "art": "bt_mine_entrance",
+   "mood": "eerie",
+   "text": "[[sfx:clue]][[show:npc_bt_eleanor:right]]在拐角蹲下身，地上扣着一个半圆形东西。伸手捡起，是一顶矿工帽——暗红色的，不是漆色，是被血彻底浸透的颜色，帽檐内侧干血凝成死黑。\n\n帽子背面盖着个印记，绝不是每辆矿车上印着的交叉镐锤，而是一个圆圈，圆圈里面有三条线从一点向外辐射——像一只死死闭着的眼睛，又像一个还没睁开的怪物。\n\n「兄弟，愿你安息。」德的士低声念了一句。跟在后头的埃莉诺凑近看了半眼，当场头晕目眩干呕起来：「这不就是一恶心玩意吗！」众人硬是认不出这玩意属于世上哪桩博物典故。",
+   "choices": [
+    {
+     "label": "【侦查】反复检视帽檐血垢新旧与三线压印工艺（多技能）",
+     "to": "bt_60_sketch_distort",
+     "minutes": 5,
+     "repeat_text": "沾血矿工帽已经原样放回拐角，帽背三线印记正泛着阴森油光。",
+     "check": {
+      "skill": "spot_hidden",
+      "difficulty": "regular",
+      "fail": "bt_60_sketch_distort",
+      "great": {
+       "clue": "三线印记并非人为刷漆而是渗血后自行凝成的凹纹",
+       "text": "这印记根本不是印泥盖上去的！细看之下，像是帽子主人垂死时脑袋顶着带棱的岩壁生生磕压出来的血印！"
+      },
+      "alternatives": [
+       {
+        "skill": "occult",
+        "label": "【神秘学】比对古往秘教文献里是否存在「圆内三线」符号",
+        "difficulty": "hard",
+        "minutes": 5,
+        "to": "bt_60_sketch_distort",
+        "fail": "bt_60_sketch_distort"
+       },
+       {
+        "skill": "history",
+        "label": "【历史】核对美国西部早期移民或印第安岩画是否有类似记号",
+        "difficulty": "hard",
+        "minutes": 5,
+        "to": "bt_60_sketch_distort",
+        "fail": "bt_60_sketch_distort"
+       }
+      ]
+     }
+    },
+    {
+     "label": "将血帽放回原处，掏出随身笔记本把那怪圈临摹下来",
+     "to": "bt_60_sketch_distort",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_60_sketch_distort",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "画不圆的三线",
+   "place": "矿道拐角",
+   "objective": "感受符号抗拒记录的时空扭曲",
+   "art": "bt_mine_entrance",
+   "mood": "eerie",
+   "clue": "无论怎么画都歪斜的三线圆环与骨粉阵型",
+   "sanity_loss": [
+    1,
+    2
+   ],
+   "text": "[[sfx:sanity_drop]][[hide:all]]你们把浸透死血的帽子原样摆回碎石角，玛莎从风衣内袋掏出硬皮笔记本，借着德的士提灯摇晃的黄光，用铅笔仔细临摹那个记号：三条线，一个圆。\n\n画完后她盯着自己画出来的几笔看了一眼——画得不对。明明照着临的，那个圆怎么画都是向斜上方拉扁的椭圆！埃莉诺凑近看了半眼也觉得视线发花。\n\n玛莎皱眉翻开下一页重画一遍，还是不对！无论手指怎么捏稳笔杆，那三条线交汇的角度永远对不上一块儿，看得太阳穴直跳。玛莎啪地合上本子塞回内袋：「继续走。」",
+   "choices": [
+    {
+     "label": "提稳灯盏沿锈轨往前，迎向黑洞深处分出的三条岔路",
+     "to": "bt_61_three_way_fork",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_61_three_way_fork",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "三条岔路",
+   "place": "矿洞三岔路口",
+   "objective": "辨识左中右三条岔路各自隐伏的声光线索",
+   "art": "bt_mine_fork",
+   "mood": "tense",
+   "event": true,
+   "event_pool": [
+    "ev_cart_07",
+    "ev_water_pitch"
+   ],
+   "text": "[[amb:echo_water]][[show:npc_bt_lucas:left]][[show:npc_bt_martha:right]]端着提灯再往前走了几十步，原本笔直的主矿道陡然岔成左、中、右三条漆黑支巷，铁轨分岔口生满红褐铁锈，风流在这里分成了截然不同的几股冷热。\n\n左边洞口飘出淡淡活水淌过的哗啦声，还夹着一丝少见的清新风味；正中间黑洞洞的，伸进灯光像落进无底井，半点动静没有；右边岩壁木柱上孤零零挂着一盏早已熄灭的玻璃油灯。\n\n德的士拎着矿镐默默站在几人身旁喘气。谁也没有贸然迈脚，进任何一条岔道前，玛莎举起手示意先听、先照。",
+   "choices": [
+    {
+     "label": "【聆听】屏住呼吸分别探听左、中、右三条通道传出的底音（可改用侦查）",
+     "to": "bt_62_cave_in_collapse",
+     "minutes": 5,
+     "repeat_text": "三条通道各自维持着奇异的静默与远方水流声，像等着人踏错一步。",
+     "check": {
+      "skill": "listen",
+      "difficulty": "regular",
+      "fail": "bt_62_cave_in_collapse",
+      "great": {
+       "clue": "三岔路明细：左水伴小兽动静、中全无声响、右留手印烧痕",
+       "text": "卢卡斯听得比谁都细：左边水声后头还有许多小东西在同时挪动；中间不是普通安静，是「里面没有任何东西能发出声音」的彻底空寂；右边熄灭油灯罩灰上印着手印，往前岩壁有火烧黑印，再往前铁轨断了一截。"
+      },
+      "alternatives": [
+       {
+        "skill": "spot_hidden",
+        "label": "【侦查】举高提灯细照三岔口地面轨痕与岩壁烟熏痕迹",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_62_cave_in_collapse",
+        "fail": "bt_62_cave_in_collapse"
+       },
+       {
+        "skill": "track",
+        "label": "【追踪】俯身摸清三条路泥垢上的鞋底与搬运车辙",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_62_cave_in_collapse",
+        "fail": "bt_62_cave_in_collapse"
+       }
+      ]
+     }
+    },
+    {
+     "label": "不做过多停留，正要挑一条岔路举灯迈步",
+     "to": "bt_62_cave_in_collapse",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_62_cave_in_collapse",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "退路塌绝",
+   "place": "矿洞三岔路口",
+   "speaker": "埃莉诺",
+   "objective": "退路断绝后决定在三岔口先探哪一边",
+   "art": "bt_mine_fork",
+   "mood": "danger",
+   "text": "[[shake:strong]][[flash:black]][[sfx:dread]][[hide:all]][[show:npc_bt_eleanor:left]]「轰隆——！！！」刚要看清楚右壁断轨，众人身后猛然炸起一声山摇地动般的沉闷巨响！整条矿道在脚底下剧烈发抖，顶梁扑簌簌往下落灰尘和碎渣，厚厚盖满肩头和帽檐。\n\n回转灯火照过去——刚才走来的那截退路已经被吨重乱石彻彻底底坍死，连一丝穿堂风都透不过来了。玛莎伸手摸向新崩落的碎石块，指腹蹭了一手火药爆破后的焦黑灰渣。\n\n德的士拎起双尖矿镐试着敲了一记闷响，随后沉重摇了摇头，表示这石壁少说封死了两三丈厚。\n\n「进来的路已经没有了，」埃莉诺嘴唇发白紧攥手提包，「我害怕了。」没有一个人回答她。面前只剩下左、中、右这三条幽暗去路。",
+   "choices": [
+    {
+     "label": "先往左边探查有水声和清新风流的那条路（找脱身外口）",
+     "to": "bt_63_left_pigpen_tunnel",
+     "minutes": 10,
+     "once": true
+    },
+    {
+     "label": "冒险往正中那条「连半点声响都漏不出来」的空洞巷道试探两步",
+     "to": "bt_65_middle_void_trap",
+     "minutes": 5,
+     "once": true
+    },
+    {
+     "label": "直接走往右边挂着熄灭油灯的断轨通道",
+     "to": "bt_66_right_lantern_light",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_63_left_pigpen_tunnel",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "凿通猪圈亮光",
+   "place": "左岔矿道末端窄洞",
+   "speaker": "德的士",
+   "objective": "凿开窄洞窥见外界并串起酒馆猪案",
+   "art": "bt_mine_fork",
+   "mood": "calm",
+   "text": "[[hide:all]][[sfx:clue]]众人往左走，潺潺水声越来越响，最后走到尽头一处极小的天然洞口——外头真透进一线亮光，洞口却窄得只够一个人勉强趴着爬过去。\n\n「需要我扩大一下吗？」德的士高举矿镐。「好的，老兄。」他轮开膀子一镐接一镐硬凿了大概二十分钟，碎石块咚咚砸落脚边，洞口渐渐撑大。\n\n紧接着，外头的味道灌了进来：牲畜粪便味，还有阵阵猪哼猪叫！站在洞口往外望去，天光底下是一圈木栅栏，里头正挤着一群拱土的黑猪。玛莎一拍脑门想起来了——酒吧门口泥里那个人，抱怨他养的猪让人给偷了。",
+   "choices": [
+    {
+     "label": "先不翻出猪圈，仔细检视洞口内外的车辙与运输痕",
+     "to": "bt_64_pigpen_evidence",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_64_pigpen_evidence",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "猪圈外的新黑车胎痕",
+   "place": "左岔猪圈出口",
+   "objective": "固化公司盗运牲畜与活物入矿的铁证",
+   "art": "bt_mine_fork",
+   "mood": "tense",
+   "clue": "矿洞左岔凿穿后直通堆满黑车胎痕的猪圈",
+   "text": "[[sfx:clue]][[show:npc_bt_martha:left]]扶着刚撑开的石缘探身往栅栏外边细查，草泥坡道上赫然压着两道干净锐利的窄轮轿车胎印——花纹与酒吧门口那两辆黑轿车分毫不差。\n\n木栅栏边还堆着几只沾了暗黑血渍的厚粗麻袋和断麻绳，泥地上有拖曳重物的压痕一直绕回矿洞窄口。栅栏木桩底下还丢着两只沾泥女鞋与扯破的格子围裙角，被人用猪粪稻草盖了半截。\n\n一切全串起来了：矿业公司一面在镇上包庇白领、把讨猪农夫丢出门，一面借运猪充当幌子把失踪的镇民偷运下这条废矿口！记死这条逃生后路后，眼下只有折回三岔口，往右边挂油灯的巷道追索究竟。",
+   "choices": [
+    {
+     "label": "【追踪】拓下轮胎花纹与麻袋绳结特征再折返岔口（可改用侦查）",
+     "to": "bt_64_pigpen_evidence",
+     "minutes": 5,
+     "repeat_text": "猪圈出口的轮胎印与麻袋已被你们牢牢记住方位。",
+     "check": {
+      "skill": "track",
+      "difficulty": "regular",
+      "fail": "bt_66_right_lantern_light",
+      "great": {
+       "clue": "黑车每周夜里经猪圈坡道卸货入井的时刻规律",
+       "text": "泥槽轮胎印叠压层数和酒吧门外那两辆黑车完全一致，且每三日就会有一批重物从此处推入右岔主井！"
+      },
+      "alternatives": [
+       {
+        "skill": "spot_hidden",
+        "label": "【侦查】核对栅栏外木桩是否留有警局或公司运单字样",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_64_pigpen_evidence",
+        "fail": "bt_66_right_lantern_light"
+       }
+      ]
+     }
+    },
+    {
+     "label": "记死这条逃出生天的猪圈暗道，退回三岔口走入右边油灯巷道",
+     "to": "bt_66_right_lantern_light",
+     "minutes": 10,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_65_middle_void_trap",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "吞吃声响的死寂通道",
+   "place": "中路盲巷",
+   "objective": "从吸干声音与光线的诡异盲巷全身退回",
+   "art": "bt_mine_fork",
+   "mood": "danger",
+   "sanity_loss": [
+    2,
+    3
+   ],
+   "text": "[[bgm:none]][[flash:black]][[sfx:sanity_drop]]你偏不信邪，端起煤油灯往正中那条什么也听不见的巷道试探着走了两步。才跨进石拱不到一丈，鞋底踩石的沙沙响陡然彻底灭了——不是轻，是连声音本身都被这片黑暗活生生吸干！\n\n手里灯火瞬间缩成绿豆大一点惨冷微光，照不穿半步以外的岩壁。喉咙明明大口吸气，耳膜里却连自己的心跳声也听不到半下，只觉出指尖温度正刷刷往下掉。\n\n胸腔像被人死死堵上浸水厚棉絮一般喘不上气，黑暗里简直有张看不见的无声大嘴正贴着你的喉咙往里倒灌。紧随在后的玛莎一把揪住你大衣后摆狠命往外拽了一步。",
+   "choices": [
+    {
+     "label": "【意志】强咬舌尖保持站立平稳倒退回三岔口（可改用闪避）",
+     "to": "bt_66_right_lantern_light",
+     "minutes": 5,
+     "check": {
+      "skill": "pow",
+      "difficulty": "regular",
+      "fail": "bt_66_right_lantern_light",
+      "pushable": true,
+      "push_fail": "bt_66_right_lantern_light",
+      "alternatives": [
+       {
+        "skill": "dodge",
+        "label": "【闪避】就地扑身滚出这片吞音地带重回亮光",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_66_right_lantern_light",
+        "fail": "bt_66_right_lantern_light"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bt_66_right_lantern_light",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "点亮油灯的湿滑轨道",
+   "place": "右岔道起点",
+   "speaker": "玛莎",
+   "objective": "点亮墙上油灯防备逃命并进入右岔深处",
+   "art": "bt_mine_fork",
+   "mood": "eerie",
+   "text": "[[bgm:eerie]][[sfx:dread]][[amb:echo_water]][[show:npc_bt_martha:left]]回到岔路口，「油灯那条。」玛莎开口。动身之前，她擦燃一根火柴仔细点亮挂在右壁的那盏旧油灯，合好灯罩：「方便一会儿跑路。」火苗微晃，照亮壁上一块被烟熏黑的焦痕。\n\n踩着断轨往里走了没十几步，脚底下的路突然变滑了。不是水——水在火光下会亮晶晶反光。玛莎起初以为是矿上机械漏了一地机油，踩得靴底直打哧溜。\n\n卢卡斯把拐杖往石地上一点，杖头竟然打了个滑。头顶正有沉重粘腻的冷液一滴、一滴落下石面和铁轨。玛莎停步，举起煤油灯缓缓往头顶黑影照了上去。",
+   "choices": [
+    {
+     "label": "举高灯光照清头顶横梁往下滴油的来源",
+     "to": "bt_67_seven_corpses",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_67_seven_corpses",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "七具倒吊的羊皮纸",
+   "place": "右岔道吊尸长廊",
+   "speaker": "C柯",
+   "objective": "直面七具渗脂吊尸并记下第七具的手势",
+   "art": "bt_mine_fork",
+   "mood": "danger",
+   "clue": "七具倒吊尸体的油脂正润滑着矿洞主轨道",
+   "sanity_loss": [
+    2,
+    4
+   ],
+   "text": "[[flash:red]][[sfx:heartbeat]][[sfx:sanity_drop]][[show:npc_bt_cke:right]]洞顶横梁挂着一排东西！人！好几具人，脚被粗绳反捆倒吊在顶梁上。血早已抽干，身躯干瘪贴骨，皮肤呈旧羊皮纸颜色。脂肪从毛孔渗出，一滴一滴落下铁轨——整条路就是这样滑的。\n\n玛莎默数了一遍：七具，姿势全不一样！第一具手高举着像在指什么，第二具抱紧膝盖，第三具大张着嘴，第四具拿指甲抠抓自己的脸，第五具死命往上伸手，第六具双臂垂死，第七具……双手死死捂住自己耳朵！\n\n她在第七具前停了几秒，想起洞口那个等她回答的「一长两短」。后头 C柯 冷冷开口：「也许那杀手有恶趣味。越恶心，就越接近他。」",
+   "choices": [
+    {
+     "label": "走近第七具捂耳吊尸，借煤油灯查验衣领内侧与双手指缝（可选）",
+     "to": "bt_67b_seventh_corpse_note",
+     "minutes": 5
+    },
+    {
+     "label": "踏过滴油石路走入巷道前头并排出现的四扇门",
+     "to": "bt_68_four_doors_hall",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_67b_seventh_corpse_note",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "第七具手掌里的石灰粉",
+   "place": "吊尸长廊第七具尸身前",
+   "speaker": "玛莎",
+   "objective": "从第七具捂耳尸体的衣领与指缝找出矿洞死者的真正死期",
+   "art": "bt_mine_fork",
+   "mood": "danger",
+   "text": "[[sfx:clue]][[hide:all]][[show:npc_bt_martha:left]][[show:npc_bt_eleanor:right]]玛莎提起煤油灯站到第七具吊尸正下方，火苗照亮那两只死死抵在太阳穴旁的手掌——手指关节早已僵硬成铁钩，指肚被自己抠破，连同帆布工装领口都被染出一层黑褐血壳。\n\n埃莉诺忍住反胃凑近半步，用铝制水壶盖挑开那人半掀的棉布衣襟：贴近锁骨的衬里用红粉笔划着一道长杠和两道短杠，笔画下面还歪斜圈着个日期，正好是四天前的凌晨。\n\n更古怪的是这具干尸鞋底与指甲缝里嵌满雪白颗粒——既不是煤粉也不是黄泥，正是公司木屋里大袋领用的消杀生石灰。",
+   "choices": [
+    {
+     "label": "【医学】掰开僵硬指节查验死前肌肉痉挛究竟因痛还是因声（可改用侦查）",
+     "to": "bt_68_four_doors_hall",
+     "minutes": 5,
+     "check": {
+      "skill": "medicine",
+      "difficulty": "regular",
+      "fail": "bt_68_four_doors_hall",
+      "great": {
+       "clue": "吊尸死前双耳鼓膜破裂并自行捂耳惨叫",
+       "text": "埃莉诺照出耳道里凝结的暗红血块：他死前遭过极近距离的爆震或高频撕裂音，倒吊放血时全程都是清醒的。"
+      },
+      "alternatives": [
+       {
+        "skill": "spot_hidden",
+        "label": "【侦查】核对胸口铭牌确认他是镇上布告悬赏的第二名赏金客",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_68_four_doors_hall",
+        "fail": "bt_68_four_doors_hall"
+       }
+      ]
+     }
+    },
+    {
+     "label": "替死人合上衣襟，转身穿过滴油巷道迈向前方四扇门",
+     "to": "bt_68_four_doors_hall",
+     "clue": "第七具吊尸系四天前遇害的赏金客并沾有矿区生石灰",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_68_four_doors_hall",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "三扇血门与一扇安静的门",
+   "place": "地下四门厅",
+   "speaker": "玛莎",
+   "objective": "挑选先踹开哪一扇门，开启石室勘查",
+   "art": "bt_rehearsal_rooms",
+   "mood": "eerie",
+   "text": "[[hide:all]][[show:npc_bt_cke:left]][[show:npc_bt_atalans:right]]滑腻巷道尽头并排立着四扇木门。三扇门背后溢着浓厚发酸的血腥味，苍蝇嗡声隐约透出门缝；唯独第四扇门背后半点气味和活气都透不出来，静得连一丝回风都没有。\n\n玛莎贴在第四扇门前细细听过，确认里头并无伏兵呼吸，才低声下令：「准备。」C柯拔出手枪，亚托兰斯也拔出手枪，卢卡斯双手端稳双管霰弹枪对准门板。\n\n门缝渗出的发酸血味熏得眼眶发涩，苍蝇扑打潮木板的嗡嗡声像生锈锉刀在耳膜反复蹭。卢卡斯低头清过枪膛残余铅弹，拇指扣住扳机护圈，脚跟踩实湿滑石砖。\n\n「让 C柯 去踹门，她不怕死。」玛莎冷不丁指派道。C柯侧眸看了她一眼，随后起脚狠踹——门板生生飞砸在对面墙上断成两半。",
+   "choices": [
+    {
+     "label": "【聆听】踹门前细辨前三扇门内究竟是活物还是死尸（可改用侦查）",
+     "to": "bt_69_door4_skull_powder",
+     "minutes": 5,
+     "check": {
+      "skill": "listen",
+      "difficulty": "regular",
+      "fail": "bt_69_door4_skull_powder",
+      "great": {
+       "clue": "四门区室内没有任何活人呼吸全为静置摆设",
+       "text": "三扇有血味的屋子里既没有粗喘也没有脚步拖拽声，整座四门大厅只是无人看守的静态摆台。"
+      },
+      "alternatives": [
+       {
+        "skill": "spot_hidden",
+        "label": "【侦查】借煤油灯扫清门楣有没有悬吊机关",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_69_door4_skull_powder",
+        "fail": "bt_69_door4_skull_powder"
+       }
+      ]
+     }
+    },
+    {
+     "label": "跟着端枪压低身形贴墙清剿的亚托兰斯迈入第四扇门",
+     "to": "bt_69_door4_skull_powder",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_69_door4_skull_powder",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "骨粉三线与贪吃鬼",
+   "place": "第四号石室",
+   "speaker": "玛莎",
+   "objective": "从粉碎的骨灰阵列与血字找出开门线索",
+   "art": "bt_rehearsal_rooms",
+   "mood": "danger",
+   "clue": "骨粉落地自动聚成三线圆环与血字提示",
+   "text": "[[show:npc_bt_atalans:right]][[sfx:clue]][[shake]]亚托兰斯端枪贴墙压低重心走标准的室内清剿路线。可刚迈进屋子中央，头顶「啪」地掉下一具白骨骷髅，好死不死嘴对嘴正扣在她脸上！\n\n屋里静止了两秒。亚托兰斯一把扯开骷髅反拳轰出！十几根脆骨在她指下全断，散成堆化作白粉从指缝漏落地面。玛莎蹲下去一瞧——白粉竟没散开，而是落成了一个圆、三条线！和那顶血矿帽背面一模一样！\n\n她手指一碰，图形即刻四散沾满袖口。「这是受害者的身体啊。」卢卡斯沉声道。对面石墙用发黑干血写着七个字：「钥匙被贪吃鬼吃了」。\n\n亚托兰斯甩掉指节沾上的雪白骨渣，抬手把黑礼帽沿压得更低。玛莎则拿油纸刮起半指骨灰夹进笔记本里——那三条交叉线在煤油灯下发着冷白磷光。",
+   "choices": [
+    {
+     "label": "带着血字谜题走出四号门，迈入第一扇血腥味弥漫的石室",
+     "to": "bt_70_room1_birthday",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_70_room1_birthday",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "没有寿星的生日派对",
+   "place": "第一号石室",
+   "speaker": "玛莎",
+   "objective": "检视围坐桌旁的五具尸体与器官蛋糕",
+   "art": "bt_rehearsal_rooms",
+   "mood": "danger",
+   "clue": "四门房间内摆设生日器官蛋糕却无寿星座位",
+   "sanity_loss": [
+    1,
+    2
+   ],
+   "text": "[[hide:all]][[sfx:sanity_drop]][[show:npc_bt_martha:left]]推开第一间房门，里面竟摆着一场毛骨悚然的生日派对！几具尸体端端正正围坐在长桌旁，头颅全都死死对着桌心，身上还套着早就发黑的旧礼衣。\n\n桌子中央摆着一只「蛋糕」——完全是用各个尸体肚腹胸腔里缺失的器官垒起来的！玛莎冷着脸清点了一遍：五具尸体，五个人围着一张桌子，桌面上刚好少了五个器官。\n\n埃莉诺捂死嘴怕自己叫出声来。玛莎脑子却突然一炸：如果这是一个生日派对，那谁是寿星？整张长桌旁只有五具献器官的尸体，没有寿星的位置——桌上只有蛋糕。\n\n长桌四周还搁着五只倾倒的锡杯，杯底沾满发紫凝血块。墙角挂历停留在一年前矿区大塌方的那一天，红铅笔把寿星名字撕得只剩半截毛边，谁也不知道蛋糕究竟切给谁吃。",
+   "choices": [
+    {
+     "label": "【医学】借灯照清尸体剖口是否全数出自同一手法（可改用侦查）",
+     "to": "bt_71_room2_steak_key",
+     "minutes": 5,
+     "check": {
+      "skill": "medicine",
+      "difficulty": "regular",
+      "fail": "bt_71_room2_steak_key",
+      "great": {
+       "clue": "所有受害者剥离伤口边缘平整如外科手术非狂徒乱砍",
+       "text": "切口既整齐又精准得叫人不寒而栗，绝不是矿洞狂徒乱刀劈砍，而是在活体或刚毙命时冷静取下的部件。"
+      },
+      "alternatives": [
+       {
+        "skill": "spot_hidden",
+        "label": "【侦查】检查五具死者衣物确认她们全是名单上的失踪女性",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_71_room2_steak_key",
+        "fail": "bt_71_room2_steak_key"
+       }
+      ]
+     }
+    },
+    {
+     "label": "忍住胃部翻涌退回门廊，推开第二扇暗沉木门找「贪吃鬼」",
+     "to": "bt_71_room2_steak_key",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_71_room2_steak_key",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "丝绸晚礼服与腹中钥匙",
+   "place": "第二号石室",
+   "speaker": "C柯",
+   "objective": "从正在「切牛排」的富家女尸腹中取出大门钥匙",
+   "art": "bt_rehearsal_rooms",
+   "mood": "danger",
+   "clue": "从切牛排女尸腹中掏出的油纸钥匙",
+   "text": "[[show:npc_bt_cke:left]][[sfx:clue]]第二间房里，一具腐烂得极严重的女尸端端正正坐在木餐椅上，双手高高举着银刀银叉，架势僵硬地摆出一个正在优雅切牛排的动作，桌上白盘子空空如也。\n\n她身上穿的是上等丝绸礼服，裙摆拖到潮湿石地上沾满泥灰，枯黑手指还戴着几枚宝石戒指——一看就是生前阔绰的镇外富户女子。这不就是墙上写的「贪吃鬼」吗？\n\nC柯面无表情走到椅旁蹲下身，直接伸手探进那具切牛排女尸腐败的肚腹里一掏，竟从脏器空腔里摸出一个油纸包——剥开油纸，里面正躺着一枚亮冰冰的大门钥匙。",
+   "choices": [
+    {
+     "label": "捏着湿腻油纸钥匙转身走向第三扇石门",
+     "to": "bt_72_room3_singer",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_72_room3_singer",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "有人在练习当正常人",
+   "place": "第三号石室",
+   "speaker": "玛莎",
+   "objective": "揭破整个地下排练场的真实恐怖",
+   "art": "bt_rehearsal_rooms",
+   "mood": "danger",
+   "sanity_loss": [
+    2,
+    4
+   ],
+   "text": "[[flash:red]][[sfx:sanity_drop]][[hide:all]][[show:npc_bt_martha:left]]第三扇门里，一具年轻女尸被人仔细摆成正在引吭高歌的姿势——一只手微举在半空，头颅微微仰起对着石顶；她身旁木椅上正襟坐着另一具老妇人尸体，侧耳充当听众。\n\n玛莎站在门口看了很久，很久。唱歌的，和听歌的；吃牛排的；过生日的。\n\n她突然明白了一件事，并且立刻希望自己没有明白过来：「这些不是摆设。这些是排练。有人在练习怎么当一个正常人。」练习怎么吃饭，怎么唱歌，怎么过生日——练得不对，所以做出来的东西成了这个鬼样子。",
+   "choices": [
+    {
+     "label": "强压颤栗退出三号门，到廊厅角落汇总目前所有推论线索",
+     "to": "bt_73_rehearsal_deduce",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_73_rehearsal_deduce",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "排练场尽头的总账",
+   "place": "四门大厅与主门前",
+   "objective": "拼合推论、整理伤势，准备开启尽头那扇厚重大门",
+   "art": "bt_rehearsal_rooms",
+   "mood": "tense",
+   "event": true,
+   "event_pool": [
+    "ev_porcelain_shard",
+    "ev_cigarette_butt"
+   ],
+   "text": "[[bgm:investigation_tense]][[hide:all]][[sfx:inference]]众人退到廊厅角落，借着煤油灯摇曳的黄火把随身笔记本摊在腿上。埃莉诺强压住呕意，帮着把地面上的黑车、猪圈、七具吊尸与这几间活人排练室一笔一画串成整条账。\n\n她把最后一排死者领口抄录下来的工号写满半页纸角，抬手拿袖口抹掉钢笔尖沾上的灰黑石粉。四号石室门缝飘来生石灰干粉辛辣味，压在每人胃里沉甸甸发酸。\n\n大厅最尽头立着一扇包铁厚重大门，门上装了一把老式弹子锁，唯独锁芯黄铜闪着簇新光泽，和先前暗账便条里提到的「新换锁芯」一模一样。\n\n跨过这扇大门便是全矿最深的主巷道，也是终局对峙前的最后休整口。趁还没开锁，赶紧拼清推论并包扎伤势。",
+   "choices": [
+    {
+     "label": "【推论一】拼出「矿业公司借猪圈与黑车暗运活祭」的补给链",
+     "to": "bt_73_rehearsal_deduce",
+     "deduce": "ded_pigpen_supply",
+     "minutes": 5
+    },
+    {
+     "label": "【推论二】拼出「七尸润滑与四门器官排练」的真相",
+     "to": "bt_73_rehearsal_deduce",
+     "deduce": "ded_rehearsal_purpose",
+     "minutes": 5
+    },
+    {
+     "label": "【推论三】拼出「篝火错影与歪斜三线符号」的时空裂隙真相",
+     "to": "bt_73_rehearsal_deduce",
+     "deduce": "ded_three_line_rift",
+     "minutes": 5
+    },
+    {
+     "label": "若带伤疲惫，趁此刻尚未破门先取急救包止血（消耗 1 次治疗）",
+     "to": "bt_73_rehearsal_deduce",
+     "treat": true,
+     "minutes": 5
+    },
+    {
+     "label": "收好本子迈向那扇装了新锁芯的厚重大门",
+     "to": "bt_74_heavy_lock_door",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_74_heavy_lock_door",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "一颗，两颗，三颗。开了",
+   "place": "通往主巷道的厚重大门前",
+   "speaker": "玛莎",
+   "objective": "用油纸钥匙或锁匠手艺无声开启新锁芯大门",
+   "art": "bt_rehearsal_rooms",
+   "mood": "tense",
+   "text": "[[show:npc_bt_martha:left]]众人并排站到那扇沉重的包铁大门前。门上的老式弹子锁偏偏配了一枚黄铜新锁芯，锁孔周围没有半点锈灰，显见外边的人隔三差五还进来巡看。\n\n门缝底下吹出一股微弱却燥热的地下风流，隐隐裹着硝烟和铁轮摩轨的金属焦味。仔细倾听门板后方，沉闷而广阔的石室回音正顺着巷道深处来回拍打。\n\nC柯从油纸包剥出来的铜钥匙正捏在手里，不过老练如玛莎，手指摸着袖口开锁铁丝一样能摸准里头弹子。\n\n卢卡斯将双管霰弹枪横托在臂弯里，手杖抵住门框边缘；埃莉诺屏住呼吸贴到石柱后头，拧开这扇门，后面再无退路。",
+   "choices": [
+    {
+     "label": "直接把刚从女尸腹中掏出的油纸钥匙插进新锁芯缓缓拧转",
+     "to": "bt_76_inner_rift_echo",
+     "requires": "从切牛排女尸腹中掏出的油纸钥匙",
+     "minutes": 5,
+     "once": true
+    },
+    {
+     "label": "【锁匠】掏出工具感受弹子被一颗颗顶起：一颗、两颗、三颗（多技能）",
+     "to": "bt_76_inner_rift_echo",
+     "minutes": 5,
+     "repeat_text": "门锁早已发出清脆一声「开了」，虚掩出后方宽阔巷道的微风。",
+     "check": {
+      "skill": "locksmith",
+      "difficulty": "regular",
+      "fail": "bt_75_door_breach_hurt",
+      "pushable": true,
+      "push_fail": "bt_75_door_breach_hurt",
+      "great": {
+       "text": "这一次手指稳得漂亮——转动之间清楚觉出每一颗弹子顶起落槽：一颗，两颗，三颗。锁开了！「开了。」"
+      },
+      "alternatives": [
+       {
+        "skill": "mechanical_repair",
+        "label": "【机械维修】卸开护锁铜片拨动内部插销舌片",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_76_inner_rift_echo",
+        "fail": "bt_75_door_breach_hurt"
+       },
+       {
+        "skill": "brawl",
+        "label": "【斗殴】合身撞断门栓卡榫强行冲进主巷道",
+        "difficulty": "hard",
+        "minutes": 5,
+        "to": "bt_77_runaway_cart_dodge",
+        "fail": "bt_75_door_breach_hurt"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bt_75_door_breach_hurt",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "崩飞的铜簧片",
+   "place": "厚重大门门前",
+   "objective": "硬撬开门后踏入危机四伏的主巷道",
+   "art": "bt_rehearsal_rooms",
+   "mood": "danger",
+   "damage": [
+    1,
+    2
+   ],
+   "text": "[[sfx:hurt]][[shake]]新换的防撬锁簧在关键一转时死死咬住反卡过来！细钢拨片啪一声崩飞，铜锁边锐角划开指肚渗出鲜血，不得不硬用肩胛和矿镐连门栓一块砸脱。\n\n德的士咬紧牙槽死扛住砸返半寸的厚重铁门扇，肩膀狠撞上去替大伙儿抢出挤身空档。玛莎抹了一把蹭在袖口的石灰粉尘，反手给左轮压进两颗备用铅弹，眼角冷冷扫向前方黑暗深处。\n\n包铁厚门狠狠撞在岩壁上的沉闷巨响，像敲响大鼓一般顺着宽阔铁轨直直灌进对面长巷！\n\n巷道尽头那头明显已经听清了动静，高处铁轨架上传来隐约铁轮嘎吱声。众人顾不上包扎手背血口，端稳枪支跨过门槛直扑主巷。",
+   "choices": [
+    {
+     "label": "端枪戒备踏进宽阔得吓人的主巷道",
+     "to": "bt_77_runaway_cart_dodge",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_76_inner_rift_echo",
+   "chapter": "第四幕：越走越深与排练场",
+   "title": "里篇 · 无面学徒",
+   "place": "门缝尘埃闪烁的瞬间",
+   "speaker": "里线残片",
+   "objective": "从漂浮的三线尘影里看见洞底学徒的可怕模仿",
+   "art": "bt_rehearsal_rooms",
+   "mood": "eerie",
+   "sanity_loss": [
+    1,
+    2
+   ],
+   "text": "[[fade:black]][[title:里篇·无面学徒]][[wait:0.6]][[sfx:sanity_drop]][[hide:all]]厚重门扇刚推开一条缝，袖口残余的白骨粉尘随穿堂风扬进光柱。微尘在明暗交替的光束里悬停半秒，竟拼出一段从裂隙反折过来的虚幻倒影——\n\n黑暗尽头站着个高瘦黑影，正对着岩壁虚无镜面僵硬重复同一组动作：先扯过长布披肩兜死头顶，再蒙块遮面巾掩住左右不对称的五官，模仿着那个拥有紫眼珠的旅人一步三晃。\n\n随后它弯下僵直的腰身，对着虚空练习了一记滑稽又森冷的鞠躬。眨眼功夫白粉落尽，面前只有一条更加宽阔、斜着往高处爬升的主巷道。\n\n亚托兰斯指尖摸上腰侧冷冰冰的左轮木柄，紫眼旅人无声扣上那杆环圈长枪的蓄能卡笋。埃莉诺把笔记本塞回提包内袋，跟着大伙儿听着高坡隐约传来的钢轨回响迈步上前。",
+   "choices": [
+    {
+     "label": "捏紧枪柄警惕前行，迈入宽阔主巷道",
+     "to": "bt_77_runaway_cart_dodge",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_77_runaway_cart_dodge",
+   "chapter": "第五幕：主巷道死斗与终局",
+   "title": "矿车砸下来了！",
+   "place": "矿底主巷道",
+   "speaker": "卢卡斯",
+   "objective": "躲开从坡顶砸下的空矿车",
+   "art": "bt_main_haulage",
+   "mood": "danger",
+   "text": "[[bgm:danger]][[shake:strong]][[hide:all]][[show:npc_bt_lucas:left]]过了厚重铁门，面前是一条宽阔得足够并排开进两辆马车的主巷道，湿冷空气混着硝石与铁锈味扑打鼻腔。众人端稳煤油灯沿着斜坡往前踩实走了大约三十步。\n\n突然之间，高处黑暗里传来一声刺耳木栓断裂响——嘎吱！紧接着是一种沉重铁轮碾压轨道的滚动声，从高坡顶往低处狠扑下来，越来越快，越来越响，震得头顶碎沙簌簌直落！\n\n铁轨枕木在重车轮压迫下接连发出炸裂爆鸣，锈铁粉尘扑面灌进衣领，火星顺着矿车刹片一路拖成一道血红长线！\n\n「矿车！」卢卡斯猛喝一嗓子，「躲！」身后那扇包铁大门厚实的石拱死角就在半丈开外，马靴在滑腻石板上一蹬，容不得半秒犹豫！",
+   "choices": [
+    {
+     "label": "【敏捷】拽住同伴纵身扑进厚重铁门后死角（多技能）",
+     "to": "bt_79_chase_lantern_fire",
+     "minutes": 5,
+     "check": {
+      "skill": "agility",
+      "difficulty": "regular",
+      "fail": "bt_78_cart_scrape_hurt",
+      "pushable": true,
+      "push_fail": "bt_78_cart_scrape_hurt",
+      "alternatives": [
+       {
+        "skill": "dodge",
+        "label": "【闪避】贴紧凹壁翻滚避开飞溅矿渣与脱轨铁轮",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_79_chase_lantern_fire",
+        "fail": "bt_78_cart_scrape_hurt"
+       },
+       {
+        "skill": "jump",
+        "label": "【跳跃】顺势腾空蹬过铁轨越向另一侧避险沟",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_79_chase_lantern_fire",
+        "fail": "bt_78_cart_scrape_hurt"
+       }
+      ]
+     }
+    },
+    {
+     "label": "护住埃莉诺朝边沟滚开，硬吃几下飞溅碎木碎石撞击",
+     "to": "bt_78_cart_scrape_hurt",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_78_cart_scrape_hurt",
+   "chapter": "第五幕：主巷道死斗与终局",
+   "title": "震飞的碎石与铁片",
+   "place": "矿底主巷道门边",
+   "objective": "稳住伤势，追击黑暗里闪过的人影",
+   "art": "bt_main_haulage",
+   "mood": "danger",
+   "damage": [
+    2,
+    4
+   ],
+   "text": "[[sfx:hurt]][[shake:strong]]轰隆巨响！金属狠狠撞在金属上！整条主巷道都在发疯似地剧烈摇晃，石头一块接一块从顶部砸下来，打在生锈铁轨上弹起来又重重落下，整整震了大概十秒钟才渐渐归于平息！\n\n众人连滚带爬扑在门后，你偏偏慢了半步，被车厢崩断飞溅过来的一截硬木桩和碎岩石结结实实砸中腰肋和小腿，火辣剧痛顺着脊骨窜上来。\n\n卢卡斯单膝跪在碎石堆里替你扯开半截袖口止住擦伤血水，埃莉诺吓得嘴唇发青，手里仍死死抱紧那个装满干粮和伤药的旧手提包。\n\n翻倒的空矿车残骸歪斜卡在道岔木桩旁，里面空空如也。玛莎拧高灯火往前照去——前方漆黑巷道的灯影尽头，陡然闪过一道极其可疑的人影。",
+   "choices": [
+    {
+     "label": "强忍闷痛端枪抬头，瞄向巷道另一端闪过的黑影",
+     "to": "bt_79_chase_lantern_fire",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_79_chase_lantern_fire",
+   "chapter": "第五幕：主巷道死斗与终局",
+   "title": "枪火打碎壁灯",
+   "place": "主巷道斜坡中段",
+   "speaker": "玛莎",
+   "objective": "追上拿着雷管往坡顶奔逃的黑影并照亮巷道",
+   "art": "bt_main_haulage",
+   "mood": "danger",
+   "text": "[[sfx:gunshot]][[wait:0.2]][[sfx:gunshot]][[flash:white]][[show:npc_bt_martha:left]]几人重新往前迈步。灯光刚照到巷道尽头，一道黑影嗖地从左边闪到右边——太快了，快到玛莎只扑见一个轮廓。她一拳砸空：「够不着他。」\n\n卢卡斯眯眼往前死盯：那是个披斗篷、戴面罩的人，手里抓着一根雷管，正顺着有坡度的巷道往高处狂奔！「那边打得到吗？」「要过去。」「冲！」\n\n玛莎第一个冲出，故意把提灯举高把影子拉长，卢卡斯把双管霰弹端在腰侧紧跟。头顶突然有子弹呼啸掠过——一颗、两颗、三颗！子弹没有打向人，而是直直打向巷壁油灯。油灯炸碎，灯油泼出来起火，整条巷道轰然亮了起来。",
+   "choices": [
+    {
+     "label": "【侦查】借着燃起的油火看清高坡黑影手里抓着的东西（可改用追踪）",
+     "to": "bt_80_stitched_choir_reveal",
+     "minutes": 5,
+     "check": {
+      "skill": "spot_hidden",
+      "difficulty": "regular",
+      "fail": "bt_80_stitched_choir_reveal",
+      "great": {
+       "clue": "坡顶斗篷客手里攥着一根点亮的炸药雷管",
+       "text": "你看得清清楚楚：那个穿斗篷戴面罩的家伙正拿着冒出火星的雷管往斜坡上一辆铁矿车边狂奔！"
+      },
+      "alternatives": [
+       {
+        "skill": "track",
+        "label": "【追踪】顺着壁灯火线判断高坡矿车滑轨的危险斜度",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_80_stitched_choir_reveal",
+        "fail": "bt_80_stitched_choir_reveal"
+       }
+      ]
+     }
+    },
+    {
+     "label": "迎着墙上蔓延的油火，抬眼死死望向灯光照亮的高坡尽头",
+     "to": "bt_80_stitched_choir_reveal",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_80_stitched_choir_reveal",
+   "chapter": "第五幕：主巷道死斗与终局",
+   "title": "向警长问好，赏金猎人们",
+   "place": "主巷道高坡尽头",
+   "speaker": "斗篷拟态者",
+   "objective": "击退缝合怪物，抢在雷管引爆前截停载人矿车",
+   "art": "bt_main_haulage",
+   "mood": "danger",
+   "sanity_loss": [
+    2,
+    4
+   ],
+   "text": "[[bgm:task_timer]][[sfx:revolver_cock]][[sfx:sanity_drop]][[shake]][[hide:all]]火光亮起来，大家看清了巷道尽头的东西。那是一个「女人」——不是活女人，是由尸体生生拼接而成的女人！手臂不止一对，好几条从肩膀、从肋下、从背后长出，用粗线缝合，缝口结着黑痂；脸也是拼的，左右不对称，一半比另一半年轻，手里拿着步枪，她在笑。\n\n她旁边站着另一人——同样斗篷、同样面罩，手里拎着点着引信的雷管，塞进一辆矿车。那辆矿车里竟然还躺着一个女人！她还活着，嘴被撑开死死塞住，眼睛睁着望向这边；身上全是伤，有的新鲜，有的结痂，有的永远不会结痂。\n\n那个斗篷人抬起脚，把矿车猛地踢了下斜坡。矿车滑了起来。「向警长问好，赏金猎人们。」那个斗篷人鞠了一躬。那个拼接而成的女人，也跟着鞠了一躬。",
+   "choices": [
+    {
+     "label": "【生死竞速】拔枪迎战并赶在引信烧尽前救下矿车里的活人！",
+     "to": "bt_81_climax_round1",
+     "start_task": "task_minecart_fuse",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_81_climax_round1",
+   "chapter": "第五幕：主巷道死斗与终局",
+   "title": "中枪的微笑与缝合枪阵",
+   "place": "燃烧的主巷道斜坡",
+   "speaker": "玛莎",
+   "objective": "开枪牵制并击溃缝合怪物，给 C柯 腾出截停矿车的射界",
+   "art": "bt_main_haulage",
+   "mood": "danger",
+   "text": "[[bgm:danger]][[sfx:gunshot]][[flash:red]][[show:npc_bt_martha:left]]玛莎抬手极稳。她这辈子开过很多枪，多半朝天鸣响吓人；这一次不是。枪响，子弹实打实打中了！那个鞠躬的斗篷人身体往后仰了一下，随后稳稳站直——没有流血，没有踉跄，没有任何中枪者该有的反应。\n\n他只是站直了，然后笑了一下。那个笑，玛莎后来一直记得：不是痛苦的笑，不是疯狂的笑，是一个人在看一件极有意思的事情时露出的那种笑。\n\n卢卡斯也开枪了，可跛腿在动、手没跟上，载着活人的矿车已经顺着坡道滑过了一半！多臂缝合女怪端起步枪正挡在斜坡正面，必须在雷管烧尽前杀开火线让 C柯 架枪！",
+   "choices": [
+    {
+     "label": "【战斗】强攻「多臂缝合排练女体」，劈开高坡火线掩护 C柯 架枪（支持撤退绕行）",
+     "to": "bt_82_stitched_combat_win",
+     "minutes": 5,
+     "combat": {
+      "enemy": {
+       "name": "多臂缝合排练女体",
+       "hp": 15,
+       "brawl": 55,
+       "dodge": 30,
+       "damage": "1d6+2",
+       "armor": 1
+      },
+      "win": "bt_82_stitched_combat_win",
+      "lose": "bt_end_ko",
+      "flee": "bt_82_stitched_combat_win",
+      "flee_skills": [
+       "dodge",
+       "agility"
+      ]
+     }
+    },
+    {
+     "label": "【射击】不跟怪物缠斗，举枪连射坡边道岔铁销与泼油壁灯引爆火墙阻敌",
+     "to": "bt_83_cke_rail_shot",
+     "complete_task": "task_minecart_fuse",
+     "minutes": 5,
+     "check": {
+      "skill": "firearms",
+      "difficulty": "hard",
+      "fail": "bt_82_stitched_combat_win",
+      "pushable": true,
+      "push_fail": "bt_85_mine_fuse_detonation",
+      "alternatives": [
+       {
+        "skill": "throw",
+        "label": "【投掷】抄起铁轨扳手狠砸矿车前轮卡死车轴偏移",
+        "difficulty": "hard",
+        "minutes": 5,
+        "to": "bt_83_cke_rail_shot",
+        "fail": "bt_82_stitched_combat_win"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "bt_82_stitched_combat_win",
+   "chapter": "第五幕：主巷道死斗与终局",
+   "title": "抢出半秒射界",
+   "place": "主巷道火墙前",
+   "speaker": "C柯",
+   "objective": "退回掩体侧让 C柯 开出那记决定生死的一枪",
+   "art": "bt_main_haulage",
+   "mood": "danger",
+   "text": "[[sfx:gunshot]][[shake]][[show:npc_bt_cke:right]]大口径铅弹与铁棍狠狠砸断了缝合怪物肩胛连着的两条死人手臂！亚托兰斯顺势一脚踢翻壁脚滚烫的油桶，泼开的烈火扑上那身沾满尸油的破裙裾。\n\n多臂缝合女怪在火墙边缘发出一声不像人声的嘶裂嚎叫，拼命抓挠烧焦的缝口往后倒退几步，总算错开了高坡正前方那条笔直铁轨。\n\n矿车铁轮碾压冒油钢轨一路火花四溅直扑下来，车厢里被塞住嘴的女人绝望地仰头望向火墙这头。玛莎一把扯着卢卡斯往石柱拐角滚去，整条地道里只剩铁轮轰鸣与那杆长枪蓄力的震鸣。\n\n「闪开！」后头的 C柯 终于单膝跪稳，将肩头背了一整路的粗重金属长枪压上岩石。载着活女人的失控矿车已经贴着铁轨冲到距众人不到十步的斜坡底，雷管引信只剩下最后半寸白烟！",
+   "choices": [
+    {
+     "label": "立即俯身扑向旁侧护住同伴，留出正中射界让 C柯 扣动扳机",
+     "to": "bt_83_cke_rail_shot",
+     "complete_task": "task_minecart_fuse",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_83_cke_rail_shot",
+   "chapter": "第五幕：主巷道死斗与终局",
+   "title": "蓝光熔轨",
+   "place": "斜坡轨道尽头",
+   "speaker": "C柯",
+   "objective": "截停载人矿车并硬抗即将引爆的雷管余波",
+   "art": "bt_main_haulage",
+   "cg": "bt_cg_climax_rift",
+   "mood": "danger",
+   "clue": "在铁轨边救出载在矿车里的活女人",
+   "text": "[[cg:bt_cg_climax_rift]][[flash:white]][[sfx:gunshot]][[wait:0.4]]C柯 架起那杆武器。那不是步枪——枪管比任何一支步枪都要粗重，机匣箍着一圈圈金属环，接口处流淌着极细的蓝色微光，像电线短路时闪出的电弧。\n\n她开了一枪。没有声音——或者说，声音在枪响之后才追到！先是巷道坡底的一截铁轨突然断了，断口整块是熔融的、边缘还在滚烫发红；随后才传出一声沉闷巨响，像极远的地方有人撞响了一口大钟。\n\n飞驰而下的矿车死死撞上熔断铁轨！车轮卡死，整辆铁皮矿车朝侧面翻滚出轨道砸上岩壁，停住！你和亚托兰斯抢步扑过去，趁雷管还没炸之前把里面那个嘴被塞死的活女人连拖带拽拉了出来。引信还是烧到了尽头！",
+   "choices": [
+    {
+     "label": "死死按住获救女人的肩膀滚进护坡凹槽迎接爆炸白光",
+     "to": "bt_84_blast_three_lines",
+     "complete_task": "task_minecart_fuse",
+     "trust": {
+      "cke": 1,
+      "eleanor": 1
+     },
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_84_blast_three_lines",
+   "chapter": "第五幕：主巷道死斗与终局",
+   "title": "那个有开头和结尾的「词」",
+   "place": "爆光映照的岩窟半空",
+   "speaker": "玛莎",
+   "objective": "直面爆炸光束投射出的三线问答并撑住心智",
+   "art": "bt_main_haulage",
+   "cg": "bt_cg_climax_rift",
+   "mood": "eerie",
+   "clue": "爆炸火光中三线符号回答了洞底之问",
+   "sanity_loss": [
+    2,
+    4
+   ],
+   "text": "[[flash:white]][[shake:strong]][[sfx:sanity_drop]][[sfx:heartbeat]]然后是光。玛莎觉得自己被猛地抬了起来——不是被抬，是被推。一股极硬、没有温度的力量从正面碾过来，把人从地面整个掀起来往后甩飞。\n\n人在半空，眼睛先看见巷道顶的岩石、木柱和黑色霉斑；紧接着看见别的东西——不是幻觉，是爆炸白光在岩壁上映出的巨大形状：一个圆，圆里面三条线！出现大概半秒。\n\n那半秒里，「一长，两短」就在贴着耳根炸响。紧跟着它说出了一个词。你听不懂，却明确知道它是一个词，不是杂音——它有开头，有中间，有结尾。而且你知道，这个词正是在回答你先前在心底问过自己的那句：「里面有什么东西。」随后光灭了。",
+   "choices": [
+    {
+     "label": "【意志】在落地的冲击里强行把那个「词」的音节逐出脑海（可改用理智）",
+     "to": "bt_86_sheriff_arrival",
+     "minutes": 5,
+     "check": {
+      "skill": "pow",
+      "difficulty": "regular",
+      "fail": "bt_86_sheriff_arrival",
+      "pushable": true,
+      "push_fail": "bt_end_mad",
+      "great": {
+       "clue": "在爆炸震荡下依然听清三线裂隙在矿底闭合的余韵",
+       "text": "你没有被那句跨越维度的问答拖垮，反而在清醒的半秒里彻底记牢了裂隙崩溃时的方位与特征。"
+      },
+      "alternatives": [
+       {
+        "skill": "sanity",
+        "label": "【理智】顺从耳鸣和昏沉闭上双眼保护神智免受余音污染",
+        "difficulty": "regular",
+        "minutes": 5,
+        "to": "bt_86_sheriff_arrival",
+        "fail": "bt_end_mad"
+       }
+      ]
+     }
+    },
+    {
+     "label": "在震天耳鸣与满脸灰尘中缓缓失去知觉，等待醒转",
+     "to": "bt_86_sheriff_arrival",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_85_mine_fuse_detonation",
+   "chapter": "第五幕：主巷道死斗与终局",
+   "title": "引信烧尽的绝响（超时）",
+   "place": "坍塌过半的主巷道",
+   "speaker": "C柯",
+   "objective": "在矿车炸毁人质与主道的惨烈废墟里寻找生机",
+   "art": "bt_main_haulage",
+   "mood": "danger",
+   "damage": [
+    4,
+    6
+   ],
+   "sanity_loss": [
+    3,
+    5
+   ],
+   "text": "[[cg:clear]][[bgm:ending_bad]][[flash:red]][[shake:strong]][[sfx:hurt]][[sfx:sanity_drop]]慢了半拍！失控载人矿车一路狂飙冲抵坡底，铁厢里那束雷管在窄道正中心轰然爆开！刺目烈焰撕碎铁车连同里头那个可怜女人的身影，头顶粗大撑木伴着吨重岩石砸落下来，火浪混着黑烟堵住了每一寸视线！\n\n没有温度的冲击气浪把众人统统掀翻在黏滑发臭的油泥里。整条主巷道大半截转眼被乱石封死，浓尘呛得喉咙咳出鲜血。\n\n玛莎咳出一口灰黑煤尘摸向腰间枪袋，指节早被震落的岩块磕出了血印。扭曲矿车焦黑铁轮滚到卢卡斯靴跟前滋滋冒烟，提醒着众人刚才究竟没来得及救下谁。\n\n千钧一发之际，C柯 咬牙扯开蓝光微闪的护障替身边几人硬挡住头顶砸落的巨岩，可坡口外沿却已经亮起了刺目的白色气灯光柱与杂沓皮靴脚步声，再也藏不住身形。",
+   "choices": [
+    {
+     "label": "咳着黑灰从碎石堆里挣扎抬头，迎向步入巷道的制服长官",
+     "to": "bt_86_sheriff_arrival",
+     "minutes": 5,
+     "repeatable": true
+    },
+    {
+     "label": "趁乱拖着重伤同伴躲进侧室却被堵死退路，陷入漫长黑暗",
+     "to": "bt_end_rehearsal_cast",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_86_sheriff_arrival",
+   "chapter": "第五幕：主巷道死斗与终局",
+   "title": "向警长问好",
+   "place": "白灯照亮的主巷道",
+   "speaker": "警长",
+   "objective": "面对带队到场的素衣警长，抉择整座公牛镇的终局走向",
+   "art": "bt_main_haulage",
+   "mood": "tense",
+   "text": "[[cg:clear]][[hide:all]][[bgm:investigation_tense]][[show:npc_bt_sheriff:center]][[wait:0.4]]醒过来的时候，第一个感觉是耳朵——耳道里持续响着一种极高的鸣声，像有人在她脑子里放了一只蝉。第二个感觉是脸，脸上有灰，很多灰。第三个感觉是有人在说话。\n\n睁开眼，光是白的，很亮。眯了很久才看清自己躺在巷道地上。周围站着一群穿着制服的人。正中间站着一个男人——深色素外套，没有徽章，胡子修得很整齐，腰上挂着一把左轮。\n\n那群端平温彻斯特步枪的矿警默不作声把出口半圆形死死堵住。埃莉诺贴着潮湿岩壁微微发抖，卢卡斯拄稳拐杖冷冷数了数对面枪口，悄悄估算每支弹仓还剩几发铅弹。\n\n警长低头看着地上躺着的几个人，语气平静极了：「好了。钱我会给。」他停了一下。「但是不是给那么多。」灯影后头几杆步枪黑洞洞的枪口正压低指向这边。",
+   "choices": [
+    {
+     "label": "【推论】在此最后关头迅速补拼尚未整理完的「时空三线推论」",
+     "to": "bt_86_sheriff_arrival",
+     "deduce": "ded_three_line_rift",
+     "minutes": 5
+    },
+    {
+     "label": "【真结局·铁血算账】亮出全套三项推论并拔枪顶住局面，护住活人逼警长照价兑现！",
+     "to": "bt_end_true_revolver",
+     "requires_all": [
+      "推论：黑车与汤姆逊枪声是公司控制矿工与镇民的公开喇叭",
+      "推论：矿业公司暗中盗运牲畜与孤身女性送入矿道充作活祭",
+      "推论：井底存在正在利用活体器官排练人类日常的异常存在",
+      "在铁轨边救出载在矿车里的活女人"
+     ],
+     "minutes": 5
+    },
+    {
+     "label": "【里线真结局·完全之地】揭穿三线时空赝品，随 C柯 与亚托兰斯踏入裂隙清算旧账",
+     "to": "bt_end_rift_departure",
+     "requires": "推论：矿底裂隙扭曲了时空并正在模仿C柯的轮廓制造使者",
+     "requires_trust": {
+      "atalans": 1,
+      "cke": 1
+     },
+     "minutes": 5
+    },
+    {
+     "label": "【揭黑结局·冲出猪圈】不要这沾血的减半赏金！携人证从左岔猪圈暗道连夜逃往州府告发",
+     "to": "bt_end_expose_press",
+     "requires_all": [
+      "矿洞左岔凿穿后直通堆满黑车胎痕的猪圈",
+      "在铁轨边救出载在矿车里的活女人"
+     ],
+     "minutes": 5
+    },
+    {
+     "label": "【正史结局·少给的赏金】咽下这口闷气，收下克扣后的美钞保命离镇",
+     "to": "bt_end_novel_canon",
+     "requires": "在铁轨边救出载在矿车里的活女人",
+     "minutes": 5,
+     "repeatable": true
+    },
+    {
+     "label": "【孤勇强拼】哪怕孤注一掷也要拔枪对准素衣警长的眉心直接开火！",
+     "to": "bt_end_true_revolver",
+     "minutes": 5,
+     "check": {
+      "skill": "firearms",
+      "difficulty": "extreme",
+      "fail": "bt_end_silence_buried",
+      "pushable": true,
+      "push_fail": "bt_end_ko"
+     }
+    },
+    {
+     "label": "弃下一切争执趁乱往黑烟后撤，任由这口废矿把所有秘密埋进深土",
+     "to": "bt_end_silence_buried",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "bt_end_true_revolver",
+   "chapter": "第五幕：主巷道死斗与终局",
+   "title": "铁血算账与左轮诗篇",
+   "place": "公牛镇正午主街",
+   "art": "bt_town_dusk",
+   "mood": "calm",
+   "ending": "铁血算账与左轮诗篇",
+   "tone": "good",
+   "choices": [],
+   "text": "[[bgm:ending_good]][[hide:all]][[show:npc_bt_martha:left]][[show:npc_bt_lucas:right]]「把零头补齐，一分也不能少。」你单膝撑着碎石稳稳抬起左轮顶向人群正中，另一只手把记满黑车喇叭、猪圈胎痕与四门排练场的硬皮笔记直接甩在警长沾灰的皮靴前。\n\n卢卡斯咔哒扳开双管霰弹击锤，声响在安静的巷道里格外清脆；埃莉诺紧扶住那位从矿车里抢出来的活人证，德的士横握染血矿镐死死卡住斜坡退路——外围那两个原本爱笑的白发老警也悄悄放低了枪口。\n\n素衣警长盯了你足足三秒，始终没抖的手指终于从骨柄左轮上松开，从外套内袋摸出足额现金支票扔进尘土。\n\n三天后，邻州大报头版把公牛镇矿血黑幕连根捅上天。秋风吹过空荡荡的灰土街面，玛莎摸了摸稳稳揣在兜里的老怀表，递过一支烟笑道：「这单买卖，连本带利算清楚了。」\n\n火车汽笛从街尾远远响起，卢卡斯把双管猎枪插回马鞍皮套，笑着拍了拍埃莉诺怀里干净的布包。从今天起，镇口木牌再也不用挂高额赏金去哄骗过路外乡人了。"
+  },
+  {
+   "id": "bt_end_novel_canon",
+   "chapter": "第五幕：主巷道死斗与终局",
+   "title": "少给的那半笔赏金",
+   "place": "公牛镇西出荒路",
+   "art": "bt_town_dusk",
+   "mood": "calm",
+   "ending": "少给的那半笔赏金",
+   "tone": "neutral",
+   "choices": [],
+   "text": "[[bgm:western_theme]][[hide:all]]对着强光白灯后面十几根压在扳机上的枪管，你把喉咙里翻涌的铁锈腥味强咽下去，伸手接过警长递来的钞票——厚薄比起告示板上那串零，硬生生少了一大截。\n\n谁也没有再提那个中枪不流血、站在斜坡尽头朝众人鞠躬的斗篷影子，也没有人去翻看被电弧蓝光熔红的断轨。德的士沉默着跟在队尾走出山谷，埃莉诺默默帮他把包里最后那包纸三明治收进旧铁箱。\n\n不管怎么说，这笔钱足够玛莎下个月不必把祖传怀表送进当铺，也足够卢卡斯赶在大雪封路前坐上舒舒服服返程的卧铺列车。\n\n火车车轮压过荒原钢轨缓缓加速，卢卡斯把条纹大衣盖到打盹的埃莉诺膝上，望着窗外飞退的红褐戈壁——唯独钱袋里那叠发皱的绿钞提醒众人，这趟差事并非荒唐一梦。\n\n离开那座灰土覆盖全镇的公牛镇时，你们谁都没有回头再看西北山脊。唯独玛莎后来一直记得火光里那个微笑——不是痛苦的笑，也不是疯狂的笑，是一个人看一件很有意思的事时露出的那种笑。"
+  },
+  {
+   "id": "bt_end_rift_departure",
+   "chapter": "第五幕：主巷道死斗与终局",
+   "title": "完全之地与时空账单",
+   "place": "三线熔轨旁的裂隙门前",
+   "art": "bt_cg_climax_rift",
+   "cg": "bt_cg_climax_rift",
+   "mood": "eerie",
+   "ending": "完全之地与时空账单",
+   "tone": "good",
+   "choices": [],
+   "text": "[[bgm:ending_good]][[show:npc_bt_cke:left]][[show:npc_bt_atalans:right]]「别听这位铁血大人物磨牙算账了。」亚托兰斯扯掉沾满白色骨粉的皮手套，轻蔑地冲斜坡另一端抬了抬下巴。那截被电弧熔得赤红未冷的断轨前方，岩壁上「圆内三线」的焦痕仍在空气里拉着一道发颤的暗裂口。\n\nC柯 把那杆圈环长枪背回肩头，在空中伸指一抠——熟悉的无血空间洞口再次豁开。只是这一次门里不再悬着无头躯体，而是一条真正沐浴朝阳、远远滚来引擎轰鸣与摩托长鸣的现代宽阔街道。\n\n「这笔未来时间线的版权和家产官司，咱们回另一边慢慢算个痛快。」C柯 偏过半张脸，紫眸流光扫过紧攥矿镐的德的士与你们，「至于你们几位——是留在这灰土镇跟警长扯皮，还是跟我们去那处真正『完全的地方』？」\n\n德的士提紧防风煤油灯头也不回跨进门槛，埃莉诺最后回头望了这口废矿一眼，随即被玛莎拽着腕口一把拉进刺目晨曦与滚烫风声之中。\n\n警长带着制服警队端着白灯踩碎碎石冲近坡顶时，地道里早已人去楼空，唯有渐渐凉透的熔断铁轨旁留着一张画着歪斜三线眼睛的笔记纸。"
+  },
+  {
+   "id": "bt_end_expose_press",
+   "chapter": "第五幕：主巷道死斗与终局",
+   "title": "穿过猪圈逃往州府",
+   "place": "通往州府的夜间货车斗",
+   "art": "bt_town_dusk",
+   "mood": "calm",
+   "ending": "穿过猪圈逃往州府",
+   "tone": "good",
+   "choices": [],
+   "text": "[[bgm:ending_good]][[hide:all]]「赏金你自己留着买红木棺材吧！」话音未落，卢卡斯反手甩起硬木手杖一棍扫碎近前那盏刺目白气灯！趁着黑暗和浓烟裹住洞道，你们护着人证掉头狂奔冲回三岔口左支！\n\n顺着德的士先前整整凿宽了二十分钟的石灰岩洞口，众人托着那位遍体旧伤却总算脱离魔窟的女人滚进木栅栏猪圈，惊得猪群四处乱撞嚎叫。恰好停在土坡外卸麻袋的夜班司机见到你们手里的双管霰弹，吓得举手乖乖交出了车钥匙。\n\n敞篷货车大灯劈开荒原深秋寒夜，一路狂飙直扑两百里外的州治安官总署。埃莉诺死死捂紧皮包里记满证词和打字机名录的本子，把温暖的毛毯紧裹在获救女人身上——公牛镇的血钱黑账，今晚就要见到天光了。\n\n货车颠簸驶过公牛镇石砌界碑时，东方天际刚浮起一抹鱼肚白。玛莎抽出老怀表点着火柴对过时辰，把左轮重新填满六颗铜壳实弹扣回枪套：「走，去州府把那身素衣警长的皮剥下来。」"
+  },
+  {
+   "id": "bt_end_rehearsal_cast",
+   "chapter": "第五幕：主巷道死斗与终局",
+   "title": "新的一场排练",
+   "place": "地下五号石室",
+   "art": "bt_rehearsal_rooms",
+   "mood": "danger",
+   "ending": "新的一场排练",
+   "tone": "bad",
+   "choices": [],
+   "text": "[[bgm:ending_bad]][[fade:black]][[hide:all]]爆炸塌落的巨石与坡口涌入的汤姆逊火力彻底绞死了所有逃生余地。昏厥前一瞬间，一条长满黑色缝合痂痕的冷硬手臂从烟尘后头探出来，拖着你的脚踝拽进了铁门深处。\n\n三周过后，公牛镇警局门口那块告示板上照旧新贴了一张纸，美元数字后面的零多得够镇民看上一整天。矿区依旧每天推出一车又一车矿石，那两辆崭新无泥的黑轿车依旧停在酒馆门口。\n\n唯独废弃矿洞最深处多了一间挂着油灯的新石室。长桌两侧端端正正坐着几个穿旧呢侦探风衣和格纹长裤的人——桌上没有蛋糕，只摆着亮晃晃的刀叉。他们面对着黑暗一动不动，一遍又一遍认真练习怎么微笑，怎么当一个正常人。\n\n墙角煤油灯焰静静垂着，连一丝摇晃都没有。餐桌正中摆着一面擦得雪亮的铜镜，镜框底端不知被谁用红粉笔又添上了一横两短的三道划痕。"
+  },
+  {
+   "id": "bt_end_silence_buried",
+   "chapter": "第五幕：主巷道死斗与终局",
+   "title": "封井绝音",
+   "place": "封死的西北废矿坡",
+   "art": "bt_mine_entrance",
+   "mood": "eerie",
+   "ending": "封井绝音",
+   "tone": "bad",
+   "choices": [],
+   "text": "[[bgm:ending_bad]][[amb:bell_wind]][[hide:all]]你不再去和那个连徽章都不戴的警长多说半句话，趁着人声和浓烟搅成一团，咬牙抢着顺窄裂口冲出了西北山腹。身后不消半个钟头便响起沉闷的连续爆破——矿业公司调来成箱硝化甘油炸药，生生把整座废矿洞口炸塌封死。\n\n你们灰头土脸两手空空地走回冷风打旋的镇街，刚好看着警长坐进那两辆漆面锃亮的黑轿车后座，绝尘驶过牌坊。\n\n玛莎蹲在驿站石阶前重新点着烟卷，却怎么也压不住袖口沾上的干白骨灰。她拍了拍手站起身跨上马背，头也不回把写满半截记号的笔记本甩进了路旁火盆。\n\n镇上的活人依旧每日推矿车走过荒灰土地。只是每当深夜秋风停歇，守夜走过乱石堆的老矿工总发誓自己听见山肚子里沿着断轨传来极有耐心的叩响：一长，两短。停。一长，两短。它还在底下耐心地等下一个来回答的人。"
+  },
+  {
+   "id": "bt_end_ko",
+   "chapter": "第五幕：主巷道死斗与终局",
+   "title": "贯穿伤痛快",
+   "place": "渗油的矿道铁轨",
+   "art": "bt_main_haulage",
+   "mood": "danger",
+   "ending": "贯穿伤痛快",
+   "tone": "bad",
+   "choices": [],
+   "text": "[[bgm:ending_bad]][[flash:red]][[hide:all]]接连的重伤终于把血肉之躯最后一丝气力榨成零点。身体不受控制往后倾倒，脊背狠狠砸上那截被人体脂肪浸得发亮打滑的生锈铁轨，胸口涌出的温热在冷湿岩石上几秒便凉透了。\n\n视野彻底收窄成一线漆黑的最后关头，你脑海里竟荒唐地浮起警长在办公室背着手说的那句冷话——「贯穿伤起码痛快」。的确比关在木条钉死的隔离黑屋里一寸寸咳出血来痛快些。\n\n高坡外头远远响起几声模糊不清的警笛与杂沓靴声，随后一切声响被沉重岩壁吸得干干净净。埃莉诺被拖开前发出的哭喊很快缩成一线微弱回音，彻底散进矿井寒风里。\n\n提灯翻滚着熄灭在脏黑的水洼边，左轮手枪滑落出脱力的指尖。洞顶七具吊尸的冷脂继续一滴、一滴敲着空荡荡的矿井。"
+  },
+  {
+   "id": "bt_end_mad",
+   "chapter": "第五幕：主巷道死斗与终局",
+   "title": "一长两短的回音",
+   "place": "警局玻璃窗后",
+   "art": "bt_rehearsal_rooms",
+   "mood": "danger",
+   "ending": "一长两短的回音",
+   "tone": "bad",
+   "choices": [],
+   "text": "[[bgm:ending_bad]][[flash:white]][[sfx:sanity_drop]][[hide:all]]爆炸白光里闪现的那道「圆内三线」，以及贴着耳根说出的那个有头有尾的「词」，生生冲垮了人类头颅能够担住的最后一道理智门栓。\n\n你终于听懂了它究竟在问什么。可一旦把那个词装进脑子，人间一切钟声、枪声、风声全融成同一串振翅不止的夏蝉尖鸣，昼夜不停敲在天灵盖上。\n\n几天之后镇上搜救的人在废弃矿口找回抱着笔记本缩在墙角的你——本子末页密密麻麻涂满无数个歪斜的椭圆和总也对不上角度的三条线。你抬头对着两个嚼饭盒的白发老警笑了笑，指尖轻轻在木桌上敲出一长、两短。\n\n每当窗外有黑色轿车碾过泥坑驶向西北山坡，你便会欢喜地踮脚贴上冰凉玻璃窗朝外拍手。那两个白发老警照常端起铁皮饭盒扒饭，全当镇上又多了个懂规矩的哑巴疯子。"
+  }
+ ]
+}
