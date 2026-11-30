@@ -1,0 +1,18 @@
+{
+  "format": "[patch_left, patch_top, patch_right, patch_bottom, pad_left, pad_top, pad_right, pad_bottom]",
+  "ui_dialog_large": {
+    "texture": "res://art/ui_dialog_large.png",
+    "size": [720, 307],
+    "margins": [112, 84, 112, 84, 54, 40, 54, 40]
+  },
+  "ui_choice_card": {
+    "texture": "res://art/ui_choice_card.png",
+    "size": [720, 187],
+    "margins": [46, 40, 46, 40, 38, 26, 38, 26]
+  },
+  "ui_save_slot": {
+    "texture": "res://art/ui_save_slot.png",
+    "size": [720, 261],
+    "margins": [232, 52, 80, 52, 246, 32, 82, 32]
+  }
+}
