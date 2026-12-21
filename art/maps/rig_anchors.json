@@ -1,0 +1,2003 @@
+{
+  "cast_gu_ye": {
+    "eye_radius": [
+      0.0294,
+      0.0117
+    ],
+    "head_center": [
+      0.5006,
+      0.1742
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4516,
+      0.2045
+    ],
+    "mouth": [
+      0.5006,
+      0.2609
+    ],
+    "mouth_radius": [
+      0.0176,
+      0.0073
+    ],
+    "neck_y": 0.3082,
+    "right_eye": [
+      0.5495,
+      0.2045
+    ],
+    "shoulder_y": 0.3382
+  },
+  "cast_he_zhou": {
+    "eye_radius": [
+      0.0336,
+      0.012
+    ],
+    "head_center": [
+      0.4981,
+      0.172
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4422,
+      0.2523
+    ],
+    "mouth": [
+      0.4981,
+      0.2755
+    ],
+    "mouth_radius": [
+      0.019,
+      0.0073
+    ],
+    "neck_y": 0.3083,
+    "right_eye": [
+      0.5541,
+      0.2523
+    ],
+    "shoulder_y": 0.3455
+  },
+  "cast_lin_chao": {
+    "eye_radius": [
+      0.0287,
+      0.0117
+    ],
+    "head_center": [
+      0.5003,
+      0.1888
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4525,
+      0.2223
+    ],
+    "mouth": [
+      0.5003,
+      0.2828
+    ],
+    "mouth_radius": [
+      0.0208,
+      0.0075
+    ],
+    "neck_y": 0.3335,
+    "right_eye": [
+      0.5482,
+      0.2223
+    ],
+    "shoulder_y": 0.3703
+  },
+  "cast_lu_mian": {
+    "eye_radius": [
+      0.0309,
+      0.0117
+    ],
+    "head_center": [
+      0.4959,
+      0.1706
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4445,
+      0.2063
+    ],
+    "mouth": [
+      0.4959,
+      0.2595
+    ],
+    "mouth_radius": [
+      0.019,
+      0.0073
+    ],
+    "neck_y": 0.3097,
+    "right_eye": [
+      0.5474,
+      0.2063
+    ],
+    "shoulder_y": 0.3411
+  },
+  "cast_shen_ke": {
+    "eye_radius": [
+      0.0289,
+      0.0117
+    ],
+    "head_center": [
+      0.4967,
+      0.172
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4485,
+      0.2062
+    ],
+    "mouth": [
+      0.4967,
+      0.2609
+    ],
+    "mouth_radius": [
+      0.0196,
+      0.0073
+    ],
+    "neck_y": 0.3103,
+    "right_eye": [
+      0.545,
+      0.2062
+    ],
+    "shoulder_y": 0.3499
+  },
+  "cast_tao_yan": {
+    "eye_radius": [
+      0.0312,
+      0.0117
+    ],
+    "head_center": [
+      0.4988,
+      0.172
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4468,
+      0.2054
+    ],
+    "mouth": [
+      0.4988,
+      0.2609
+    ],
+    "mouth_radius": [
+      0.019,
+      0.0073
+    ],
+    "neck_y": 0.3127,
+    "right_eye": [
+      0.5508,
+      0.2054
+    ],
+    "shoulder_y": 0.3411
+  },
+  "cast_wen_yu": {
+    "eye_radius": [
+      0.0326,
+      0.0117
+    ],
+    "head_center": [
+      0.4995,
+      0.1968
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4451,
+      0.2272
+    ],
+    "mouth": [
+      0.4995,
+      0.2843
+    ],
+    "mouth_radius": [
+      0.0216,
+      0.0077
+    ],
+    "neck_y": 0.3372,
+    "right_eye": [
+      0.5539,
+      0.2272
+    ],
+    "shoulder_y": 0.3703
+  },
+  "cast_yu_shan": {
+    "eye_radius": [
+      0.03,
+      0.0117
+    ],
+    "head_center": [
+      0.4979,
+      0.1727
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4479,
+      0.2098
+    ],
+    "mouth": [
+      0.4979,
+      0.2638
+    ],
+    "mouth_radius": [
+      0.019,
+      0.0073
+    ],
+    "neck_y": 0.3127,
+    "right_eye": [
+      0.548,
+      0.2098
+    ],
+    "shoulder_y": 0.3703
+  },
+  "mon_byakhee": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": false,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "mon_colour": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": false,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "mon_dark_young": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": false,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "mon_deep_one": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": false,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "mon_deep_one_priest": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": false,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "mon_ghoul": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": false,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "mon_hound": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": false,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "mon_king_in_yellow": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": false,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "mon_migo": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": false,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "mon_nightgaunt": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": false,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "mon_serpent": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": false,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "mon_shoggoth": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": false,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "npc_bg2_director": {
+    "eye_radius": [
+      0.0334,
+      0.012
+    ],
+    "head_center": [
+      0.5143,
+      0.161
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4586,
+      0.2053
+    ],
+    "mouth": [
+      0.5143,
+      0.2464
+    ],
+    "mouth_radius": [
+      0.0191,
+      0.0073
+    ],
+    "neck_y": 0.285,
+    "right_eye": [
+      0.57,
+      0.2053
+    ],
+    "shoulder_y": 0.3488
+  },
+  "npc_bg2_herald": {
+    "eye_radius": [
+      0.032,
+      0.016
+    ],
+    "head_center": [
+      0.4971,
+      0.2048
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4531,
+      0.2507
+    ],
+    "mouth": [
+      0.4971,
+      0.3222
+    ],
+    "mouth_radius": [
+      0.022,
+      0.01
+    ],
+    "neck_y": 0.3615,
+    "right_eye": [
+      0.541,
+      0.2507
+    ],
+    "shoulder_y": 0.4532
+  },
+  "npc_bg2_nurse": {
+    "eye_radius": [
+      0.0273,
+      0.0117
+    ],
+    "head_center": [
+      0.4988,
+      0.1859
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4581,
+      0.2374
+    ],
+    "mouth": [
+      0.4988,
+      0.2959
+    ],
+    "mouth_radius": [
+      0.0207,
+      0.0074
+    ],
+    "neck_y": 0.3348,
+    "right_eye": [
+      0.5395,
+      0.2374
+    ],
+    "shoulder_y": 0.3819
+  },
+  "npc_bg2_orderly": {
+    "eye_radius": [
+      0.032,
+      0.016
+    ],
+    "head_center": [
+      0.4619,
+      0.1888
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4316,
+      0.2032
+    ],
+    "mouth": [
+      0.4619,
+      0.2682
+    ],
+    "mouth_radius": [
+      0.022,
+      0.01
+    ],
+    "neck_y": 0.3047,
+    "right_eye": [
+      0.4922,
+      0.1962
+    ],
+    "shoulder_y": 0.3795
+  },
+  "npc_bg2_patient": {
+    "eye_radius": [
+      0.0323,
+      0.0117
+    ],
+    "head_center": [
+      0.4975,
+      0.1684
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4436,
+      0.2039
+    ],
+    "mouth": [
+      0.4975,
+      0.2653
+    ],
+    "mouth_radius": [
+      0.0185,
+      0.0073
+    ],
+    "neck_y": 0.3034,
+    "right_eye": [
+      0.5514,
+      0.2039
+    ],
+    "shoulder_y": 0.3615
+  },
+  "npc_bg2_pilot": {
+    "eye_radius": [
+      0.0344,
+      0.0123
+    ],
+    "head_center": [
+      0.4988,
+      0.1691
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4415,
+      0.2044
+    ],
+    "mouth": [
+      0.4988,
+      0.2653
+    ],
+    "mouth_radius": [
+      0.019,
+      0.0073
+    ],
+    "neck_y": 0.3039,
+    "right_eye": [
+      0.5561,
+      0.2044
+    ],
+    "shoulder_y": 0.3586
+  },
+  "npc_bg_deckard": {
+    "eye_radius": [
+      0.032,
+      0.016
+    ],
+    "head_center": [
+      0.5285,
+      0.2303
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4929,
+      0.2974
+    ],
+    "mouth": [
+      0.5285,
+      0.3469
+    ],
+    "mouth_radius": [
+      0.022,
+      0.01
+    ],
+    "neck_y": 0.3863,
+    "right_eye": [
+      0.5641,
+      0.3032
+    ],
+    "shoulder_y": 0.4405
+  },
+  "npc_bg_director": {
+    "eye_radius": [
+      0.0578,
+      0.0241
+    ],
+    "head_center": [
+      0.4385,
+      0.2879
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.3535,
+      0.2911
+    ],
+    "mouth": [
+      0.4385,
+      0.4286
+    ],
+    "mouth_radius": [
+      0.0408,
+      0.014
+    ],
+    "neck_y": 0.4898,
+    "right_eye": [
+      0.5234,
+      0.2847
+    ],
+    "shoulder_y": 0.629
+  },
+  "npc_bg_ghoul_king": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": false,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "npc_bg_ilun": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "npc_bg_joe": {
+    "eye_radius": [
+      0.032,
+      0.016
+    ],
+    "head_center": [
+      0.5928,
+      0.2595
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.5488,
+      0.2206
+    ],
+    "mouth": [
+      0.5928,
+      0.3411
+    ],
+    "mouth_radius": [
+      0.022,
+      0.01
+    ],
+    "neck_y": 0.4111,
+    "right_eye": [
+      0.6367,
+      0.2211
+    ],
+    "shoulder_y": 0.5321
+  },
+  "npc_bg_mercenary": {
+    "eye_radius": [
+      0.032,
+      0.016
+    ],
+    "head_center": [
+      0.5123,
+      0.2208
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4654,
+      0.2423
+    ],
+    "mouth": [
+      0.5123,
+      0.3003
+    ],
+    "mouth_radius": [
+      0.0225,
+      0.01
+    ],
+    "neck_y": 0.3542,
+    "right_eye": [
+      0.5592,
+      0.2329
+    ],
+    "shoulder_y": 0.4508
+  },
+  "npc_bt_atalans": {
+    "eye_radius": [
+      0.037,
+      0.016
+    ],
+    "head_center": [
+      0.4913,
+      0.2653
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4369,
+      0.4079
+    ],
+    "mouth": [
+      0.4913,
+      0.4548
+    ],
+    "mouth_radius": [
+      0.0261,
+      0.01
+    ],
+    "neck_y": 0.5175,
+    "right_eye": [
+      0.5457,
+      0.4055
+    ],
+    "shoulder_y": 0.6003
+  },
+  "npc_bt_cke": {
+    "eye_radius": [
+      0.0359,
+      0.016
+    ],
+    "head_center": [
+      0.3828,
+      0.2748
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.3301,
+      0.4016
+    ],
+    "mouth": [
+      0.3828,
+      0.4431
+    ],
+    "mouth_radius": [
+      0.0253,
+      0.01
+    ],
+    "neck_y": 0.4752,
+    "right_eye": [
+      0.4355,
+      0.3929
+    ],
+    "shoulder_y": 0.5616
+  },
+  "npc_bt_eleanor": {
+    "eye_radius": [
+      0.0598,
+      0.0249
+    ],
+    "head_center": [
+      0.5566,
+      0.32
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4688,
+      0.2891
+    ],
+    "mouth": [
+      0.5566,
+      0.4504
+    ],
+    "mouth_radius": [
+      0.0422,
+      0.0144
+    ],
+    "neck_y": 0.6866,
+    "right_eye": [
+      0.6445,
+      0.278
+    ],
+    "shoulder_y": 0.8786
+  },
+  "npc_bt_lucas": {
+    "eye_radius": [
+      0.0339,
+      0.016
+    ],
+    "head_center": [
+      0.5693,
+      0.2442
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.5195,
+      0.2421
+    ],
+    "mouth": [
+      0.5693,
+      0.3353
+    ],
+    "mouth_radius": [
+      0.0239,
+      0.01
+    ],
+    "neck_y": 0.4198,
+    "right_eye": [
+      0.6191,
+      0.2404
+    ],
+    "shoulder_y": 0.5395
+  },
+  "npc_bt_martha": {
+    "eye_radius": [
+      0.0367,
+      0.016
+    ],
+    "head_center": [
+      0.5223,
+      0.3032
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4684,
+      0.4034
+    ],
+    "mouth": [
+      0.5223,
+      0.5204
+    ],
+    "mouth_radius": [
+      0.0259,
+      0.01
+    ],
+    "neck_y": 0.5466,
+    "right_eye": [
+      0.5762,
+      0.4144
+    ],
+    "shoulder_y": 0.6712
+  },
+  "npc_bt_sheriff": {
+    "eye_radius": [
+      0.0498,
+      0.0208
+    ],
+    "head_center": [
+      0.5342,
+      0.258
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4609,
+      0.27
+    ],
+    "mouth": [
+      0.5342,
+      0.3644
+    ],
+    "mouth_radius": [
+      0.0352,
+      0.012
+    ],
+    "neck_y": 0.4344,
+    "right_eye": [
+      0.6074,
+      0.2956
+    ],
+    "shoulder_y": 0.5645
+  },
+  "npc_chen_huaian": {
+    "eye_radius": [
+      0.032,
+      0.016
+    ],
+    "head_center": [
+      0.541,
+      0.2427
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.502,
+      0.359
+    ],
+    "mouth": [
+      0.541,
+      0.398
+    ],
+    "mouth_radius": [
+      0.022,
+      0.01
+    ],
+    "neck_y": 0.4111,
+    "right_eye": [
+      0.5801,
+      0.3596
+    ],
+    "shoulder_y": 0.4803
+  },
+  "npc_chuanzhang": {
+    "eye_radius": [
+      0.032,
+      0.016
+    ],
+    "head_center": [
+      0.5244,
+      0.2281
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4863,
+      0.363
+    ],
+    "mouth": [
+      0.5244,
+      0.398
+    ],
+    "mouth_radius": [
+      0.022,
+      0.01
+    ],
+    "neck_y": 0.4417,
+    "right_eye": [
+      0.5625,
+      0.3513
+    ],
+    "shoulder_y": 0.5095
+  },
+  "npc_diaodu": {
+    "eye_radius": [
+      0.0452,
+      0.0188
+    ],
+    "head_center": [
+      0.4551,
+      0.2624
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.3887,
+      0.28
+    ],
+    "mouth": [
+      0.4551,
+      0.4023
+    ],
+    "mouth_radius": [
+      0.0319,
+      0.0109
+    ],
+    "neck_y": 0.4636,
+    "right_eye": [
+      0.5215,
+      0.2841
+    ],
+    "shoulder_y": 0.6077
+  },
+  "npc_ge_yun": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "npc_heyuan_seven": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "npc_hu_shi": {
+    "eye_radius": [
+      0.0458,
+      0.0191
+    ],
+    "head_center": [
+      0.4893,
+      0.242
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4219,
+      0.3038
+    ],
+    "mouth": [
+      0.4893,
+      0.395
+    ],
+    "mouth_radius": [
+      0.0323,
+      0.0111
+    ],
+    "neck_y": 0.4286,
+    "right_eye": [
+      0.5566,
+      0.3026
+    ],
+    "shoulder_y": 0.5482
+  },
+  "npc_lao_qian": {
+    "eye_radius": [
+      0.032,
+      0.016
+    ],
+    "head_center": [
+      0.5137,
+      0.242
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4844,
+      0.3395
+    ],
+    "mouth": [
+      0.5137,
+      0.3936
+    ],
+    "mouth_radius": [
+      0.022,
+      0.01
+    ],
+    "neck_y": 0.4082,
+    "right_eye": [
+      0.543,
+      0.3296
+    ],
+    "shoulder_y": 0.4816
+  },
+  "npc_lao_zhou": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "npc_lin_li": {
+    "eye_radius": [
+      0.032,
+      0.016
+    ],
+    "head_center": [
+      0.5195,
+      0.2405
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4727,
+      0.3612
+    ],
+    "mouth": [
+      0.5195,
+      0.4009
+    ],
+    "mouth_radius": [
+      0.0225,
+      0.01
+    ],
+    "neck_y": 0.4155,
+    "right_eye": [
+      0.5664,
+      0.3531
+    ],
+    "shoulder_y": 0.4672
+  },
+  "npc_lin_shoucheng": {
+    "eye_radius": [
+      0.0618,
+      0.0258
+    ],
+    "head_center": [
+      0.5029,
+      0.2974
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4121,
+      0.3254
+    ],
+    "mouth": [
+      0.5029,
+      0.4534
+    ],
+    "mouth_radius": [
+      0.0436,
+      0.0149
+    ],
+    "neck_y": 0.516,
+    "right_eye": [
+      0.5938,
+      0.3219
+    ],
+    "shoulder_y": 0.6714
+  },
+  "npc_lin_xiaoman": {
+    "eye_radius": [
+      0.0571,
+      0.0238
+    ],
+    "head_center": [
+      0.4961,
+      0.2741
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4121,
+      0.3309
+    ],
+    "mouth": [
+      0.4961,
+      0.4096
+    ],
+    "mouth_radius": [
+      0.0403,
+      0.0138
+    ],
+    "neck_y": 0.4577,
+    "right_eye": [
+      0.5801,
+      0.3309
+    ],
+    "shoulder_y": 0.5662
+  },
+  "npc_lin_yuee": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "npc_luo_suqin": {
+    "eye_radius": [
+      0.0438,
+      0.0183
+    ],
+    "head_center": [
+      0.584,
+      0.2806
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.5195,
+      0.2931
+    ],
+    "mouth": [
+      0.584,
+      0.395
+    ],
+    "mouth_radius": [
+      0.0309,
+      0.0106
+    ],
+    "neck_y": 0.4781,
+    "right_eye": [
+      0.6484,
+      0.2972
+    ],
+    "shoulder_y": 0.6188
+  },
+  "npc_men_fang": {
+    "eye_radius": [
+      0.0379,
+      0.016
+    ],
+    "head_center": [
+      0.4834,
+      0.2318
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4277,
+      0.2751
+    ],
+    "mouth": [
+      0.4834,
+      0.3382
+    ],
+    "mouth_radius": [
+      0.0267,
+      0.01
+    ],
+    "neck_y": 0.3644,
+    "right_eye": [
+      0.5391,
+      0.2745
+    ],
+    "shoulder_y": 0.4708
+  },
+  "npc_meng_hai": {
+    "eye_radius": [
+      0.0618,
+      0.0258
+    ],
+    "head_center": [
+      0.4951,
+      0.1713
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4043,
+      0.1579
+    ],
+    "mouth": [
+      0.4951,
+      0.2245
+    ],
+    "mouth_radius": [
+      0.0436,
+      0.0149
+    ],
+    "neck_y": 0.3659,
+    "right_eye": [
+      0.5859,
+      0.1585
+    ],
+    "shoulder_y": 0.4672
+  },
+  "npc_qiao_ping": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "npc_qin_shu": {
+    "eye_radius": [
+      0.0382,
+      0.016
+    ],
+    "head_center": [
+      0.497,
+      0.1625
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4407,
+      0.1423
+    ],
+    "mouth": [
+      0.497,
+      0.2128
+    ],
+    "mouth_radius": [
+      0.027,
+      0.01
+    ],
+    "neck_y": 0.3324,
+    "right_eye": [
+      0.5532,
+      0.1434
+    ],
+    "shoulder_y": 0.418
+  },
+  "npc_rf_evelyn": {
+    "eye_radius": [
+      0.0325,
+      0.0117
+    ],
+    "head_center": [
+      0.4974,
+      0.1829
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4433,
+      0.2242
+    ],
+    "mouth": [
+      0.4974,
+      0.2784
+    ],
+    "mouth_radius": [
+      0.0208,
+      0.0075
+    ],
+    "neck_y": 0.3306,
+    "right_eye": [
+      0.5515,
+      0.2242
+    ],
+    "shoulder_y": 0.3601
+  },
+  "npc_rf_marcus": {
+    "eye_radius": [
+      0.0273,
+      0.0117
+    ],
+    "head_center": [
+      0.5012,
+      0.1853
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4563,
+      0.2212
+    ],
+    "mouth": [
+      0.5012,
+      0.258
+    ],
+    "mouth_radius": [
+      0.0176,
+      0.0073
+    ],
+    "neck_y": 0.2909,
+    "right_eye": [
+      0.5461,
+      0.2212
+    ],
+    "shoulder_y": 0.3442
+  },
+  "npc_rf_mira": {
+    "eye_radius": [
+      0.0273,
+      0.0117
+    ],
+    "head_center": [
+      0.5006,
+      0.1764
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4596,
+      0.2111
+    ],
+    "mouth": [
+      0.5006,
+      0.2638
+    ],
+    "mouth_radius": [
+      0.0213,
+      0.0076
+    ],
+    "neck_y": 0.315,
+    "right_eye": [
+      0.5415,
+      0.2111
+    ],
+    "shoulder_y": 0.3484
+  },
+  "npc_rf_priestess": {
+    "eye_radius": [
+      0.0327,
+      0.0117
+    ],
+    "head_center": [
+      0.4995,
+      0.1829
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.445,
+      0.221
+    ],
+    "mouth": [
+      0.4995,
+      0.2755
+    ],
+    "mouth_radius": [
+      0.0186,
+      0.0073
+    ],
+    "neck_y": 0.3253,
+    "right_eye": [
+      0.5539,
+      0.221
+    ],
+    "shoulder_y": 0.3717
+  },
+  "npc_rf_silas": {
+    "eye_radius": [
+      0.0317,
+      0.0117
+    ],
+    "head_center": [
+      0.4986,
+      0.1706
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4457,
+      0.2519
+    ],
+    "mouth": [
+      0.4986,
+      0.2741
+    ],
+    "mouth_radius": [
+      0.0176,
+      0.0073
+    ],
+    "neck_y": 0.3053,
+    "right_eye": [
+      0.5515,
+      0.2519
+    ],
+    "shoulder_y": 0.3484
+  },
+  "npc_rf_zadok": {
+    "eye_radius": [
+      0.0273,
+      0.0117
+    ],
+    "head_center": [
+      0.4959,
+      0.1859
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4659,
+      0.2646
+    ],
+    "mouth": [
+      0.4959,
+      0.3003
+    ],
+    "mouth_radius": [
+      0.0196,
+      0.0073
+    ],
+    "neck_y": 0.3409,
+    "right_eye": [
+      0.526,
+      0.2646
+    ],
+    "shoulder_y": 0.3656
+  },
+  "npc_shen_shouzhong": {
+    "eye_radius": [
+      0.0458,
+      0.0191
+    ],
+    "head_center": [
+      0.5537,
+      0.2675
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4863,
+      0.3004
+    ],
+    "mouth": [
+      0.5537,
+      0.3805
+    ],
+    "mouth_radius": [
+      0.0323,
+      0.0111
+    ],
+    "neck_y": 0.4431,
+    "right_eye": [
+      0.6211,
+      0.3045
+    ],
+    "shoulder_y": 0.5936
+  },
+  "npc_siji": {
+    "eye_radius": [
+      0.055,
+      0.028
+    ],
+    "head_center": [
+      0.5,
+      0.32
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.42,
+      0.31
+    ],
+    "mouth": [
+      0.5,
+      0.43
+    ],
+    "mouth_radius": [
+      0.045,
+      0.022
+    ],
+    "neck_y": 0.48,
+    "right_eye": [
+      0.58,
+      0.31
+    ],
+    "shoulder_y": 0.56
+  },
+  "npc_tao_fen": {
+    "eye_radius": [
+      0.032,
+      0.016
+    ],
+    "head_center": [
+      0.5068,
+      0.1625
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4876,
+      0.2083
+    ],
+    "mouth": [
+      0.5068,
+      0.2318
+    ],
+    "mouth_radius": [
+      0.022,
+      0.01
+    ],
+    "neck_y": 0.277,
+    "right_eye": [
+      0.526,
+      0.1984
+    ],
+    "shoulder_y": 0.3155
+  },
+  "npc_xie_wei": {
+    "eye_radius": [
+      0.0398,
+      0.0166
+    ],
+    "head_center": [
+      0.4648,
+      0.2507
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4062,
+      0.3509
+    ],
+    "mouth": [
+      0.4648,
+      0.4111
+    ],
+    "mouth_radius": [
+      0.0281,
+      0.01
+    ],
+    "neck_y": 0.4286,
+    "right_eye": [
+      0.5234,
+      0.3503
+    ],
+    "shoulder_y": 0.5069
+  },
+  "npc_zhanwuyuan": {
+    "eye_radius": [
+      0.032,
+      0.016
+    ],
+    "head_center": [
+      0.5205,
+      0.2223
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4811,
+      0.2421
+    ],
+    "mouth": [
+      0.5205,
+      0.3426
+    ],
+    "mouth_radius": [
+      0.022,
+      0.01
+    ],
+    "neck_y": 0.3746,
+    "right_eye": [
+      0.5598,
+      0.252
+    ],
+    "shoulder_y": 0.4726
+  },
+  "npc_zhou_shen": {
+    "eye_radius": [
+      0.032,
+      0.016
+    ],
+    "head_center": [
+      0.5078,
+      0.1771
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4805,
+      0.2069
+    ],
+    "mouth": [
+      0.5078,
+      0.2624
+    ],
+    "mouth_radius": [
+      0.022,
+      0.01
+    ],
+    "neck_y": 0.328,
+    "right_eye": [
+      0.5352,
+      0.2144
+    ],
+    "shoulder_y": 0.3882
+  },
+  "npc_zhou_wanshui": {
+    "eye_radius": [
+      0.032,
+      0.016
+    ],
+    "head_center": [
+      0.502,
+      0.2157
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.4707,
+      0.3013
+    ],
+    "mouth": [
+      0.502,
+      0.3309
+    ],
+    "mouth_radius": [
+      0.022,
+      0.01
+    ],
+    "neck_y": 0.3586,
+    "right_eye": [
+      0.5332,
+      0.2832
+    ],
+    "shoulder_y": 0.4174
+  },
+  "npc_zhou_yan": {
+    "eye_radius": [
+      0.0465,
+      0.0194
+    ],
+    "head_center": [
+      0.418,
+      0.2908
+    ],
+    "is_human": true,
+    "left_eye": [
+      0.3496,
+      0.3165
+    ],
+    "mouth": [
+      0.418,
+      0.4519
+    ],
+    "mouth_radius": [
+      0.0328,
+      0.0112
+    ],
+    "neck_y": 0.5073,
+    "right_eye": [
+      0.4863,
+      0.3031
+    ],
+    "shoulder_y": 0.6668
+  }
+}
