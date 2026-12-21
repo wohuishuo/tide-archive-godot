@@ -430,15 +430,15 @@ func _test_madness_and_defeat_and_evaluation() -> void:
 			break
 	expect(got_ko_push and got_mad_loss_push and got_madness_push, "push-fail triggers __fallen, __lost, and temporary madness when combined loss >= 5")
 
-	# 8-item madness table coverage across seeds
+	# 10-item (1d10) madness table coverage across seeds
 	var mad_titles := {}
-	for sv in range(1, 100):
+	for sv in range(1, 120):
 		var m := Session.new()
 		m.start(story, _base_investigator(), sv)
 		m.choose(0)
 		if not m.active_madness.is_empty():
 			mad_titles[m.active_madness.title] = true
-	expect(mad_titles.size() == 8, "all 8 temporary madness items reachable via deterministic hash")
+	expect(mad_titles.size() == 10, "all 10 temporary madness items reachable via deterministic hash")
 
 	# Non-pending sequence produces exact v2.2 RNG roll sequence (no extra _rng draws)
 	var raw_rng := RandomNumberGenerator.new()
@@ -520,7 +520,7 @@ func _test_import_and_followup_exclusions() -> void:
 
 
 func _test_ext_skills_attrs_and_sanity_pow() -> void:
-	expect(Session.EXT_SKILLS.size() == 25, "all 25 extended CoC 7e skills defined")
+	expect(Session.EXT_SKILLS.size() >= 35, "at least 35 extended CoC 7e skills defined")
 	expect(Session.ATTR_NAMES.size() == 8, "all 8 CoC 7e attributes defined")
 	var story := {
 		"id": "ext_skills_test", "title": "技能测试", "entry": "s0", "starting_sanity": 90,

@@ -7,6 +7,13 @@ const MAX_EDGE := 1280
 const MAX_OUTPUT_BYTES := 1024 * 1024
 const STORE := "user://illustrations"
 const BACKGROUND := Color("d8d5cc")
+const TEX_CACHE_LIMIT := 12
+const META_CACHE_LIMIT := 64
+
+static var _tex_cache: Dictionary = {}
+static var _tex_lru: Array[String] = []
+static var _path_cache: Dictionary = {}
+static var _exists_cache: Dictionary = {}
 
 
 static func install(story_id: String, source: String) -> Dictionary:
@@ -64,35 +71,101 @@ static func install(story_id: String, source: String) -> Dictionary:
 	if replace_err != OK:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(temp))
 		return _error("图片替换失败，请重试。")
+	_evict_path(target)
+	_exists_cache[target] = true
 	return {"ok": true}
 
 
 static func texture(story_id: String) -> Texture2D:
 	var path := _path(story_id)
-	if not FileAccess.file_exists(path):
+	if _tex_cache.has(path):
+		_touch_lru(path)
+		return _tex_cache[path] as Texture2D
+	if _exists_cache.has(path) and not bool(_exists_cache[path]):
 		return null
+	if not FileAccess.file_exists(path):
+		_remember_exists(path, false)
+		return null
+	_remember_exists(path, true)
 	var image := Image.new()
 	if image.load(path) != OK:
 		return null
-	return ImageTexture.create_from_image(image)
+	if not image.is_compressed() and not image.has_mipmaps() and image.get_width() >= 4 and image.get_height() >= 4:
+		image.generate_mipmaps()
+	var tex := ImageTexture.create_from_image(image)
+	_put_tex_lru(path, tex)
+	return tex
 
 
 static func exists(story_id: String) -> bool:
-	return FileAccess.file_exists(_path(story_id))
+	var path := _path(story_id)
+	if _exists_cache.has(path):
+		return bool(_exists_cache[path])
+	var found := FileAccess.file_exists(path)
+	_remember_exists(path, found)
+	return found
 
 
 static func remove(story_id: String) -> Error:
 	var path := _path(story_id)
+	_evict_path(path)
+	_remember_exists(path, false)
 	if not FileAccess.file_exists(path):
 		return OK
 	return DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 
+static func clear_cache() -> void:
+	_tex_cache.clear()
+	_tex_lru.clear()
+	_path_cache.clear()
+	_exists_cache.clear()
+
+
+static func _touch_lru(path: String) -> void:
+	var idx := _tex_lru.find(path)
+	if idx >= 0 and idx != _tex_lru.size() - 1:
+		_tex_lru.remove_at(idx)
+		_tex_lru.append(path)
+
+
+static func _put_tex_lru(path: String, tex: ImageTexture) -> void:
+	if _tex_cache.has(path):
+		_tex_cache[path] = tex
+		_touch_lru(path)
+		return
+	while _tex_lru.size() >= TEX_CACHE_LIMIT:
+		var oldest := _tex_lru[0]
+		_tex_lru.remove_at(0)
+		_tex_cache.erase(oldest)
+	_tex_cache[path] = tex
+	_tex_lru.append(path)
+
+
+static func _evict_path(path: String) -> void:
+	_tex_cache.erase(path)
+	var idx := _tex_lru.find(path)
+	if idx >= 0:
+		_tex_lru.remove_at(idx)
+
+
+static func _remember_exists(path: String, present: bool) -> void:
+	if _exists_cache.size() >= META_CACHE_LIMIT and not _exists_cache.has(path):
+		_exists_cache.clear()
+	_exists_cache[path] = present
+
+
 static func _path(story_id: String) -> String:
+	if _path_cache.has(story_id):
+		return str(_path_cache[story_id])
 	var context := HashingContext.new()
 	context.start(HashingContext.HASH_SHA256)
 	context.update(story_id.to_utf8_buffer())
-	return STORE.path_join(context.finish().hex_encode() + ".jpg")
+	var out := STORE.path_join(context.finish().hex_encode() + ".jpg")
+	if _path_cache.size() >= META_CACHE_LIMIT:
+		_path_cache.clear()
+	_path_cache[story_id] = out
+	return out
 
 
 static func _dimensions(bytes: PackedByteArray) -> Vector2i:

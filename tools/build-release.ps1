@@ -28,8 +28,13 @@ function Assert-AndroidAssets([string] $Apk) {
     $verified = 0
     try {
         foreach ($pattern in $includes.Split(',')) {
-            $parent = Join-Path $project ([IO.Path]::GetDirectoryName($pattern))
-            $files = @(Get-ChildItem -LiteralPath $parent -File -Filter ([IO.Path]::GetFileName($pattern)))
+            $fullPattern = Join-Path $project $pattern
+            if ($pattern.Contains('*') -or $pattern.Contains('?')) {
+                $files = @(Get-ChildItem -Path $fullPattern -File)
+            } else {
+                $parent = [IO.Path]::GetDirectoryName($fullPattern)
+                $files = @(Get-ChildItem -LiteralPath $parent -File -Filter ([IO.Path]::GetFileName($fullPattern)))
+            }
             if ($files.Count -eq 0) { throw "Required Android content is missing: $pattern" }
             foreach ($file in $files) {
                 $relative = [IO.Path]::GetRelativePath($project, $file.FullName).Replace('\', '/')

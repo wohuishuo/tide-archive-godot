@@ -6,6 +6,7 @@ const Office = preload("res://scripts/office_import.gd")
 const Inspection = preload("res://scripts/scene_inspection.gd")
 const Combat = preload("res://scripts/combat_engine.gd")
 const Catalog = preload("res://scripts/item_catalog.gd")
+const BestiaryRef = preload("res://scripts/bestiary.gd")
 const MAX_FILE_BYTES := 2 * 1024 * 1024
 const MAX_PROSE_CHARS := 300_000
 const PDF_TIMEOUT_MSEC := 20_000
@@ -15,7 +16,8 @@ const SKILLS := ["observe", "reason", "resolve"]
 const DEFAULT_SKILLS := {"observe": 55, "reason": 55, "resolve": 50, "fight": 35, "agility": 50}
 const RESERVED_STORY_IDS := [
 	"zero_echo", "last_signal", "night_ferry", "glass_negative", "quiet_ward",
-	"thirteenth_bell", "field_training", "rain_drill", "keeper_practice", "keeper_practice_v1",
+	"thirteenth_bell", "bulltown_revolver", "beneath_ground", "reef_oath", "black_goat_sanatorium",
+	"field_training", "rain_drill", "keeper_practice", "keeper_practice_v1",
 ]
 const SOURCE_CLUE := "已核验的稿页"
 const HEADING_PATTERN := "(?im)^[ \t]*(?:#{1,6}[ \t]+[^\n]+|第[0-9一二三四五六七八九〇零十百千万两上中下]+[章节卷部回][^\n]*|(?:chapter|part)[ \t]+[0-9ivxlcdm]+(?:[ \t:.—-][^\n]*)?)[ \t]*$"
@@ -457,6 +459,10 @@ static func validate(story: Dictionary, allow_bundled_id: bool = false) -> Dicti
 					return _error("装备 %s 的 skill_tags 包含无效技能。" % item.id)
 		if item.has("minutes_saved") and not _whole_number(item.minutes_saved, 0, 1000000):
 			return _error("装备 %s 的 minutes_saved 须为非负整数。" % item.id)
+		if item.has("scene_tag") and item.scene_tag != null and not _nonempty_string(item.scene_tag):
+			return _error("装备 %s 的 scene_tag 须为非空文字。" % item.id)
+		if item.has("cost") and item.cost != null and not _whole_number(item.cost, 0, 1000000):
+			return _error("装备 %s 的 cost 须为非负整数。" % item.id)
 		gear_ids[item.id] = true
 
 	var normalized_characters: Array[Dictionary] = []
@@ -513,6 +519,31 @@ static func validate(story: Dictionary, allow_bundled_id: bool = false) -> Dicti
 				return _error("场景 %s 的 %s 须为文字。" % [scene.id, field])
 		if scene.has("cg") and scene.cg != null and not _nonempty_string(scene.cg):
 			return _error("场景 %s 的 cg 须为非空文字。" % scene.id)
+		if scene.has("vo") and scene.vo != null and not _nonempty_string(scene.vo):
+			return _error("场景 %s 的 vo 须为非空文字。" % scene.id)
+		for tag_field in ["required_tool_tag", "requires_tool_tag"]:
+			if scene.has(tag_field) and scene[tag_field] != null and not _valid_tag_spec(scene[tag_field]):
+				return _error("场景 %s 的 %s 须为非空文字或非空文字列表。" % [scene.id, tag_field])
+		if scene.has("shop") and scene.shop != null:
+			var shop_res := _validate_shop_dict(scene.shop, "场景 %s" % scene.id)
+			if not shop_res.ok:
+				return shop_res
+		if scene.has("psychology") and scene.psychology != null:
+			var psy: Variant = scene.psychology
+			if not psy is Dictionary:
+				return _error("场景 %s 的 psychology 须为对象。" % scene.id)
+			if psy.has("speaker") and psy.speaker != null and not _nonempty_string(psy.speaker):
+				return _error("场景 %s 的 psychology.speaker 须为非空文字。" % scene.id)
+			if not _nonempty_string(psy.get("truth")) and not _nonempty_string(psy.get("lie_tell")):
+				return _error("场景 %s 的 psychology 须提供 truth 或 lie_tell。" % scene.id)
+			if psy.has("difficulty") and psy.difficulty != null and psy.difficulty not in ["regular", "hard", "extreme"]:
+				return _error("场景 %s 的 psychology.difficulty 须为 regular、hard 或 extreme。" % scene.id)
+			if psy.has("clue") and psy.clue != null:
+				if not _nonempty_string(psy.clue):
+					return _error("场景 %s 的 psychology.clue 须为非空文字。" % scene.id)
+				all_clues[psy.clue] = true
+		if scene.has("bribe") and scene.bribe is Dictionary and scene.bribe.has("clue") and _nonempty_string(scene.bribe.clue):
+			all_clues[scene.bribe.clue] = true
 		if not scene.get("personalize", false) is bool:
 			return _error("场景 %s 的 personalize 须为 true 或 false。" % scene.id)
 		if not scene.get("event", false) is bool:
@@ -563,6 +594,8 @@ static func validate(story: Dictionary, allow_bundled_id: bool = false) -> Dicti
 				if not _nonempty_string(choice.clue):
 					return _error("场景 %s 的选项线索须为非空文字。" % scene.id)
 				all_clues[choice.clue] = true
+			if choice.has("bribe") and choice.bribe is Dictionary and choice.bribe.has("clue") and _nonempty_string(choice.bribe.clue):
+				all_clues[choice.bribe.clue] = true
 			if choice.has("check") and choice.check is Dictionary:
 				var gc: Variant = choice.check.get("great", {})
 				if gc is Dictionary and gc.has("clue") and _nonempty_string(gc.clue):
@@ -626,15 +659,80 @@ static func validate(story: Dictionary, allow_bundled_id: bool = false) -> Dicti
 		if not progress:
 			return _error("推论引用了未定义线索或循环前提。")
 	all_clues = reachable
+	if story.has("objectives_checklist") and story.objectives_checklist != null:
+		if not story.objectives_checklist is Array:
+			return _error("objectives_checklist 须为列表。")
+		var obj_ids := {}
+		for o_idx in (story.objectives_checklist as Array).size():
+			var obj: Variant = story.objectives_checklist[o_idx]
+			if not obj is Dictionary or not _nonempty_string(obj.get("id")) or not _nonempty_string(obj.get("title")):
+				return _error("objectives_checklist[%d] 须包含有效 id 与 title。" % o_idx)
+			if obj_ids.has(obj.id):
+				return _error("目标清单编号重复：%s。" % obj.id)
+			obj_ids[obj.id] = true
+			if obj.has("required_clues") and obj.required_clues != null:
+				if not obj.required_clues is Array:
+					return _error("目标 %s 的 required_clues 须为列表。" % obj.id)
+				for rc: Variant in obj.required_clues:
+					if not _nonempty_string(rc):
+						return _error("目标 %s 的 required_clues 须为非空文字。" % obj.id)
+			if obj.has("required_scene") and obj.required_scene != null:
+				if not _nonempty_string(obj.required_scene) or not scene_ids.has(obj.required_scene):
+					return _error("目标 %s 的 required_scene 须指向已定义场景。" % obj.id)
+			if obj.has("optional") and not obj.optional is bool:
+				return _error("目标 %s 的 optional 须为 true 或 false。" % obj.id)
+
+	if story.has("evacuation_options") and story.evacuation_options != null:
+		if not story.evacuation_options is Array:
+			return _error("evacuation_options 须为列表。")
+		var evac_ids := {}
+		for e_idx in (story.evacuation_options as Array).size():
+			var ev: Variant = story.evacuation_options[e_idx]
+			if not ev is Dictionary or not _nonempty_string(ev.get("id")) or not _nonempty_string(ev.get("title")) or not _nonempty_string(ev.get("method")):
+				return _error("evacuation_options[%d] 须包含有效 id、title 与 method。" % e_idx)
+			if evac_ids.has(ev.id):
+				return _error("撤离方案编号重复：%s。" % ev.id)
+			evac_ids[ev.id] = true
+			if not _nonempty_string(ev.get("scene_id")) or not scene_ids.has(ev.scene_id):
+				return _error("撤离方案 %s 的 scene_id 须指向已定义场景。" % ev.id)
+			if ev.has("requires_tool_tag") and ev.requires_tool_tag != null and not _valid_tag_spec(ev.requires_tool_tag):
+				return _error("撤离方案 %s 的 requires_tool_tag 无效。" % ev.id)
+			if ev.has("min_credit") and ev.min_credit != null and not _whole_number(ev.min_credit, 0, 99):
+				return _error("撤离方案 %s 的 min_credit 须为 0–99 的整数。" % ev.id)
+			if ev.has("min_cash") and ev.min_cash != null and not _whole_number(ev.min_cash, 0, 1000000):
+				return _error("撤离方案 %s 的 min_cash 须为非负整数。" % ev.id)
+			if ev.has("requires_clue") and ev.requires_clue != null and not _valid_tag_spec(ev.requires_clue):
+				return _error("撤离方案 %s 的 requires_clue 无效。" % ev.id)
+			if ev.has("description") and ev.description != null and not ev.description is String:
+				return _error("撤离方案 %s 的 description 须为文字。" % ev.id)
+
 	for scene in scenes:
+		if scene.has("bribe") and scene.bribe != null:
+			var sb_res := _validate_bribe_dict(scene.bribe, "场景 %s" % scene.id, scene_ids)
+			if not sb_res.ok:
+				return sb_res
 		for choice in scene.choices:
 			if not choice is Dictionary or not _nonempty_string(choice.get("label")):
 				return _error("场景 %s 存在缺少文字的选项。" % scene.id)
 			if choice.has("combat"):
 				if choice.has("to") and (not _nonempty_string(choice.to) or not scene_ids.has(choice.to)):
 					return _error("场景 %s 的选项「%s」指向不存在的场景。" % [scene.id, choice.label])
+			elif choice.has("bribe") and choice.bribe is Dictionary and _nonempty_string(choice.bribe.get("to")):
+				if choice.has("to") and (not _nonempty_string(choice.to) or not scene_ids.has(choice.to)):
+					return _error("场景 %s 的选项「%s」指向不存在的场景。" % [scene.id, choice.label])
 			elif not _nonempty_string(choice.get("to")) or not scene_ids.has(choice.to):
 				return _error("场景 %s 的选项「%s」指向不存在的场景。" % [scene.id, choice.label])
+			for tag_field in ["requires_tool_tag", "required_tool_tag"]:
+				if choice.has(tag_field) and choice[tag_field] != null and not _valid_tag_spec(choice[tag_field]):
+					return _error("场景 %s 的选项 %s 须为非空文字或非空文字列表。" % [scene.id, tag_field])
+			if choice.has("shop") and choice.shop != null:
+				var cshop_res := _validate_shop_dict(choice.shop, "场景 %s 选项" % scene.id)
+				if not cshop_res.ok:
+					return cshop_res
+			if choice.has("bribe") and choice.bribe != null:
+				var cbribe_res := _validate_bribe_dict(choice.bribe, "场景 %s 选项" % scene.id, scene_ids)
+				if not cbribe_res.ok:
+					return cbribe_res
 			for field in ["minutes", "max_elapsed"]:
 				if choice.has(field) and not _whole_number(choice[field], 0, 1000000):
 					return _error("选项的 %s 须为 0–1000000 的整数分钟。" % field)
@@ -722,7 +820,20 @@ static func validate(story: Dictionary, allow_bundled_id: bool = false) -> Dicti
 				if not combat is Dictionary or not combat.get("enemy") is Dictionary:
 					return _error("场景 %s 的 combat 须包含 enemy 对象。" % scene.id)
 				var enemy: Dictionary = combat.enemy
-				if not _nonempty_string(enemy.get("name")) or not _whole_number(enemy.get("hp"), 1, 1000) or not _whole_number(enemy.get("brawl"), 1, 99) or not _whole_number(enemy.get("dodge", 0), 0, 99) or not Combat.valid_dice_expr(enemy.get("damage")):
+				if enemy.has("monster_id"):
+					if not _nonempty_string(enemy.monster_id) or not BestiaryRef.has_monster(str(enemy.monster_id)):
+						return _error("场景 %s 的 combat.enemy.monster_id 引用了未知怪物。" % scene.id)
+					if enemy.has("name") and not _nonempty_string(enemy.name):
+						return _error("场景 %s 的 combat.enemy.name 须为非空文字。" % scene.id)
+					if enemy.has("hp") and not _whole_number(enemy.hp, 1, 1000):
+						return _error("场景 %s 的 combat.enemy.hp 须为 1–1000 的整数。" % scene.id)
+					if enemy.has("brawl") and not _whole_number(enemy.brawl, 1, 99):
+						return _error("场景 %s 的 combat.enemy.brawl 须为 1–99 的整数。" % scene.id)
+					if enemy.has("dodge") and not _whole_number(enemy.dodge, 0, 99):
+						return _error("场景 %s 的 combat.enemy.dodge 须为 0–99 的整数。" % scene.id)
+					if enemy.has("damage") and not Combat.valid_dice_expr(enemy.damage):
+						return _error("场景 %s 的 combat.enemy.damage 须为有效骰子表达式。" % scene.id)
+				elif not _nonempty_string(enemy.get("name")) or not _whole_number(enemy.get("hp"), 1, 1000) or not _whole_number(enemy.get("brawl"), 1, 99) or not _whole_number(enemy.get("dodge", 0), 0, 99) or not Combat.valid_dice_expr(enemy.get("damage")):
 					return _error("场景 %s 的 combat.enemy 字段无效。" % scene.id)
 				if enemy.has("armor") and not _whole_number(enemy.armor, 0, 50):
 					return _error("场景 %s 的 combat.enemy.armor 须为 0–50 的整数。" % scene.id)
@@ -779,6 +890,21 @@ static func _character(data: Variant) -> Dictionary:
 	var has_mp: bool = data.has("mp")
 	if has_mp and not _whole_number(data.mp, 0, 99):
 		return _error("人物卡的魔法值 mp 须为 0–99 的整数。")
+	var has_credit: bool = data.has("credit_rating") and data.get("credit_rating") != null
+	if has_credit and not _whole_number(data.credit_rating, 0, 99):
+		return _error("人物卡的信用评级 credit_rating 须为 0–99 的整数。")
+	var has_spells: bool = (data.has("spells") and data.get("spells") != null) or (data.has("starting_spells") and data.get("starting_spells") != null)
+	var normalized_spells: Array[String] = []
+	if has_spells:
+		var raw_spells: Variant = data.get("spells", data.get("starting_spells"))
+		if not raw_spells is Array:
+			return _error("人物卡的 spells 须为法术编号列表。")
+		for sp: Variant in raw_spells:
+			if not _nonempty_string(sp):
+				return _error("人物卡的 spells 须包含非空法术编号。")
+			var sp_id := str(sp).strip_edges()
+			if not normalized_spells.has(sp_id):
+				normalized_spells.append(sp_id)
 	var normalized_ext := {}
 	if data.has("skills_ext"):
 		var ext: Variant = data.skills_ext
@@ -841,6 +967,10 @@ static func _character(data: Variant) -> Dictionary:
 		character["san"] = int(data.san)
 	if has_mp:
 		character["mp"] = int(data.mp)
+	if has_credit:
+		character["credit_rating"] = int(data.credit_rating)
+	if has_spells:
+		character["spells"] = normalized_spells
 	if data.has("occupation") and data.occupation != null:
 		character["occupation"] = str(data.occupation).strip_edges()
 	if data.has("portrait") and data.portrait != null:
@@ -890,6 +1020,10 @@ static func _normalize_inventory_item(raw_item: Variant, idx: int) -> Dictionary
 		return _error("人物卡物品「%s」的 guard 须为 0–50 的整数。" % str(src.name))
 	if src.has("minutes_saved") and src.minutes_saved != null and not _whole_number(src.minutes_saved, 0, 1000000):
 		return _error("人物卡物品「%s」的 minutes_saved 须为非负整数。" % str(src.name))
+	if src.has("scene_tag") and src.scene_tag != null and not _nonempty_string(src.scene_tag):
+		return _error("人物卡物品「%s」的 scene_tag 须为非空文字。" % str(src.name))
+	if src.has("cost") and src.cost != null and not _whole_number(src.cost, 0, 1000000):
+		return _error("人物卡物品「%s」的 cost 须为非负整数。" % str(src.name))
 	for text_field in ["notes", "description"]:
 		if src.has(text_field) and src[text_field] != null and not src[text_field] is String:
 			return _error("人物卡物品「%s」的 %s 须为文字。" % [str(src.name), text_field])
@@ -1020,6 +1154,63 @@ static func _parse_object(source: String) -> Dictionary:
 	if not parser.data is Dictionary:
 		return _error("JSON 的最外层须为对象。")
 	return {"ok": true, "data": parser.data}
+
+
+static func _valid_tag_spec(value: Variant) -> bool:
+	if value is String:
+		return not str(value).strip_edges().is_empty()
+	if value is Array and not (value as Array).is_empty():
+		for entry: Variant in value:
+			if not _nonempty_string(entry):
+				return false
+		return true
+	return false
+
+
+static func _validate_shop_dict(shop: Variant, ctx: String) -> Dictionary:
+	if not shop is Dictionary:
+		return _error("%s 的 shop 须为对象。" % ctx)
+	if shop.has("title") and shop.title != null and not shop.title is String:
+		return _error("%s 的 shop.title 须为文字。" % ctx)
+	if shop.has("max_tier") and shop.max_tier != null and shop.max_tier not in ["basic", "restricted", "black_market"]:
+		return _error("%s 的 shop.max_tier 须为 basic、restricted 或 black_market。" % ctx)
+	if shop.has("price_mult") and shop.price_mult != null:
+		var pm: Variant = shop.price_mult
+		if not (pm is int or pm is float) or is_nan(float(pm)) or float(pm) <= 0.0:
+			return _error("%s 的 shop.price_mult 须为正数。" % ctx)
+	if shop.has("items") and shop.items != null:
+		if not shop.items is Array:
+			return _error("%s 的 shop.items 须为列表。" % ctx)
+		for it: Variant in shop.items:
+			if it is String:
+				if str(it).strip_edges().is_empty():
+					return _error("%s 的 shop.items 包含空白名称。" % ctx)
+			elif it is Dictionary:
+				if not _nonempty_string(it.get("name")):
+					return _error("%s 的 shop.items 须包含有效 name。" % ctx)
+				if it.has("cost") and it.cost != null and not _whole_number(it.cost, 0, 1000000):
+					return _error("%s 的 shop.items.cost 须为非负整数。" % ctx)
+			else:
+				return _error("%s 的 shop.items 项须为文字或对象。" % ctx)
+	return {"ok": true}
+
+
+static func _validate_bribe_dict(bribe: Variant, ctx: String, scene_ids: Dictionary) -> Dictionary:
+	if not bribe is Dictionary:
+		return _error("%s 的 bribe 须为对象。" % ctx)
+	if not _nonempty_string(bribe.get("contact")):
+		return _error("%s 的 bribe.contact 须为非空文字。" % ctx)
+	if not _whole_number(bribe.get("cost"), 0, 1000000):
+		return _error("%s 的 bribe.cost 须为非负整数。" % ctx)
+	if bribe.has("trust") and bribe.trust != null and not _whole_number(bribe.trust, -100, 100):
+		return _error("%s 的 bribe.trust 须为 −100 至 100 的整数。" % ctx)
+	if bribe.has("clue") and bribe.clue != null and not _nonempty_string(bribe.clue):
+		return _error("%s 的 bribe.clue 须为非空文字。" % ctx)
+	if bribe.has("to") and bribe.to != null and (not _nonempty_string(bribe.to) or not scene_ids.has(bribe.to)):
+		return _error("%s 的 bribe.to 须指向已定义场景。" % ctx)
+	if bribe.has("difficulty") and bribe.difficulty != null and bribe.difficulty not in ["regular", "hard", "extreme"]:
+		return _error("%s 的 bribe.difficulty 须为 regular、hard 或 extreme。" % ctx)
+	return {"ok": true}
 
 
 static func _nonempty_string(value: Variant) -> bool:

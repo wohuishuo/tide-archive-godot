@@ -1,9 +1,11 @@
 class_name Occupations
 extends RefCounted
-## Classic Call of Cthulhu 7th Edition occupations, dice generation, and skill allocation rules.
+## Classic Call of Cthulhu 7th Edition occupations, dice generation, 37-skill base table,
+## point split validation, starting spells, and skill improvement growth checks.
 
 const Office = preload("res://scripts/office_import.gd")
 const Catalog = preload("res://scripts/item_catalog.gd")
+const Spells = preload("res://scripts/spell_catalog.gd")
 
 const STARTING_KIT_DEFAULT := ["手电筒", "笔记本", "打火机", "急救包"]
 const STARTING_KIT_BY_OCCUPATION := {
@@ -29,13 +31,14 @@ const KIT_ALIASES := [
 	{"key": "antiquarian", "tokens": ["古董", "收藏家", "antiquarian"]},
 	{"key": "author", "tokens": ["作家", "撰稿", "小说家", "author", "writer"]},
 	{"key": "veteran", "tokens": ["退伍军人", "军官", "军人", "士兵", "veteran", "officer", "soldier"]},
-	{"key": "occultist", "tokens": ["神秘学", "超心理学", "占卜", "occultist"]},
+	{"key": "occultist", "tokens": ["神秘学", "超心理学", "占卜", "occultist", "parapsychologist", "clergy", "牧师", "神职"]},
 	{"key": "archaeologist", "tokens": ["考古", "探险", "archaeologist"]},
 	{"key": "mechanic", "tokens": ["技工", "机械", "维修", "修理", "工程", "mechanic", "engineer"]},
 	{"key": "hunter", "tokens": ["猎人", "猎手", "护林", "hunter"]},
 ]
 
-const BASE_SKILLS := {
+## Explicit CoC 7e skill base values (37 skills: 25 classic core-extended + 12 v5 specialized skills).
+const SKILL_BASE := {
 	"spot_hidden": 25,
 	"listen": 20,
 	"library_use": 20,
@@ -61,7 +64,23 @@ const BASE_SKILLS := {
 	"mechanical_repair": 10,
 	"navigate": 10,
 	"track": 10,
+	# v5.0 expanded CoC 7e skills (12 additional -> 37 total)
+	"credit_rating": 0,
+	"archaeology": 1,
+	"anthropology": 1,
+	"natural_world": 10,
+	"science": 1,
+	"electrical_repair": 10,
+	"drive_auto": 20,
+	"pilot": 1,
+	"disguise": 5,
+	"sleight_of_hand": 10,
+	"appraisal": 5,
+	"law": 5,
 }
+
+## Backward-compatible alias for SKILL_BASE.
+const BASE_SKILLS := SKILL_BASE
 
 const SKILL_NAMES := {
 	"spot_hidden": "侦查",
@@ -89,6 +108,18 @@ const SKILL_NAMES := {
 	"mechanical_repair": "机械维修",
 	"navigate": "导航",
 	"track": "追踪",
+	"credit_rating": "信用评级",
+	"archaeology": "考古学",
+	"anthropology": "人类学",
+	"natural_world": "博物学",
+	"science": "科学",
+	"electrical_repair": "电气维修",
+	"drive_auto": "汽车驾驶",
+	"pilot": "驾驶",
+	"disguise": "乔装",
+	"sleight_of_hand": "妙手",
+	"appraisal": "估价",
+	"law": "法律",
 }
 
 const INTEREST_PRIORITY := [
@@ -97,6 +128,8 @@ const INTEREST_PRIORITY := [
 	"firearms", "climb", "swim", "history", "locksmith",
 	"mechanical_repair", "navigate", "track", "charm", "fast_talk",
 	"intimidate", "jump", "throw", "medicine",
+	"drive_auto", "science", "natural_world", "appraisal", "law",
+	"electrical_repair", "disguise", "sleight_of_hand", "archaeology", "anthropology", "pilot",
 ]
 
 const LIST := [
@@ -198,6 +231,41 @@ static func find(id_or_name: String) -> Dictionary:
 	return LIST[0].duplicate(true)
 
 
+static func credit_range(occupation: Dictionary) -> Array[int]:
+	var raw := str(occupation.get("credit", "9-30")).strip_edges()
+	var parts := raw.split("-")
+	if parts.size() >= 2 and parts[0].strip_edges().is_valid_int() and parts[1].strip_edges().is_valid_int():
+		var lo := clampi(parts[0].strip_edges().to_int(), 0, 99)
+		var hi := clampi(parts[1].strip_edges().to_int(), lo, 99)
+		return [lo, hi]
+	return [9, 30]
+
+
+static func starting_spells(occ_id: String) -> Array[String]:
+	return Spells.spells_for_occupation(occ_id)
+
+
+static func roll_skill_growth(current_val: int, rng: RandomNumberGenerator = null) -> Dictionary:
+	## CoC 7e skill improvement check: roll 1d100; if roll > current_val or roll >= 96, gain 1d10 (cap 99).
+	var gen := _rng(rng)
+	var old_val := clampi(current_val, 0, 99)
+	var rolled := gen.randi_range(1, 100)
+	var improved := (rolled > old_val) or (rolled >= 96)
+	var gain := 0
+	var new_val := old_val
+	if improved:
+		var raw_gain := gen.randi_range(1, 10)
+		new_val = mini(99, old_val + raw_gain)
+		gain = new_val - old_val
+	return {
+		"rolled": rolled,
+		"improved": improved,
+		"gain": gain,
+		"old_value": old_val,
+		"new_value": new_val,
+	}
+
+
 static func roll_3d6_x5(rng: RandomNumberGenerator = null) -> int:
 	var gen := _rng(rng)
 	return (gen.randi_range(1, 6) + gen.randi_range(1, 6) + gen.randi_range(1, 6)) * 5
@@ -238,14 +306,21 @@ static func derived_stats(attributes: Dictionary, luck_val: int) -> Dictionary:
 	}
 
 
+static func skill_base_value(skill_key: String, dex: int = 0) -> int:
+	if skill_key == "dodge":
+		return clampi(floori(dex / 2.0), 0, 99)
+	return int(SKILL_BASE.get(skill_key, 0))
+
+
 static func base_skills(dex: int) -> Dictionary:
-	var skills := BASE_SKILLS.duplicate()
+	var skills := SKILL_BASE.duplicate()
 	skills["dodge"] = clampi(floori(dex / 2.0), 0, 99)
 	return skills
 
 
 static func allocate_skills(attributes: Dictionary, occupation: Dictionary) -> Dictionary:
-	var skills := base_skills(int(attributes.get("dex", 0)))
+	var bases := base_skills(int(attributes.get("dex", 0)))
+	var skills := bases.duplicate()
 	var occ_budget := maxi(0, int(attributes.get("edu", 0)) * 4)
 	var int_budget := maxi(0, int(attributes.get("int", 0)) * 2)
 	var occ_keys: Array = occupation.get("skills", [])
@@ -253,6 +328,7 @@ static func allocate_skills(attributes: Dictionary, occupation: Dictionary) -> D
 	var int_points := _distribute_pool(skills, INTEREST_PRIORITY, int_budget, [65, 80, 99])
 	return {
 		"skills_ext": skills,
+		"base_values": bases,
 		"occ_points": occ_points,
 		"int_points": int_points,
 		"occ_budget": occ_budget,
@@ -260,16 +336,59 @@ static func allocate_skills(attributes: Dictionary, occupation: Dictionary) -> D
 	}
 
 
+static func split_point_allocation(attributes: Dictionary, occupation: Dictionary, skills_ext: Dictionary) -> Dictionary:
+	## Compute explicit per-skill base + occupation + interest breakdown.
+	var bases := base_skills(int(attributes.get("dex", 0)))
+	var occ_budget := maxi(0, int(attributes.get("edu", 0)) * 4)
+	var int_budget := maxi(0, int(attributes.get("int", 0)) * 2)
+	var occ_set := {"credit_rating": true}
+	for key: Variant in occupation.get("skills", []):
+		occ_set[str(key)] = true
+
+	var occ_spent := 0
+	var int_spent := 0
+	var breakdown := {}
+	for key: String in SKILL_BASE:
+		var base_val := int(bases[key])
+		var total_val := clampi(int(skills_ext.get(key, base_val)), 0, 99)
+		var added := maxi(0, total_val - base_val)
+		var occ_add := 0
+		var int_add := 0
+		if occ_set.has(key):
+			occ_add = mini(added, maxi(0, occ_budget - occ_spent))
+			int_add = added - occ_add
+		else:
+			int_add = added
+		occ_spent += occ_add
+		int_spent += int_add
+		breakdown[key] = {
+			"base": base_val,
+			"occ": occ_add,
+			"interest": int_add,
+			"total": total_val,
+			"is_occ": occ_set.has(key),
+		}
+	return {
+		"breakdown": breakdown,
+		"occ_spent": occ_spent,
+		"occ_budget": occ_budget,
+		"occ_remaining": occ_budget - occ_spent,
+		"int_spent": int_spent,
+		"int_budget": int_budget,
+		"int_remaining": int_budget - int_spent,
+	}
+
+
 static func validate_point_allocation(attributes: Dictionary, occupation: Dictionary, skills_ext: Dictionary) -> Dictionary:
 	var bases := base_skills(int(attributes.get("dex", 0)))
 	var occ_budget := maxi(0, int(attributes.get("edu", 0)) * 4)
 	var int_budget := maxi(0, int(attributes.get("int", 0)) * 2)
-	var occ_set := {}
+	var occ_set := {"credit_rating": true}
 	for key: Variant in occupation.get("skills", []):
 		occ_set[str(key)] = true
 	var spent_total := 0
 	var spent_non_occ := 0
-	for key: String in BASE_SKILLS:
+	for key: String in SKILL_BASE:
 		var base_val := int(bases[key])
 		var val := int(skills_ext.get(key, base_val))
 		if val < base_val or val > 99:
@@ -306,10 +425,11 @@ static func build_investigator(name: String, occupation_id: String, attributes: 
 	var derived := derived_stats(attributes, luck_val)
 	var bases := base_skills(int(attributes.get("dex", 0)))
 	var clean_ext := {}
-	for key: String in BASE_SKILLS:
+	for key: String in SKILL_BASE:
 		clean_ext[key] = clampi(int(skills_ext.get(key, bases[key])), 0, 99)
 	var occ_name := str(occ.get("name", "自定义调查员"))
-	return {
+	var occ_key := str(occ.get("id", occupation_id))
+	var built := {
 		"name": name.strip_edges(),
 		"role": occ_name,
 		"occupation": occ_name,
@@ -324,6 +444,10 @@ static func build_investigator(name: String, occupation_id: String, attributes: 
 		"weapon": occ.get("weapon", {}).duplicate(true),
 		"inventory": starting_kit(occ_name),
 	}
+	var spells := starting_spells(occ_key)
+	if not spells.is_empty():
+		built["spells"] = spells
+	return built
 
 
 static var _kit_cache: Dictionary = {}

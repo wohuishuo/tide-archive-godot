@@ -151,6 +151,33 @@ static func execute_commands(commands: Array, ui: Object, scene_view: Control, s
 			"hide":
 				if is_instance_valid(sprite_stage):
 					sprite_stage.hide_character(arg if not arg.is_empty() else "all", motion)
+			"expr":
+				if is_instance_valid(sprite_stage) and not arg.is_empty() and sprite_stage.has_method("set_expression"):
+					var e_parts := arg.split(":", false)
+					if e_parts.size() >= 2:
+						sprite_stage.call("set_expression", e_parts[0].strip_edges(), e_parts[1].strip_edges())
+					else:
+						var spk_expr := str(scene.get("speaker", "")).strip_edges()
+						var target_expr_id := "speaker"
+						if not spk_expr.is_empty() and sprite_stage.has_method("resolve_speaker_id"):
+							var sess_v: Variant = ui.get("_session") if ui != null else null
+							var story_v: Variant = ui.get("_story") if ui != null else null
+							var story_d: Dictionary = (story_v as Dictionary) if story_v is Dictionary else {}
+							var sess_o: Object = (sess_v as Object) if sess_v is Object else null
+							var resolved_id := str(sprite_stage.call("resolve_speaker_id", spk_expr, story_d, sess_o))
+							if not resolved_id.is_empty():
+								target_expr_id = resolved_id
+						sprite_stage.call("set_expression", target_expr_id, e_parts[0].strip_edges())
+			"vo":
+				if not arg.is_empty():
+					if scene_view != null and scene_view.has_method("set_current_vo"):
+						scene_view.call("set_current_vo", arg)
+					if not instant and not headless and audio is Object and (audio as Object).has_method("play_vo"):
+						var voice_on := true
+						if ui != null and ui.get("_config") is ConfigFile:
+							voice_on = bool((ui.get("_config") as ConfigFile).get_value("audio", "voice_enabled", true))
+						if voice_on:
+							(audio as Object).call("play_vo", arg)
 			"fade":
 				if not instant and not headless and scene_view != null and scene_view.has_method("play_fade_black"):
 					scene_view.call("play_fade_black", motion)

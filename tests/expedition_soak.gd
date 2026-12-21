@@ -12,9 +12,22 @@ const CASES := [
 	"thirteenth_bell",
 	"bulltown_revolver",
 	"beneath_ground",
+	"reef_oath",
+	"black_goat_sanatorium",
+]
+const CORE_CASES := [
+	"glass_negative",
+	"night_ferry",
+	"quiet_ward",
+	"zero_echo",
+	"last_signal",
+	"thirteenth_bell",
+	"bulltown_revolver",
+	"beneath_ground",
 ]
 const MAX_ACTIONS := 240
 const ROUTE_TIMEOUT_MS := 2000
+var active_cases: Array[String] = []
 var totals := {"routes": 0, "actions": 0, "endings": 0, "replay_checks": 0, "repeat_checks": 0, "failures": 0, "persist_checks": 0}
 var per_case := {}
 var stories := {}
@@ -43,16 +56,21 @@ func run() -> void:
 		return
 	started = Time.get_ticks_msec()
 	last_report = started
+	active_cases.clear()
 	for id: String in CASES:
-		var imported := Importer.from_path("res://cases/%s.json" % id)
+		var path := "res://cases/%s.json" % id
+		if not FileAccess.file_exists(path) and not CORE_CASES.has(id):
+			continue
+		var imported := Importer.from_path(path)
 		if not imported.ok:
 			printerr("INVALID CASE %s: %s" % [id, imported.get("error", "")])
 			quit(1)
 			return
+		active_cases.append(id)
 		stories[id] = imported.story
 		per_case[id] = {"routes": 0, "actions": 0, "endings": 0, "failures": 0, "scenes": {}, "ending_ids": {}}
 	for seed_value in range(1, seeds + 1):
-		for id: String in CASES:
+		for id: String in active_cases:
 			play(id, seed_value)
 		if totals.failures > 0:
 			report()
@@ -63,7 +81,7 @@ func run() -> void:
 	report()
 	while seconds > 0 and Time.get_ticks_msec() - started < seconds * 1000:
 		# Four routes every 20 seconds: bounded CPU and at most one disk sample per minute.
-		for id: String in CASES:
+		for id: String in active_cases:
 			play(id, next_seed)
 		next_seed += 1
 		if totals.failures > 0:
@@ -85,7 +103,8 @@ func state(session: RefCounted) -> Array:
 		session.clues, session.deductions, session.trust, session.elapsed_minutes, session.history,
 		session.last_result, session.last_wound, session.active_event, session.encounters,
 		session.active_tasks(), session.personal_inventory(), session.last_repeat_text,
-		session.active_weapon(), session.armor_guard()]))
+		session.active_weapon(), session.armor_guard(),
+		session.wallet_cash, session.mp, session.ticked_skills]))
 
 
 func _choice_target(choice: Dictionary) -> String:
@@ -133,6 +152,9 @@ func distances(story: Dictionary, ending_target: String = "") -> Dictionary:
 					for k in ["win", "lose", "flee"]:
 						if cmb.has(k):
 							targets.append(cmb[k])
+				var brb: Variant = choice.get("bribe")
+				if brb is Dictionary and (brb as Dictionary).has("to"):
+					targets.append(str((brb as Dictionary)["to"]))
 				for target: String in targets:
 					if result.has(target) and int(result.get(scene.id, 100000)) > int(result[target]) + 1:
 						result[scene.id] = int(result[target]) + 1
@@ -288,7 +310,7 @@ func play(id: String, seed_value: int) -> void:
 func report() -> void:
 	last_report = Time.get_ticks_msec()
 	var counts := {}
-	for id: String in CASES:
+	for id: String in active_cases:
 		var item: Dictionary = per_case[id]
 		counts[id] = {"routes": item.routes, "actions": item.actions, "endings": item.endings, "failures": item.failures, "scenes_seen": item.scenes.size(), "endings_seen": item.ending_ids.size()}
 	print("SOAK elapsed_seconds=%d cases=%d totals=%s by_case=%s" % [(last_report - started) / 1000, stories.size(), JSON.stringify(totals), JSON.stringify(counts)])

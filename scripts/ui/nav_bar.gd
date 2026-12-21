@@ -1,6 +1,7 @@
 class_name UiNavBar
 extends PanelContainer
-## Compatibility bottom 5-button navigation bar (replaced in primary layout by UiQuickMenu + UiPauseMenu).
+## Compatibility tactile bottom 5-button navigation bar with forged 3D metallic medallions,
+## ornate top divider line, safe-area bottom inset, and >=64px mobile touch targets.
 
 const LoadoutPanel = preload("res://scripts/loadout_panel.gd")
 const CharacterPanel = preload("res://scripts/character_panel.gd")
@@ -25,37 +26,51 @@ func _ensure_built() -> void:
 	_built = true
 
 	size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	custom_minimum_size.y = 88
-	var bar_box := UiThemeBuilder.panel_box("hud")
-	if bar_box is StyleBoxFlat:
-		var flat := bar_box as StyleBoxFlat
-		flat.border_width_bottom = 0
-		flat.border_width_top = 2
+	var safe := UiAaaAssets.safe_insets(self, 8.0, 8.0)
+	var bot_pad := clampf(float(safe.get("bottom", 8.0)), 6.0, 24.0)
+	custom_minimum_size.y = 76.0 + bot_pad
+
+	var bar_box := UiThemeBuilder.flat_box(Color("#0d0c12ec"), UiThemeBuilder.BRASS_PATINA, 0, 0, 8, 4)
+	bar_box.border_width_top = 1
+	bar_box.content_margin_bottom = bot_pad
 	add_theme_stylebox_override("panel", bar_box)
+
+	var stack := VBoxContainer.new()
+	stack.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	stack.add_theme_constant_override("separation", 2)
+	add_child(stack)
+
+	stack.add_child(UiAaaAssets.make_divider(8.0, Color(1.0, 1.0, 1.0, 0.55)))
 
 	var row := HBoxContainer.new()
 	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_theme_constant_override("separation", 6)
-	add_child(row)
+	stack.add_child(row)
 
 	var items := [
-		{"id": "journal", "icon": "journal", "label": "笔记"},
-		{"id": "loadout", "icon": "gear", "label": "装备"},
-		{"id": "character", "icon": "person", "label": "人物"},
-		{"id": "timeline", "icon": "timeline", "label": "时间线"},
-		{"id": "settings", "icon": "settings", "label": "设置"},
+		{"id": "journal", "icon": "nav_notebook", "label": "笔记"},
+		{"id": "loadout", "icon": "nav_bag", "label": "装备"},
+		{"id": "character", "icon": "nav_cases", "label": "人物"},
+		{"id": "timeline", "icon": "nav_map", "label": "时间线"},
+		{"id": "settings", "icon": "nav_settings", "label": "设置"},
 	]
+	var motion_ok := UiThemeBuilder.motion_enabled(_ui)
 	for item: Dictionary in items:
-		row.add_child(_make_nav_button(str(item["id"]), str(item["icon"]), str(item["label"])))
+		row.add_child(_make_nav_button(str(item["id"]), str(item["icon"]), str(item["label"]), motion_ok))
 
 
-func _make_nav_button(action_id: String, icon_name: String, label_text: String) -> Button:
+func _make_nav_button(action_id: String, icon_name: String, label_text: String, motion_ok: bool) -> Button:
 	var btn := Button.new()
 	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	btn.custom_minimum_size.y = 88
+	btn.custom_minimum_size.y = 68.0
 	btn.tooltip_text = label_text
-	UiThemeBuilder.style_button(btn, "chip", 6, 4)
+	btn.add_theme_stylebox_override("normal", UiThemeBuilder.flat_box(Color.TRANSPARENT, Color.TRANSPARENT, 0, 6, 4, 4))
+	btn.add_theme_stylebox_override("hover", UiThemeBuilder.flat_box(Color("#c8a5661a"), UiThemeBuilder.BRASS_DIM, 1, 6, 4, 4))
+	btn.add_theme_stylebox_override("pressed", UiThemeBuilder.flat_box(Color("#9c1b2e44"), UiThemeBuilder.BRASS, 1, 6, 4, 4))
+	btn.add_theme_stylebox_override("disabled", UiThemeBuilder.flat_box(Color.TRANSPARENT, Color.TRANSPARENT, 0, 6, 4, 4))
+	btn.add_theme_stylebox_override("focus", UiThemeBuilder.flat_box(Color.TRANSPARENT, Color("#e2c68c77"), 1, 6, 4, 4))
+	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -74,7 +89,7 @@ func _make_nav_button(action_id: String, icon_name: String, label_text: String) 
 		icon.texture = tex
 		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		icon.custom_minimum_size = Vector2(22, 22)
+		icon.custom_minimum_size = Vector2(30, 30)
 		icon.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		col.add_child(icon)
@@ -83,10 +98,11 @@ func _make_nav_button(action_id: String, icon_name: String, label_text: String) 
 	lbl.text = label_text
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.add_theme_color_override("font_color", UiThemeBuilder.PARCHMENT)
-	lbl.add_theme_font_size_override("font_size", 15)
+	lbl.add_theme_font_size_override("font_size", 18)
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	col.add_child(lbl)
 
+	UiMotion.attach_press_juice(btn, 0.94, 1.03, false, motion_ok)
 	btn.pressed.connect(_on_nav_pressed.bind(action_id))
 	return btn
 

@@ -40,8 +40,10 @@ func _run() -> void:
 		quit(1)
 	)
 
-	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
-	root.size = Vector2i(720, 1280)
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	root.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_EXPAND
+	root.content_scale_size = Vector2i(720, 1280)
+	root.size = Vector2i(1080, 1920)
 
 	var game: Control = (load("res://main.tscn") as PackedScene).instantiate()
 	root.add_child(game)

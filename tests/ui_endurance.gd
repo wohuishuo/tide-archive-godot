@@ -1,7 +1,7 @@
 extends SceneTree
 ## Headless UI lifecycle exercise. Run with -- --cycles=16 or -- --seconds=3600.
 
-const CORE := ["zero_echo", "night_ferry", "glass_negative", "quiet_ward", "last_signal", "thirteenth_bell", "bulltown_revolver", "beneath_ground"]
+const CORE := ["zero_echo", "night_ferry", "glass_negative", "quiet_ward", "last_signal", "thirteenth_bell", "bulltown_revolver", "beneath_ground", "reef_oath", "black_goat_sanatorium"]
 const TUTORIALS := ["field_training", "rain_drill"]
 var _game: Control
 var _cycles := 16
@@ -33,7 +33,9 @@ func _run() -> void:
 	_sample(true)
 	var index := 0
 	while index < _cycles or (_duration > 0 and Time.get_ticks_msec() - _started_msec < _duration * 1000):
-		var module: String = CORE[index % CORE.size()] if index % 8 < CORE.size() else TUTORIALS[index % 8 - CORE.size()]
+		var total_modules := CORE.size() + TUTORIALS.size()
+		var slot := index % total_modules
+		var module: String = CORE[slot] if slot < CORE.size() else TUTORIALS[slot - CORE.size()]
 		if not await _exercise_cycle(index, module):
 			return
 		index += 1

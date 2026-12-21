@@ -8,6 +8,7 @@ extends SceneTree
 
 var game: Control
 var portrait := false
+var tall := false
 var checks := 0
 var presses := 0
 var failed := false
@@ -80,6 +81,73 @@ func go_to_scenes(destinations: Array) -> bool:
 			return false
 	return true
 
+func _clipped_visible_rect(ctrl: Control) -> Rect2:
+	var rect := ctrl.get_global_rect()
+	if rect.size.x <= 0.5 or rect.size.y <= 0.5:
+		return Rect2()
+	var vis := rect.intersection(root.get_visible_rect().grow(1.0))
+	var anc := ctrl.get_parent()
+	while anc is Control:
+		var c := anc as Control
+		if c.clip_contents:
+			vis = vis.intersection(c.get_global_rect())
+		anc = c.get_parent()
+	return vis
+
+
+func verify_mobile_comfort_and_overlaps() -> void:
+	if not portrait or not is_instance_valid(game):
+		return
+	var root_scope := scope()
+	if not is_instance_valid(root_scope):
+		return
+	var vp := root.get_visible_rect().grow(2.0)
+	var controls: Array[Control] = []
+	var rects: Array[Rect2] = []
+	for node: Node in root_scope.find_children("*", "Control", true, false):
+		if not (node is Button or node is LineEdit or node is OptionButton or node is HSlider or node is CheckButton):
+			continue
+		var ctrl := node as Control
+		if not ctrl.is_visible_in_tree():
+			continue
+		# Skip internal SpinBox LineEdit children and invisible helper click-catchers covering the full screen
+		if ctrl.get_parent() is SpinBox:
+			continue
+		var full_rect := ctrl.get_global_rect()
+		if full_rect.size.x >= vp.size.x * 0.96 and full_rect.size.y >= vp.size.y * 0.70:
+			continue
+		var vis := _clipped_visible_rect(ctrl)
+		if vis.size.x < 4.0 or vis.size.y < 4.0:
+			continue
+		# If not inside a ScrollContainer, ensure zero horizontal viewport clipping
+		var in_scroll := false
+		var p := ctrl.get_parent()
+		while p is Control:
+			if p is ScrollContainer or p.get_class() == "ScrollContainer":
+				in_scroll = true
+				break
+			p = p.get_parent()
+		if not in_scroll:
+			check(vp.encloses(full_rect), "Mobile control '%s' clipped outside viewport %s at %s" % [ctrl.name, str(vp.size), str(full_rect)])
+		# Goldilocks comfort height ceiling (avoid bloated controls) and width floor
+		check(full_rect.size.x >= 32.0 and full_rect.size.y <= 420.0, "Mobile control '%s' outside comfort size bounds: %s" % [ctrl.name, str(full_rect.size)])
+		controls.append(ctrl)
+		rects.append(vis)
+
+	# Pairwise overlap check between independent visible interactive controls (0 overlap allowed!)
+	for i in controls.size():
+		for j in range(i + 1, controls.size()):
+			var a := controls[i]
+			var b := controls[j]
+			if a.is_ancestor_of(b) or b.is_ancestor_of(a):
+				continue
+			var inter := rects[i].intersection(rects[j])
+			if inter.size.x > 3.0 and inter.size.y > 3.0:
+				var a_lbl: String = str(a.get("text")) if a.get("text") != null else String(a.name)
+				var b_lbl: String = str(b.get("text")) if b.get("text") != null else String(b.name)
+				check(false, "Mobile overlap between '%s' (%s) and '%s' (%s) in %s: inter=%s" % [a_lbl, str(rects[i]), b_lbl, str(rects[j]), game._view, str(inter)])
+
+
 func verify_layout() -> void:
 	if not is_instance_valid(game) or is_instance_valid(game._file_dialog) and game._file_dialog.visible:
 		return
@@ -87,7 +155,9 @@ func verify_layout() -> void:
 	if is_instance_valid(game._modal):
 		var close := find_button("关闭")
 		if close != null:
-			check(viewport.encloses(close.get_global_rect()), "Modal '%s' close button outside viewport at %s" % [close.get_parent().get_child(0).text, close.get_global_rect()])
+			var hdr_node: Node = close.get_parent().get_child(0)
+			var hdr_title := str(hdr_node.get("text")) if hdr_node.get("text") != null else String(hdr_node.name)
+			check(viewport.encloses(close.get_global_rect()), "Modal '%s' close button outside viewport at %s" % [hdr_title, close.get_global_rect()])
 	else:
 		check(viewport.encloses(game._frame.get_global_rect()), "Scene content overflows viewport at " + str(game._frame.get_global_rect()))
 		if not portrait and game._frame.get_child_count() > 0:
@@ -97,6 +167,7 @@ func verify_layout() -> void:
 				var col_rect := (col_frame as Control).get_global_rect()
 				check(col_rect.size.x >= 539.0 and col_rect.size.x <= 621.0, "Desktop 9:16 column width %s outside 540-620" % str(col_rect.size.x))
 				check(absf(col_rect.get_center().x - root.get_visible_rect().get_center().x) <= 2.0, "Desktop 9:16 column not centered: %s" % str(col_rect))
+	verify_mobile_comfort_and_overlaps()
 
 func click(button: Button) -> bool:
 	var title := button.text if not button.text.is_empty() else button.tooltip_text
@@ -224,7 +295,7 @@ func select_file(title: String, path: String) -> bool:
 func reading_settings() -> bool:
 	if not await press("声音与设置"):
 		return false
-	check(scope().find_children("*", "HSlider", true, false).size() == 5, "Settings displays all 5 sliders including music and dialog_opacity")
+	check(scope().find_children("*", "HSlider", true, false).size() == 6, "Settings displays all 6 sliders including music, voice and dialog_opacity")
 	if portrait:
 		for item: Node in scope().find_children("*", "HSlider", true, false) + scope().find_children("*", "CheckButton", true, false):
 			check(item.size.y >= 48, "Portrait settings control '%s' is %s" % [item.get_class(), item.size])
@@ -708,8 +779,9 @@ func hearing() -> bool:
 	return true
 
 func run() -> void:
-	portrait = OS.get_cmdline_user_args().has("--portrait")
-	mode = "720x1280" if portrait else "1366x768"
+	tall = OS.get_cmdline_user_args().has("--tall")
+	portrait = tall or OS.get_cmdline_user_args().has("--portrait")
+	mode = "540x1200" if tall else ("720x1280" if portrait else "1366x768")
 	var safe_profile := ProjectSettings.globalize_path("res://.work/ui-qa-profile").replace("\\", "/").simplify_path().to_lower()
 	var actual := ProjectSettings.globalize_path("user://").replace("\\", "/").simplify_path().to_lower()
 	if not check(actual.begins_with(safe_profile + "/") and not SaveStore.exists() and not FileAccess.file_exists("user://works.json"), "Use a fresh disposable profile under .work/ui-qa-profile"):
@@ -718,7 +790,7 @@ func run() -> void:
 	var watchdog := create_timer(90.0)
 	watchdog.timeout.connect(func(): printerr("UI test timeout: ", mode, ", ", observed); quit(1))
 	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
-	root.size = Vector2i(720, 1280) if portrait else Vector2i(1366, 768)
+	root.size = Vector2i(540, 1200) if tall else (Vector2i(720, 1280) if portrait else Vector2i(1366, 768))
 	await frames()
 	game = load("res://main.tscn").instantiate()
 	root.add_child(game)
@@ -765,6 +837,8 @@ func run() -> void:
 		passed = await hearing()
 	if passed:
 		passed = await v4_galgame_features()
+	if passed:
+		passed = await v5_dark_gothic_features()
 	print("Release UI ", mode, ": ", checks, " checks, ", presses, " pointer activations. ", observed, " PASS=", passed and not failed)
 	await _cleanup_game()
 	quit(0 if passed and not failed else 1)
@@ -852,4 +926,84 @@ func v4_galgame_features() -> bool:
 	if not await press("返回"):
 		return false
 	observed.append("v4 Galgame UI, 8 cases, bulltown_revolver, repeat modal, timed task HUD, personal loadout, backlog, gallery")
+	return true
+
+
+func v5_dark_gothic_features() -> bool:
+	if is_instance_valid(game._modal):
+		await close_modal()
+	if game._view != "home":
+		if not await press("返回"):
+			return false
+	verify_layout()
+
+	if not await press("选择委托"):
+		return false
+	var has_reef := FileAccess.file_exists("res://cases/reef_oath.json")
+	var has_goat := FileAccess.file_exists("res://cases/black_goat_sanatorium.json")
+	if has_reef:
+		check(find_button("暗礁之下") != null, "CaseDesk lists v5 case reef_oath")
+	if has_goat:
+		check(find_button("黑山羊之院") != null, "CaseDesk lists v5 case black_goat_sanatorium")
+	if not await press_path(["爱与左轮诗篇", "接下委托"]) or not await start_cast("玛莎"):
+		return false
+	verify_layout()
+
+	# 1. Objective & Multi-Route Evacuation Drawer
+	UiObjectiveDrawer.show(game)
+	await frames()
+	verify_layout()
+	if not check(has_label("核心破案与通关目标") and has_label("多路线撤离与破局预案"), "UiObjectiveDrawer shows objectives checklist and evacuation routes"):
+		return false
+	if not await close_modal():
+		return false
+
+	# 2. Armory Free-Pick Shop (credit-rating wallet + purchase)
+	var cash_before: int = int(game._session.wallet_cash)
+	UiArmoryShop.show(game)
+	await frames()
+	verify_layout()
+	if not check(has_label("信用") or has_label("余额") or has_label("现金"), "UiArmoryShop displays credit-rating purchasing budget"):
+		return false
+	var buy_btn := find_button("购入")
+	if buy_btn != null and not buy_btn.disabled:
+		if not await click(buy_btn):
+			return false
+		check(int(game._session.wallet_cash) < cash_before, "UiArmoryShop purchase deducts wallet_cash")
+	if not await close_modal():
+		return false
+
+	# 3. Spellbook Modal (field casting)
+	UiSpellbook.show(game, "field")
+	await frames()
+	verify_layout()
+	if not check(has_label("随身秘术与仪式") or has_label("战斗秘术书"), "UiSpellbook renders spell modal cleanly"):
+		return false
+	if not await close_modal():
+		return false
+
+	# 4. Post-case Skill Growth Screen ceremony
+	game._session.mark_skill_ticked("spot_hidden")
+	game._session.mark_skill_ticked("psychology")
+	UiGrowthScreen.show(game)
+	await frames()
+	verify_layout()
+	if not check(has_label("待成长技能清单"), "UiGrowthScreen lists ticked skills before roll"):
+		return false
+	var roll_btn := find_button("开始成长检定")
+	if roll_btn == null:
+		roll_btn = find_button("投掷")
+	if roll_btn != null:
+		if not await click(roll_btn):
+			return false
+		await frames()
+		verify_layout()
+	if not await close_modal():
+		return false
+
+	# 5. Return to Title
+	if not await press("返回"):
+		return false
+	verify_layout()
+	observed.append("v5 dark-gothic UI: 10-case desk, Armory shop, Objective/Evacuation drawer, Spellbook, Skill Growth, mobile overlap check")
 	return true

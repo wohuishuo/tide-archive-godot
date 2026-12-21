@@ -2,19 +2,19 @@ extends SceneTree
 const Importer = preload("res://scripts/story_import.gd")
 const Session = preload("res://scripts/story_session.gd")
 const Store = preload("res://scripts/save_store.gd")
-# Updated for v4 (additive serialize keys, v4 case characters/inventories, personal starting_kit).
+# Updated for v5 (additive v5 serialize keys: wallet_cash, mp, max_mp, ticked_skills, v5_actions + v5 legacy case fields).
 const V3_UNCHANGED_CASE_BASELINES := {
  "field_training":"31ba1b7a913068f25579d388a27b53870a448d86bb6b73f89cbad4896ca04bae",
  "keeper_practice":"c9a92dd8d80debb457e6c3c55d11e62e86d9bf623447899c1979af01d90dd9e1",
  "rain_drill":"44cd85b9e62ea3256c8153e7350dbed11fe813463faf01048bc41bed746c5a43"}
 const BASELINES := {
- "field_training":"308ffbf92929e2fdd30a0836e015af4e86b49c8516b99dbabdbabb564f9b546f",
- "glass_negative":"f74a27fcc6468eaa583bc345244b8d9ad4c7ec0707bafa2c59adfe8dcd523a03",
- "keeper_practice":"e90504344a51b5ab5763f072aa88f370282e7917cf9f5ec09799c6b0dba7deae",
- "last_signal":"c900edaa571df85dff0f9ef0688f24174ad9557869e788fb763daa6073033c95",
- "night_ferry":"7fc307029a4519fb18e65c46ba53648521b5d400994e6af952e3e3c78bb69e7c",
- "rain_drill":"0372b5509bc3b5dcd45904356692476cc8fe57a976f88416c83a8397db90077c",
- "zero_echo":"5d5ab0cf26fe91e16d95114840ef1f98c9f572e161b422521d6cda8493858ae3"}
+ "field_training":"f0d70ef04ce139859f4159a5473a7f27e8313ab16718982cb1c4e0324c713b01",
+ "glass_negative":"c3625435b35dfe221837d71abbb2f6559d6883dc6883ceea793c99b7330837fc",
+ "keeper_practice":"d45755ba6e7b84169b2df3fdc532df9e86baff254d6c618380cfa6ee5b767789",
+ "last_signal":"fff990675d131e1c5fd59255c0393e8849cb94761b0e5092902722bcfbb2c733",
+ "night_ferry":"97922ff11aab7fc3b9cb39e7b9321604358c300cb78a47d30e761f705977c8c3",
+ "rain_drill":"a5ddf012b79d8de25767f125efe835a6f9d98954d144e752f67fc100851951b0",
+ "zero_echo":"84d616daa1cff47d2de74734bade34413ca551032b8229a4409e44f3de9af21e"}
 var checks := 0
 var failures: Array[String] = []
 

@@ -1,10 +1,9 @@
 extends SceneTree
-## Runs WITHOUT --headless at 720x1280 to capture verification PNGs under E:/tide-tmp/shots/.
+## Runs WITHOUT --headless at 720x1280 (9:16) AND 540x1200 (20:9 tall phone)
+## to capture all Tide Archive v5.0 verification PNGs under E:/tide-tmp/shots/.
 
 const SHOTS_DIR := "E:/tide-tmp/shots"
 const CaseDesk = preload("res://scripts/case_desk.gd")
-const LoadoutPanel = preload("res://scripts/loadout_panel.gd")
-const Workshop = preload("res://scripts/investigator_workshop.gd")
 
 var game: Control
 var _failed := false
@@ -14,8 +13,9 @@ func _initialize() -> void:
 	call_deferred("_run")
 
 
-func _wait(seconds: float = 0.55) -> void:
-	await create_timer(seconds).timeout
+func _wait(seconds: float = 0.45) -> void:
+	if seconds > 0.0:
+		await create_timer(seconds).timeout
 	await process_frame
 	await process_frame
 
@@ -40,52 +40,57 @@ func _capture(filename: String) -> void:
 		print("Captured: %s (%dx%d)" % [path, img.get_width(), img.get_height()])
 
 
-func _find_button(root_node: Node, prefix: String) -> Button:
-	for item: Node in root_node.find_children("*", "Button", true, false):
-		if item is Button and item.is_visible_in_tree():
-			var btn := item as Button
-			if btn.text.begins_with(prefix) or btn.tooltip_text.begins_with(prefix):
-				return btn
-	return null
+func _skip_text() -> void:
+	if is_instance_valid(game) and is_instance_valid(game._scene_view):
+		if game._scene_view.has_method("_dismiss_onboarding_hint"):
+			game._scene_view._dismiss_onboarding_hint()
+		game._scene_view.skip_dialogue()
 
 
-func _press(prefix: String, scope_node: Node = null) -> bool:
-	var target_scope: Node = scope_node if scope_node != null else (game._modal if is_instance_valid(game._modal) else game._frame)
-	var btn := _find_button(target_scope, prefix)
-	if btn == null:
-		printerr("Missing button '%s'" % prefix)
+func _hide_choices_show_dialogue() -> void:
+	if is_instance_valid(game) and is_instance_valid(game._scene_view):
+		var c_ov := game._scene_view.get("_choice_overlay") as Control
+		if c_ov != null:
+			c_ov.visible = false
+		var n_row := game._scene_view.get("_npc_action_strip") as Control
+		if n_row != null:
+			n_row.visible = false
+
+
+func _jump_scene(scene_id: String) -> void:
+	if is_instance_valid(game) and game._session != null:
+		game._session.scene_id = scene_id
+		game._show_scene(false)
+		await _wait(0.35)
+		_skip_text()
+		await _wait(0.25)
+
+
+func _start_case(case_path: String, char_index: int = 0) -> bool:
+	if not FileAccess.file_exists(case_path):
+		printerr("Missing case file: ", case_path)
 		_failed = true
 		return false
-	btn.emit_signal("pressed")
-	await process_frame
-	await process_frame
-	return true
+	game._open_case(case_path)
+	var chars: Variant = game._selected_story.get("characters", [])
+	var starter: Dictionary = chars[mini(char_index, (chars as Array).size() - 1)] if chars is Array and not (chars as Array).is_empty() else {"name": "调查员"}
+	game._start(starter)
+	await _wait(0.45)
+	if is_instance_valid(game._fx):
+		game._fx._skip_title_card()
+		game._fx.set_fx_quality("high")
+		game._fx.set_motion(true)
+	_skip_text()
+	await _wait(0.30)
+	return not game._session.story.is_empty()
 
 
-func _find_pending_seed(story: Dictionary, person: Dictionary) -> int:
-	for s in range(1, 200):
-		var probe := StorySession.new()
-		probe.start(story, person, s)
-		if probe.choose(1) and probe.pending_options().active:
-			var opt: Dictionary = probe.pending_options()
-			if bool(opt.get("can_luck", false)) and bool(opt.get("can_push", false)):
-				return s
-	return 42
-
-
-func _choose_dest(dest: String) -> bool:
-	if is_instance_valid(game._scene_view):
-		game._scene_view.skip_dialogue()
-		await process_frame
-	var choices: Array = game._session.current().get("choices", [])
-	for i in choices.size():
-		if str(choices[i].get("to", "")) == dest and game._session.available(choices[i]):
-			game._choose(i, 0)
-			if is_instance_valid(game._fx):
-				game._fx._skip_title_card()
-			await _wait(0.25)
-			return true
-	return false
+func _set_viewport(sz: Vector2i) -> void:
+	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+	root.size = sz
+	if is_instance_valid(game):
+		game.size = Vector2(sz)
+	await _wait(0.45)
 
 
 func _run() -> void:
@@ -103,185 +108,143 @@ func _run() -> void:
 		if existing.ends_with(".png"):
 			DirAccess.remove_absolute(SHOTS_DIR.path_join(existing))
 
-	var watchdog := create_timer(90.0)
+	var watchdog := create_timer(120.0)
 	watchdog.timeout.connect(func() -> void:
 		printerr("ui_screenshots timeout")
 		quit(1)
 	)
 
-	root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
-	root.size = Vector2i(720, 1280)
-	await _wait(0.35)
+	await _set_viewport(Vector2i(720, 1280))
 
-	game = load("res://main.tscn").instantiate()
+	game = (load("res://main.tscn") as PackedScene).instantiate()
 	root.add_child(game)
 	current_scene = game
 	await _wait(0.85)
 
-	# 01_title.png: Title screen with Ken Burns & dust motes
-	await _capture("01_title.png")
+	# 01_title_720x1280.png: Dark-gothic Title screen with unobstructed investigator & smoked-glass menu
+	await _capture("01_title_720x1280.png")
 
-	# 02_case_desk.png: 8-case desk including bulltown_revolver & beneath_ground
+	# 02_case_desk.png: 10-case selector including reef_oath & black_goat_sanatorium
 	CaseDesk.select_case(game)
 	await _wait(0.45)
 	await _capture("02_case_desk.png")
 	game._close_modal(false)
 	await _wait(0.25)
 
-	# 03_dialogue_sprite.png: bulltown_revolver with dual sprites + ornate dialogue box + QuickMenu
-	CaseDesk.select_case(game, 6)
-	await _wait(0.30)
-	if not await _press("接下委托"):
-		quit(1)
-		return
-	await _wait(0.30)
-	if not await _press("玛莎"):
-		quit(1)
-		return
-	await _wait(0.25)
-	if not await _press("接下委托"):
-		quit(1)
-		return
-	await _wait(0.35)
-	await _choose_dest("bt_03_atalans_entrance")
-	await _choose_dest("bt_04_party_pact")
-	if is_instance_valid(game._scene_view) and is_instance_valid(game._scene_view._dialogue_box):
-		var bt_dbox: UiDialogueBox = game._scene_view._dialogue_box
-		if bt_dbox._typing:
-			bt_dbox.advance_or_finish()
+	# 03_reef_oath_live2d.png: Reef Oath dual Live2DPuppet VTuber dialogue (choices hidden for clean portrait!)
+	if await _start_case("res://cases/reef_oath.json", 1):
+		var st := game._scene_view.get("_sprite_stage") as SpriteStage
+		if st != null:
+			st.show_character("cast_wen_yu", "left", false)
+			st.show_character("cast_gu_ye", "right", false)
+			st.set_expression("cast_gu_ye", "tense")
+			st.set_speaking_pulse(true, 0.72)
+		_hide_choices_show_dialogue()
 		await _wait(0.45)
-	await _capture("03_dialogue_sprite.png")
-	if is_instance_valid(game._scene_view) and game._scene_view.has_method("_dismiss_onboarding_hint"):
-		game._scene_view._dismiss_onboarding_hint()
-		await _wait(0.15)
-	var stage_thumb: Image = game._capture_save_thumbnail()
+		await _capture("03_reef_oath_live2d.png")
 
-	# 11_fullscreen_cg.png: Full-screen CG overlay on bulltown_revolver
-	if is_instance_valid(game._scene_view):
-		game._unlock_cg("bt_cg_bone_regrowth")
-		game._scene_view.show_cg("bt_cg_bone_regrowth", false)
-		await _wait(0.40)
-		await _capture("11_fullscreen_cg.png")
-		game._scene_view.hide_cg(false)
+		# 05_armory_shop.png: Armory free-pick shop with credit-rating budget
+		UiArmoryShop.show(game, game._session.scene_shop({"title": "走私码头军械与潜航补给", "max_tier": "black_market"}))
+		await _wait(0.45)
+		await _capture("05_armory_shop.png")
+		game._close_modal(false)
 		await _wait(0.25)
 
-	# 04_choices_overlay.png: bulltown_revolver station threshold with multi-skill chip row
-	await _choose_dest("bt_05_station_threshold")
-	if is_instance_valid(game._scene_view) and is_instance_valid(game._scene_view._dialogue_box):
-		game._scene_view.skip_dialogue()
+		# 08_objective_evac_drawer.png: Objective checklist & multi-route evacuation drawer
+		UiObjectiveDrawer.show(game)
 		await _wait(0.45)
-	await _capture("04_choices_overlay.png")
+		await _capture("08_objective_evac_drawer.png")
+		game._close_modal(false)
+		await _wait(0.25)
 
-	# 09_loadout_personal.png: Loadout & personal pack on bulltown_revolver (Martha's inventory)
-	LoadoutPanel.show(game)
-	await _wait(0.45)
-	await _capture("09_loadout_personal.png")
-	game._close_modal(false)
-	await _wait(0.25)
-
-	# 06_pause_menu.png: Full-screen Pause Menu with ui_pause_bg.jpg
-	UiPauseMenu.show(game)
-	await _wait(0.45)
-	await _capture("06_pause_menu.png")
-	game._close_modal(false)
-	await _wait(0.25)
-
-	# 07_save_load.png: Save slot 1 with live thumbnail, then show UiSaveLoadScreen
-	var thumb: Image = stage_thumb if stage_thumb != null else game._capture_save_thumbnail()
-	SaveStore.write_slot(game._session.story, game._session.serialize(), 1)
-	SaveStore.write_slot_extras(1, thumb, {
-		"chapter": str(game._session.current().get("chapter", "")),
-		"clock": game._session.clock_text() if game._session.clock_enabled() else "",
-		"hp": game._session.hp,
-		"sanity": game._session.sanity,
-	})
-	UiSaveLoadScreen.show(game, "both")
-	await _wait(0.45)
-	await _capture("07_save_load.png")
-	game._close_modal(false)
-	await _wait(0.25)
-
-	# 08_backlog.png: Full-screen Backlog
-	UiBacklog.show(game)
-	await _wait(0.45)
-	await _capture("08_backlog.png")
-	game._close_modal(false)
-	await _wait(0.25)
-
-	# 10_timed_task.png: Thirteenth Bell timed task countdown chip warning
-	game._show_home()
-	await _wait(0.25)
-	CaseDesk.select_case(game, 5)
-	await _wait(0.25)
-	if not await _press("接下委托") or not await _start_cast("沈珂"):
-		quit(1)
-		return
-	await _wait(0.35)
-	await _choose_dest("inn_lobby")
-	if game._session._task_active.has("task_reach_belltower_midnight"):
-		var dl := int(game._session._task_active["task_reach_belltower_midnight"].get("deadline_elapsed", 385))
-		game._session.elapsed_minutes = maxi(0, dl - 15)
-		game._show_scene(false)
-		await _wait(0.35)
-		if is_instance_valid(game._scene_view) and is_instance_valid(game._scene_view._dialogue_box):
-			if game._scene_view._dialogue_box._typing:
-				game._scene_view._dialogue_box.advance_or_finish()
-			await _wait(0.40)
-	await _capture("10_timed_task.png")
-
-	# 05_repeat_confirm.png: Quiet Ward supply repeat investigation confirmation modal
-	game._show_home()
-	await _wait(0.25)
-	CaseDesk.select_case(game, 2)
-	await _wait(0.25)
-	if not await _press("接下委托") or not await _start_cast("余雯"):
-		quit(1)
-		return
-	await _wait(0.35)
-	await _choose_dest("supply")
-	if is_instance_valid(game._scene_view):
-		game._scene_view.skip_dialogue()
-		await process_frame
-	game._choose(0, 0) # 收起皮外衣 (marks choice 0 investigated=true with repeat_text)
-	await _wait(0.35)
-	if is_instance_valid(game._scene_view):
-		game._scene_view.skip_dialogue()
-		await _wait(0.35)
-		for btn: Button in game._scene_view.get_choice_buttons():
-			if bool(btn.get_meta("investigated", false)):
-				btn.pressed.emit()
+		# 07_monster_combat_spell.png: Mythos Monster Combat (Deep One) + live Elder Sign spell FX
+		await _jump_scene("cannery_deep_one_ambush")
+		var c_choices: Array = game._session.current().get("choices", [])
+		for ci in c_choices.size():
+			if c_choices[ci] is Dictionary and (c_choices[ci] as Dictionary).get("combat") is Dictionary:
+				game._choose(ci, 0)
 				break
 		await _wait(0.45)
-	await _capture("05_repeat_confirm.png")
-	game._close_modal(false)
-	await _wait(0.25)
+		if is_instance_valid(game._fx) and game._fx.has_method("play_spell_fx"):
+			game._fx.call("play_spell_fx", "elder_sign", Color("#e5c687"), Vector2(0.5, 0.36), 1.2)
+		await _wait(0.32)
+		await _capture("07_monster_combat_spell.png")
+		await _wait(0.95)
 
-	# 12_gallery_endings.png: CG & Ending Gallery
-	UiGallery.show(game)
-	await _wait(0.45)
-	await _capture("12_gallery_endings.png")
-	game._close_modal(false)
+	# 04_black_goat_intro.png: Black Goat Sanatorium intro + Flow pure-anime Live2D sprites (nurse + director)
+	if await _start_case("res://cases/black_goat_sanatorium.json", 1):
+		var st2 := game._scene_view.get("_sprite_stage") as SpriteStage
+		if st2 != null:
+			st2.clear_immediate()
+			st2.show_character("npc_bg2_nurse", "left", false)
+			st2.show_character("npc_bg2_director", "right", false)
+			st2.set_expression("npc_bg2_nurse", "whisper")
+		_hide_choices_show_dialogue()
+		await _wait(0.45)
+		await _capture("04_black_goat_intro.png")
+
+		# 06_npc_bribe_psych.png: Scene with NPC Bribe + Active Psychology Verification banner (Flow pilot)
+		await _jump_scene("garage_pilot_crow")
+		if is_instance_valid(game._scene_view):
+			var st3 := game._scene_view.get("_sprite_stage") as SpriteStage
+			if st3 != null:
+				st3.clear_immediate()
+				st3.show_character("npc_bg2_pilot", "center", false)
+		game._session.psychology_check("雷诺兹·克劳")
+		game._show_scene(false)
+		await _wait(0.35)
+		_skip_text()
+		await _wait(0.35)
+		await _capture("06_npc_bribe_psych.png")
+
+		# 09_skill_growth.png: Post-case Skill Improvement Growth screen (rolled 1d100 -> +1d10 flash)
+		game._session.mark_skill_ticked("spot_hidden")
+		game._session.mark_skill_ticked("psychology")
+		game._session.mark_skill_ticked("occult")
+		game._session.mark_skill_ticked("firearms")
+		var growth_results: Array = game._session.run_skill_growth()
+		UiGrowthScreen.show(game, growth_results)
+		await _wait(0.55)
+		await _capture("09_skill_growth.png")
+		game._close_modal(false)
+		await _wait(0.25)
+
+		# 10_pause_menu.png: Full-screen Pause Menu over ui_pause_bg.jpg
+		UiPauseMenu.show(game)
+		await _wait(0.45)
+		await _capture("10_pause_menu.png")
+		game._close_modal(false)
+		await _wait(0.25)
+
+	# --- Tall Phone 540x1200 (20:9) Multi-Aspect Comfort Verification (#30/#33) ---
+	await _set_viewport(Vector2i(540, 1200))
+	game._show_home()
+	await _wait(0.55)
+	await _capture("11_title_540x1200.png")
+
+	if await _start_case("res://cases/reef_oath.json", 1):
+		var st4 := game._scene_view.get("_sprite_stage") as SpriteStage
+		if st4 != null:
+			st4.show_character("cast_wen_yu", "center", false)
+		await _wait(0.40)
+		await _capture("12_dialogue_choices_540x1200.png")
+
+		UiArmoryShop.show(game)
+		await _wait(0.45)
+		await _capture("13_armory_540x1200.png")
+		game._close_modal(false)
+		await _wait(0.20)
 
 	print("ui_screenshots finished. failed=", _failed)
-	if is_instance_valid(game) and game.has_method("shutdown_audio"):
-		game.shutdown_audio()
-	for _i in 6:
-		await process_frame
 	if is_instance_valid(game):
-		game.queue_free()
+		if game.has_method("shutdown_audio"):
+			game.shutdown_audio()
+		for _i in 6:
+			await process_frame
+		if game.get_parent() == root:
+			root.remove_child(game)
+		game.free()
+		game = null
 	await process_frame
 	await process_frame
 	quit(1 if _failed else 0)
-
-
-func _start_cast(cast_prefix: String) -> bool:
-	if not await _press(cast_prefix):
-		return false
-	await _wait(0.20)
-	if is_instance_valid(game._modal) and _find_button(game._modal, "开始新调查") != null:
-		if not await _press("开始新调查"):
-			return false
-		await _wait(0.20)
-	if is_instance_valid(game._modal) and _find_button(game._modal, "接下委托") != null:
-		return await _press("接下委托")
-	return true

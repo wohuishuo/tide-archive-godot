@@ -54,6 +54,14 @@ const ARTWORK := [
 	"bg_armor_corridor", "bg_human_pens", "bg_ghoul_throne", "bg_tunnel_collapse",
 	"bg_safehouse_interrogation", "bg_dossier_flashback", "bg_lakeside_epilogue",
 	"bg_cg_cabin_hole", "bg_cg_butcher_freezer", "bg_cg_king_ambush",
+	"rf_harbor_fog", "rf_boarding_house", "rf_smuggler_dock", "rf_harbor_office", "rf_cannery",
+	"rf_church_dagon", "rf_lighthouse_exterior", "rf_lighthouse_crypt", "rf_tidal_tunnel",
+	"rf_sunken_vault", "rf_tidal_shrine", "rf_evac_dawn",
+	"rf_cg_deep_one_rising", "rf_cg_shoggoth_tunnel", "rf_cg_elder_seal",
+	"bg2_mountain_gate", "bg2_foyer_hall", "bg2_ward_corridor", "bg2_apothecary_armory",
+	"bg2_archive_library", "bg2_angled_room", "bg2_cliff_path", "bg2_helipad_storm",
+	"bg2_garage_courtyard", "bg2_blackwood_altar", "bg2_migo_lab", "bg2_yellow_amphitheater",
+	"bg2_cg_hound_angles", "bg2_cg_dark_young", "bg2_cg_carcosa_eclipse",
 ]
 const AMBIENCE_BY_ART := {
 	"echo_arrival": "echo_rain", "echo_bunks": "echo_rain", "echo_relay": "echo_carrier",
@@ -76,6 +84,14 @@ const AMBIENCE_BY_ART := {
 	"bg_air_duct": "ward_pipes", "bg_rebel_bunker": "bell_cave", "bg_armor_corridor": "bell_cave",
 	"bg_human_pens": "bell_cave", "bg_ghoul_throne": "bell_cave", "bg_tunnel_collapse": "bell_cave",
 	"bg_safehouse_interrogation": "glass_room", "bg_dossier_flashback": "glass_room", "bg_lakeside_epilogue": "echo_morning",
+	"rf_harbor_fog": "ferry_fog", "rf_boarding_house": "glass_room", "rf_smuggler_dock": "ferry_fog",
+	"rf_harbor_office": "glass_room", "rf_cannery": "echo_water", "rf_church_dagon": "bell_cave",
+	"rf_lighthouse_exterior": "bell_wind", "rf_lighthouse_crypt": "bell_cave", "rf_tidal_tunnel": "echo_water",
+	"rf_sunken_vault": "echo_water", "rf_tidal_shrine": "bell_wind", "rf_evac_dawn": "echo_morning",
+	"bg2_mountain_gate": "bell_wind", "bg2_foyer_hall": "glass_room", "bg2_ward_corridor": "ward_pipes",
+	"bg2_apothecary_armory": "glass_room", "bg2_archive_library": "glass_room", "bg2_angled_room": "ward_pipes",
+	"bg2_cliff_path": "echo_rain", "bg2_helipad_storm": "echo_rain", "bg2_garage_courtyard": "echo_rain",
+	"bg2_blackwood_altar": "bell_cave", "bg2_migo_lab": "ward_pipes", "bg2_yellow_amphitheater": "bell_cave",
 }
 const CASE_DEFAULT_MUSIC := {
 	"night_ferry": "investigation_tense",
@@ -86,6 +102,8 @@ const CASE_DEFAULT_MUSIC := {
 	"thirteenth_bell": "bell_theme",
 	"bulltown_revolver": "western_theme",
 	"beneath_ground": "beneath_ground_theme",
+	"reef_oath": "deep_sea_oath",
+	"black_goat_sanatorium": "yellow_sanatorium",
 	"field_training": "investigation_calm",
 	"rain_drill": "investigation_calm",
 	"keeper_practice_v1": "investigation_calm",
@@ -113,12 +131,13 @@ var _root: Control
 var _layer: Control
 var _frame: VBoxContainer
 var _scene_view: UiSceneView
-var _portrait := false
+var _portrait := true
 var _android := false
 var _modal: Control
 var _focus_before_modal: Control
 var _backdrop: TextureRect
 var _atmosphere: Control
+var _legacy_grain: ColorRect
 var _fade: ColorRect
 var _fade_tween: Tween
 var _audio: AudioDirector
@@ -133,6 +152,9 @@ var _return_to_cast := false
 var _art_id := ""
 var _last_chapter := ""
 var _ending_stinger_scene := ""
+var _last_scene_key := ""
+var _scene_gen: int = 0
+var _modal_reopening := false
 var _feedback := ""
 var _next_seed: int = 0
 var _resize_queued := false
@@ -231,8 +253,45 @@ func _exit_tree() -> void:
 	_serif = null
 	_pdf_callback = Callable()
 	StageDirector.clear_cache()
+	UiThemeBuilder.clear_caches()
+	_clear_optional_static_caches()
 	if _pdf_thread.is_started():
 		_pdf_thread.wait_to_finish()
+
+
+func _clear_optional_static_caches() -> void:
+	for spec: Array in [
+		["res://scripts/case_desk.gd", &"clear_caches"],
+		["res://scripts/character_panel.gd", &"clear_caches"],
+		["res://scripts/custom_illustration.gd", &"clear_cache"],
+		["res://scripts/investigator_workshop.gd", &"clear_caches"],
+		["res://scripts/ui/armory_shop.gd", &"clear_caches"],
+		["res://scripts/ui/briefing_card.gd", &"clear_caches"],
+		["res://scripts/ui/case_map.gd", &"clear_map_cache"],
+		["res://scripts/ui/combat_view.gd", &"clear_caches"],
+		["res://scripts/ui/deduction_board.gd", &"clear_procedural_caches"],
+		["res://scripts/ui/evidence_inspector.gd", &"clear_procedural_caches"],
+		["res://scripts/ui/gallery.gd", &"clear_caches"],
+		["res://scripts/ui/growth_screen.gd", &"clear_caches"],
+		["res://scripts/ui/live2d_puppet.gd", &"clear_caches"],
+		["res://scripts/ui/live2d_rig.gd", &"clear_static_caches"],
+		["res://scripts/ui/monster_stage.gd", &"clear_fallback_cache"],
+		["res://scripts/ui/objective_drawer.gd", &"clear_caches"],
+		["res://scripts/ui/pause_menu.gd", &"clear_caches"],
+		["res://scripts/ui/save_load_screen.gd", &"clear_caches"],
+		["res://scripts/ui/spellbook_modal.gd", &"clear_caches"],
+		["res://scripts/ui/title_screen.gd", &"clear_caches"],
+		["res://scripts/ui/ui_aaa_assets.gd", &"clear_caches"],
+		["res://scripts/ui/ui_motion.gd", &"clear_caches"],
+		["res://scripts/loadout_panel.gd", &"clear_caches"],
+		["res://scripts/dice_panel.gd", &"clear_caches"],
+	]:
+		var p: String = spec[0]
+		var fn: StringName = spec[1]
+		if ResourceLoader.has_cached(p):
+			var scr: Script = ResourceLoader.get_cached_ref(p) as Script
+			if scr != null and scr.has_method(fn):
+				scr.call(fn)
 
 
 func shutdown_audio() -> void:
@@ -244,6 +303,10 @@ func shutdown_audio() -> void:
 	_sfx_tween = null
 	if not is_instance_valid(_audio):
 		return
+	if _audio.has_method("stop_vo"):
+		_audio.call("stop_vo")
+	if _audio.has_method("shutdown"):
+		_audio.call("shutdown")
 	for tween_prop: String in ["_music_tween", "_ambience_tween", "_duck_tween", "_heartbeat_tween"]:
 		var tw: Variant = _audio.get(tween_prop)
 		if tw is Tween and (tw as Tween).is_valid():
@@ -301,6 +364,10 @@ func _setup_fx() -> void:
 	_fx = FxLayer.new()
 	add_child(_fx)
 	_fx.setup(_layer, _motion_enabled(), _fx_quality())
+	if _fx.has_method("bind_audio") and is_instance_valid(_audio):
+		_fx.call("bind_audio", _audio)
+		if is_instance_valid(_legacy_grain):
+			_legacy_grain.visible = false
 
 
 func _setup_file_dialog() -> void:
@@ -308,9 +375,16 @@ func _setup_file_dialog() -> void:
 	_file_dialog.access = FileDialog.ACCESS_FILESYSTEM
 	_file_dialog.file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	_file_dialog.use_native_dialog = _android
-	_file_dialog.size = Vector2i(855, 560)
+	_file_dialog.size = _file_dialog_size()
 	_file_dialog.file_selected.connect(_file_selected)
 	add_child(_file_dialog)
+
+
+func _file_dialog_size() -> Vector2i:
+	var vp := get_viewport_rect().size
+	if vp.x <= 0.0 or vp.y <= 0.0:
+		vp = Vector2(720.0, 1280.0)
+	return Vector2i(mini(855, maxi(320, int(vp.x * 0.92))), mini(560, maxi(320, int(vp.y * 0.65))))
 
 
 func _load_font(path: String, fallback_names: Array[String]) -> Font:
@@ -327,8 +401,20 @@ func _load_font(path: String, fallback_names: Array[String]) -> Font:
 
 
 func _build_frame(art_id: String, ambient_art: String = "") -> VBoxContainer:
+	_scene_gen += 1
 	_close_modal(false)
 	_finish_typewriter()
+	if is_instance_valid(_fx):
+		if _fx.has_method("detach_stage_vfx"):
+			_fx.call("detach_stage_vfx")
+		if _view != "story":
+			if _fx.has_method("flush_all_overlays"):
+				_fx.call("flush_all_overlays")
+			elif _fx.has_method("clear_scene_prompts"):
+				_fx.call("clear_scene_prompts")
+	if _view != "story":
+		_last_scene_key = ""
+		_kill_sfx_tween()
 	if not is_instance_valid(_root):
 		_build_backdrop()
 	if is_instance_valid(_frame):
@@ -348,22 +434,23 @@ func _build_frame(art_id: String, ambient_art: String = "") -> VBoxContainer:
 
 
 func _update_backdrop_art(art_id: String) -> void:
-	if art_id != _art_id:
-		_set_art(art_id)
-		_atmosphere.enter(art_id, _motion_enabled(), _fx_quality())
-		if is_instance_valid(_fade_tween):
-			_fade_tween.kill()
-		_fade.visible = _motion_enabled() and _fx_quality() != "low" and DisplayServer.get_name() != "headless"
-		_backdrop.scale = Vector2.ONE
-		if _fade.visible:
-			_fade.modulate.a = 1.0
-			_backdrop.pivot_offset = _backdrop.size / 2.0
-			_backdrop.scale = Vector2.ONE * 1.03
-			_fade_tween = create_tween().bind_node(_fade).set_parallel(true)
-			_fade_tween.tween_property(_fade, "modulate:a", 0.0, 0.35)
-			_fade_tween.tween_property(_backdrop, "scale", Vector2.ONE, 0.65).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-			_fade_tween.chain().tween_callback(_fade.hide)
-		_art_id = art_id
+	if art_id == _art_id:
+		return
+	_set_art(art_id)
+	_atmosphere.enter(art_id, _motion_enabled(), _fx_quality())
+	if is_instance_valid(_fade_tween):
+		_fade_tween.kill()
+	_fade_tween = null
+	_backdrop.scale = Vector2.ONE
+	# Inside an active story SceneView, UiTransition handles the ink wipe so avoid double-fading / scaling 2K art.
+	var use_backdrop_fade := _motion_enabled() and _fx_quality() != "low" and DisplayServer.get_name() != "headless" and not (_view == "story" and is_instance_valid(_scene_view))
+	_fade.visible = use_backdrop_fade
+	if use_backdrop_fade:
+		_fade.modulate.a = 0.52
+		_fade_tween = create_tween().bind_node(_fade)
+		_fade_tween.tween_property(_fade, "modulate:a", 0.0, 0.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		_fade_tween.tween_callback(_fade.hide)
+	_art_id = art_id
 
 
 func _build_backdrop() -> void:
@@ -382,16 +469,18 @@ func _build_backdrop() -> void:
 	_full(_root, _backdrop)
 	_atmosphere = SceneAtmosphere.new()
 	_full(_root, _atmosphere)
+	if is_instance_valid(_audio) and _atmosphere.has_method("bind_audio"):
+		_atmosphere.call("bind_audio", _audio)
 
 	var wing_dim := ColorRect.new()
 	wing_dim.color = Color(0.025, 0.02, 0.032, 0.56)
 	_full(_root, wing_dim)
 
-	var grain := ColorRect.new()
+	_legacy_grain = ColorRect.new()
 	var material := ShaderMaterial.new()
 	material.shader = preload("res://art/grain.gdshader")
-	grain.material = material
-	_full(_root, grain)
+	_legacy_grain.material = material
+	_full(_root, _legacy_grain)
 
 	_fade = ColorRect.new()
 	_fade.color = DARK
@@ -515,7 +604,7 @@ func _preload_next_scene_arts(scene: Dictionary) -> void:
 		var key := path.get_file().get_basename()
 		if _art_cache.has(key) or _has_predecoded_or_pending(key):
 			continue
-		if path.ends_with(".jpg") and FileAccess.file_exists(path):
+		if (path.ends_with(".jpg") or path.ends_with(".png")) and FileAccess.file_exists(path):
 			var task_id := WorkerThreadPool.add_task(_decode_art_worker.bind(key, path))
 			_predecode_mutex.lock()
 			_predecode_tasks[key] = task_id
@@ -531,7 +620,8 @@ func _decode_art_worker(key: String, path: String) -> void:
 	if bytes.is_empty():
 		return
 	var img := Image.new()
-	if img.load_jpg_from_buffer(bytes) == OK and not img.is_empty():
+	var ok := (img.load_png_from_buffer(bytes) == OK) if path.ends_with(".png") else (img.load_jpg_from_buffer(bytes) == OK)
+	if ok and not img.is_empty():
 		_predecode_mutex.lock()
 		_predecoded_images[key] = img
 		_predecode_mutex.unlock()
@@ -575,13 +665,22 @@ func _show_home() -> void:
 	_view = "home"
 	_last_chapter = ""
 	_ending_stinger_scene = ""
+	_last_scene_key = ""
+	_scene_gen += 1
+	_kill_sfx_tween()
 	_scene_view = null
 	_cached_stage_thumb = null
 	var frame := _build_frame("ui_title_bg", "ferry_pier")
 	if is_instance_valid(_fx):
+		if _fx.has_method("set_modal_open"):
+			_fx.call("set_modal_open", false)
+		if _fx.has_method("flush_all_overlays"):
+			_fx.call("flush_all_overlays")
 		_fx.set_low_hp(1.0)
 		_fx.set_sanity(1.0)
 		_fx.set_weather("none")
+	if is_instance_valid(_audio) and _audio.has_method("stop_vo"):
+		_audio.call("stop_vo")
 	_audio.heartbeat(false)
 	_audio.play_music("title")
 	_sync_low_processor_mode()
@@ -666,9 +765,20 @@ func _show_investigators(story: Dictionary) -> void:
 				int(skills.get("fight", StorySession.BASE_FIGHT)), int(skills.get("agility", StorySession.BASE_AGILITY)),
 				int(person.get("hp", StorySession.BASE_HP))
 			], 20, ACCENT))
+		var btn_row := _row(8)
+		btn_row.size_flags_horizontal = SIZE_EXPAND_FILL
+		card.add_child(btn_row)
 		var preview := _button("预览人物卡", CharacterPanel.show.bind(self, person, null, _confirm_start.bind(person), "选用此调查员"), "quiet")
-		preview.custom_minimum_size.y = 64.0 if _portrait else 42.0
-		card.add_child(preview)
+		preview.custom_minimum_size.y = 76.0 if _portrait else 42.0
+		preview.size_flags_horizontal = SIZE_EXPAND_FILL
+		btn_row.add_child(preview)
+		var armory_btn := _button("军械配装", UiArmoryShop.show_prerun.bind(self, person.duplicate(true), _confirm_start), "quiet")
+		armory_btn.custom_minimum_size.y = 76.0 if _portrait else 42.0
+		armory_btn.size_flags_horizontal = SIZE_EXPAND_FILL
+		var shop_ic := UiThemeBuilder.icon_texture("shop")
+		if shop_ic != null:
+			armory_btn.icon = shop_ic
+		btn_row.add_child(armory_btn)
 		panel.add_child(_line())
 	for extra_item: Dictionary in [
 		{"label": "内置 Excel 人物卡", "fn": _show_builtin_library.bind(true), "mode": "quiet"},
@@ -706,9 +816,14 @@ func _confirm_start(person: Dictionary) -> void:
 func _start(person: Dictionary) -> void:
 	_last_chapter = ""
 	_ending_stinger_scene = ""
+	_last_scene_key = ""
+	_scene_gen += 1
+	_kill_sfx_tween()
 	_backlog_entries.clear()
 	_cached_stage_thumb = null
 	_session.start(_selected_story, person, _next_seed)
+	if is_instance_valid(_fx) and _fx.has_method("flush_all_overlays"):
+		_fx.call("flush_all_overlays")
 	if is_instance_valid(_scene_view):
 		_scene_view.reset_for_new_session()
 	_save()
@@ -735,8 +850,13 @@ func _load_slot(slot: int) -> void:
 		_feedback = ""
 		_last_chapter = str(_session.current().get("chapter", "")).strip_edges()
 		_ending_stinger_scene = ""
+		_last_scene_key = ""
+		_scene_gen += 1
+		_kill_sfx_tween()
 		_backlog_entries.clear()
 		_cached_stage_thumb = null
+		if is_instance_valid(_fx) and _fx.has_method("flush_all_overlays"):
+			_fx.call("flush_all_overlays")
 		if is_instance_valid(_scene_view):
 			_scene_view.reset_for_new_session()
 		if slot != 0:
@@ -785,13 +905,20 @@ func _seed_settings() -> void:
 	panel.add_child(b3)
 
 
-func _show_scene(animate_roll: bool = false) -> void:
+func _show_scene(animate_roll: bool = false, preserve_pending_toasts: bool = false) -> void:
 	var prev_view := _view
 	_view = "story"
 	var scene := _session.current()
 	if scene.is_empty():
 		_show_home()
 		return
+	var scene_key := "%s:%s" % [str(_session.story.get("id", "")), _session.scene_id]
+	var scene_changed := scene_key != _last_scene_key
+	if scene_changed:
+		_scene_gen += 1
+		_last_scene_key = scene_key
+		if not preserve_pending_toasts and is_instance_valid(_fx) and _fx.has_method("clear_scene_prompts"):
+			_fx.call("clear_scene_prompts")
 	var art_key := VisualSettings.art_key(_session.story, scene)
 	var ambient_art := str(scene.get("art", "station"))
 
@@ -810,23 +937,30 @@ func _show_scene(animate_roll: bool = false) -> void:
 
 	_sync_scene_atmosphere_and_audio(scene, art_key)
 	_scene_view.refresh(animate_roll)
+	if is_instance_valid(_fx):
+		if _fx.has_method("reconcile_after_scene_refresh"):
+			_fx.call("reconcile_after_scene_refresh")
+		elif is_instance_valid(_scene_view) and _scene_view.has_method("has_active_intertitle") and bool(_scene_view.call("has_active_intertitle")):
+			if _fx.has_method("defer_notifications_for_intertitle"):
+				_fx.call("defer_notifications_for_intertitle")
 	_preload_next_scene_arts(scene)
 	_sync_low_processor_mode()
 
 
 func _sync_scene_atmosphere_and_audio(scene: Dictionary, art_key: String) -> void:
 	var raw_text := str(scene.get("text", ""))
-	var pages := StageDirector.parse_pages(raw_text, 120)
-	var p0_cmds: Array = pages[0].get("commands", []) if not pages.is_empty() else []
 	var has_bgm_cmd := false
 	var has_amb_cmd := false
-	for cmd_var: Variant in p0_cmds:
-		if cmd_var is Dictionary:
-			var k := str((cmd_var as Dictionary).get("cmd", ""))
-			if k == "bgm":
-				has_bgm_cmd = true
-			elif k == "amb":
-				has_amb_cmd = true
+	if raw_text.contains("[["):
+		var pages := StageDirector.parse_pages(raw_text, 120)
+		var p0_cmds: Array = pages[0].get("commands", []) if not pages.is_empty() else []
+		for cmd_var: Variant in p0_cmds:
+			if cmd_var is Dictionary:
+				var k := str((cmd_var as Dictionary).get("cmd", ""))
+				if k == "bgm":
+					has_bgm_cmd = true
+				elif k == "amb":
+					has_amb_cmd = true
 
 	if not has_bgm_cmd:
 		var music_id := _resolve_scene_music(_session.story, scene)
@@ -889,16 +1023,22 @@ func _sync_fx_weather(art_key: String) -> void:
 		weather = "embers"
 	elif art_key.begins_with("bg_blizzard"):
 		weather = "snow"
-	elif art_key.begins_with("ferry_") or art_key.begins_with("coast") or art_key.begins_with("lighthouse") or art_key.begins_with("bell_forest") or art_key.begins_with("bell_ancient") or art_key.begins_with("bell_chapel"):
+	elif art_key.begins_with("ferry_") or art_key.begins_with("coast") or art_key.begins_with("lighthouse") or art_key.begins_with("bell_forest") or art_key.begins_with("bell_ancient") or art_key.begins_with("bell_chapel") or art_key.begins_with("rf_harbor") or art_key.begins_with("rf_smuggler") or art_key.begins_with("rf_tidal") or art_key.begins_with("rf_sunken"):
 		weather = "fog"
-	elif art_key.begins_with("echo_"):
+	elif art_key.begins_with("echo_") or art_key.begins_with("rf_lighthouse") or art_key.begins_with("bg2_mountain") or art_key.begins_with("bg2_cliff") or art_key.begins_with("bg2_helipad") or art_key.begins_with("bg2_garage"):
 		weather = "rain"
-	elif art_key.begins_with("glass_") or art_key.begins_with("ward_") or art_key.begins_with("bt_mine") or art_key.begins_with("bg_"):
+	elif art_key.begins_with("bg2_blackwood") or art_key.begins_with("bg2_yellow"):
+		weather = "embers"
+	elif art_key.begins_with("glass_") or art_key.begins_with("ward_") or art_key.begins_with("bt_mine") or art_key.begins_with("bg_") or art_key.begins_with("bg2_") or art_key.begins_with("rf_"):
 		weather = "dust"
 	_fx.set_weather(weather)
 
 
 func _maybe_show_chapter_card() -> void:
+	if _view != "story" or is_instance_valid(_modal) or _session.in_combat():
+		return
+	if is_instance_valid(_scene_view) and _scene_view.has_method("has_active_intertitle") and bool(_scene_view.call("has_active_intertitle")):
+		return
 	var scene := _session.current()
 	var chapter := str(scene.get("chapter", "")).strip_edges()
 	if chapter.is_empty() or chapter == _last_chapter:
@@ -1038,6 +1178,8 @@ func _capture_action_state() -> Dictionary:
 
 
 func _handle_action_feedback(before: Dictionary, source: String, rolled: bool, deduction: bool, pending_action: String) -> void:
+	if is_instance_valid(_fx) and _fx.has_method("clear_scene_prompts"):
+		_fx.call("clear_scene_prompts")
 	var sfx_queue: Array[String] = []
 	var new_scene := _session.current()
 	var cue := str(new_scene.get("cue", "")).strip_edges()
@@ -1095,6 +1237,8 @@ func _handle_action_feedback(before: Dictionary, source: String, rolled: bool, d
 		if is_instance_valid(_fx):
 			_fx.shake(9.0, 0.35)
 			_fx.flash(UiThemeBuilder.CRIMSON, 0.30, 0.45)
+			if _fx.has_method("trigger_impact"):
+				_fx.call("trigger_impact", 0.75, UiThemeBuilder.CRIMSON_BRIGHT)
 		if _android and bool(_config.get_value("accessibility", "vibration", true)):
 			Input.vibrate_handheld(50)
 	elif _session.hp > int(before["hp"]):
@@ -1104,6 +1248,10 @@ func _handle_action_feedback(before: Dictionary, source: String, rolled: bool, d
 
 	if _session.scene_sanity_loss > 0 or _session.sanity < int(before["sanity"]):
 		sfx_queue.append("sanity_drop")
+		if is_instance_valid(_fx) and _fx.has_method("trigger_impact"):
+			_fx.call("trigger_impact", 0.85, UiThemeBuilder.SAN_PURPLE)
+		if is_instance_valid(_scene_view) and is_instance_valid(_scene_view._sprite_stage) and _scene_view._sprite_stage.has_method("trigger_shock"):
+			_scene_view._sprite_stage.call("trigger_shock", 0.9)
 
 	var before_trust: Dictionary = before["trust"]
 	var trust_pos := false
@@ -1142,13 +1290,18 @@ func _handle_action_feedback(before: Dictionary, source: String, rolled: bool, d
 
 	_play_sfx_sequence(sfx_queue)
 	_save()
-	_show_scene(rolled or source == "combat")
+	_show_scene(rolled or source == "combat", true)
 	_maybe_show_chapter_card()
 
 
-func _play_sfx_sequence(ids: Array[String]) -> void:
+func _kill_sfx_tween() -> void:
 	if _sfx_tween != null and _sfx_tween.is_valid():
 		_sfx_tween.kill()
+	_sfx_tween = null
+
+
+func _play_sfx_sequence(ids: Array[String]) -> void:
+	_kill_sfx_tween()
 	var cleaned: Array[String] = []
 	for id: String in ids:
 		if not id.is_empty() and (cleaned.is_empty() or cleaned[-1] != id):
@@ -1176,6 +1329,8 @@ func _capture_save_thumbnail() -> Image:
 	if DisplayServer.get_name() == "headless" or not is_inside_tree() or get_viewport() == null:
 		return null
 	if is_instance_valid(_modal) and _cached_stage_thumb != null:
+		return _cached_stage_thumb
+	if is_instance_valid(_layer) and not _layer.visible:
 		return _cached_stage_thumb
 	var tex := get_viewport().get_texture()
 	if tex == null:
@@ -1250,7 +1405,9 @@ func _show_journal() -> void:
 	var btn_h := 88.0 if _portrait else 46.0
 	var body := _open_modal("调查笔记", "%s   /   %s" % [person.get("name", ""), person.get("role", "")])
 	for nav_item: Dictionary in [
-		{"label": "证据桌 · 证人与推论", "fn": Desk.evidence.bind(self), "mode": "primary"},
+		{"label": "任务目标与撤离方案", "fn": UiObjectiveDrawer.show.bind(self), "mode": "primary"},
+		{"label": "证据桌 · 证人与推论", "fn": Desk.evidence.bind(self), "mode": "secondary"},
+		{"label": "军械与秘仪补给站", "fn": UiArmoryShop.show.bind(self), "mode": "secondary"},
 		{"label": "我的手帐 · 标星与判断", "fn": FieldNotes.show.bind(self), "mode": "secondary"},
 		{"label": "查看现场插画", "fn": _inspect_scene, "mode": "secondary"},
 		{"label": "调查存档 · 岔路手记", "fn": Desk.show_slots.bind(self), "mode": "secondary"},
@@ -1493,7 +1650,7 @@ func _open_file(kind: String, return_to_cast: bool = false) -> void:
 		if kind == "character":
 			filters.push_front("*.xlsx ; Excel 人物卡 ; application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 	_file_dialog.filters = PackedStringArray(filters)
-	_file_dialog.popup_centered(Vector2i(855, 560))
+	_file_dialog.popup_centered(_file_dialog_size())
 
 
 func _files_dropped(paths: PackedStringArray) -> void:
@@ -1535,7 +1692,7 @@ func _open_illustration(story: Dictionary, for_cast: bool) -> void:
 	_file_kind = "illustration"
 	_file_dialog.title = "选择卷内画面"
 	_file_dialog.filters = PackedStringArray(["*.jpg, *.jpeg ; JPEG ; image/jpeg","*.png ; PNG ; image/png"])
-	_file_dialog.popup_centered(Vector2i(855,560))
+	_file_dialog.popup_centered(_file_dialog_size())
 
 
 func _remove_illustration(story: Dictionary, for_cast: bool) -> void:
@@ -1741,6 +1898,20 @@ func _show_settings() -> void:
 	_volume_slider(body, "音乐", "music", 70)
 	_volume_slider(body, "环境声", "ambience", 100)
 	_volume_slider(body, "行动与骰点音效", "effects", 100)
+	_volume_slider(body, "角色配音", "voice", 90)
+	var voice_toggle := CheckButton.new()
+	voice_toggle.custom_minimum_size.y = 64 if _portrait else 42
+	voice_toggle.text = "启用角色语音配音"
+	voice_toggle.add_theme_font_size_override("font_size", 24 if _portrait else 20)
+	voice_toggle.button_pressed = bool(_config.get_value("audio", "voice_enabled", true))
+	voice_toggle.toggled.connect(func(enabled: bool):
+		_config.set_value("audio", "voice_enabled", enabled)
+		if not enabled and is_instance_valid(_audio) and _audio.has_method("stop_vo"):
+			_audio.call("stop_vo")
+		_apply_volume()
+		_settings_pending(true)
+	)
+	body.add_child(voice_toggle)
 
 	body.add_child(_line())
 	body.add_child(_label("正文字号（三档）", 24, INK))
@@ -1895,15 +2066,41 @@ func _apply_volume() -> void:
 		var music_val := int(_config.get_value("audio", "music", 70))
 		var amb_val := int(_config.get_value("audio", "ambience", 100))
 		var sfx_val := int(_config.get_value("audio", "effects", 100))
+		var voice_on := bool(_config.get_value("audio", "voice_enabled", true))
+		var voice_val := int(_config.get_value("audio", "voice", 90)) if voice_on else 0
 		_audio.apply_volumes(music_val, amb_val, sfx_val)
+		if _audio.has_method("apply_voice_volume"):
+			_audio.call("apply_voice_volume", voice_val)
 
 
 func _open_modal(title: String, subtitle: String, fullscreen: bool = false, bg_image: String = "", compact: bool = false) -> VBoxContainer:
 	var previous := _focus_before_modal if is_instance_valid(_modal) else get_viewport().gui_get_focus_owner()
+	_modal_reopening = is_instance_valid(_modal)
 	_close_modal(false)
+	_modal_reopening = false
+	if is_instance_valid(_fx):
+		if _fx.has_method("set_modal_open"):
+			_fx.call("set_modal_open", true)
+		else:
+			if _fx.has_method("_skip_title_card"):
+				_fx.call("_skip_title_card")
+			if _fx.has_method("set_weather_paused"):
+				_fx.call("set_weather_paused", true)
+			elif _fx.has_method("set_weather"):
+				_fx.call("set_weather", "none")
+	if is_instance_valid(_atmosphere):
+		if _atmosphere.has_method("set_paused"):
+			_atmosphere.call("set_paused", true)
+		else:
+			_atmosphere.visible = false
 	_focus_before_modal = previous
 	if is_instance_valid(_layer):
 		_layer.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
+		# Fully opaque fullscreen modals (e.g. Pause Menu) completely cover the stage; hide _layer/_backdrop to stop hidden shader/particle draw calls.
+		var hide_behind := fullscreen and not bg_image.is_empty()
+		_layer.visible = not hide_behind
+		if is_instance_valid(_backdrop):
+			_backdrop.visible = not hide_behind
 	if is_instance_valid(_audio) and bg_image.is_empty():
 		_audio.ui("ui_open")
 
@@ -1914,7 +2111,7 @@ func _open_modal(title: String, subtitle: String, fullscreen: bool = false, bg_i
 	_modal.mouse_filter = Control.MOUSE_FILTER_STOP
 
 	var shade := ColorRect.new()
-	shade.color = Color("#040306d6")
+	shade.color = Color("#040306ea")
 	_full(_modal, shade)
 	shade.mouse_filter = Control.MOUSE_FILTER_STOP
 	shade.gui_input.connect(func(ev: InputEvent) -> void:
@@ -1943,19 +2140,27 @@ func _open_modal(title: String, subtitle: String, fullscreen: bool = false, bg_i
 
 	var center_row := HBoxContainer.new()
 	center_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	center_row.size_flags_horizontal = SIZE_EXPAND_FILL
 	center_row.size_flags_vertical = SIZE_EXPAND_FILL if fullscreen else (SIZE_SHRINK_CENTER if compact else SIZE_SHRINK_END)
 	center_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	sheet_wrap.add_child(center_row)
 
 	var shell := PanelContainer.new()
-	shell.custom_minimum_size = Vector2(sheet_w, max_h if fullscreen else 0.0)
+	if desktop:
+		shell.custom_minimum_size = Vector2(sheet_w, max_h if fullscreen else 0.0)
+		shell.size_flags_horizontal = SIZE_SHRINK_CENTER
+	else:
+		shell.custom_minimum_size = Vector2(0.0, max_h if fullscreen else 0.0)
+		shell.size_flags_horizontal = SIZE_EXPAND_FILL
 	shell.size_flags_vertical = SIZE_EXPAND_FILL if fullscreen else (SIZE_SHRINK_CENTER if compact else SIZE_SHRINK_END)
 	shell.mouse_filter = Control.MOUSE_FILTER_STOP
 	shell.clip_contents = true
 	if not bg_image.is_empty():
-		shell.add_theme_stylebox_override("panel", UiThemeBuilder.flat_box(Color("#0c0a0fe8"), UiThemeBuilder.BRASS, 1, 0, 0, 0))
+		shell.add_theme_stylebox_override("panel", UiThemeBuilder.flat_box(Color("#09070e8c"), UiThemeBuilder.BRASS, 1, 0, 0, 0))
 	else:
-		shell.add_theme_stylebox_override("panel", UiThemeBuilder.panel_box("panel"))
+		var sheet_box := UiThemeBuilder.flat_box(Color("#0b0910f2"), Color("#c29e6288"), 1, 2, 16, 14)
+		sheet_box.border_width_top = 2
+		shell.add_theme_stylebox_override("panel", sheet_box)
 	center_row.add_child(shell)
 
 	if not bg_image.is_empty() and (ResourceLoader.exists(bg_image) or FileAccess.file_exists(bg_image)):
@@ -1965,10 +2170,10 @@ func _open_modal(title: String, subtitle: String, fullscreen: bool = false, bg_i
 			bg_rect.texture = bg_tex
 			bg_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 			bg_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-			bg_rect.modulate = Color(1.0, 1.0, 1.0, 0.85)
+			bg_rect.modulate = Color(1.0, 1.0, 1.0, 0.96)
 			_full(shell, bg_rect)
 			var bg_dim := ColorRect.new()
-			bg_dim.color = Color("#07060a88")
+			bg_dim.color = Color("#06050a52")
 			_full(shell, bg_dim)
 
 	var inner_margin := MarginContainer.new()
@@ -1995,13 +2200,14 @@ func _open_modal(title: String, subtitle: String, fullscreen: bool = false, bg_i
 	modal_title.tooltip_text = title
 	headline.add_child(modal_title)
 	var close := _button("关闭   ×", _close_modal, "quiet")
-	close.custom_minimum_size.y = 58.0 if _portrait else 42.0
+	close.custom_minimum_size.y = 64.0 if _portrait else 44.0
+	UiThemeBuilder.attach_gothic_plate(close, "secondary", 8.0, Color.TRANSPARENT, 0.0, false)
 	headline.add_child(close)
 	if not _android:
 		close.grab_focus()
 	if not subtitle.is_empty():
 		stack.add_child(_wrap(subtitle, ACCENT, 20 if _portrait else 17))
-	stack.add_child(_line())
+	stack.add_child(UiThemeBuilder.make_ornament_divider(UiThemeBuilder.BRASS))
 	var body: VBoxContainer
 	if compact:
 		body = _column(12)
@@ -2010,8 +2216,12 @@ func _open_modal(title: String, subtitle: String, fullscreen: bool = false, bg_i
 	else:
 		var scroll := SmoothScroll.new()
 		scroll.custom_minimum_size = Vector2(0, scroll_h)
+		scroll.size_flags_horizontal = SIZE_EXPAND_FILL
 		scroll.size_flags_vertical = SIZE_EXPAND_FILL
 		stack.add_child(scroll)
+		# Prevent unusually wide modal children (e.g. workshop tables) from pushing shell past 540px viewports.
+		if not desktop:
+			scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
 		body = _column(10)
 		body.size_flags_horizontal = SIZE_EXPAND_FILL
 		scroll.add_child(body)
@@ -2020,14 +2230,11 @@ func _open_modal(title: String, subtitle: String, fullscreen: bool = false, bg_i
 		shade.modulate.a = 0.0
 		shell.modulate.a = 0.0
 		var tw := create_tween().bind_node(_modal).set_parallel(true)
-		tw.tween_property(shade, "modulate:a", 1.0, 0.14)
-		tw.tween_property(shell, "modulate:a", 1.0, 0.16)
+		tw.tween_property(shade, "modulate:a", 1.0, 0.16).set_trans(Tween.TRANS_SINE)
+		tw.tween_property(shell, "modulate:a", 1.0, 0.22).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 		if not fullscreen and not compact:
-			tw.tween_method(func(t: float) -> void:
-				if is_instance_valid(sheet_wrap):
-					sheet_wrap.offset_top = (1.0 - t) * 40.0
-					sheet_wrap.offset_bottom = (1.0 - t) * 40.0
-			, 0.0, 1.0, 0.18).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			sheet_wrap.position.y = 32.0
+			tw.tween_property(sheet_wrap, "position:y", 0.0, 0.24).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 
 	return body
 
@@ -2044,9 +2251,26 @@ func _close_modal(restore_focus: bool = true) -> void:
 	_modal = null
 	if is_instance_valid(_layer):
 		_layer.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
+		_layer.visible = true
+	if is_instance_valid(_backdrop):
+		_backdrop.visible = true
 	if restore_focus and is_instance_valid(_focus_before_modal) and _focus_before_modal.is_inside_tree():
 		_focus_before_modal.grab_focus()
 	_focus_before_modal = null
+	if _modal_reopening:
+		return
+	if is_instance_valid(_atmosphere):
+		if _atmosphere.has_method("set_paused"):
+			_atmosphere.call("set_paused", false)
+		else:
+			_atmosphere.visible = true
+	if is_instance_valid(_fx):
+		if _fx.has_method("set_modal_open"):
+			_fx.call("set_modal_open", false)
+		elif _fx.has_method("set_weather_paused"):
+			_fx.call("set_weather_paused", false)
+		elif _view == "story" and _fx.has_method("set_weather"):
+			_sync_fx_weather(_art_id)
 
 
 func _finish_typewriter() -> void:
@@ -2168,6 +2392,15 @@ func _button(value: String, action: Callable, mode: String = "secondary") -> But
 		height = 40
 	button.custom_minimum_size.y = 64 if _portrait else height
 	UiThemeBuilder.style_button(button, "primary" if mode == "primary" else ("quiet" if mode == "quiet" else "normal"), 14, 8)
+	button.button_down.connect(func() -> void:
+		if _motion_enabled() and DisplayServer.get_name() != "headless":
+			button.pivot_offset = button.size * 0.5
+			button.scale = Vector2(0.97, 0.97)
+	)
+	button.button_up.connect(func() -> void:
+		if is_instance_valid(button):
+			button.scale = Vector2.ONE
+	)
 	button.pressed.connect(func() -> void:
 		if is_instance_valid(_audio):
 			_audio.ui("ui_click")
