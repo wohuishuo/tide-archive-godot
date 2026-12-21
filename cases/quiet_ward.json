@@ -272,7 +272,11 @@
         "交班簿上的六点四十写在红印上面"
       ],
       "clue": "转走的是行李，名单先于人离楼",
-      "text": "被移缝的床号与迟于盖章的墨迹，说明先发生的是送包，后发生的是补登人名。"
+      "text": "被移缝的床号与迟于盖章的墨迹，说明先发生的是送包，后发生的是补登人名。",
+      "clue_a": "转院牌蓝线缝在旧针眼里",
+      "clue_b": "交班簿上的六点四十写在红印上面",
+      "insight": "后缝的蓝线转院牌配上压在红章上方的六点四十手写笔迹，揭明转院车拉走的只是一只旧包，名单比人提前出了楼。",
+      "reward_clue": "转走的是行李，名单先于人离楼"
     },
     {
       "id": "choice",
@@ -282,7 +286,11 @@
         "晾台轮下夹有今日的面包纸"
       ],
       "clue": "七床自己上了晾台，并把钥匙留给夜班",
-      "text": "只有晾台柜钥匙能留下那道蜡印，带日期的面包纸把折椅限定在今天。"
+      "text": "只有晾台柜钥匙能留下那道蜡印，带日期的面包纸把折椅限定在今天。",
+      "clue_a": "七号床带走的是带齿的柜匙",
+      "clue_b": "晾台轮下夹有今日的面包纸",
+      "insight": "带齿柜匙失踪而晾台轮辙夹着今日面包纸，证明葛芸并未失踪或被动转走，而是自己推椅上楼、把钥匙留给了夜班。",
+      "reward_clue": "七床自己上了晾台，并把钥匙留给夜班"
     }
   ],
   "events": [
@@ -359,7 +367,25 @@
       "mood": "eerie",
       "chapter": "序幕 · 熄灯铃声",
       "speaker": "门房",
-      "objective": "核对七号床铃声来源"
+      "objective": "核对七号床铃声来源",
+      "hotspots": [
+        {
+          "id": "hs_qw_wall_clock",
+          "x": 0.36,
+          "y": 0.3,
+          "label": "摘下抱怀挂钟",
+          "desc": "收件厅白墙留着一圈浅灰钟影，门房正把圆木挂钟死死抱在胸口，秒针还在湿冷镇流器嗡鸣里一格格走动。",
+          "clue": "",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
+      ],
+      "cinema_cue": {
+        "intertitle": "序幕 · 熄灯之后的七号铃",
+        "color_gel": "cold_fluorescent",
+        "match_cut": false
+      },
+      "low_san_alt": "门房抱在怀里的圆挂钟秒针倒走了一格，收件窗的日光灯管闪白瞬间，你听见空病房里传来自己鞋底踩水的回声。"
     },
     {
       "id": "supply",
@@ -398,7 +424,20 @@
       "mood": "calm",
       "chapter": "序幕 · 熄灯铃声",
       "speaker": "门房",
-      "objective": "挑选两格随身物件"
+      "objective": "挑选两格随身物件",
+      "shop": {
+        "title": "南楼收件厅应急物资架",
+        "max_tier": "basic",
+        "price_mult": 1.0,
+        "items": [
+          "手电筒",
+          "加密对讲机",
+          "重型破门撬棍",
+          "精密开锁套装",
+          "急救包",
+          "强效镇静剂针筒"
+        ]
+      }
     },
     {
       "id": "fit",
@@ -509,7 +548,42 @@
       "mood": "tense",
       "chapter": "第一章 · 收件台与旧提包",
       "speaker": "门房",
-      "objective": "排查收件台与走廊线索"
+      "objective": "排查收件台与走廊线索",
+      "bribe": {
+        "contact": "门房",
+        "cost": 30,
+        "trust": 15,
+        "difficulty": "regular",
+        "clue": "交班簿上的六点四十写在红印上面"
+      },
+      "hotspots": [
+        {
+          "id": "hs_qw_old_bag",
+          "x": 0.48,
+          "y": 0.4,
+          "label": "秤盘旧转院牌",
+          "desc": "铜盘秤上搁着一只潮湿旧皮提包，转院纸牌用粗蓝线穿进陈年针眼临时缝补，包底折缝里悄悄卷着一张签收单。",
+          "clue": "转院牌蓝线缝在旧针眼里",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        },
+        {
+          "id": "hs_qw_red_pad",
+          "x": 0.68,
+          "y": 0.46,
+          "label": "敞盖红印泥盒",
+          "desc": "登记台红印泥敞着盒盖，窗缝夹着一枚卷边红交接单，纸背渗透的油墨正对上六点四十补填的潦草钢笔字。",
+          "clue": "家属签收的只是衣物一包",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
+      ],
+      "cinema_cue": {
+        "intertitle": "名单先于人离开南楼",
+        "color_gel": "cold_fluorescent",
+        "match_cut": false
+      },
+      "low_san_alt": "铜盘秤指针轻轻晃回零点，桌缝那张红交接单上的「转院人」栏位正在一点点渗出与你签名相似的蓝黑墨迹。"
     },
     {
       "id": "bag",
@@ -560,7 +634,20 @@
       "mood": "tense",
       "chapter": "第一章 · 收件台与旧提包",
       "speaker": "老钱",
-      "objective": "询问老钱傍晚经手事"
+      "objective": "询问老钱傍晚经手事",
+      "psychology": {
+        "speaker": "老钱",
+        "difficulty": "regular",
+        "truth": "老钱只答应把七号床的行李拎到家属手里，他拒绝透露指使人只是怕重演东楼漏账替人背锅。",
+        "lie_tell": "追问谁让他送包时他咬断棉线、拇指紧压线结，戒心针对管理层而非你想查的去向。"
+      },
+      "bribe": {
+        "contact": "qian",
+        "cost": 25,
+        "trust": 20,
+        "difficulty": "regular",
+        "clue": "老钱肯为七号床的去向作证"
+      }
     },
     {
       "id": "plain",
@@ -655,7 +742,29 @@
       ],
       "mood": "tense",
       "chapter": "第二章 · 病案室对账",
-      "objective": "比对当班记录与总簿"
+      "objective": "比对当班记录与总簿",
+      "hotspots": [
+        {
+          "id": "hs_qw_handover_ink",
+          "x": 0.4,
+          "y": 0.34,
+          "label": "红印上的字迹",
+          "desc": "凑近台灯细辨交班簿，「6:40 已离楼」的蓝黑墨迹浮在干透的朱红转院章上沿，分明是盖章之后才匆忙补写。",
+          "clue": "交班簿上的六点四十写在红印上面",
+          "requires_tool_tag": "forensics",
+          "san_hint": ""
+        },
+        {
+          "id": "hs_qw_key_rack",
+          "x": 0.62,
+          "y": 0.38,
+          "label": "缺齿铜匙挂钩",
+          "desc": "铁皮钥匙板上七号床的圆钩空着，标签纸写着双齿档案柜匙，底下残留着几星新蹭掉的白色墙皮灰粉。",
+          "clue": "七号床带走的是带齿的柜匙",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
+      ]
     },
     {
       "id": "stamp",
@@ -739,7 +848,7 @@
       "id": "western",
       "title": "一把朝外的椅子",
       "place": "西侧走廊",
-      "art": "ward_corridor",
+      "art": "cg_v5_quiet_ward",
       "text": "[[title:第三章 · 西廊与缓坡]][[hide:all]][[bgm:eerie]][[amb:ward_pipes]]你推门跨进黑漆漆的西侧走廊，沿着七号病房门牌号一路搜寻失踪病人的动向。两旁剥落的绿墙围湿漉漉的，头顶镀锌水管的阀门接缝正不停往地面水洼里滴水。\n\n走廊一边堆着打好结的床单，另一边靠着轮椅。七号房门大开，空床上横放一张晾晒表。转角没有灯，响铃的电线沿着墙缝一直往上。\n\n尽头的活动门随风一开一合，把清扫车底的纸角吹得翻动。地面水泥斜坡入口处摆着两只空搪瓷痰盂，上面落满墙皮灰渣。\n\n墙上那根细灰电线直攀天花板铁管夹，你停步细听，风声里混着金属椅脚擦过水泥地的声响。",
       "choices": [
         {
@@ -777,7 +886,27 @@
       ],
       "mood": "eerie",
       "chapter": "第三章 · 西廊与缓坡",
-      "objective": "查探西廊与七号病房"
+      "objective": "查探西廊与七号病房",
+      "required_tool_tag": "light",
+      "hotspots": [
+        {
+          "id": "hs_qw_cut_bell",
+          "x": 0.34,
+          "y": 0.36,
+          "label": "断开的床头铃",
+          "desc": "七号铁架床被褥折得齐整，床头胶木铃按钮导线被人干脆利落拔脱接口，金属卡扣上却没有强扯断裂痕。",
+          "clue": "七号床的床头铃已经断开",
+          "requires_tool_tag": "light",
+          "san_hint": ""
+        }
+      ],
+      "cinema_cue": {
+        "intertitle": "西廊尽头 · 无声空床",
+        "color_gel": "abyss_emerald",
+        "match_cut": true
+      },
+      "low_san_alt": "断开的床头铃线垂在漆黑墙皮前，没有接通电源，走廊另一头的指示灯却仍执拗地亮起七号房号。",
+      "cg": "cg_v5_quiet_ward"
     },
     {
       "id": "bed",
@@ -833,11 +962,35 @@
         {
           "label": "等人从另一头推门",
           "to": "ramp"
+        },
+        {
+          "label": "【重型破门撬棍】卡死活动门铰链，稳步护住通道登上楼梯间",
+          "to": "landing",
+          "requires_tool_tag": "crowbar",
+          "minutes": 0
         }
       ],
       "mood": "danger",
       "chapter": "第三章 · 西廊与缓坡",
-      "objective": "安全通过灌风活动门"
+      "objective": "安全通过灌风活动门",
+      "required_tool_tag": "crowbar",
+      "hotspots": [
+        {
+          "id": "hs_qw_spring_hinge",
+          "x": 0.52,
+          "y": 0.38,
+          "label": "回弹弹簧门轴",
+          "desc": "生锈弹簧合页在穿堂风里吱呀摇摆，门槛积水中留着两道清晰轮椅黑胎印，笔直指向通往顶楼晾台的台阶。",
+          "clue": "",
+          "requires_tool_tag": "crowbar",
+          "san_hint": ""
+        }
+      ],
+      "cinema_cue": {
+        "intertitle": "穿堂风吸住回弹木门",
+        "color_gel": "noir_mono",
+        "match_cut": false
+      }
     },
     {
       "id": "bruise",
@@ -955,7 +1108,32 @@
       "mood": "tense",
       "chapter": "第四章 · 晾台与车队",
       "speaker": "葛芸",
-      "objective": "在晾台听葛芸亲自开口"
+      "objective": "在晾台听葛芸亲自开口",
+      "psychology": {
+        "speaker": "葛芸",
+        "difficulty": "regular",
+        "truth": "葛芸清醒得很，她是刻意先让衣物随车离楼，好在天亮前争取自己决定去向的时间。",
+        "lie_tell": "她先确认衣服是否送到再问车队，目光稳静落向江岸航标灯，神志清晰且早有盘算。"
+      },
+      "required_tool_tag": "climbing",
+      "hotspots": [
+        {
+          "id": "hs_qw_bread_paper",
+          "x": 0.44,
+          "y": 0.46,
+          "label": "轮下新面包纸",
+          "desc": "潮湿水泥晾台一侧停着折椅，椅轮橡胶花纹里夹着半角印有今日日期的油腊面包纸，江风正吹动两排湿床单。",
+          "clue": "晾台轮下夹有今日的面包纸",
+          "requires_tool_tag": "climbing",
+          "san_hint": ""
+        }
+      ],
+      "cinema_cue": {
+        "intertitle": "天明之前 · 谁签下离楼",
+        "color_gel": "cold_fluorescent",
+        "match_cut": true
+      },
+      "low_san_alt": "两排湿床单被江风同时吹向一侧，空白折椅的椅背仍留着掌心余温，坐垫帆布凹着一道刚起身不久的人形折痕。"
     },
     {
       "id": "voice",
@@ -1011,7 +1189,13 @@
       "mood": "tense",
       "chapter": "第二章 · 病案室对账",
       "speaker": "值班护士",
-      "objective": "向值班护士说明错漏"
+      "objective": "向值班护士说明错漏",
+      "psychology": {
+        "speaker": "值班护士",
+        "difficulty": "regular",
+        "truth": "值班护士只是顺着前班画钩抄写了出院栏，知晓车上只有皮包后真心想先征询葛芸本人。",
+        "lie_tell": "她拧紧钢笔帽时指节泛白，紧张源自担心背上错销失职而非刻意隐瞒真相。"
+      }
     },
     {
       "id": "consent",
@@ -1163,6 +1347,156 @@
       "chapter": "终章 · 天亮以后",
       "speaker": "老钱",
       "tone": "good"
+    }
+  ],
+  "objectives_checklist": [
+    {
+      "id": "qw_obj_bag",
+      "title": "核查七号床旧提包转院牌与家属签收单",
+      "required_clues": [
+        "转院牌蓝线缝在旧针眼里",
+        "家属签收的只是衣物一包"
+      ]
+    },
+    {
+      "id": "qw_obj_register",
+      "title": "查清病案室交班簿印章顺序与失踪柜匙",
+      "required_clues": [
+        "交班簿上的六点四十写在红印上面",
+        "七号床带走的是带齿的柜匙"
+      ]
+    },
+    {
+      "id": "qw_obj_deduce",
+      "title": "推导出「转走的是行李而非七号床本人」",
+      "required_clues": [
+        "转走的是行李，名单先于人离楼"
+      ]
+    },
+    {
+      "id": "qw_obj_terrace",
+      "title": "登上顶楼晾台找到葛芸并核实其本人意愿",
+      "required_scene": "terrace",
+      "required_clues": [
+        "葛芸愿在天亮时亲自说明去向"
+      ]
+    }
+  ],
+  "evacuation_options": [
+    {
+      "id": "qw_evac_terms",
+      "title": "由葛芸本人当面确认交接后撤离南楼",
+      "method": "本人交接结案",
+      "scene_id": "end_terms",
+      "requires_clue": [
+        "转走的是行李，名单先于人离楼",
+        "葛芸愿在天亮时亲自说明去向"
+      ],
+      "description": "厘清名单先于人离楼的差错，由葛芸本人划下交接线后携签字单安全离开疗养所。"
+    },
+    {
+      "id": "qw_evac_watch",
+      "title": "电联车队暂缓销档 · 陪葛芸留守至天明",
+      "method": "留守待援",
+      "scene_id": "end_watch",
+      "requires_tool_tag": "radio",
+      "requires_clue": "葛芸愿在天亮时亲自说明去向",
+      "description": "以便携对讲机向江对岸车队报备实情，由值班护士与夜班陪护留守南楼直至雨停天亮。"
+    },
+    {
+      "id": "qw_evac_witness",
+      "title": "携老钱补签的夜班实名证词乘末班车离场",
+      "method": "工友作证撤离",
+      "scene_id": "end_witness",
+      "requires_clue": "老钱肯为七号床的去向作证",
+      "description": "取得夜班工友老钱实名证词，将人、物分列的更正核销单连夜送回江对岸调度点。"
+    }
+  ],
+  "evidence_docs": [
+    {
+      "id": "doc_qw_tag",
+      "title": "蓝线缝补转院牌",
+      "category": "收件物证",
+      "clue_trigger": "转院牌蓝线缝在旧针眼里",
+      "body": "硬纸转院牌边缘磨起毛边，只用一根蓝棉线草草穿过陈年旧针眼系在旧皮提包上，签收单只列出「衣物一包」。",
+      "hidden_note": "紫外光扫过背面折痕，显出一行被涂擦的铅笔字：『转走的是行李，葛芸本人仍留在顶楼晾台。』",
+      "seal_tag": "人包分离"
+    },
+    {
+      "id": "doc_qw_book",
+      "title": "红印交班簿页",
+      "category": "病案记录",
+      "clue_trigger": "交班簿上的六点四十写在红印上面",
+      "body": "当晚交班簿清晰印着朱红「已核销」方章，右上角则用蓝黑钢笔补记了「6:40 随车离楼」一行匆忙字迹。",
+      "hidden_note": "提灯斜照反光显出墨层高低差：『蓝墨浮点压在红印油干层之上，证实先盖章后填时间。』",
+      "seal_tag": "后补伪账"
+    }
+  ],
+  "map_nodes": [
+    {
+      "id": "qw_n_hub",
+      "scene_id": "hub",
+      "label": "南楼收件厅",
+      "x": 0.22,
+      "y": 0.44,
+      "danger": 1,
+      "is_evac": false,
+      "links": [
+        "qw_n_desk",
+        "qw_n_west"
+      ]
+    },
+    {
+      "id": "qw_n_desk",
+      "scene_id": "desk",
+      "label": "病案对账室",
+      "x": 0.44,
+      "y": 0.28,
+      "danger": 1,
+      "is_evac": false,
+      "links": [
+        "qw_n_hub",
+        "qw_n_door"
+      ]
+    },
+    {
+      "id": "qw_n_west",
+      "scene_id": "western",
+      "label": "七号黑西廊",
+      "x": 0.46,
+      "y": 0.62,
+      "danger": 2,
+      "is_evac": false,
+      "links": [
+        "qw_n_hub",
+        "qw_n_door"
+      ]
+    },
+    {
+      "id": "qw_n_door",
+      "scene_id": "door",
+      "label": "弹簧活动门",
+      "x": 0.66,
+      "y": 0.46,
+      "danger": 2,
+      "is_evac": false,
+      "links": [
+        "qw_n_desk",
+        "qw_n_west",
+        "qw_n_roof"
+      ]
+    },
+    {
+      "id": "qw_n_roof",
+      "scene_id": "terrace",
+      "label": "顶楼水泥晾台",
+      "x": 0.82,
+      "y": 0.3,
+      "danger": 1,
+      "is_evac": true,
+      "links": [
+        "qw_n_door"
+      ]
     }
   ]
 }

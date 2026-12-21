@@ -311,7 +311,36 @@
       "mood": "tense",
       "chapter": "第一章 · 关门前的委托",
       "speaker": "秦叔",
-      "objective": "接手照相馆并了解林家来意"
+      "objective": "接手照相馆并了解林家来意",
+      "shop": {
+        "title": "桥南照相馆老柜台器材",
+        "max_tier": "basic",
+        "price_mult": 1.0,
+        "items": [
+          "暗房广角照相机",
+          "法医勘验箱",
+          "化学试剂检验盒",
+          "手电筒",
+          "古文字考据词典"
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "hs_gn_jam_shutter",
+          "x": 0.34,
+          "y": 0.3,
+          "label": "半卡卷闸铁门",
+          "desc": "锈红铁卷闸卡在齐胸高度，门槽滴着冬雨泥水，半截掉漆搪瓷牌仍写着营业时间，寒风直往柜台玻璃上灌。",
+          "clue": "",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
+      ],
+      "cinema_cue": {
+        "intertitle": "第一章 · 显影之前先看日期",
+        "color_gel": "noir_mono",
+        "match_cut": false
+      }
     },
     {
       "id": "counter",
@@ -385,7 +414,30 @@
       "mood": "tense",
       "chapter": "第一章 · 关门前的委托",
       "speaker": "秦叔",
-      "objective": "核对三方日期并决定查证起点"
+      "objective": "核对三方日期并决定查证起点",
+      "hotspots": [
+        {
+          "id": "hs_gn_lamp_card",
+          "x": 0.42,
+          "y": 0.44,
+          "label": "电池灯底纸板",
+          "desc": "老式电池灯底座压着一块裁成弧形的黑卡纸，纸边沾满泛黄海波液晶体，正好能遮住旧相片里第四人的轮廓。",
+          "clue": "旧相用遮光纸板隐去了第四人",
+          "requires_tool_tag": "forensics",
+          "san_hint": ""
+        },
+        {
+          "id": "hs_gn_rain_ledger",
+          "x": 0.64,
+          "y": 0.38,
+          "label": "雨水复写账簿",
+          "desc": "蓝皮账簿边缘被屋顶漏雨洇湿，底页复写紫字反倒凸显清晰：林家六月十八夜的补照收款赫然在列。",
+          "clue": "账簿与邻单证明拍摄在六月十八日",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
+      ],
+      "low_san_alt": "柜台挂钟一格格走过午夜，三把雨伞滴在地上的黑洼竟倒映出第四把合拢的蓝布伞，正靠在玻璃门内侧。"
     },
     {
       "id": "sleeve",
@@ -432,7 +484,20 @@
       "mood": "eerie",
       "chapter": "第二章 · 暗房与显影",
       "speaker": "秦叔",
-      "objective": "查验原底片连续性与第四人位置"
+      "objective": "查验原底片连续性与第四人位置",
+      "required_tool_tag": "forensics",
+      "hotspots": [
+        {
+          "id": "hs_gn_neg_border",
+          "x": 0.5,
+          "y": 0.32,
+          "label": "底片连续齿孔",
+          "desc": "对着冷光灯细看玻璃原底片，四周边框与银盐颗粒连续完整，毫无二次叠印拼接缝，第四人确系同次快门曝光。",
+          "clue": "原底片连续且第四人同次曝光",
+          "requires_tool_tag": "forensics",
+          "san_hint": ""
+        }
+      ]
     },
     {
       "id": "edge",
@@ -595,7 +660,7 @@
       "id": "enlargement",
       "title": "耳坠下的一道痕",
       "place": "暗房 · 放大样",
-      "art": "glass_print",
+      "art": "cg_v5_glass_negative",
       "clue": "第四人手腕有成对旧伤且戴断环耳坠",
       "text": "[[hide:all]][[show:npc_luo_suqin:right]][[sfx:clue]]你在洗槽里冲洗第二档放大样，冰水打着旋冲散海波硫味，纤维相纸在湿润光面里收紧出清晰颗粒。\n\n局部放大把帘角拉到眼前，连布料粗糙的经纬线和腕骨轮廓都纤毫毕现。\n\n第二档放大样在水中平展。第四人戴着开口的银耳坠，右腕有两条相隔很近的浅痕。她没有看镜头，眼睛朝向后院门。帘子并未遮住她全部身体；有一只手正把它向外拉。\n\n罗素琴隔着门说：「那不是她，她从来不肯戴断的东西。」话刚出口，她又问你能不能把手腕那块留白。\n\n门缝外寒风拍响玻璃，罗素琴尾音发颤，手里湿手绢拧成一团：「洗掉那块灰印就行，真的不用把人印出来。」\n\n水盆里的相纸安静摊开，银盐颗粒稳稳锁住手腕那两条浅痕，没有半点退色。",
       "choices": [
@@ -615,7 +680,27 @@
       "mood": "eerie",
       "chapter": "第二章 · 暗房与显影",
       "speaker": "罗素琴",
-      "objective": "对照遮光痕、问询家属或勘后院"
+      "objective": "对照遮光痕、问询家属或勘后院",
+      "required_tool_tag": "camera",
+      "hotspots": [
+        {
+          "id": "hs_gn_wrist_scar",
+          "x": 0.46,
+          "y": 0.36,
+          "label": "放大片手腕伤",
+          "desc": "湿漉漉的放大相纸上，门帘后第四人的腕骨处现出成对旧伤，耳垂坠着一只明显折断银环的旧耳坠。",
+          "clue": "第四人手腕有成对旧伤且戴断环耳坠",
+          "requires_tool_tag": "camera",
+          "san_hint": ""
+        }
+      ],
+      "cinema_cue": {
+        "intertitle": "红灯显影 · 第四人露面",
+        "color_gel": "crimson_ritual",
+        "match_cut": true
+      },
+      "low_san_alt": "红安全灯下的显影盘微微泛波，纸上第四人的手腕伤疤慢慢朝你转过来，眼瞳位置倒映出你正低头的剪影。",
+      "cg": "cg_v5_glass_negative"
     },
     {
       "id": "mask",
@@ -637,7 +722,24 @@
       "mood": "tense",
       "chapter": "第二章 · 暗房与显影",
       "speaker": "秦叔",
-      "objective": "追查修相收款日期与背后动机"
+      "objective": "追查修相收款日期与背后动机",
+      "hotspots": [
+        {
+          "id": "hs_gn_dodging_mask",
+          "x": 0.38,
+          "y": 0.4,
+          "label": "暗房遮光黑板",
+          "desc": "木架背面插着一块边角发毛的遮光硬纸板，背面用铅笔小字记着一笔修相收款数，恰好对上林家旧相尺寸。",
+          "clue": "旧相用遮光纸板隐去了第四人",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
+      ],
+      "cinema_cue": {
+        "intertitle": "是谁切下了这块黑卡纸",
+        "color_gel": "crimson_ritual",
+        "match_cut": false
+      }
     },
     {
       "id": "ledger",
@@ -689,7 +791,25 @@
       "mood": "tense",
       "chapter": "第三章 · 证词与夜单",
       "speaker": "罗素琴",
-      "objective": "分别听完家属口供并找后院证物"
+      "objective": "分别听完家属口供并找后院证物",
+      "psychology": {
+        "speaker": "罗素琴",
+        "difficulty": "regular",
+        "truth": "罗素琴咬定照片拍于十六日是想替小姑隐瞒行踪，她确实替林荷藏过换洗衣物并目睹了腕伤。",
+        "lie_tell": "提到十六日时她紧压腕骨、鞋底磨砖，唯独说起那包换洗衣物时防线明显松动。"
+      },
+      "hotspots": [
+        {
+          "id": "hs_gn_silver_ear",
+          "x": 0.6,
+          "y": 0.36,
+          "label": "手绢完好耳坠",
+          "desc": "罗素琴攥紧的素手绢角露出一只银光发暗的耳坠，造型与底片里那只断环恰好成对，袖口紧扣腕骨不敢松开。",
+          "clue": "罗素琴承认替林荷藏过换洗衣物",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
+      ]
     },
     {
       "id": "father",
@@ -715,7 +835,20 @@
       "mood": "tense",
       "chapter": "第三章 · 证词与夜单",
       "speaker": "林守成",
-      "objective": "核对未见尸的启事日期与目击者"
+      "objective": "核对未见尸的启事日期与目击者",
+      "psychology": {
+        "speaker": "林守成",
+        "difficulty": "hard",
+        "truth": "林守成未经见尸、也无目击者便登报宣告妹妹遇难，只为挡住妹夫上门追责以保门面。",
+        "lie_tell": "被追问谁见过林荷落水时他立刻低头整理衣领、转移话题，把伪造死讯轻描淡写成疏漏。"
+      },
+      "bribe": {
+        "contact": "林守成",
+        "cost": 40,
+        "trust": 15,
+        "difficulty": "hard",
+        "clue": "林守成承认未经见尸便发布遇难消息"
+      }
     },
     {
       "id": "son",
@@ -737,7 +870,13 @@
       "mood": "tense",
       "chapter": "第三章 · 证词与夜单",
       "speaker": "林立",
-      "objective": "顺林立回忆查清蓝布包与出走夜"
+      "objective": "顺林立回忆查清蓝布包与出走夜",
+      "psychology": {
+        "speaker": "林立",
+        "difficulty": "regular",
+        "truth": "当年八岁的林立是被父亲教唆才对外称帘后是祖母，他其实亲眼见过姑姑提蓝布包离开。",
+        "lie_tell": "提起「祖母」时他眼神游移向门口，复述姑姑蹲下叮嘱的话时语调陡然笃定。"
+      }
     },
     {
       "id": "courtyard",
@@ -781,7 +920,20 @@
       ],
       "mood": "calm",
       "chapter": "第三章 · 证词与夜单",
-      "objective": "复原后院镜位并询问裁缝周婶"
+      "objective": "复原后院镜位并询问裁缝周婶",
+      "required_tool_tag": "light",
+      "hotspots": [
+        {
+          "id": "hs_gn_mirror_hinge",
+          "x": 0.34,
+          "y": 0.34,
+          "label": "倾斜铰链旧镜",
+          "desc": "墙角老穿衣镜铜铰链松脱了一枚螺丝，镜面斜向后门方向；按当年的灯位反推，帘后人影正面向后院出口。",
+          "clue": "镜面复原证明林荷站在通向后门的帘后",
+          "requires_tool_tag": "light",
+          "san_hint": ""
+        }
+      ]
     },
     {
       "id": "mirror",
@@ -803,7 +955,13 @@
       "mood": "eerie",
       "chapter": "第三章 · 证词与夜单",
       "speaker": "秦叔",
-      "objective": "找周婶与旧报核实她离开的原因"
+      "objective": "找周婶与旧报核实她离开的原因",
+      "cinema_cue": {
+        "intertitle": "镜面反折 · 后门帘影",
+        "color_gel": "noir_mono",
+        "match_cut": true
+      },
+      "low_san_alt": "倾斜铰链的穿衣镜里，后门帘布自己掀开了一条窄缝；镜中多站着一个人，正平静地记下你的每一个问题。"
     },
     {
       "id": "seamstress",
@@ -825,7 +983,26 @@
       "mood": "calm",
       "chapter": "第三章 · 证词与夜单",
       "speaker": "周婶",
-      "objective": "比对遇难启事与秦叔留片原委"
+      "objective": "比对遇难启事与秦叔留片原委",
+      "bribe": {
+        "contact": "周婶",
+        "cost": 20,
+        "trust": 20,
+        "difficulty": "regular",
+        "clue": "裁缝修补票与诊所存根证实林荷受伤后自行离开"
+      },
+      "hotspots": [
+        {
+          "id": "hs_gn_repair_slip",
+          "x": 0.56,
+          "y": 0.42,
+          "label": "铁盒裁缝存根",
+          "desc": "缝纫机踏板边的铁皮饼干盒里夹着泛黄修补票，日期写着六月十八，票后附着卫生所换药存根与蓝布包记录。",
+          "clue": "裁缝修补票与诊所存根证实林荷受伤后自行离开",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
+      ]
     },
     {
       "id": "notice",
@@ -850,7 +1027,19 @@
       ],
       "mood": "tense",
       "chapter": "第三章 · 证词与夜单",
-      "objective": "追问秦叔隐瞒原因并补齐底片账"
+      "objective": "追问秦叔隐瞒原因并补齐底片账",
+      "hotspots": [
+        {
+          "id": "hs_gn_death_ad",
+          "x": 0.48,
+          "y": 0.34,
+          "label": "发脆遇难启事",
+          "desc": "县报旧合订本折叠痕深陷，铅印「林荷落水遇难启事」的报头日期赫然印着六月十七，早于活人拍照整整一天。",
+          "clue": "六月十七遇难启事早于十八日活人照片",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
+      ]
     },
     {
       "id": "qin",
@@ -1096,7 +1285,13 @@
       "mood": "tense",
       "chapter": "第五章 · 桌上的抉择",
       "speaker": "林立",
-      "objective": "决定材料公开范围与白封去留"
+      "objective": "决定材料公开范围与白封去留",
+      "cinema_cue": {
+        "intertitle": "第四把空椅 · 由谁署名",
+        "color_gel": "carcosa_ochre",
+        "match_cut": false
+      },
+      "low_san_alt": "秦叔把裁纸刀推进抽屉的一刹那，林家三口同时闭口看着你。第四把空椅上的灰尘正好被压出了你大衣的褶皱。"
     },
     {
       "id": "redaction",
@@ -1352,7 +1547,11 @@
         "六月十七遇难启事早于十八日活人照片"
       ],
       "clue": "三重核验确认林荷被宣告遇难后自行离开",
-      "text": "同次曝光排除后添人影，连续账目确定十八日，独立证人与存根确认她带伤主动离开；十七日启事无法证明死亡。四种材料的交点只确认当时生存与自行离开，不推断她的现住地。"
+      "text": "同次曝光排除后添人影，连续账目确定十八日，独立证人与存根确认她带伤主动离开；十七日启事无法证明死亡。四种材料的交点只确认当时生存与自行离开，不推断她的现住地。",
+      "clue_a": "原底片连续且第四人同次曝光",
+      "clue_b": "六月十七遇难启事早于十八日活人照片",
+      "insight": "连续底片证明第四人同次曝光，而六月十七日见报的遇难启事早于十八日活人照片与修补票，彻底推翻落水死讯。",
+      "reward_clue": "三重核验确认林荷被宣告遇难后自行离开"
     },
     {
       "id": "glass_suppression",
@@ -1362,7 +1561,172 @@
         "林守成承认未经见尸便发布遇难消息"
       ],
       "clue": "修相与无依据遇难消息共同制造了消失",
-      "text": "放大遮挡留下可复制的工具痕迹，遇难消息来自未经核实的家属口信。两者不是独立的自然损坏，而是两名成年人可以分别具名说明的行为；这不等于已经证明林荷的全部去向。"
+      "text": "放大遮挡留下可复制的工具痕迹，遇难消息来自未经核实的家属口信。两者不是独立的自然损坏，而是两名成年人可以分别具名说明的行为；这不等于已经证明林荷的全部去向。",
+      "clue_a": "旧相用遮光纸板隐去了第四人",
+      "clue_b": "林守成承认未经见尸便发布遇难消息",
+      "insight": "秦叔的遮光纸板抹去活人影像，林守成在未见遗体的前提下仓促登报，两道人为遮掩共同制造了十三年的消失。",
+      "reward_clue": "修相与无依据遇难消息共同制造了消失"
+    }
+  ],
+  "objectives_checklist": [
+    {
+      "id": "gn_obj_photo",
+      "title": "核验原底片连续性与遮光修相痕迹",
+      "required_clues": [
+        "原底片连续且第四人同次曝光",
+        "旧相用遮光纸板隐去了第四人"
+      ]
+    },
+    {
+      "id": "gn_obj_date",
+      "title": "比对六月十七日遇难启事与十八日拍摄账目",
+      "required_clues": [
+        "账簿与邻单证明拍摄在六月十八日",
+        "六月十七遇难启事早于十八日活人照片"
+      ]
+    },
+    {
+      "id": "gn_obj_witness",
+      "title": "从后院裁缝铺与诊所存根取得独立证词",
+      "required_clues": [
+        "裁缝修补票与诊所存根证实林荷受伤后自行离开"
+      ]
+    },
+    {
+      "id": "gn_obj_triangulate",
+      "title": "完成三重核验并确认林荷本人匿名更正授权",
+      "required_clues": [
+        "三重核验确认林荷被宣告遇难后自行离开",
+        "蓝信经回执与独立证人核实且仅授权匿名更正"
+      ],
+      "optional": true
+    }
+  ],
+  "evacuation_options": [
+    {
+      "id": "gn_evac_anonymous",
+      "title": "依本人授权办理匿名更正并安全离店",
+      "method": "合法更正结案",
+      "scene_id": "ending_anonymous",
+      "requires_clue": [
+        "三重核验确认林荷被宣告遇难后自行离开",
+        "蓝信经回执与独立证人核实且仅授权匿名更正"
+      ],
+      "description": "仅撤回失实遇难记录而不公开林荷现址，携归档复核件体面结束桥南查证。"
+    },
+    {
+      "id": "gn_evac_correction",
+      "title": "携三重核验材料赴报馆正式撤回死亡启事",
+      "method": "户政更正撤离",
+      "scene_id": "ending_correction",
+      "requires_clue": "三重核验确认林荷被宣告遇难后自行离开",
+      "description": "以原底片、连续账簿与独立证词向县报及户政递交更正申请，不再任由家属代写余生。"
+    },
+    {
+      "id": "gn_evac_archive",
+      "title": "使用勘验箱封存原底片与账簿带离拆迁区",
+      "method": "物证保全撤离",
+      "scene_id": "ending_archive",
+      "requires_tool_tag": "forensics",
+      "description": "赶在明早拆迁队进场前将易碎玻璃底片与账簿完整封装带走，留待后续复核。"
+    }
+  ],
+  "evidence_docs": [
+    {
+      "id": "doc_gn_plate",
+      "title": "六月十八原玻璃底片",
+      "category": "关键底片",
+      "clue_trigger": "原底片连续且第四人同次曝光",
+      "body": "透明玻璃片板上林家三口站在褪色布景中央，边缘银盐颗粒连续未断，门帘阴影一角却几乎融进浓黑底色。",
+      "hidden_note": "提灯与紫外光掠过乳胶暗面，第四名站立女子的轮廓豁然显现：『手腕带成对旧伤，右耳坠着断环银坠，面向后门。』",
+      "seal_tag": "同次曝光"
+    },
+    {
+      "id": "doc_gn_ledger",
+      "title": "雨水洇字补照账簿",
+      "category": "照相账证",
+      "clue_trigger": "账簿与邻单证明拍摄在六月十八日",
+      "body": "蓝皮账本上六月十八日夜间的流水字迹淡得发灰，相邻两页分别是县中学团体照与林家加洗单。",
+      "hidden_note": "斜光照亮复写纸背压痕：『六月十八夜林荷亲自取底片加洗，次日县报所刊遇难启事竟提前一天印出。』",
+      "seal_tag": "日期铁证"
+    },
+    {
+      "id": "doc_gn_letter",
+      "title": "林荷蓝色授权信封",
+      "category": "书信原件",
+      "clue_trigger": "蓝信经回执与独立证人核实且仅授权匿名更正",
+      "body": "素色蓝信封保留着完整的邮戳与收发回执，信中只请求撤回失实死亡登记，明确拒绝公布如今的住址。",
+      "hidden_note": "紫外光扫过封口蜡渍，背面多出一行极浅的退信暗号：『只写回执，不问门牌；若见修相纸板，由秦叔具名。』",
+      "seal_tag": "匿名授权"
+    }
+  ],
+  "map_nodes": [
+    {
+      "id": "gn_n_shop",
+      "scene_id": "counter",
+      "label": "桥南柜台",
+      "x": 0.24,
+      "y": 0.44,
+      "danger": 1,
+      "is_evac": false,
+      "links": [
+        "gn_n_dark",
+        "gn_n_court",
+        "gn_n_table"
+      ]
+    },
+    {
+      "id": "gn_n_dark",
+      "scene_id": "mask",
+      "label": "红灯暗房",
+      "x": 0.46,
+      "y": 0.26,
+      "danger": 1,
+      "is_evac": false,
+      "links": [
+        "gn_n_shop",
+        "gn_n_table"
+      ]
+    },
+    {
+      "id": "gn_n_court",
+      "scene_id": "courtyard",
+      "label": "后院裁缝铺",
+      "x": 0.48,
+      "y": 0.64,
+      "danger": 1,
+      "is_evac": false,
+      "links": [
+        "gn_n_shop",
+        "gn_n_notice"
+      ]
+    },
+    {
+      "id": "gn_n_notice",
+      "scene_id": "notice",
+      "label": "县报合订架",
+      "x": 0.7,
+      "y": 0.56,
+      "danger": 1,
+      "is_evac": false,
+      "links": [
+        "gn_n_court",
+        "gn_n_table"
+      ]
+    },
+    {
+      "id": "gn_n_table",
+      "scene_id": "family_table",
+      "label": "摊牌布景间",
+      "x": 0.8,
+      "y": 0.3,
+      "danger": 2,
+      "is_evac": true,
+      "links": [
+        "gn_n_shop",
+        "gn_n_dark",
+        "gn_n_notice"
+      ]
     }
   ]
 }

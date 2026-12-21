@@ -330,7 +330,20 @@
           "equip": "kit",
           "to": "arrival"
         }
-      ]
+      ],
+      "shop": {
+        "title": "县防汛吉普随车应急器材箱",
+        "max_tier": "basic",
+        "price_mult": 1.0,
+        "items": [
+          "强光战术手电",
+          "短波无线电台",
+          "加密对讲机",
+          "高空求救信号弹",
+          "电磁异常探测仪",
+          "急救包"
+        ]
+      }
     },
     {
       "id": "arrival",
@@ -356,7 +369,31 @@
           "label": "沿外廊先去找人",
           "to": "gallery"
         }
-      ]
+      ],
+      "bribe": {
+        "contact": "县车司机",
+        "cost": 35,
+        "trust": 15,
+        "difficulty": "regular",
+        "clue": "观察棚的西门通往旧岗亭"
+      },
+      "hotspots": [
+        {
+          "id": "hs_ze_shift_board",
+          "x": 0.38,
+          "y": 0.32,
+          "label": "门檐湿接班板",
+          "desc": "闪烁钠灯底下挂着掉漆木接班板，三个值班名下压着一张湿透便条，铅笔急促写着：听见有人叫名字，别回答。",
+          "clue": "",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
+      ],
+      "cinema_cue": {
+        "intertitle": "第一幕 · 别回答叫你名字的人",
+        "color_gel": "noir_mono",
+        "match_cut": false
+      }
     },
     {
       "id": "relay",
@@ -386,7 +423,36 @@
           "label": "收起耳机，去夜班宿舍",
           "to": "bunks"
         }
-      ]
+      ],
+      "required_tool_tag": "emf",
+      "hotspots": [
+        {
+          "id": "hs_ze_reel_deck",
+          "x": 0.36,
+          "y": 0.38,
+          "label": "双机盘式磁带",
+          "desc": "橘红电子管灯照着两台老式录音机，副机卷盘湿漉漉停着不动，两枚报时针对齐刻度后竟差出整整十二秒。",
+          "clue": "回声比原声早了十二秒",
+          "requires_tool_tag": "emf",
+          "san_hint": ""
+        },
+        {
+          "id": "hs_ze_old_map",
+          "x": 0.64,
+          "y": 0.42,
+          "label": "桌边旧检修图",
+          "desc": "绝缘漆味浓重的木桌角压着一份褪色蓝图，红铅笔描出观察棚西门外一条早已停用却高于积水的旧岗亭通道。",
+          "clue": "观察棚的西门通往旧岗亭",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
+      ],
+      "cinema_cue": {
+        "intertitle": "早到十二秒的求救带",
+        "color_gel": "cold_fluorescent",
+        "match_cut": false
+      },
+      "low_san_alt": "电子管微光照亮旋转的副机盘带，耳机沙沙声里插进来一句清晰的自我介绍——那正是你一分钟后才会说出的台词。"
     },
     {
       "id": "tape",
@@ -483,6 +549,18 @@
           "label": "追上走向外廊的脚步",
           "to": "gallery"
         }
+      ],
+      "hotspots": [
+        {
+          "id": "hs_ze_cup_note",
+          "x": 0.48,
+          "y": 0.4,
+          "label": "杯底受潮便条",
+          "desc": "三只未喝完的搪瓷水杯排在掉漆铁桌，靠门那只杯底粘着半片纸角，歪斜笔迹叮嘱来人进门前务必先敲两下。",
+          "clue": "谢微约定先敲两下再开门",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
       ]
     },
     {
@@ -564,7 +642,26 @@
           },
           "repeat_text": "观察窗前那道塌台阶已经试探过，不用再贸然涉水。"
         }
-      ]
+      ],
+      "required_tool_tag": "light",
+      "hotspots": [
+        {
+          "id": "hs_ze_water_gauge",
+          "x": 0.32,
+          "y": 0.44,
+          "label": "窗角水位标尺",
+          "desc": "防潮铁门内侧冷雾凝结，积水倒影里的走廊竟比眼前更宽更亮，墙角铁标尺显示低处水深正一寸寸漫过断阶。",
+          "clue": "",
+          "requires_tool_tag": "light",
+          "san_hint": ""
+        }
+      ],
+      "cinema_cue": {
+        "intertitle": "水面回廊 · 比眼前更亮",
+        "color_gel": "abyss_emerald",
+        "match_cut": true
+      },
+      "low_san_alt": "积水倒影里的钠灯笔直排进山腹，你试着停下脚步，倒影里的你却仍继续向前多迈了两步，回身朝你摆手。"
     },
     {
       "id": "stairs",
@@ -691,7 +788,17 @@
           "label": "回公路发封站警报",
           "to": "ending_sealed"
         }
-      ]
+      ],
+      "required_tool_tag": [
+        "light",
+        "climbing"
+      ],
+      "cinema_cue": {
+        "intertitle": "灯从水底亮起来",
+        "color_gel": "abyss_emerald",
+        "match_cut": true
+      },
+      "low_san_alt": "冷没小腿的黑水寂静无波，水底灯亮起的瞬间，里面浮现出三张戴着值班帽的熟悉脸孔——其中一张正在对你微笑。"
     },
     {
       "id": "landing",
@@ -728,13 +835,31 @@
           "label": "从高处退回公路并封站",
           "to": "ending_sealed"
         }
+      ],
+      "psychology": {
+        "speaker": "谢微",
+        "difficulty": "regular",
+        "truth": "门内压低声音喝止你开门的是真正的谢微，水面传来的呼唤则是提前十二秒的镜声拟态。",
+        "lie_tell": "水面倒影里的呼唤没有暴雨混响，门缝后方那道声音则伴随着急促换气与三双湿靴移步。"
+      },
+      "hotspots": [
+        {
+          "id": "hs_ze_door_shadow",
+          "x": 0.54,
+          "y": 0.36,
+          "label": "门缝三双脚影",
+          "desc": "漏电表箱在雨雾中发出轻微滋滋声，脏玻璃门缝底部清晰映出三双湿靴的站位，呼吸声与水面回声相差半拍。",
+          "clue": "",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
       ]
     },
     {
       "id": "mimic",
       "title": "你的名字从另一边响起",
       "place": "观察棚 · 窗外",
-      "art": "echo_basin",
+      "art": "cg_v5_zero_echo",
       "cue": "echo_surge",
       "sanity_loss": [
         5,
@@ -788,7 +913,20 @@
           "label": "保持沉默，撤离并封站",
           "to": "ending_sealed"
         }
-      ]
+      ],
+      "psychology": {
+        "speaker": "值班员老周",
+        "difficulty": "hard",
+        "truth": "窗外抬脸唤你名字的并非老周，而是模仿你口型与值班工号的镜中异影。",
+        "lie_tell": "窗外人影张口节拍与声波到达时间相差半拍，门里真正的夜班员却同时倒吸一口冷气。"
+      },
+      "cinema_cue": {
+        "intertitle": "你的口型在玻璃外开合",
+        "color_gel": "crimson_ritual",
+        "match_cut": true
+      },
+      "low_san_alt": "玻璃外的人影没有发出多余声响，它只是安静地把你口袋里所有未说出口的迟疑用你的嘴唇一一念了出来。",
+      "cg": "cg_v5_zero_echo"
     },
     {
       "id": "stumble",
@@ -892,6 +1030,24 @@
           "label": "把三块表与当晚的报时记录比对",
           "to": "phase_note",
           "requires": "三块手表停在同一秒"
+        }
+      ],
+      "psychology": {
+        "speaker": "谢微",
+        "difficulty": "regular",
+        "truth": "谢微急于先将两名夜班同事送往安全出口，她自己还想回回声室录下最后一段空白磁带作证。",
+        "lie_tell": "她把同事往门边推时目光屡次回瞟墙角接收机与磁带盒，显然不愿空手离开。"
+      },
+      "hotspots": [
+        {
+          "id": "hs_ze_weak_lamp",
+          "x": 0.44,
+          "y": 0.34,
+          "label": "电量见底提灯",
+          "desc": "观察棚角落接收机哼着交流电杂音，将灭的提灯映出三件湿雨衣与墙面贴着的对岸岗亭红灯应急联络表。",
+          "clue": "观察棚的西门通往旧岗亭",
+          "requires_tool_tag": "radio",
+          "san_hint": ""
         }
       ]
     },
@@ -1002,6 +1158,18 @@
           "label": "留存调查笔记，随三人撤离",
           "to": "ending_safe"
         }
+      ],
+      "hotspots": [
+        {
+          "id": "hs_ze_blank_tape",
+          "x": 0.6,
+          "y": 0.42,
+          "label": "空白磁带铁盒",
+          "desc": "潮湿铁盒里的备用磁带卷紧完好，只要在零点回声再起前按下录音键，就能完整带走提前十二秒的异常证据。",
+          "clue": "回声比原声早了十二秒",
+          "requires_tool_tag": "emf",
+          "san_hint": ""
+        }
       ]
     },
     {
@@ -1096,6 +1264,184 @@
       "tone": "bad",
       "text": "[[fade:black]][[title:终局 · 镜中接班]][[hide:all]][[bgm:ending_bad]][[amb:echo_water]][[flash:black]][[shake:strong]][[sfx:sanity_drop]]你在观察棚窗前伸手够向门内求援的手掌，却在指尖相触的那一刻被拖进了水位线下四十米的冰冷共鸣腔。外头的暴雨声瞬间被厚重水层切断，四周只剩下水泥壁反射的嗡嗡电台底噪。\n\n你握住那只手，听见自己的声音请三名夜班员依次报到。谁也没来扶你上岸。县台来电时，有人用你的声音说「都到齐了」，而你仍站在同一扇门前，数着门里头始终没响起的两下。\n\n水面上，那个你把接班表翻到了下一页。\n\n头顶水面上方很远的地方，那个用你嗓音说话的人正拿着听筒向县台汇报：「人证和磁带我都核验完毕，清晨马上送回。」\n\n这间淹在水底的观察棚没有天亮，墙上挂钟的秒针永远卡在零点前十二秒，和那张永远翻不完的接班簿一起等着下一个进山来的人。",
       "choices": []
+    }
+  ],
+  "objectives_checklist": [
+    {
+      "id": "ze_obj_tape",
+      "title": "对齐盘式录音证实回声比原声早十二秒",
+      "required_clues": [
+        "回声比原声早了十二秒"
+      ]
+    },
+    {
+      "id": "ze_obj_code",
+      "title": "查明谢微留下的「先敲两下再开门」暗号",
+      "required_clues": [
+        "谢微约定先敲两下再开门"
+      ]
+    },
+    {
+      "id": "ze_obj_rescue",
+      "title": "穿越暴雨山体外廊与观察棚夜班组汇合",
+      "required_scene": "rescue"
+    },
+    {
+      "id": "ze_obj_evidence",
+      "title": "携原声证据联络县台独立录音通道安全撤离",
+      "required_clues": [
+        "回声比原声早了十二秒",
+        "谢微约定先敲两下再开门"
+      ],
+      "optional": true
+    }
+  ],
+  "evacuation_options": [
+    {
+      "id": "ze_evac_signal",
+      "title": "接通县台独立录音专线 · 携全员与原声带撤离",
+      "method": "县台接应撤离",
+      "scene_id": "ending_signal",
+      "requires_tool_tag": "radio",
+      "requires_clue": [
+        "回声比原声早了十二秒",
+        "谢微约定先敲两下再开门"
+      ],
+      "description": "用短波电台直连县台独立录音频道，护送谢微与夜班三人撤出水库并保留完整原声铁证。"
+    },
+    {
+      "id": "ze_evac_safe",
+      "title": "由观察棚西门退往旧岗亭发射信号弹接应",
+      "method": "高地信号撤离",
+      "scene_id": "ending_safe",
+      "requires_tool_tag": "flare",
+      "requires_clue": "观察棚的西门通往旧岗亭",
+      "description": "沿西门高地撤向旧岗亭，发射红光信号弹引导对岸防汛车队接走三名幸存夜班员。"
+    },
+    {
+      "id": "ze_evac_sealed",
+      "title": "借强光照明急撤山脊公路并执行封站警报",
+      "method": "应急封站撤离",
+      "scene_id": "ending_sealed",
+      "requires_tool_tag": "light",
+      "description": "在暴雨冲断进站路前以强光手电退出外廊，封闭水库电台等待天亮工程队接管。"
+    }
+  ],
+  "deductions": [
+    {
+      "id": "ze_ded_early_echo",
+      "title": "提前十二秒的镜声陷阱",
+      "text": "盘式录音机的两次报时对齐证明求救回声比原声整整早了十二秒，而三只倒扣水杯底压着的暗号纸条写明：真谢微约定先敲两下再开门。水面倒影里抢先唤名的声音不是求救，而是镜声拟态。",
+      "requires_all": [
+        "回声比原声早了十二秒",
+        "谢微约定先敲两下再开门"
+      ],
+      "clue": "推论：水库回声超前十二秒系镜声拟态，开门须凭两声敲击暗号核验",
+      "clue_a": "回声比原声早了十二秒",
+      "clue_b": "谢微约定先敲两下再开门",
+      "insight": "两台录音头的时间差揭破了门外呼唤的本质：真谢微躲在门内等两声敲击，比原声提前十二秒响起的回声则是拟态陷阱。",
+      "reward_clue": "推论：水库回声超前十二秒系镜声拟态，开门须凭两声敲击暗号核验"
+    },
+    {
+      "id": "ze_ded_escape_line",
+      "title": "西门岗亭与县台撤离双线",
+      "text": "电台旧图划出的西门检修道直通高处旧岗亭，叠加观察棚的敲门暗号，夜班三人完全不必涉水硬闯主闸道。只要核准身份并打通高地或县台通讯，就能把原声证据与活人一并带出水库。",
+      "requires_all": [
+        "观察棚的西门通往旧岗亭",
+        "谢微约定先敲两下再开门"
+      ],
+      "clue": "推论：核验两声暗号汇合夜班组后，可经观察棚西门退往旧岗亭撤离",
+      "clue_a": "观察棚的西门通往旧岗亭",
+      "clue_b": "谢微约定先敲两下再开门",
+      "insight": "旧撤离图与杯底暗号恰好拼出一条绕开积水廊道的活路：凭敲门暗号汇合三人后直出西门旧岗亭即可安全接应。",
+      "reward_clue": "推论：核验两声暗号汇合夜班组后，可经观察棚西门退往旧岗亭撤离"
+    }
+  ],
+  "evidence_docs": [
+    {
+      "id": "doc_ze_timing",
+      "title": "十二秒早到磁带时差表",
+      "category": "声学记录",
+      "clue_trigger": "回声比原声早了十二秒",
+      "body": "两台盘式录音机的报时指针被红笔抄录在方格纸上，主频发射时间始终落后副机拾取的求救声整整十二秒。",
+      "hidden_note": "紫外光扫过纸页空白栏，隐藏的频谱注释亮起：『超前声纹缺少环境雨声混响，系镜声拟态诱导开锁。』",
+      "seal_tag": "时间错位"
+    },
+    {
+      "id": "doc_ze_note",
+      "title": "谢微杯底暗号纸条",
+      "category": "留守便条",
+      "clue_trigger": "谢微约定先敲两下再开门",
+      "body": "被茶渍粘在桌面的小纸片只剩下半句钢笔字：「联系不上我就来找我们，先敲两下再开门。」",
+      "hidden_note": "提灯透视显示折背面还用铅笔草草勾着路线箭头：『观察棚西门可绕行旧岗亭，对岸红灯可发信号。』",
+      "seal_tag": "双重暗号"
+    }
+  ],
+  "map_nodes": [
+    {
+      "id": "ze_n_relay",
+      "scene_id": "relay",
+      "label": "盘式电台室",
+      "x": 0.22,
+      "y": 0.36,
+      "danger": 1,
+      "is_evac": false,
+      "links": [
+        "ze_n_bunks",
+        "ze_n_gallery"
+      ]
+    },
+    {
+      "id": "ze_n_bunks",
+      "scene_id": "bunks",
+      "label": "夜班员宿舍",
+      "x": 0.38,
+      "y": 0.6,
+      "danger": 1,
+      "is_evac": false,
+      "links": [
+        "ze_n_relay",
+        "ze_n_gallery"
+      ]
+    },
+    {
+      "id": "ze_n_gallery",
+      "scene_id": "gallery",
+      "label": "山体水雾外廊",
+      "x": 0.56,
+      "y": 0.44,
+      "danger": 2,
+      "is_evac": false,
+      "links": [
+        "ze_n_relay",
+        "ze_n_bunks",
+        "ze_n_landing"
+      ]
+    },
+    {
+      "id": "ze_n_landing",
+      "scene_id": "landing",
+      "label": "观察棚正门",
+      "x": 0.72,
+      "y": 0.34,
+      "danger": 3,
+      "is_evac": false,
+      "links": [
+        "ze_n_gallery",
+        "ze_n_rescue"
+      ]
+    },
+    {
+      "id": "ze_n_rescue",
+      "scene_id": "rescue",
+      "label": "西门旧岗亭",
+      "x": 0.84,
+      "y": 0.56,
+      "danger": 1,
+      "is_evac": true,
+      "links": [
+        "ze_n_landing"
+      ]
     }
   ]
 }

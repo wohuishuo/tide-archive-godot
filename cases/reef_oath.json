@@ -1,0 +1,4336 @@
+{
+ "id": "reef_oath",
+ "title": "暗礁之下·深潜者之誓",
+ "subtitle": "新英格兰黑礁镇 · 一九二八年深秋",
+ "description": "秋末风暴合拢前的黄昏，海事保险测绘员托马斯·韦伯在偏远雾港黑礁镇发回半封沾着盐霜与异质金粉的急电后彻底失联。踏上腐木码头的那一刻，高领遮颈的港务官、囤货暗渡的走私女船长、满口疯话的老守塔人与黑石礼拜堂的潮音圣歌同时逼近。赶在午夜满潮吞没魔鬼暗礁之前，揭开跨越八十年的深海血誓，并在旧印封潮与三条生还撤离路线之间杀出活路。",
+ "briefing": "一九二八年十一月十四日晚八时，新英格兰北岸强风暴即将截断海上航线。波士顿海事保险协会与密斯卡托尼克民俗调查委联合派遣你乘末班渡轮登岸黑礁镇：核查失踪测绘员托马斯·韦伯的下落，追查魔鬼暗礁外缘异常暗金走私链，并在午夜零时三十分满潮封港前带回核心铁证，或彻底中止暗礁神坛的献祭仪轨。",
+ "entry": "harbor_arrival",
+ "starting_sanity": 75,
+ "field_rules": true,
+ "pack_slots": 5,
+ "loadout": true,
+ "clock_start": "20:00",
+ "default_minutes": 10,
+ "time_limit": 270,
+ "music": "deep_sea_oath",
+ "ko_scene": "ending_ko_fallen",
+ "mad_scene": "ending_mad_call",
+ "portraits": {
+  "马库斯·索恩": "npc_rf_marcus",
+  "伊芙琳·万斯": "npc_rf_evelyn",
+  "西拉斯·马什": "npc_rf_silas",
+  "米拉·科尔": "npc_rf_mira",
+  "扎多克·海尔": "npc_rf_zadok",
+  "塞琳·奥贝德": "npc_rf_priestess"
+ },
+ "chapter_recaps": {
+  "第一幕：雾港登岸与咸雾旅馆": "晚八点渡轮靠泊黑礁镇，你绕过或打点盘查哨卡进入咸雾旅馆，当面质询眼珠少眨的港务官西拉斯·马什。勘验韦伯失踪客房、摸清海关货棚扣押证据，并在石拱走私栈桥结识女船长米拉·科尔，备齐针对毒雾、暗渠与暗礁的专用器材。",
+  "第二幕：红砖罐头厂与达贡礼拜堂": "顺着暗金货单追踪至废弃红砖鱼罐头厂，你在无光盐卤地下室与硫磺腐卤井中撞破半蜕变遗蜕与深潜者伏击。随后潜入黑石砌筑的达贡秘仪会礼拜堂，识破大祭司塞琳的圣歌伪装，从古老浮雕与海金冠冕中拼出黑礁镇八十年深海交易链。",
+  "第三幕：风暴灯塔与退潮暗礁": "风暴压境之际，你顶浪登上断崖灯塔，借心理学逼出老守塔人扎多克藏匿的地窖铁匙，并用短波电台对接外海救援频道。步入水淹石阶的灯塔地窖后，你目睹水下活人合唱并探知韦伯被押往暗礁；穿过退潮玄武岩隧道时遭遇百眼修格斯狂潮，最终潜入沉没金库夺得《黑礁深潜者之誓》与旧印拓片。",
+  "第四幕：魔鬼暗礁决战与黎明突围": "午夜满潮迫近，魔鬼暗礁黑曜石神坛在雷雨与碧黑浪涌中显形。你可携旧印护符直面深潜者祭司与深海裂隙完成封潮真局，亦可在集齐关键证据与撤离工具后，选择断崖直升机信号弹撤离、米拉装甲走私艇破浪突围，或借退潮暗渠潜水逃生。"
+ },
+ "objectives_checklist": [
+  {
+   "id": "obj_find_weber",
+   "title": "查明失踪测绘员托马斯·韦伯的真实下落",
+   "required_clues": [
+    "韦伯留在海关货棚的浸盐测绘箱"
+   ],
+   "optional": false
+  },
+  {
+   "id": "obj_gold_ledger",
+   "title": "截获《黑礁异质金饰走私总账》坐实暗金交易链",
+   "required_clues": [
+    "《黑礁异质金饰走私总账》"
+   ],
+   "optional": false
+  },
+  {
+   "id": "obj_dagon_oath",
+   "title": "整合推论揭破达贡秘仪会与港务官的百年深海血誓",
+   "required_clues": [
+    "推论：黑礁镇百年血誓与午夜满潮献祭链"
+   ],
+   "optional": false
+  },
+  {
+   "id": "obj_reef_weakness",
+   "title": "获取《旧印封潮古石板拓片》或退潮暗渠海图",
+   "required_clues": [
+    "《旧印封潮古石板拓片》"
+   ],
+   "optional": false
+  },
+  {
+   "id": "obj_final_resolution",
+   "title": "在00:30满潮前封印暗礁神坛，或循四条路线携证撤离",
+   "required_scene": "reef_causeway_hub",
+   "optional": true
+  }
+ ],
+ "evacuation_options": [
+  {
+   "id": "evac_helicopter",
+   "title": "断崖灯塔无线电+信号弹呼救直升机",
+   "method": "helicopter",
+   "scene_id": "evac_heli_prep",
+   "requires_tool_tag": "radio",
+   "requires_clue": "《黑礁异质金饰走私总账》",
+   "description": "携带海事无线电与信号弹登上灯塔断崖坪，校频呼叫海岸警卫机群携铁证强行撤离。"
+  },
+  {
+   "id": "evac_smuggler_boat",
+   "title": "米拉船长的装甲走私快艇破浪突围",
+   "method": "boat",
+   "scene_id": "evac_boat_launch",
+   "min_credit": 45,
+   "requires_clue": "米拉船长的暗礁航道水深图",
+   "description": "凭信用担保或已谈妥的船费，在黑礁石拱栈桥登上铁壳走私艇全速冲出迷雾封锁线。"
+  },
+  {
+   "id": "evac_tidal_tunnel",
+   "title": "灯塔地窖退潮潮汐暗渠潜撤",
+   "method": "tunnel",
+   "scene_id": "evac_tunnel_escape",
+   "requires_tool_tag": "diving",
+   "requires_clue": "灯塔地窖的退潮暗渠海图",
+   "description": "穿戴潜水呼吸器具潜过灯塔地窖下的水下虹吸暗渠，避开祭坛正锋从北岸礁洞脱险。"
+  },
+  {
+   "id": "evac_elder_seal",
+   "title": "魔鬼暗礁旧印封潮仪轨（终结异象）",
+   "method": "ritual",
+   "scene_id": "shrine_ritual_start",
+   "requires_tool_tag": "occult_ward",
+   "requires_clue": "《旧印封潮古石板拓片》",
+   "description": "携旧印护符与古石板拓片登临魔鬼暗礁黑曜石神坛，击溃深潜者祭司并彻底封印深海裂隙。"
+  }
+ ],
+ "contacts": [
+  {
+   "id": "silas",
+   "name": "西拉斯·马什"
+  },
+  {
+   "id": "mira",
+   "name": "米拉·科尔"
+  },
+  {
+   "id": "zadok",
+   "name": "扎多克·海尔"
+  },
+  {
+   "id": "selene",
+   "name": "塞琳·奥贝德"
+  }
+ ],
+ "equipment": [
+  {
+   "id": "trench_shotgun",
+   "name": "M1897 战壕泵动霰弹枪",
+   "slot": "weapon",
+   "skill": "firearms",
+   "damage": "2d6+2",
+   "impale": true,
+   "fight_bonus": 20,
+   "description": "12号口径重型泵动霰弹枪，近距离足以轰碎深潜者厚鳞与木门铁锁（射击，伤害 2d6+2，可贯穿）。"
+  },
+  {
+   "id": "harpooning_spear",
+   "name": "锻钢捕鲸短鱼叉",
+   "slot": "weapon",
+   "skill": "brawl",
+   "damage": "1d8+2",
+   "impale": true,
+   "fight_bonus": 15,
+   "description": "带有倒钩的旧式捕鲸手叉，水下与湿滑礁石间刺击稳准狠辣（斗殴，伤害 1d8+2，可贯穿）。"
+  },
+  {
+   "id": "phosphor_flare_bomb",
+   "name": "航海白磷燃烧信号罐",
+   "slot": "weapon",
+   "skill": "throw",
+   "damage": "2d6",
+   "impale": false,
+   "fight_bonus": 15,
+   "description": "遇水不灭的高温白磷信号罐，投向修格斯原生质或潮湿深潜者可造成剧烈灼烧（投掷，伤害 2d6）。"
+  },
+  {
+   "id": "brass_diving_breastplate",
+   "name": "铆钉黄铜护胸潜装背心",
+   "slot": "armor",
+   "guard": 3,
+   "description": "拆自重型潜水服的黄铜护胸衬垫，能有效格挡利爪劈斩与祭祀弯刀（护甲减伤 3）。"
+  },
+  {
+   "id": "storm_lantern_pro",
+   "name": "防爆煤油风暴强光灯",
+   "slot": "tool",
+   "scene_tag": "light",
+   "skill_tags": [
+    "spot_hidden",
+    "navigate",
+    "track",
+    "observe"
+   ],
+   "minutes_saved": 5,
+   "description": "加压防风煤油强光灯，在断电罐头厂地窖与水淹墓阶中提供稳定照明（工具标签：light）。"
+  },
+  {
+   "id": "brine_respirator",
+   "name": "双滤罐防毒面具",
+   "slot": "tool",
+   "scene_tag": "gas_mask",
+   "skill_tags": [
+    "medicine",
+    "science",
+    "spot_hidden"
+   ],
+   "minutes_saved": 5,
+   "description": "配装活性炭与碱石灰双滤罐的工业呼吸面罩，可隔离罐头厂硫磺腐卤毒瘴（工具标签：gas_mask）。"
+  },
+  {
+   "id": "rebreather_rig",
+   "name": "闭式水下潜水呼吸器",
+   "slot": "tool",
+   "scene_tag": "diving",
+   "skill_tags": [
+    "swim",
+    "navigate",
+    "dodge"
+   ],
+   "minutes_saved": 5,
+   "description": "走私船常用的轻量化闭式潜水呼吸组与防水护目镜，允许下潜通过水下虹吸暗渠（工具标签：diving）。"
+  },
+  {
+   "id": "marine_radio_flare",
+   "name": "便携海事无线电与红磷信号弹",
+   "slot": "tool",
+   "scene_tag": "radio",
+   "skill_tags": [
+    "electrical_repair",
+    "navigate",
+    "listen"
+   ],
+   "minutes_saved": 5,
+   "description": "可对接海岸警卫紧急频段的手摇短波电台与两枚红磷信号弹（工具标签：radio）。"
+  },
+  {
+   "id": "elder_sign_ward",
+   "name": "五芒星灰岩旧印护符",
+   "slot": "tool",
+   "scene_tag": "occult_ward",
+   "skill_tags": [
+    "occult",
+    "cthulhu_mythos",
+    "resolve"
+   ],
+   "minutes_saved": 5,
+   "description": "刻有古老五芒星与燃烧之眼的青灰海蚀岩护符，可破除黑石结界并主持封潮仪轨（工具标签：occult_ward）。"
+  },
+  {
+   "id": "maritime_medkit",
+   "name": "船医缝合急救箱",
+   "slot": "medical",
+   "heal": 5,
+   "charges": 2,
+   "skill_tags": [
+    "first_aid",
+    "medicine"
+   ],
+   "description": "装有磺胺粉、肠线缝合针、绷带与强心安瓿的航海急救箱（2 次，每次恢复至多 5 HP）。"
+  }
+ ],
+ "deductions": [
+  {
+   "id": "ded_weber_trail",
+   "title": "韦伯测绘失踪真相",
+   "text": "把咸雾旅馆枕底残页、海关货棚里浸盐的测绘箱，以及罐头厂遗落的铜质经纬仪拼在一起，轨迹清晰无误：托马斯·韦伯并非失足落水，他在测出魔鬼暗礁水下石柱群后潜入罐头厂取证，遭西拉斯带人截获并押送至灯塔地窖充作今夜祭品。",
+   "requires_all": [
+    "韦伯留在海关货棚的浸盐测绘箱",
+    "旅馆窗台刮下的暗礁异质金粉",
+    "罐头厂车间遗落的韦伯测绘底片"
+   ],
+   "clue": "推论：韦伯因拍下暗礁石柱与蜕变镇民被西拉斯劫持至灯塔地窖待祭",
+   "clue_a": "韦伯留在海关货棚的浸盐测绘箱",
+   "clue_b": "罐头厂车间遗落的韦伯测绘底片",
+   "insight": "箱中湿透的魔鬼暗礁等深线海图与罐头厂三号卤槽底片完全吻合：托马斯·韦伯绝非意外落水，而是因拍下水下石柱与半蜕变镇民，被西拉斯强行劫持至灯塔地窖候祭。",
+   "reward_clue": "推论：韦伯因拍下暗礁石柱与蜕变镇民被西拉斯劫持至灯塔地窖待祭"
+  },
+  {
+   "id": "ded_reef_oath",
+   "title": "黑礁镇百年血誓链",
+   "text": "将《黑礁异质金饰走私总账》、达贡礼拜堂黑石浮雕铭文与守塔人扎多克的证词交叉核对后，整座渔港的腐烂根源彻底暴露：自1848年起，马什与奥贝德两家以活人献祭与通婚换取深潜者护航与海底异质黄金，今夜00:30满潮正是八十年大誓续约之刻。",
+   "requires_all": [
+    "《黑礁异质金饰走私总账》",
+    "黑石礼拜堂的深海通婚浮雕拓文",
+    "扎多克供出的1848年暗礁献祭旧事"
+   ],
+   "clue": "推论：黑礁镇百年血誓与午夜满潮献祭链",
+   "clue_a": "《黑礁异质金饰走私总账》",
+   "clue_b": "黑石礼拜堂的深海通婚浮雕拓文",
+   "insight": "总账上每隔数月便记作「入潮」的失踪名单，与礼拜堂黑石浮雕上1848年奥贝德船长立誓的铭文严丝合缝：马什与奥贝德家族以活人献祭与血脉通婚换取海底异质黄金，今夜00:30正是八十年续约之期。",
+   "reward_clue": "推论：黑礁镇百年血誓与午夜满潮献祭链"
+  },
+  {
+   "id": "ded_shoggoth_lock",
+   "title": "退潮暗渠与铜闸封印",
+   "text": "罐头厂硫磺井底的焦黑黏液印记与灯塔地窖退潮海图相互印证：秘仪会在玄武岩潮汐隧道里圈养了一头幼年修格斯作为清道夫，唯有保持低温暗行或用高温白磷与火系秘术逼退，方能在满潮倒灌前穿过暗渠抵达沉没金库。",
+   "requires_all": [
+    "罐头厂腐卤井底的焦黑原生质残痕",
+    "灯塔地窖的退潮暗渠海图"
+   ],
+   "clue": "推论：暗礁隧道圈禁幼年修格斯，畏高温白磷与秘术灼烧",
+   "clue_a": "罐头厂腐卤井底的焦黑原生质残痕",
+   "clue_b": "灯塔地窖的退潮暗渠海图",
+   "insight": "毒井里被白磷灼焦的彩虹黏液残痕与退潮暗渠海图相互印证：秘仪会在连接灯塔与沉没金库的玄武岩隧道中圈禁了一头幼年修格斯，唯有高温白磷或火系秘术方能将其逼退。",
+   "reward_clue": "推论：暗礁隧道圈禁幼年修格斯，畏高温白磷与秘术灼烧"
+  },
+  {
+   "id": "ded_elder_counter",
+   "title": "旧印封潮反制仪轨",
+   "text": "比对沉没金库中的《黑礁深潜者之誓》原卷与《旧印封潮古石板拓片》后，反制手段浮出水面：魔鬼暗礁黑曜石神坛依赖午夜海潮共振维系海底门户，只要持旧印护符打断深潜者祭司诵咒，并将石板刻纹嵌入坛心凹槽，即可逆转潮压永久封死裂隙。",
+   "requires_all": [
+    "《黑礁深潜者之誓》血契原卷",
+    "《旧印封潮古石板拓片》"
+   ],
+   "clue": "推论：以旧印护符与古石板嵌入黑曜石坛心可逆转满潮封死深海裂隙",
+   "clue_a": "《黑礁深潜者之誓》血契原卷",
+   "clue_b": "《旧印封潮古石板拓片》",
+   "insight": "沉库兽皮血契揭示暗礁神坛借午夜满潮维系海底门户，而古石板拓片标注的五芒星凹槽正位于黑曜石坛心——持旧印护符打断深潜者祭司诵咒并将其嵌入坛心，即可逆转潮压封死裂隙。",
+   "reward_clue": "推论：以旧印护符与古石板嵌入黑曜石坛心可逆转满潮封死深海裂隙"
+  }
+ ],
+ "timeline": [
+  {
+   "at": "20:45",
+   "title": "黑礁雾笛三响",
+   "text": "外港暗礁浮标发出三声低沉拉长的蒸汽雾笛，浓重灰白海雾翻过防波堤吞没主街煤气灯，远航渡轮彻底断航。"
+  },
+  {
+   "at": "21:30",
+   "title": "港务巡逻队封锁主街",
+   "text": "港务署钟楼敲过九点半，十余名套着黑色油布雨衣、提着捕鲸叉的混血镇民开始沿栈桥巡查陌生面孔。"
+  },
+  {
+   "at": "22:15",
+   "title": "达贡礼拜堂潮音钟鸣",
+   "text": "镇北黑石礼拜堂的青铜沉钟隔着雨幕连敲七记，低频震颤顺着湿滑石板传进鞋底，潮位开始以异常速度回落露出一截黑礁栈道。",
+   "clue": "异常急退的海潮在镇北礁岸露出了黑石栈道轮廓"
+  },
+  {
+   "at": "23:00",
+   "title": "断崖灯塔转亮红光",
+   "text": "原本旋转的白炽灯塔光束骤然切换为暗红色定光，像一只睁开的血瞳死死指向两海里外的魔鬼暗礁。"
+  },
+  {
+   "at": "23:45",
+   "title": "暗礁海面响起非人合唱",
+   "text": "狂风暴雨骤然压低半拍，远海魔鬼暗礁方向传来数百道浑浊蛙鸣般的潮汐齐诵，午夜满潮只剩最后四十五分钟。"
+  },
+  {
+   "at": "00:15",
+   "title": "血潮漫过低洼栈桥",
+   "text": "翻涌着磷绿泡沫的狂潮猛烈拍击防波堤，海水倒灌进黑礁镇低洼街巷，任何未完成的撤离或封印都已迫在眉睫。"
+  }
+ ],
+ "events": [
+  {
+   "id": "ev_webbed_print",
+   "title": "栈桥木板上的湿滑蹼印",
+   "text": "煤气灯斜照下的腐朽橡木栈桥上，一串尚未晾干的五趾连蹼脚印正从海梯尽头延伸进漆黑鱼棚。",
+   "clue": "码头栈桥木板上新鲜的连蹼海栖脚印"
+  },
+  {
+   "id": "ev_gold_shaving",
+   "title": "石缝里的暗绿金屑",
+   "text": "鞋尖踢到排水沟铁格栅边一块指甲大小的奇异金属碎屑，质地沉重如黄金却泛着非自然海藻绿泽。",
+   "clue": "排水沟捡获的海底异质暗金碎屑"
+  },
+  {
+   "id": "ev_distant_horn",
+   "title": "外海巡逻艇短促汽笛",
+   "text": "浓雾极深处传来一声极短的海岸警卫巡逻艇汽笛，证明风暴外缘仍有救援频道可供无线电呼叫。",
+   "sanity": 1
+  },
+  {
+   "id": "ev_warm_rum",
+   "title": "一口辛辣朗姆定神",
+   "text": "你拧开随身扁酒壶抿了一口烈性牙买加朗姆酒，滚烫辛辣顺喉而下，迅速驱散了透骨海湿与寒颤。",
+   "sanity": 2
+  },
+  {
+   "id": "ev_curtain_eyes",
+   "title": "百叶窗缝后的无眨眼瞳",
+   "text": "经过一栋倾斜的双坡木屋时，二楼百叶窗猛地合拢，你仍看清窗后那双肿胀发白、毫无眨动痕迹的灰眼珠。"
+  },
+  {
+   "id": "ev_weber_cufflink",
+   "title": "排水沟旁的铜锚袖扣",
+   "text": "墙角水洼里卡着一枚刻有波士顿海事协会锚徽的铜袖扣，表面刮满剧烈挣扎留下的新鲜石痕。",
+   "clue": "黑礁石巷水洼拾获的韦伯铜锚袖扣"
+  },
+  {
+   "id": "ev_tide_bell",
+   "title": "潮水底下的沉钟回响",
+   "text": "脚下海堤石洞深处突然传出一记闷沉钟响，声音并非来自教堂塔尖，而是从十几寻深的海底岩床向上穿透。"
+  },
+  {
+   "id": "ev_sea_salt_pray",
+   "title": "旧水手的清醒告诫",
+   "text": "你在避风石龛里发现前人用小刀刻在砖上的五芒星简图与一句潦草拉丁短铭，手指摩挲其棱角竟令心绪微稳。",
+   "sanity": 2
+  }
+ ],
+ "characters": [
+  {
+   "id": "marcus_thorne",
+   "name": "马库斯·索恩",
+   "role": "海事保险调查员",
+   "occupation": "私家侦探",
+   "portrait": "npc_rf_marcus",
+   "bio": "退役海军陆战队中尉，现为波士顿海事保险协会首席外勤调查员。你熟谙沿海港口黑话、走私账目与枪械搏击，凭借丰厚协会差旅信用金与冷硬胆识，在危机四伏的暗港中擅长以钱开路、识破谎言并制定战术撤离方案。",
+   "backstory": "曾在北大西洋护航舰队服役四年，亲历过一艘满载怪异青铜箱的货轮在迷雾中整船蒸发。失踪测绘员托马斯·韦伯是你共事六年的搭档，这一次你绝不打算只带回一纸死亡证明。",
+   "hp": 13,
+   "san": 70,
+   "mp": 14,
+   "luck": 60,
+   "credit_rating": 65,
+   "cash": 450,
+   "spells": [],
+   "attributes": {
+    "str": 65,
+    "con": 70,
+    "siz": 65,
+    "dex": 65,
+    "app": 55,
+    "int": 75,
+    "pow": 70,
+    "edu": 70
+   },
+   "skills": {
+    "observe": 68,
+    "reason": 70,
+    "resolve": 70,
+    "fight": 72,
+    "agility": 64
+   },
+   "skills_ext": {
+    "spot_hidden": 68,
+    "listen": 60,
+    "library_use": 48,
+    "occult": 28,
+    "cthulhu_mythos": 4,
+    "history": 35,
+    "psychology": 66,
+    "persuade": 62,
+    "fast_talk": 58,
+    "intimidate": 68,
+    "charm": 45,
+    "stealth": 58,
+    "dodge": 62,
+    "climb": 58,
+    "jump": 52,
+    "swim": 65,
+    "brawl": 68,
+    "throw": 58,
+    "firearms": 75,
+    "first_aid": 60,
+    "medicine": 20,
+    "locksmith": 60,
+    "mechanical_repair": 55,
+    "navigate": 68,
+    "track": 56,
+    "credit_rating": 65,
+    "archaeology": 20,
+    "anthropology": 22,
+    "natural_world": 40,
+    "science": 25,
+    "electrical_repair": 48,
+    "drive_auto": 55,
+    "pilot": 45,
+    "disguise": 35,
+    "sleight_of_hand": 40,
+    "appraisal": 58,
+    "law": 52
+   },
+   "inventory": [
+    {
+     "id": "marcus_revolver",
+     "name": ".38 警用重管左轮手枪",
+     "qty": 1,
+     "slot": "weapon",
+     "skill": "firearms",
+     "damage": "1d10+1",
+     "impale": true,
+     "description": "装填重型铅弹的 .38 警用左轮，耐海盐腐蚀且拔枪利落（射击，伤害 1d10+1，可贯穿）。"
+    },
+    {
+     "id": "marcus_oilskin_coat",
+     "name": "衬革防风油布大衣",
+     "qty": 1,
+     "slot": "armor",
+     "guard": 2,
+     "description": "加厚内衬皮革的炭灰航海大衣，挡雨抗寒并削减近身撕咬伤害（减伤 2）。"
+    },
+    {
+     "id": "marcus_storm_lamp",
+     "name": "防爆煤油风暴强光灯",
+     "qty": 1,
+     "slot": "tool",
+     "scene_tag": "light",
+     "skill_tags": [
+      "spot_hidden",
+      "navigate",
+      "observe"
+     ],
+     "minutes_saved": 5,
+     "description": "黄铜罩加压风暴灯，刺穿浓雾与黑暗地窖（工具标签：light）。"
+    },
+    {
+     "id": "marcus_radio",
+     "name": "便携海事无线电与红磷信号弹",
+     "qty": 1,
+     "slot": "tool",
+     "scene_tag": "radio",
+     "skill_tags": [
+      "electrical_repair",
+      "navigate",
+      "listen"
+     ],
+     "minutes_saved": 5,
+     "description": "协会配发便携短波收发机与两枚红磷信号弹（工具标签：radio）。"
+    },
+    {
+     "id": "marcus_medkit",
+     "name": "陆战队战地急救包",
+     "qty": 1,
+     "slot": "medical",
+     "heal": 5,
+     "charges": 2,
+     "skill_tags": [
+      "first_aid"
+     ],
+     "description": "止血粉、压迫绷带与消毒烈酒组（2 次，每次恢复至多 5 HP）。"
+    }
+   ]
+  },
+  {
+   "id": "evelyn_vance",
+   "name": "伊芙琳·万斯",
+   "role": "民俗考古与秘术学者",
+   "occupation": "神秘学家",
+   "portrait": "npc_rf_evelyn",
+   "bio": "密斯卡托尼克大学特殊馆藏室客座研究员，专攻大西洋沿岸前殖民石碑、异端水神崇拜与古拉丁封印手抄本。你不依赖蛮力，却掌握四道真正的古老仪轨法术，能直接识破幻象、护佑血肉并正面封印深海邪物。",
+   "backstory": "三年前在阿卡姆奥恩图书馆整理十九世纪航海日志时，你首次破译出「黑礁奥贝德血誓」的残缺注脚。当海事协会带来沾着暗礁异质金粉的求救电报时，你立刻带上旧印护符与滤毒面罩登上了开往黑礁镇的渡轮。",
+   "hp": 11,
+   "san": 72,
+   "mp": 17,
+   "luck": 70,
+   "credit_rating": 45,
+   "cash": 280,
+   "spells": [
+    "elder_sign",
+    "banish",
+    "reveal_illusion",
+    "flesh_ward"
+   ],
+   "attributes": {
+    "str": 45,
+    "con": 55,
+    "siz": 55,
+    "dex": 60,
+    "app": 65,
+    "int": 85,
+    "pow": 85,
+    "edu": 85
+   },
+   "skills": {
+    "observe": 74,
+    "reason": 80,
+    "resolve": 82,
+    "fight": 50,
+    "agility": 58
+   },
+   "skills_ext": {
+    "spot_hidden": 72,
+    "listen": 62,
+    "library_use": 82,
+    "occult": 80,
+    "cthulhu_mythos": 14,
+    "history": 76,
+    "psychology": 70,
+    "persuade": 66,
+    "fast_talk": 52,
+    "intimidate": 38,
+    "charm": 62,
+    "stealth": 56,
+    "dodge": 56,
+    "climb": 45,
+    "jump": 44,
+    "swim": 48,
+    "brawl": 44,
+    "throw": 48,
+    "firearms": 54,
+    "first_aid": 55,
+    "medicine": 36,
+    "locksmith": 42,
+    "mechanical_repair": 32,
+    "navigate": 54,
+    "track": 50,
+    "credit_rating": 45,
+    "archaeology": 78,
+    "anthropology": 74,
+    "natural_world": 55,
+    "science": 58,
+    "electrical_repair": 28,
+    "drive_auto": 35,
+    "pilot": 15,
+    "disguise": 38,
+    "sleight_of_hand": 42,
+    "appraisal": 64,
+    "law": 40
+   },
+   "inventory": [
+    {
+     "id": "evelyn_silver_pistol",
+     "name": "银纹 .32 护身自动手枪",
+     "qty": 1,
+     "slot": "weapon",
+     "skill": "firearms",
+     "damage": "1d8",
+     "impale": true,
+     "description": "枪身刻有拉丁净邪短铭的小巧自动手枪，装填镀银铅芯弹（射击，伤害 1d8，可贯穿）。"
+    },
+    {
+     "id": "evelyn_velvet_cape",
+     "name": "暗红厚呢嵌银丝斗篷",
+     "qty": 1,
+     "slot": "armor",
+     "guard": 2,
+     "description": "内衬厚帆布与细银线的维多利亚高领斗篷，既挡海风亦略抗利爪与邪气（减伤 2）。"
+    },
+    {
+     "id": "evelyn_elder_ward",
+     "name": "五芒星灰岩旧印护符",
+     "qty": 1,
+     "slot": "tool",
+     "scene_tag": "occult_ward",
+     "skill_tags": [
+      "occult",
+      "cthulhu_mythos",
+      "history"
+     ],
+     "minutes_saved": 5,
+     "description": "传自密斯卡托尼克秘藏的灰岩五芒星旧印，用于穿越黑石结界与主持封潮仪轨（工具标签：occult_ward）。"
+    },
+    {
+     "id": "evelyn_respirator",
+     "name": "双滤罐防毒面具",
+     "qty": 1,
+     "slot": "tool",
+     "scene_tag": "gas_mask",
+     "skill_tags": [
+      "science",
+      "medicine",
+      "spot_hidden"
+     ],
+     "minutes_saved": 5,
+     "description": "随身携带的化学滤毒面罩，抵御罐头厂腐卤与海底硫磺瘴气（工具标签：gas_mask）。"
+    },
+    {
+     "id": "evelyn_medkit",
+     "name": "嗅盐与止血药囊",
+     "qty": 1,
+     "slot": "medical",
+     "heal": 4,
+     "charges": 2,
+     "skill_tags": [
+      "first_aid",
+      "medicine"
+     ],
+     "description": "装有镇静嗅盐、消毒碘酒与绷带的丝绒急救囊（2 次，每次恢复至多 4 HP）。"
+    }
+   ]
+  }
+ ],
+ "timed_tasks": [
+  {
+   "id": "task_midnight_tide",
+   "title": "00:30 午夜满潮封港前查明真相并撤离或封印暗礁",
+   "start_scene": "harbor_arrival",
+   "deadline": "00:30",
+   "warn_minutes": 30,
+   "expire_scene": "ending_tide_drowned"
+  },
+  {
+   "id": "task_shoggoth_surge",
+   "title": "修格斯狂潮倒灌！30分钟内突破潮汐隧道",
+   "minutes": 30,
+   "warn_minutes": 10,
+   "expire_scene": "ending_tide_drowned"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "harbor_arrival",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "雾港黑礁",
+   "place": "黑礁镇外港腐木码头 · 20:00",
+   "objective": "查明测绘员韦伯的去向，避开或通过码头盘查进入镇区",
+   "art": "rf_harbor_fog",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "personalize": true,
+   "text": "[[title:第一幕 · 雾港登岸与咸雾旅馆]][[bgm:deep_sea_oath]][[amb:ferry_fog]][[sfx:chapter_card]]老旧蒸汽渡轮拉响最后一声沙哑汽笛，生满红锈的铁锚砸进墨绿海水，把你（{{name}}，{{role}}）独自抛在黑礁镇的腐朽木栈桥上。\n\n连日海雾把岸坡上倾斜的双坡木屋与塌陷半截的红砖烟囱浸成铅灰色。半海里外的海面浮着一排锯齿状玄武岩黑礁，退潮露出的礁石表面泛着油亮青黑，秋末寒浪拍上去发出沉闷鼓响。\n\n船老大连木跳板都懒得系稳便催着水手绞起缆绳，灰白瞳仁不敢往镇北礼拜堂方向多瞥半眼。你按紧怀里托马斯·韦伯三日前发出的半封求救残电，潮湿电报纸的折痕里仍粘着几粒沉重发绿的异质金粉。\n\n前方防波堤煤气拱灯下站着两名套着黑油布雨衣的港务守卫，浆硬的领口死死扣到耳根，手里锻铁捕鲸叉的冷锋正横在栈桥唯一的木闸出口前。\n\n海潮顺着浸烂的橡木桩柱缓缓回抽，露出附着其上的惨白藤壶与发黑海鞘。整座黑礁镇不见半盏寻常人家的暖黄窗火，连远岸海鸥都刻意绕开那排锯齿黑礁盘旋啼叫。",
+   "choices": [
+    {
+     "label": "借着雾气掩护，先绕到栈桥边搁浅的铁壳拖网船旁勘查痕迹",
+     "to": "harbor_pier_inspect",
+     "minutes": 10,
+     "clue": "黑礁外港渡轮在晚八点后已全面停航",
+     "repeat_text": "拖网船舷依旧冷寂，铁缆上凝着厚重海盐霜。"
+    },
+    {
+     "label": "直接提灯走向防波堤哨卡，亮明来意准备入镇",
+     "to": "harbor_checkpoint",
+     "minutes": 5
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_rf_gas_lamp",
+     "x": 0.31,
+     "y": 0.34,
+     "label": "栈桥煤气灯",
+     "desc": "灯罩玻璃结满厚重盐霜，煤油火苗泛着病态青黄。灯柱铁箍下卡着几缕撕碎的粗布缆绳与干涸暗绿海藻，显是昨晚有人在此匆忙拖拽重物上岸。",
+     "clue": "黑礁外港煤气灯下的湿藻拖拽痕"
+    },
+    {
+     "id": "hs_rf_trawler_hull",
+     "x": 0.58,
+     "y": 0.49,
+     "label": "搁浅拖网船",
+     "desc": "锈蚀的铁壳船帮倾覆在浅滩黑水里，舷窗木板被从内侧钉死。船底排水孔正渗出夹杂细微暗金亮屑的浊水，铁锚链条上挂满尖锐的惨白藤壶。",
+     "clue": "拖网船排水孔渗出的暗金碎屑"
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "第一幕 · 潮止之前",
+    "color_gel": "noir_mono",
+    "match_cut": false
+   },
+   "low_san_alt": "[[title:第一幕 · 潮止之前]][[bgm:deep_sea_oath]][[amb:ferry_fog]]汽船鸣响的三声长笛在雾里拖出奇怪的顿挫——听仔细些，长短短的节奏拼出来的正是你的姓氏。\n\n跳板收回的瞬间，栈桥木板上早已落着两串朝着镇里走去的湿脚印，鞋跟磨损的斜度与你的右靴分毫不差。"
+  },
+  {
+   "id": "harbor_pier_inspect",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "铁壳残船",
+   "place": "外港南侧泊位",
+   "objective": "从渔船与货箱中寻找韦伯登岸后的蛛丝马迹",
+   "art": "rf_harbor_fog",
+   "mood": "tense",
+   "speaker": "旁白",
+   "event": true,
+   "event_pool": [
+    "ev_webbed_print",
+    "ev_gold_shaving",
+    "ev_distant_horn"
+   ],
+   "text": "[[sfx:echo_water]]搁浅在浅滩淤泥里的铁壳拖网船「海鸥号」斜斜歪向防波堤，船帮剥落的铅漆下露出一串用焦油草草涂盖过的阿卡姆旧注册号，锈穿的排水孔正滴滴答答漏出粘稠绿水。\n\n甲板货舱的橡木盖板被人匆忙掀开半边。几只刷着「马什港务特许」黑印的盐渍木箱堆在缆桩旁，箱板接缝间塞满湿漉漉的深海巨藻与黑礁玄武岩碎渣，却不见半片鱼鳞或冰块。\n\n你蹲身凑近锈蚀舷梯，在第三级木踏板边沿摸到一抹尚未风干的青灰冷液。踏板缝隙还卡着半枚被重靴踩弯的黄铜测绘罗盘外环，内圈清晰刻着海事协会的缩写字母「T.W.」。\n\n栈桥那头的煤气灯柱后传来胶靴碾过湿砂的钝响，守卫随时可能巡视到这处泊位。\n\n甲板缝隙里散落着几片指甲盖大小的青灰鱼鳞，质地坚硬如抛光贝壳，绝非新英格兰近海任何鳕鱼或鲭鱼所能长出。潮水在铁壳船底敲出空洞回响，提醒你渡轮早已彻底驶离雾墙。",
+   "choices": [
+    {
+     "label": "细查货箱封条与罗盘铜环（侦查 / 估价 / 潜行）",
+     "to": "harbor_checkpoint",
+     "minutes": 10,
+     "clue": "港务特许木箱运载非鱼类暗礁湿石与金屑",
+     "check": {
+      "skill": "spot_hidden",
+      "difficulty": "regular",
+      "fail": "harbor_checkpoint_caught",
+      "pushable": true,
+      "push_fail": "harbor_checkpoint_caught",
+      "great": {
+       "to": "harbor_town_square",
+       "clue": "码头南侧排水石拱可直通走私暗渡码头",
+       "text": "你不仅认出铜环属于韦伯的测绘罗盘，更顺着箱底湿泥望见栈桥下方藏着一道通往走私暗渡码头的低矮石拱。"
+      },
+      "alternatives": [
+       {
+        "skill": "appraisal",
+        "difficulty": "regular",
+        "label": "鉴定箱缝暗金残屑"
+       },
+       {
+        "skill": "stealth",
+        "difficulty": "regular",
+        "label": "潜近抄录货单编号"
+       }
+      ]
+     },
+     "repeat_text": "货箱里的湿泥与海藻已被你翻检清楚，不宜久留。"
+    },
+    {
+     "label": "收起罗盘铜环，径直前往防波堤哨卡",
+     "to": "harbor_checkpoint",
+     "minutes": 5
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_rf_trawler_mast",
+     "x": 0.62,
+     "y": 0.35,
+     "label": "焦油涂改船桅",
+     "desc": "主桅铁架上悬着一盏熄灭的防风信号灯，船舱顶盖用厚重焦油粗暴涂抹了原有的阿卡姆注册号，显然这艘船长期替港务署偷运不能见光的货物。",
+     "clue": "拖网船船桅的焦油涂改注册号"
+    }
+   ]
+  },
+  {
+   "id": "harbor_checkpoint",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "防波堤哨卡",
+   "place": "黑礁码头入镇闸口",
+   "objective": "通过港务守卫盘查，进入黑礁镇中心",
+   "art": "rf_harbor_fog",
+   "mood": "tense",
+   "speaker": "港务守卫",
+   "text": "[[bgm:investigation_tense]][[sfx:ferry_bell]]两盏蒙着盐霜的煤油马灯猛地抬高，惨黄火苗映出两名守卫窄长塌陷的双颊、扁平宽鼻，以及几乎不曾眨动的浑浊灰眼。领头的男人喉结位置低得反常，开口时夹杂湿重痰音：\n\n「外乡人？秋末风暴天渡轮不接散客。西拉斯港务官下了死令，入夜后没港务署批条不准踏进主街半步——把你手提皮箱放地上打开，证件和信件全交出来核验。」\n\n另一名守卫无声移步截断你的退路，生锈锻铁捕鲸叉尖距你肋骨不过两尺，黑油布袖口下露出的手背皮肤粗糙发灰，指缝间甚至隐约连着发白皮膜。\n\n然而领头守卫瞥向你精致羊毛大衣翻领和怀表金链的刹那，那双死鱼般的眼珠在贪婪与警觉之间明显晃动了一下。\n\n寒雨顺着铁栅顶端的铜钉成串滴落，砸在石板上碎成冰冷盐雾。守卫领口内侧隐约渗出一丝湿滑水光，他每一次呼吸都带着海滩低潮时的泥腥浊音，令人不敢轻易移开目光。",
+   "choices": [
+    {
+     "label": "塞给守卫一叠美钞打点通关（贿赂 $60，信用评级可享折让与加骰）",
+     "to": "harbor_checkpoint_bribed",
+     "minutes": 5,
+     "bribe": {
+      "contact": "silas",
+      "cost": 60,
+      "trust": 1,
+      "clue": "码头守卫透露韦伯曾与港务官在咸雾旅馆激烈争执",
+      "to": "harbor_checkpoint_bribed"
+     }
+    },
+    {
+     "label": "亮出波士顿海事保险公函，以查验沉船赔付为由强硬施压（话术 / 威吓 / 说服）",
+     "to": "harbor_town_square",
+     "minutes": 10,
+     "clue": "黑礁港务守卫奉命拦截所有追查沉船的外来调查员",
+     "check": {
+      "skill": "fast_talk",
+      "difficulty": "regular",
+      "fail": "harbor_checkpoint_caught",
+      "pushable": true,
+      "push_fail": "harbor_checkpoint_caught",
+      "alternatives": [
+       {
+        "skill": "intimidate",
+        "difficulty": "regular",
+        "label": "以联邦海事稽查名义震慑"
+       },
+       {
+        "skill": "persuade",
+        "difficulty": "regular",
+        "label": "以理赔巨款诱导放行"
+       }
+      ]
+     },
+     "repeat_text": "守卫已记住你的保险公函，只敢在背后阴沉盯着你的背影。"
+    },
+    {
+     "label": "退回浓雾边缘，趁浪声掩护从防波堤侧梯翻越入镇（潜行 / 攀爬）",
+     "to": "harbor_town_square",
+     "minutes": 10,
+     "check": {
+      "skill": "stealth",
+      "difficulty": "regular",
+      "fail": "harbor_checkpoint_caught",
+      "pushable": true,
+      "push_fail": "harbor_checkpoint_caught",
+      "alternatives": [
+       {
+        "skill": "climb",
+        "difficulty": "regular",
+        "label": "攀越防波堤外侧铁梯"
+       }
+      ]
+     }
+    },
+    {
+     "label": "假装记错码头折返南侧泊位，再另寻潜入空隙",
+     "to": "harbor_pier_inspect",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "harbor_checkpoint_bribed",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "湿潮钞票",
+   "place": "防波堤闸口内侧",
+   "objective": "带着守卫透露的情报前往黑礁镇主街",
+   "art": "rf_harbor_fog",
+   "mood": "calm",
+   "speaker": "港务守卫",
+   "clue": "码头守卫透露韦伯曾与港务官在咸雾旅馆激烈争执",
+   "text": "[[sfx:trust_up]]挺括的联邦钞票迅速滑进黑油布袖口，连一声多余的纸响都没漏出。领头守卫歪着头把指尖在湿冷衣襟上抹了两下，抬手制止了身旁同伴，压低含混嗓音朝主街东侧的褪色招牌偏了偏下巴：\n\n「波士顿老爷既然懂规矩，咱们也好说话。记住，天黑后少往镇北黑石礼拜堂和镇西老鱼罐头厂瞎转悠——那儿不是外地人该看的热闹。」\n\n「你要找那个戴圆框眼镜、背着铜三角架的测绘员？前天傍晚他在咸雾旅馆前厅跟西拉斯港务官吵得差点掀翻红木桌，天没亮他的行李箱就被验关员搬进港务署后头货棚锁起来了。」\n\n生锈铁栅门吱呀推开一道窄缝。裹着海盐与陈腐海藻味的风浪扑面而来，主街稀疏的煤气灯在厚重冷雾里晕开惨白光环。\n\n你回头瞥见守卫把那叠钞票连同几枚海螺币一并塞进油布暗袋，重新拉紧高领缩回拱灯阴影。潮湿青石路沿坡向上延伸，两旁倾斜木屋的阁楼尖顶在浓雾里排列成沉默锯齿。",
+   "choices": [
+    {
+     "label": "记住港务署货棚与咸雾旅馆的线索，步入黑礁镇雾钟广场",
+     "to": "harbor_town_square",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "harbor_checkpoint_caught",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "渔叉拦路",
+   "place": "防波堤石阶",
+   "objective": "摆脱守卫纠缠并潜入黑礁镇",
+   "art": "rf_harbor_fog",
+   "mood": "danger",
+   "speaker": "港务守卫",
+   "text": "[[sfx:hurt]][[shake]]守卫喉间挤出一声沙哑尖哨，手中捕鲸叉木柄横扫过来，直砸你的胸肋！你在湿滑长满绿苔的条石阶上急步侧闪，左肩仍被沉重橡木叉杆狠狠擦中，一阵钝痛顺着锁骨炸开，背包铜扣险些崩断。\n\n防波堤那头立刻响起急促胶靴踏水声与杂乱喊叫。你趁一阵浓白海雾翻过防波堤灯柱的刹那俯身滚翻，翻越低矮烂木鱼栏，顺着堆满干枯蟹壳的窄巷疾掠两百步。\n\n直到身后手电光束被错综倾斜的木屋墙角彻底截断，你才扶着冰冷石壁缓缓吐出一口白气，拐进寂静死沉的黑礁镇雾钟广场。\n\n肩头隔着大衣传来阵阵抽痛，刚才擦过耳际的锻铁捕鲸叉锋刃仍留着淡淡咸腥。暗巷两旁钉死的百叶窗后偶尔传出木板轻响，整座渔港早已把你当作闯入禁地的猎物。",
+   "choices": [
+    {
+     "label": "压低大衣领口稳住呼吸，观察镇中心广场周边建筑",
+     "to": "harbor_town_square",
+     "minutes": 10
+    }
+   ]
+  },
+  {
+   "id": "harbor_town_square",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "黑礁镇雾钟广场",
+   "place": "黑礁镇中心广场",
+   "objective": "调查咸雾旅馆、港务署、走私栈桥、罐头厂、礼拜堂与断崖灯塔",
+   "art": "rf_harbor_fog",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "event": true,
+   "event_pool": [
+    "ev_curtain_eyes",
+    "ev_weber_cufflink",
+    "ev_warm_rum",
+    "ev_tide_bell"
+   ],
+   "time_text": [
+    {
+     "after": "22:00",
+     "text": "[[sfx:ferry_bell]]广场干涸石喷泉边缘已经结了一层湿冷海盐壳，镇北传来七声沉闷异常的青铜潮钟，提着马灯的巡街打手正沿暗巷缓慢合拢。"
+    },
+    {
+     "after": "23:30",
+     "text": "[[sfx:clock_warning]]狂风将街角钉死的百叶窗吹得噼啪狂响，午夜满潮迫在眉睫，北岸礁道已在咆哮黑浪间露出锯齿般的玄武岩长堤。"
+    }
+   ],
+   "text": "[[bgm:investigation_calm]][[amb:echo_rain]]黑礁镇中心是一座龟裂青石铺就的雾钟广场，四面歪斜的维多利亚木楼大多钉满交叉木板，剥落的漆皮像干死鱼鳞挂在檐下，只在二楼百叶窗缝后偶尔闪过毫无生气的灰白眼影。\n\n广场东侧挑着「咸雾旅馆」褪色铁牌，窗格透出昏黄油灯光；南坡是挂着铜锚徽记的「马什港务署」，以及藏在腐朽木板道下方的「走私石拱栈桥」；镇西矗立着塌陷半截烟囱的「废弃红砖鱼罐头厂」。\n\n向北望去，漆黑玄武岩砌筑的「达贡秘仪会礼拜堂」尖顶隐没在雨云里，更远处的海岸悬崖尽头，一座百尺石砌风暴灯塔正闪烁冷光。怀表秒针在冷雨中滴答推进，00:30 午夜满潮封港前，每一分钟都必须落到实处。\n\n广场中央那座维多利亚铸铁雾钟早已锈蚀停摆，钟体表面却爬满本该长在海底礁盘上的暗绿海苔。远处每逢风势稍歇，便能听见北岸浪涛撞击玄武岩洞窟的低沉轰鸣。",
+   "choices": [
+    {
+     "label": "前往东侧【咸雾旅馆】，打探韦伯客房并面见港务官西拉斯",
+     "to": "boarding_house_parlor",
+     "minutes": 5
+    },
+    {
+     "label": "前往南坡【马什港务署】，核查海关扣押货棚与走私总账",
+     "to": "harbor_office_entry",
+     "minutes": 5
+    },
+    {
+     "label": "穿过木板道下方拱洞，探访【走私暗渡码头】（商店补给 / 船只撤离）",
+     "to": "smuggler_dock_hub",
+     "minutes": 5
+    },
+    {
+     "label": "前往镇西【废弃红砖鱼罐头厂】，追查暗礁货单与失踪底片",
+     "to": "cannery_gate",
+     "minutes": 10
+    },
+    {
+     "label": "前往镇北【达贡秘仪会黑石礼拜堂】，探查深海血誓仪轨",
+     "to": "church_courtyard",
+     "minutes": 10
+    },
+    {
+     "label": "沿悬崖石阶前往【黑礁风暴灯塔】，寻找老守塔人扎多克与无线电台",
+     "to": "lighthouse_approach",
+     "minutes": 10
+    },
+    {
+     "label": "直赴镇北退潮礁岸【魔鬼暗礁栈道枢纽】（终局封印或撤离抉择）",
+     "to": "reef_causeway_hub",
+     "minutes": 10
+    }
+   ]
+  },
+  {
+   "id": "boarding_house_parlor",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "咸雾旅馆前厅",
+   "place": "咸雾旅馆一楼客厅",
+   "objective": "盘问港务官西拉斯·马什，识破其谎言并进入韦伯客房",
+   "art": "rf_boarding_house",
+   "mood": "tense",
+   "speaker": "西拉斯·马什",
+   "psychology": {
+    "speaker": "西拉斯·马什",
+    "difficulty": "regular",
+    "truth": "西拉斯自称韦伯前天一早便乘邮车离开黑礁镇，但那完全是撒谎。",
+    "lie_tell": "他说话时眼睑始终未曾眨动，僵硬的食指下意识敲击着杯沿盐霜，高挺硬领下隐约渗出一丝冰冷水渍——韦伯根本没离开，行李正被锁在港务署货棚里。",
+    "clue": "心理学识破：西拉斯谎称韦伯已离镇，实则扣押了韦伯行李"
+   },
+   "text": "[[bgm:investigation_tense]][[show:npc_rf_silas:right]][[expr:npc_rf_silas:smirk]]咸雾旅馆墙纸早被常年海盐泡得起泡卷边，壁炉里仅剩几截冒着白烟的潮湿浮木，火光有气无力地舔着熏黑石砖。红木长桌后坐着黑礁港务官西拉斯·马什，藏青海事制服肩章氧化发暗，浆得异常挺硬的白领圈死死箍住脖颈。\n\n他端起一杯浮着细白盐沫的清水，那双间距过宽、微突如玻璃珠的灰绿眼眸一动不动地锁定你，苍白唇角拉出礼貌而冰冷的弧度：\n\n「波士顿海事协会的专员？真是不巧。你找的托马斯·韦伯先生前天清晨就搭早班邮车回阿卡姆去了。他大概受不了海风湿气，夜里胡言乱语说暗礁底下有古钟在响，我便好心劝他早点回城歇养。」\n\n说完，他抬手示意佝偻门童合上旅客登记簿，修长苍白的指节在桌面漆黑绒布上敲出不紧不慢的节拍，显然绝不想让你踏上二楼吱呀作响的木楼梯。\n\n客厅壁挂的老式航海挂钟指针停在零时三十分，钟摆却仍自顾自缓慢摇晃。炉台上方悬着一艘双桅捕鲸船油画，画布角落的潮汐水色被颜料涂成近乎黑绿的病态浓墨。",
+   "choices": [
+    {
+     "label": "当面质问邮车班次与电报邮戳，借机逼问韦伯去向（心理学 / 法律 / 说服）",
+     "to": "boarding_house_silas_pressed",
+     "minutes": 10,
+     "trust": {
+      "silas": -1
+     },
+     "check": {
+      "skill": "psychology",
+      "difficulty": "regular",
+      "fail": "boarding_house_silas_brushoff",
+      "pushable": true,
+      "push_fail": "boarding_house_silas_brushoff",
+      "great": {
+       "to": "boarding_house_silas_pressed",
+       "clue": "西拉斯颈侧硬领下藏着疑似鳃裂的细长褶痕",
+       "text": "你在油灯光斜切他颈部的刹那看清硬领边缘一道湿润发青的细裂褶痕，西拉斯察觉你的视线，冷峻面具瞬间裂开一丝寒意。"
+      },
+      "alternatives": [
+       {
+        "skill": "law",
+        "difficulty": "regular",
+        "label": "以海事失踪案扣押条例施压"
+       },
+       {
+        "skill": "persuade",
+        "difficulty": "regular",
+        "label": "以保险理赔金分成利诱配合"
+       }
+      ]
+     },
+     "repeat_text": "西拉斯不再多言，只以冰冷目光示意你尽早离开黑礁镇。"
+    },
+    {
+     "label": "假意顺从西拉斯的说法，随后趁门童端茶溜上二楼韦伯旧客房",
+     "to": "weber_room",
+     "minutes": 5
+    },
+    {
+     "label": "暂离咸雾旅馆，返回黑礁镇雾钟广场",
+     "to": "harbor_town_square",
+     "minutes": 5
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_rf_window_salt",
+     "x": 0.29,
+     "y": 0.41,
+     "label": "渗盐尖拱窗",
+     "desc": "雨水顺着哥特铅格玻璃疯狂淌下，窗框木缝里嵌着几粒比纯金更沉重的暗绿碎屑。隔着白浪望向远海，锯齿状魔鬼暗礁的轮廓正随退潮渐渐浮出水面。",
+     "clue": "旅馆窗台刮下的暗礁异质金粉"
+    },
+    {
+     "id": "hs_rf_oil_lamp",
+     "x": 0.69,
+     "y": 0.51,
+     "label": "铜罩煤油灯",
+     "desc": "灯罩玻璃发烫，红木桌上的空白登记纸边缘留有一道湿冷的五趾压印。墨水瓶塞未曾盖严，旁边鹅毛笔尖还残留着尚未干透的深蓝海盐墨渍。",
+     "clue": "咸雾旅馆桌面残留的湿冷手印"
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "无眨之瞳",
+    "color_gel": "cold_fluorescent",
+    "match_cut": false
+   },
+   "low_san_alt": "[[show:npc_rf_silas:right]][[expr:npc_rf_silas:smirk]]壁炉里的浮木无声燃成冷青色。西拉斯端杯望向你时，唇角弧度丝毫未变，可尖拱窗玻璃的反光里，你清楚看见红木桌后一共站着两个人——另一个贴在你背后半步，替你数着呼吸。\n\n「前天傍晚您不是刚来过么？」他用温和得出奇的语气轻声说，「您还说自己喜欢听暗礁底下的钟声。」"
+  },
+  {
+   "id": "boarding_house_silas_pressed",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "裂开的伪装",
+   "place": "咸雾旅馆红木桌前",
+   "objective": "趁西拉斯失神夺取客房钥匙线索",
+   "art": "rf_boarding_house",
+   "mood": "tense",
+   "speaker": "西拉斯·马什",
+   "clue": "黑礁镇通往内陆的邮车早在三日前就已停运",
+   "text": "[[expr:npc_rf_silas:tense]][[sfx:clue]]你把邮戳日期和暴雨冲断北岸州际公路的市政通报轻拍在红木桌上——三天来根本没有任何一班邮车驶离黑礁镇，连电报线路也在韦伯发完半封急电后被人刻意剪断。\n\n西拉斯僵硬的脸颊肌肉微微抽动，喉间发出一声极短促的湿哑气音。他缓缓放下水杯，指腹用力摩挲桌面那枚扭曲暗金鱼鳞镇纸，眼底那层虚假的绅士客套彻底褪净：\n\n「波士顿来的调查员，总爱在涨潮夜里把鼻子伸进不该闻的盐水里。既然你非要翻看韦伯先生失常前留下的废纸，二楼七号房没上锁——自己上去看个够吧。」\n\n他起身整理大衣袖口，临走前冷冷回眸：「只是记住一句忠告，午夜以后千万别把耳朵贴在朝海的玻璃窗上。」[[hide:npc_rf_silas]]说完他拂袖迈进通往港务署的雨夜侧廊。\n\n西拉斯离座时木椅脚在地板划出刺耳摩擦声，红木桌面那只未喝完的清水杯沿留下一圈发白盐渍。门童低着歪斜的头颅不敢看你，慌忙抓起抹布擦拭他刚才按过的黑绒桌垫。",
+   "choices": [
+    {
+     "label": "趁西拉斯离开，立刻登上二楼彻底勘验七号客房",
+     "to": "weber_room",
+     "minutes": 5
+    },
+    {
+     "label": "先退出旅馆前厅，返回黑礁镇雾钟广场",
+     "to": "harbor_town_square",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "boarding_house_silas_brushoff",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "冷硬逐客",
+   "place": "咸雾旅馆走廊",
+   "objective": "另寻时机潜入二楼七号客房",
+   "art": "rf_boarding_house",
+   "mood": "tense",
+   "speaker": "西拉斯·马什",
+   "text": "[[expr:npc_rf_silas:mad]][[sfx:trust_down]]西拉斯唇角礼貌的假笑彻底收起，重重扣下桌畔黄铜手铃。前厅暗门瞬间转出两名脖子粗短、十指肿胀发白的渔港壮汉，提着沉重木棒一左一右堵住楼梯口。\n\n「没有郡法院正式搜查令，波士顿保险协会的跑腿在黑礁镇不过是个不受欢迎的闯入者。咸雾旅馆今夜早已客满，请您自重，别逼我请港务巡逻队送您回防波堤。」\n\n[[hide:all]]你在沉重冷视下被迫退到滴雨的木廊外。绕过门柱抬头一望，却见二楼朝海那扇刷着暗绿油漆的百叶窗虚掩着一道三指窄缝，窗台下方正巧紧贴着一根锈迹斑斑但依然牢靠的铸铁雨水管。\n\n旅馆门廊的煤油风灯被海风吹得左右乱摆，将你湿透的影子拉长又揉碎在青石阶上。二楼那扇虚掩的绿漆百叶窗在风雨中轻轻叩击木框，正像是在为后来者留出唯一缺口。",
+   "choices": [
+    {
+     "label": "绕到旅馆背风后墙，沿铸铁雨水管翻进二楼七号客房",
+     "to": "weber_room",
+     "minutes": 10
+    },
+    {
+     "label": "暂避锋芒，返回黑礁镇雾钟广场",
+     "to": "harbor_town_square",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "weber_room",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "七号客房勘验",
+   "place": "咸雾旅馆二楼七号房",
+   "objective": "细致勘验失踪测绘员韦伯的房间，提取物证与暗金粉",
+   "art": "rf_boarding_house",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "inspection": [
+    {
+     "title": "窗台暗绿金粉",
+     "text": "潮湿木窗槽缝里嵌着几粒沉重得反常的暗绿金屑，与电报折痕里的金属成分完全吻合。",
+     "at": [
+      0.22,
+      0.36
+     ],
+     "choice": 0
+    },
+    {
+     "title": "绒布下的鱼鳞饰件",
+     "text": "桌面天鹅绒垫压着半截断裂的扭曲金鳞吊坠，雕工绝非人类已知任何文明的制式。",
+     "at": [
+      0.58,
+      0.62
+     ],
+     "choice": 0
+    },
+    {
+     "title": "床板松动夹层",
+     "text": "靠墙木床腿有一道新鲜撬痕，床板夹层里藏着半张浸水海图与测绘笔记。",
+     "at": [
+      0.8,
+      0.72
+     ],
+     "choice": 1
+    }
+   ],
+   "text": "[[bgm:investigation_calm]][[hide:all]]二楼七号客房显然遭人仓促搜检过。铜罩油灯灯芯焦黑发冷，摊开的廉价手提箱里只剩几件褶皱衬衣，所有测绘底片、罗盘与海图册全部不翼而飞，床垫被人用短刀划开两道整齐口子。\n\n朝海窗台积着一汪咸雨水，木框凹槽卡着几粒沉重发绿的异质金粉；红木桌天鹅绒垫上却孤零零摆着一块沾泥的怪异金属残片，纹理扭曲如层叠海藻与鱼鳃，像是从某顶华贵冠冕上生生掰下来的。\n\n墙角立着一盏未曾熄透余温的防爆煤油风暴强光灯。门外腐朽木梯隐约传来缓慢沉重的脚步声，你必须争分夺秒提取证物。\n\n潮湿床脚滚落着半截咬扁的铜铅笔头，以及几张被撕碎丢进痰盂的电报底稿，上面残存着「十二寻」「活体」「勿信马什」等零星断词，足见韦伯离房前已觉察灭顶杀机。",
+   "choices": [
+    {
+     "label": "刮取窗台暗绿金粉并检查床板夹层暗格（侦查 / 考古学 / 神秘学）",
+     "to": "weber_room_notes",
+     "minutes": 10,
+     "clue": "旅馆窗台刮下的暗礁异质金粉",
+     "check": {
+      "skill": "spot_hidden",
+      "difficulty": "regular",
+      "fail": "weber_room_ambush_dodge",
+      "pushable": true,
+      "push_fail": "weber_room_ambush_dodge",
+      "great": {
+       "to": "weber_room_notes",
+       "clue": "韦伯暗记：红砖罐头厂三号卤槽藏有海底底片",
+       "text": "你一眼识破韦伯藏在床头板背面的铅笔微雕暗号：他把最关键的一卷暗礁底片藏在了西区红砖鱼罐头厂的三号盐卤槽夹层。"
+      },
+      "alternatives": [
+       {
+        "skill": "archaeology",
+        "difficulty": "regular",
+        "label": "以考古拓片手法提取暗纹"
+       },
+       {
+        "skill": "occult",
+        "difficulty": "regular",
+        "label": "辨识绒布鱼鳞饰件的非人纹饰"
+       }
+      ]
+     },
+     "repeat_text": "床板夹层与窗台金粉已妥善装袋封存。"
+    },
+    {
+     "label": "顺手收起桌角暗金残片与墙角留下的【防爆煤油风暴强光灯】（工具标签：light）",
+     "to": "weber_room_notes",
+     "minutes": 5,
+     "take": "storm_lantern_pro",
+     "clue": "旅馆窗台刮下的暗礁异质金粉",
+     "repeat_text": "强光风暴灯已在行囊里，油槽充盈。"
+    },
+    {
+     "label": "听见楼梯声逼近，迅速推门撤回镇中心雾钟广场",
+     "to": "harbor_town_square",
+     "minutes": 5
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_rf_wall_peel",
+     "x": 0.53,
+     "y": 0.33,
+     "label": "剥落盐霜壁纸",
+     "desc": "暗花墙纸被海盐水汽鼓起大片霉斑，剥落处露出前人用小刀急促刻下的箭头与「三号卤槽」字样，笔锋歪斜凌乱，显是韦伯临被破门前留下的暗号。",
+     "clue": "韦伯暗记：红砖罐头厂三号卤槽藏有海底底片"
+    }
+   ],
+   "low_san_alt": "油灯灯芯明明已经焦冷，桌角那本测绘残页的纸面却微微发潮。翻到末页，原先属于托马斯·韦伯的潦草笔迹不知何时变成了你的字迹，落款日期写着明年的十一月十四日。\n\n朝海玻璃窗外传来极轻的三声指节叩击声，位置恰好在二楼悬空处。"
+  },
+  {
+   "id": "weber_room_notes",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "浸水测绘残页",
+   "place": "七号客房床畔",
+   "objective": "梳理韦伯失踪前留下的三条线索指向",
+   "art": "rf_boarding_house",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "clue": "韦伯日记残页：直指港务署铁柜、罐头厂与灯塔地窖",
+   "text": "[[sfx:clue]]你探手摸进床板松动夹层，扯出半本被海水泡胀卷曲的牛皮测绘日记。墨水在末尾晕成蓝黑水渍，握笔手势显然因极度惊恐而剧烈颤抖：\n\n「11月11日：魔鬼暗礁水下十二寻绝非天然玄武岩，那是一整排对称排列、雕满浮雕的巨型绿色石柱。我冒死潜拍了三张湿板底片，藏进镇西废弃鱼罐头厂的三号盐卤槽夹层。」\n\n「11月12日：西拉斯扣走了我的测绘箱，今晚我必须去找南坡走私码头那个叫米拉的女人借装甲艇逃命——如果我失联，来人务必先撬开港务署的铸铁总账柜，再去查北岸风暴灯塔底下的水淹地窖！」\n\n日记末页画着一只棱角分明的五芒星符号，旁边重重划破纸背写着「00:30 满潮大誓」六个字。\n\n日记末页夹着一片压平的暗褐色海带标本，叶片纹理间竟嵌着极细微的绿金金属丝。楼下前厅传来沉重铁门插销落锁声，咸雾旅馆今夜注定不会再有半刻安宁。",
+   "choices": [
+    {
+     "label": "将测绘残页收入证物袋，返回广场分头追查港务署、走私码头与罐头厂",
+     "to": "harbor_town_square",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "weber_room_ambush_dodge",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "门缝黑影",
+   "place": "咸雾旅馆二楼外廊",
+   "objective": "躲避旅馆打手搜捕并脱身",
+   "art": "rf_boarding_house",
+   "mood": "danger",
+   "speaker": "旁白",
+   "clue": "韦伯日记残页：直指港务署铁柜、罐头厂与灯塔地窖",
+   "text": "[[sfx:hurt]][[shake]]你刚撬开床板夹层一角，七号房的黄铜锁舌猛地咔哒弹响！两名提着锻铁撬棍与鱼叉的旅馆打手撞门扑入，喉间发出嘶哑低吼，一棍砸碎了红木桌上的玻璃油灯。\n\n碎玻璃混着冰冷煤油四处飞溅。你一把抄起散落在床单上的几张浸水测绘日记残页，撞开朝海百叶窗，双手扣住锈迹湿滑的铸铁雨水管急滑落地。\n\n脚跟在雨浸鹅卵石上狠狠一震，痛意直窜膝弯，但你借着浓雾疾掠转出旅馆后巷，总算把楼上暴怒的砸窗声甩在身后。\n\n雨水把你滑落雨水管时磨破的掌心冲得生疼，楼上七号房破碎的百叶窗后已探出两张惨白扭曲的脸孔。你把抢出的浸水日记塞进内衣防潮袋，借黑雾掩护迅速脱离旅馆街区。",
+   "choices": [
+    {
+     "label": "收起抢出的日记残页，迅速折返黑礁镇雾钟广场",
+     "to": "harbor_town_square",
+     "minutes": 10
+    }
+   ]
+  },
+  {
+   "id": "harbor_office_entry",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "马什港务署外廊",
+   "place": "南坡海事港务署",
+   "objective": "设法进入海关扣押货棚与港务官铁柜档案室",
+   "art": "rf_harbor_office",
+   "mood": "tense",
+   "speaker": "值班验关员",
+   "text": "[[bgm:investigation_tense]][[amb:echo_rain]]马什港务署是一栋青灰条石砌筑的哥特尖窗老屋，冷雨顺着拱形窗格与铜制晴雨表直往下淌。柜台后坐着一名眼袋深重、嘴角下垂的年轻验关员，正神色不安地擦拭一只印有波士顿海事徽记的旧铜锁。\n\n北墙巨幅新英格兰海图上钉满数十枚暗红大头针，针尖连线无一例外汇聚在两海里外的魔鬼暗礁；柜台后方虚掩着厚重橡木门，门缝里隐约可见西拉斯档案室墙角那口刷着黑漆的铸铁总账保险柜。\n\n验关员听见铜门铃轻响，慌忙用脚把一只湿漉漉的帆布皮箱顶进柜台阴影，脸色发白地盯着你的大衣口袋。\n\n港务署墙角立着一只盛满海水的玻璃标本缸，里面泡着几块造型扭曲的青灰礁石，石面依稀可见人工凿刻的尖锐几何纹路。挂墙晴雨表的铜指针死死压在「强风暴」刻度底端。",
+   "choices": [
+    {
+     "label": "不动声色推过一沓美钞贿赂验关员，买通货棚钥匙与半小时清场（贿赂 $80）",
+     "to": "harbor_office_bribed",
+     "minutes": 5,
+     "bribe": {
+      "contact": "silas",
+      "cost": 80,
+      "trust": 1,
+      "clue": "验关员放行：取得海关货棚钥匙与账房清场窗口",
+      "to": "harbor_office_bribed"
+     }
+    },
+    {
+     "label": "绕到港务署后窗，撬开百叶插销潜入海关货棚（开锁 / 潜行）",
+     "to": "harbor_office_shed",
+     "minutes": 10,
+     "check": {
+      "skill": "locksmith",
+      "difficulty": "regular",
+      "fail": "harbor_office_alarm",
+      "pushable": true,
+      "push_fail": "harbor_office_alarm",
+      "alternatives": [
+       {
+        "skill": "stealth",
+        "difficulty": "regular",
+        "label": "趁换班空隙潜入侧门"
+       }
+      ]
+     }
+    },
+    {
+     "label": "暂不惊动港务署，返回黑礁镇雾钟广场",
+     "to": "harbor_town_square",
+     "minutes": 5
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_rf_wall_map",
+     "x": 0.32,
+     "y": 0.34,
+     "label": "暗红标针海图",
+     "desc": "羊皮海图上钉着二十余枚暗红大头针，针尖连线无一例外指向魔鬼暗礁十二寻深水沟。图角注明近五年失踪商船的吨位，船员生还数栏却全部画着零。",
+     "clue": "港务署暗红标针指向魔鬼暗礁深水沟"
+    },
+    {
+     "id": "hs_rf_office_safe",
+     "x": 0.58,
+     "y": 0.46,
+     "label": "铸铁总账保险柜",
+     "desc": "黑漆铆钉铁柜门缝顶角细细缠着一根警报铜丝，黄铜拨盘刻着奇特的潮汐与星象刻度。柜底石板上留有反复拖移沉重金属砖块的浅白划痕。",
+     "clue": "港务署铁柜装有警报铜丝与重金属压痕",
+     "requires_tool_tag": "lockpick"
+    }
+   ],
+   "low_san_alt": "北墙巨幅海图上的暗红大头针没有少，只是每一枚针帽都朝你微微偏转过来。年轻验关员低头擦拭那把铜锁，嘴里机械地重复着同一句：「没来过，没锁过，早走了。」\n\n你盯着柜台台历看了三秒——今天的日期被红笔划掉，旁边只填着你自己的登岸时辰。"
+  },
+  {
+   "id": "harbor_office_bribed",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "钞票开路",
+   "place": "港务署柜台后",
+   "objective": "趁验关员离岗查验货棚并撬开总账铁柜",
+   "art": "rf_harbor_office",
+   "mood": "calm",
+   "speaker": "值班验关员",
+   "text": "[[sfx:trust_up]]验关员喉结猛地滚动一下，左右扫视雨夜长街，飞快把厚实美钞塞进羊毛马甲内袋。他脸上的僵硬警惕顿时化作如释重负的苦笑，顺手将一串系着红布条的黄铜钥匙轻推到铜台历底下：\n\n「我父母是二十年前才搬来黑礁的外地人，我早受够西拉斯老爷那些见不得光的勾当了。我去街角小酒馆喝二十分钟热咖啡，屋里什么都没发生过。」\n\n他抓起油布雨帽压低帽檐，临出门前又压低嗓音指指里屋：「后间货棚左架第二格是测绘员韦伯的浸盐箱子，总账保险柜在档案室北墙——柜缝挂了报警铜丝，千万别蛮撬！」\n\n验关员的胶靴踏水声很快消失在长街浓雾里。柜台台历停在十一月十四日，今日栏用红铅笔重重画了一个圆圈，旁边只写了两个令人生寒的字母缩写：「D.S. — 00:30」。",
+   "choices": [
+    {
+     "label": "立刻打开后间海关货棚，检查韦伯被扣押的测绘箱",
+     "to": "harbor_office_shed",
+     "minutes": 5
+    },
+    {
+     "label": "直接步入里屋档案室，破解港务官的铸铁总账保险柜",
+     "to": "harbor_office_vault",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "harbor_office_shed",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "浸盐测绘箱",
+   "place": "港务署后间扣押货棚",
+   "objective": "提取韦伯测绘箱中的核心证物与实用装备",
+   "art": "rf_harbor_office",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "clue": "韦伯留在海关货棚的浸盐测绘箱",
+   "text": "[[sfx:clue]]潮湿货棚角落孤零零摆着一只包角磨花的重型测绘箱，黄铜铭牌刻着「T. WEBER — BOSTON MARITIME」。箱体下半截已被海水彻底浸透，木板鼓胀发黑，散出浓重海藻与铁锈混杂的腥咸。\n\n你掰开生锈铜扣，里头压着一份手工绘就的魔鬼暗礁等深线海图——海底十二寻处赫然标出十几座呈放射状排列的巨石塔基，绝非自然礁脉。箱底贴着一张西拉斯亲笔签名的扣押回执，落款时间竟在韦伯发完求救电报的两小时后！\n\n更令人庆幸的是，防水隔层里完好躺着一具韦伯准备探查罐头厂毒井用的【双滤罐防毒面具】与半瓶密封显影液。\n\n货棚梁柱间垂挂着十余件浸满鱼油的黑色长雨衣，微风过处轻轻碰撞发出皮革摩擦声。你在测绘箱夹层边角又摸到半张折皱火车票，那是韦伯原定明晨返回波士顿的返程车票。",
+   "choices": [
+    {
+     "label": "带走夹层里的【双滤罐防毒面具】（工具标签：gas_mask），并转入里屋档案室",
+     "to": "harbor_office_vault",
+     "minutes": 5,
+     "take": "brine_respirator",
+     "repeat_text": "韦伯的测绘箱物证与防毒面具均已清点完毕。"
+    },
+    {
+     "label": "记录测绘箱全部物证，直接进入里屋查探总账保险柜",
+     "to": "harbor_office_vault",
+     "minutes": 5
+    },
+    {
+     "label": "先携测绘箱证物撤出港务署，返回镇中心广场",
+     "to": "harbor_town_square",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "harbor_office_vault",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "铸铁总账柜",
+   "place": "港务官里屋档案室",
+   "objective": "开启铸铁保险柜，截获黑礁金饰走私总账",
+   "art": "rf_harbor_office",
+   "mood": "tense",
+   "speaker": "旁白",
+   "text": "[[bgm:investigation_tense]]档案室尖窗外雷云翻涌，偶有远海闪电掠过，把北墙那幅1848年奥贝德·马什船长油画照得阴森逼人。画中老者头戴一顶高耸扭曲的暗绿黄金冠冕，雕纹与韦伯客房桌上的碎金片如出一辙。\n\n油画正下方嵌着一口半人高的黑漆铸铁保险柜，黄铜拨盘刻着奇特的星象与潮汐刻度，门缝顶角细细缠着一根连向檐下铜铃的警报铜丝。\n\n只要在不惊动铜丝的前提下打开这口铁柜，黑礁镇持续八十年的暗金走私与活口失踪账目便将彻底无所遁形。\n\n档案室书桌摊着一叠新英格兰近海沉船理赔清单，近二十年来凡在黑礁外海失事的商船，生还水手数目一栏全被西拉斯用黑墨水划成冷冰冰的零，只有货舱黄金吨位记得分毫不差。",
+   "choices": [
+    {
+     "label": "细听拨盘弹子落位并解除铜丝机关（开锁 / 机械维修 / 侦查）",
+     "to": "harbor_office_ledger_got",
+     "minutes": 10,
+     "check": {
+      "skill": "locksmith",
+      "difficulty": "regular",
+      "fail": "harbor_office_alarm",
+      "pushable": true,
+      "push_fail": "harbor_office_alarm",
+      "great": {
+       "to": "harbor_office_ledger_got",
+       "clue": "西拉斯暗屉密信：塞琳要求午夜零点半前将韦伯押抵暗礁",
+       "text": "保险柜无声弹开的瞬间，你顺手抽出夹在顶层的火漆密信——大祭司塞琳亲笔催促西拉斯务必在00:30满潮前将韦伯与三枚海金冠送抵暗礁神坛。"
+      },
+      "alternatives": [
+       {
+        "skill": "mechanical_repair",
+        "difficulty": "regular",
+        "label": "以机械结构拆解铜丝锁芯"
+       },
+       {
+        "skill": "spot_hidden",
+        "difficulty": "hard",
+        "label": "从肖像画框背板寻找密码刻痕"
+       }
+      ]
+     },
+     "repeat_text": "保险柜内的账册已经取空，门扉虚掩回原位。"
+    },
+    {
+     "label": "暂不强撬铁柜，先返回黑礁镇雾钟广场",
+     "to": "harbor_town_square",
+     "minutes": 5
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_rf_barometer",
+     "x": 0.42,
+     "y": 0.4,
+     "label": "铜壳风暴晴雨表",
+     "desc": "挂墙黄铜晴雨表的指针死死砸在「剧烈风暴」刻度尽头，表盘玻璃背面竟凝着一层带盐味的暗青水汽，背面夹缝卡着半张标注零时三十分潮位的字条。",
+     "clue": "港务署晴雨表背面的零时半满潮字条"
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "一八四八年 · 总账",
+    "color_gel": "noir_mono",
+    "match_cut": false
+   }
+  },
+  {
+   "id": "harbor_office_ledger_got",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "暗金走私总账",
+   "place": "港务官档案室",
+   "objective": "携走私总账撤离港务署",
+   "art": "rf_harbor_office",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "clue": "《黑礁异质金饰走私总账》",
+   "text": "[[sfx:clue]]厚重铸铁柜门随着一声清脆落锁声缓缓敞开。里面没有一叠寻常银行钞票，而是整齐码着三块沉重得反常的暗绿黄金鱼形砖，以及一本用粗粝鲨鱼皮装订的《黑礁异质金饰走私总账》。\n\n翻开受潮泛黄的钢笔账页，自1848年至今的每一笔「暗礁供奉」与「收割回报」赫然在列：每隔数月便有失踪水手、落单商贩或外来客商被冷酷注记为「入潮」，次日账面便凭空多出数十磅熔铸后运往波士顿典当行套现的海底异质黄金。\n\n最新一页墨迹犹鲜，赫然写着：「11月12日，波士顿测绘员托马斯·韦伯——暂押灯塔地窖三号铁栅，候00:30满潮大祭送礁。」这份铁证足以让联邦出动海岸警卫队彻底查封黑礁镇！\n\n你随手掂起铁柜里那块暗绿黄金鱼形砖，重量比同体积纯金还要沉上两分，指腹贴上去竟觉透骨寒凉。把总账妥善裹进油布贴身藏紧，这份死证绝不能落回马什家手里。",
+   "choices": [
+    {
+     "label": "贴身收好《黑礁异质金饰走私总账》，速离港务署返回广场",
+     "to": "harbor_town_square",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "harbor_office_alarm",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "铜丝暗铃",
+   "place": "港务署侧窗雨巷",
+   "objective": "在巡逻队合围前脱身",
+   "art": "rf_harbor_office",
+   "mood": "danger",
+   "speaker": "旁白",
+   "text": "[[sfx:clock_warning]][[shake]]钢拨片在最后一道弹子前微微一偏，门缝暗藏的铜丝骤然绷断！窗外廊檐铜铃在冷雨里炸出一连串刺耳脆响，街角立刻响起沉重胶靴踏水声与粗哑呼喊。\n\n你只来得及一把扯下桌上摊开的半页港务交接草单，撞开临巷尖窗纵身跃进齐踝深积水。冰冷雨水瞬间灌透衣领，你在漆黑石墙阴影里疾走两百余步，借着雾气掩护才堪堪甩掉身后追兵。\n\n身后港务署门廊瞬间灯火通明，铜哨声穿透雨幕引来整条南坡的巡街打手。你紧贴石墙阴影甩开追逐，靴底踩碎满地干瘪海贝，总算把混乱喝骂彻底抛在湿雾深处。",
+   "choices": [
+    {
+     "label": "稍作喘息，返回黑礁镇雾钟广场重整路线",
+     "to": "harbor_town_square",
+     "minutes": 10
+    }
+   ]
+  },
+  {
+   "id": "smuggler_dock_hub",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "石拱走私栈桥",
+   "place": "黑礁南岸暗渡石拱码头",
+   "objective": "在米拉黑市商店采买关键器材、识破其隐瞒并洽谈撤离快艇",
+   "art": "rf_smuggler_dock",
+   "mood": "calm",
+   "speaker": "米拉·科尔",
+   "shop": {
+    "title": "米拉船长的黑市走私货栈",
+    "max_tier": "black_market",
+    "price_mult": 1.0,
+    "items": [
+     "水肺潜水套件",
+     "防毒面具",
+     "防风煤油提灯",
+     "短波无线电台",
+     "高空求救信号弹",
+     "旧印银质护符",
+     "精密开锁套装",
+     "12 号霰弹枪(泵动)",
+     "莫洛托夫燃烧瓶",
+     "信号枪(信号弹枪)",
+     "护胸板",
+     "野战外科手术箱",
+     "急救包"
+    ]
+   },
+   "psychology": {
+    "speaker": "米拉·科尔",
+    "difficulty": "regular",
+    "truth": "米拉声称自己只替波士顿酒商运送加拿大朗姆酒，绝不沾马什家的怪生意，但她隐瞒了实情。",
+    "lie_tell": "说到暗礁金饰时，她下意识扯紧暗红围巾遮住左腕——袖口边沿露出一道暗绿色金属灼伤疤痕，她曾被迫帮西拉斯往外海运过海底异质金块，且清楚暗礁水深航道。",
+    "clue": "心理学识破：米拉腕部留有异质海金灼疤，曾替马什家运货并熟知暗礁暗道"
+   },
+   "text": "[[bgm:investigation_calm]][[amb:echo_water]][[show:npc_rf_mira:left]][[expr:npc_rf_mira:neutral]]沿着腐朽木板道下方的潮湿石拱摸进暗渡码头，一盏罩着绿玻璃的航海提灯映出雨湿鹅卵石与叠成小山的防水货箱。栈桥尽头系着一艘铆满钢板的深灰装甲走私快艇，双缸引擎盖仍在雨里蒸腾微弱热气。\n\n女船长米拉·科尔披着浸油黑皮海衣，颈间绕着暗红围巾，银挑黑发被海风吹得凌厉。她把黄铜信号枪横搁膝头，锐利双眼满是久经风浪的戒备：\n\n「又一个波士顿来的倒霉蛋？有钱有信用就看货——水肺潜水套件、防毒面具、煤油提灯、短波无线电台、旧印护符还是泵动霰弹枪、燃烧瓶，全按黑市实价交易。」\n\n她话锋一冷，指尖点点船舷：「至于黑礁镇上的怪事？老娘只运加拿大私酒，别拿马什家那些海底金块的事来烦我。」\n\n石拱穹顶垂下成串晶莹盐柱，暗渡栈桥每隔十步就挂着一盏可随时拉灭的遮光提灯。米拉身旁货箱印着哈利法克斯与波士顿酒厂的假封签，箱底却压满走私枪弹与深海潜具。",
+   "choices": [
+    {
+     "label": "当面拆穿她袖口的暗金灼疤，询问韦伯来借船的经过（心理学 / 说服 / 估价）",
+     "to": "smuggler_dock_gold_truth",
+     "minutes": 10,
+     "trust": {
+      "mira": 1
+     },
+     "check": {
+      "skill": "psychology",
+      "difficulty": "regular",
+      "fail": "smuggler_dock_refused",
+      "pushable": true,
+      "push_fail": "smuggler_dock_refused",
+      "alternatives": [
+       {
+        "skill": "persuade",
+        "difficulty": "regular",
+        "label": "以共同脱身利害说服米拉合作"
+       },
+       {
+        "skill": "appraisal",
+        "difficulty": "regular",
+        "label": "指出木箱上暗礁异质金粉痕迹"
+       }
+      ]
+     },
+     "repeat_text": "米拉已把海底运金的旧账吐露干净，眼下只看筹码与潮时。"
+    },
+    {
+     "label": "以现金加协会信用包下装甲快艇撤离席位并索取暗礁水深图（贿赂/订金 $120）",
+     "to": "smuggler_dock_deal",
+     "minutes": 5,
+     "bribe": {
+      "contact": "mira",
+      "cost": 120,
+      "trust": 2,
+      "clue": "米拉船长的暗礁航道水深图",
+      "to": "smuggler_dock_deal"
+     }
+    },
+    {
+     "label": "顺手向米拉讨取栈桥挂着的【航海白磷燃烧信号罐】（需米拉信任 >= 1）",
+     "to": "smuggler_dock_hub",
+     "minutes": 5,
+     "requires_trust": {
+      "mira": 1
+     },
+     "take": "phosphor_flare_bomb",
+     "repeat_text": "白磷燃烧信号罐已稳妥别在腰带外袋里。"
+    },
+    {
+     "label": "离开石拱走私栈桥，返回黑礁镇雾钟广场",
+     "to": "harbor_town_square",
+     "minutes": 5
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_rf_green_fog",
+     "x": 0.38,
+     "y": 0.44,
+     "label": "石拱绿雾暗潮",
+     "desc": "桥拱下方的海水泛着不正常的翡翠磷雾，退潮露出石阶上数道黏腻的青灰拖痕。潮汐流动速度远超新英格兰海图预测，暗礁深处正像有巨型水闸疯狂抽水。",
+     "clue": "走私石拱下的异常磷绿低潮"
+    },
+    {
+     "id": "hs_rf_smuggler_boat",
+     "x": 0.63,
+     "y": 0.55,
+     "label": "装甲走私快艇",
+     "desc": "深灰钢壳艇船首焊着两排淬火撞角，防弹观测窗下留有几道新鲜的利爪划痕。油表指针顶满，甲板防水箱里码着航空汽油桶与备用信号弹。",
+     "clue": "装甲快艇钢舷留有深海利爪刮痕"
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "石拱暗渡",
+    "color_gel": "abyss_emerald",
+    "match_cut": false
+   }
+  },
+  {
+   "id": "smuggler_dock_gold_truth",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "腕上的暗金灼痕",
+   "place": "走私栈桥货箱旁",
+   "objective": "从米拉处套出韦伯下落与罐头厂暗门情报",
+   "art": "rf_smuggler_dock",
+   "mood": "tense",
+   "speaker": "米拉·科尔",
+   "clue": "米拉交出的废弃红砖鱼罐头厂侧门铁匙",
+   "text": "[[expr:npc_rf_mira:tense]][[sfx:clue]]米拉眼神骤冷，下意识按住左腕皮袖，随即发出一声短促自嘲的哼笑，索性扯开袖扣露出那道泛着暗青色素的狰狞旧疤：\n\n「眼够毒的。上个月西拉斯拿我大副的性命逼我偷运两箱暗礁湿金，我徒手搬箱时皮肉就被那邪门合金烧烂了一层。两天前深夜，你找的那个测绘员韦伯浑身滴水跑来找我租船，发抖说废弃鱼罐头厂的盐卤槽底下藏着根本不是人的东西。」\n\n她压低声线，朝镇西那截坍塌红砖烟囱偏了偏头：「我刚把油箱加满，西拉斯的混血打手就封死了石拱口。韦伯临逃往灯塔前把这把罐头厂侧门铁匙塞进我手里。拿去吧——若真想活着带证据出海，记得先付够我的装甲艇订金。」\n\n米拉重新扣严浸油皮袖，把左手腕那道青黑灼疤藏回暗红围巾之下。远港雾笛恰好在这时拖长响起，她在油灯晃影中望向海面，眼底闪过一丝不愿在黑礁坐以待毙的狠劲。",
+   "choices": [
+    {
+     "label": "收下罐头厂侧门铁匙，继续留在码头采购器材或谈妥撤离艇",
+     "to": "smuggler_dock_hub",
+     "minutes": 5
+    },
+    {
+     "label": "立刻携铁匙直赴镇西【废弃红砖鱼罐头厂】",
+     "to": "cannery_gate",
+     "minutes": 10
+    }
+   ]
+  },
+  {
+   "id": "smuggler_dock_deal",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "铁壳快艇密约",
+   "place": "装甲走私快艇舷侧",
+   "objective": "锁定走私装甲快艇撤离路线并取得水深航图",
+   "art": "rf_smuggler_dock",
+   "mood": "calm",
+   "speaker": "米拉·科尔",
+   "clue": "米拉船长的暗礁航道水深图",
+   "text": "[[expr:npc_rf_mira:smirk]][[sfx:trust_up]]米拉利落地清点完厚实美钞，又斜眼审视了一番你的海事协会信用凭据，满意地吹了声响亮口哨，反手将一卷油布包裹的等深线航图抛进你怀里。\n\n「够痛快！这笔钱够我给铁壳艇灌满高辛烷航空汽油，再把船头那两排防撞钢角拧紧。这份【米拉船长的暗礁航道水深图】标明了午夜涨潮前后唯一不会触礁搁浅的深水窄缝。」\n\n她重重拍响冰冷钢壳船舷，眼中燃起亡命徒般的亮色：「00:30满潮彻底封死外港前，只要你带着铁证冲回这座石拱码头，或者在暗礁栈道发信汇合，我的装甲快艇保准撞碎那些鱼头怪的包围网！」\n\n装甲快艇船头焊着厚达半寸的淬火撞角，艇尾备着两桶用帆布罩严的航空汽油。米拉把一根黄铜哨绳套回颈间，朝你扬了扬下巴，示意无论何时冲回栈桥都可立刻拔锚冲雾。",
+   "choices": [
+    {
+     "label": "收好暗礁航道水深图，留在码头继续采买或整备",
+     "to": "smuggler_dock_hub",
+     "minutes": 5
+    },
+    {
+     "label": "整装完毕，返回黑礁镇雾钟广场推进调查",
+     "to": "harbor_town_square",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "smuggler_dock_refused",
+   "chapter": "第一幕：雾港登岸与咸雾旅馆",
+   "title": "冷眼封口",
+   "place": "石拱走私栈桥",
+   "objective": "用现金或另寻线索赢回主动权",
+   "art": "rf_smuggler_dock",
+   "mood": "tense",
+   "speaker": "米拉·科尔",
+   "text": "[[expr:npc_rf_mira:tense]]米拉啪地拉上黄铜信号枪保险，冷着脸向后退开半步，身后木箱阴影里两名握着铁扳手的走私水手随之绷紧肩背：\n\n「少拿警探审犯人那套腔调在我地盘上绕弯子。黑礁镇里爱刨根问底的外乡人，骨头早让暗礁底下的海蟹啃干净了。要么按市价掏现金买货、付船费，要么趁我还没翻脸，立刻滚回你的咸雾旅馆去。」\n\n两箱浸湿的私酒木板发出低沉潮声，栈桥底下的海水正以反常速度往外海抽退。米拉虽然嘴上不饶人，却并未把你轰出石拱码头——在黑礁镇，只要真金白银摆上桌，总有谈妥的余地。",
+   "choices": [
+    {
+     "label": "先留在石拱码头查看黑市货架或付订金谈船",
+     "to": "smuggler_dock_hub",
+     "minutes": 5
+    },
+    {
+     "label": "离开走私栈桥，返回黑礁镇雾钟广场",
+     "to": "harbor_town_square",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "cannery_gate",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "红砖鱼罐头厂外墙",
+   "place": "镇西废弃鱼罐头厂侧门",
+   "objective": "潜入废弃红砖鱼罐头厂，寻找韦伯藏匿的底片与暗礁货源",
+   "art": "rf_cannery",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "text": "[[title:第二幕 · 红砖罐头厂与达贡礼拜堂]][[bgm:eerie]][[amb:echo_rain]][[sfx:chapter_card]]黑礁西区的旧红砖鱼罐头厂早已停工十年，坍塌半截的烟囱在铅灰雨云下如断矛斜指海面。砖墙缝隙爬满发黑海苔，生锈铁皮侧门挂着拳头大的老式青铜挂锁，门底排水暗槽却源源不断往海里淌出带微弱磷光的浑浊咸水。\n\n门缝内侧涌出浓重鱼油腐败、浓盐卤与硫磺苦味混杂的刺鼻寒气。厂房二层几扇高窗玻璃碎裂大半，一条锈迹斑驳的铸铁消防外梯紧贴湿滑青苔墙面垂在雨影里，随海风轻微吱呀晃动。\n\n远海隐约滚过闷雷，若韦伯真的曾把暗礁底片藏在厂内三号盐卤槽，这座荒废车间里必然还留着他遇袭前的全部真相。\n\n罐头厂招牌上「马什海产加工厂」几个漆字早已剥落成锈斑，唯有围墙铁丝网缠满新鲜海藻，显是近几夜仍有活物频繁翻越这道临海高墙进出车间。",
+   "choices": [
+    {
+     "label": "用米拉船长交出的侧门铁匙悄然开锁入厂",
+     "to": "cannery_floor",
+     "minutes": 5,
+     "requires": "米拉交出的废弃红砖鱼罐头厂侧门铁匙",
+     "repeat_text": "侧门铜锁已经拔开，你轻手轻脚再度闪入车间。"
+    },
+    {
+     "label": "撬开侧门铜锁或沿锈蚀消防梯翻越二层气窗（开锁 / 攀爬 / 机械维修）",
+     "to": "cannery_floor",
+     "minutes": 10,
+     "check": {
+      "skill": "locksmith",
+      "difficulty": "regular",
+      "fail": "cannery_gate_forced",
+      "pushable": true,
+      "push_fail": "cannery_gate_forced",
+      "alternatives": [
+       {
+        "skill": "climb",
+        "difficulty": "regular",
+        "label": "沿湿滑消防梯翻进气窗"
+       },
+       {
+        "skill": "mechanical_repair",
+        "difficulty": "regular",
+        "label": "卸下锈蚀门轴暗销"
+       }
+      ]
+     }
+    },
+    {
+     "label": "暂不入厂，折返黑礁镇雾钟广场",
+     "to": "harbor_town_square",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "cannery_gate_forced",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "铁门坠响",
+   "place": "鱼罐头厂侧门内通道",
+   "objective": "趁车间深处动静未近之前速寻线索",
+   "art": "rf_cannery",
+   "mood": "danger",
+   "speaker": "旁白",
+   "text": "[[sfx:dread]][[shake]]锈穿的铁皮门栓在你发力刹那骤然崩断，半扇沉重铁门砸向湿滑水泥地面，爆出刺耳金属巨响，在空旷厂房高耸钢梁间来回撞出三声浑浊回音。\n\n车间尽头的地下盐卤排水槽底下立刻传来几记急促沉重的拍水闷响，宛如某种体格远超常人的湿滑活物被惊动后猛地潜入黑水深处。\n\n你屏住呼吸压低重心，左手握稳光源，右手按住随身武器，趁暗处尚未合围快步滑进吊钩垂挂的主车间。\n\n断落的铁门栓滚进墙角积水，激起一圈泛着油彩的咸水波纹。空旷厂房高处垂下的滑轮铁链仍在轻微摆动，冷风穿过碎玻璃天窗呜呜作响，掩盖了水渠暗处的细微水声。",
+   "choices": [
+    {
+     "label": "紧贴生锈流水线潜入罐头厂主车间",
+     "to": "cannery_floor",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "cannery_floor",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "吊钩与卤槽车间",
+   "place": "红砖鱼罐头厂主车间",
+   "objective": "勘验车间湿印与三号卤槽，并探索地下无光盐卤窖与硫磺井",
+   "art": "rf_cannery",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "inspection": [
+    {
+     "title": "三号盐卤槽铁夹层",
+     "text": "铁槽外壁编号三号下方焊着一只隐蔽防水锡筒，正是测绘员韦伯用来藏匿湿板底片的位置。",
+     "at": [
+      0.3,
+      0.58
+     ],
+     "choice": 0
+    },
+    {
+     "title": "湿水泥连蹼脚印",
+     "text": "几行比成年男性大出一半的五趾连蹼湿脚印自排水暗槽爬出，一路通向无光盐卤地下室。",
+     "at": [
+      0.64,
+      0.76
+     ],
+     "choice": 1
+    },
+    {
+     "title": "蒸汽锅炉硫磺井盖",
+     "text": "车间西南角的生铁井盖边缘不断冒出刺鼻黄绿硫磺蒸汽，无防护贸然下井必遭呛毒。",
+     "at": [
+      0.82,
+      0.45
+     ],
+     "choice": 2
+    }
+   ],
+   "text": "[[bgm:investigation_tense]][[amb:bell_cave]]破碎天窗洒下冷绿月光，把一排排垂挂半空的生锈吊鱼铁链照成森冷肋骨。龟裂水泥地面汪着冰冷咸水，上面印满几串又宽又长、五趾间连着明显蹼膜的湿滑脚印，从南侧通海排水沟一路拖曳进阴影深处。\n\n车间中央并排立着六口齐腰深的水泥盐卤大槽，唯独三号卤槽外壁焊缝下方留有反常新鲜的撬动刮痕，旁边地面滚落着半枚沾盐玻璃放大镜碎片。\n\n南侧湿滑铁梯直通伸手不见五指的【无光盐卤地下室】，西南角废弃锅炉房生铁暗井口则持续翻涌黄绿色刺鼻硫磺腐卤毒雾。\n\n一排生锈的马口铁罐头压盖机落满厚灰，唯有通往地下盐卤窖的铁梯扶手被湿滑手掌磨得发亮。每当海浪拍击厂房基座，水泥地面便传来沉闷的空腔共振。",
+   "choices": [
+    {
+     "label": "检查三号盐卤槽夹层，搜寻韦伯遗落的湿板底片（侦查 / 科学 / 机械维修）",
+     "to": "cannery_weber_film",
+     "minutes": 10,
+     "check": {
+      "skill": "spot_hidden",
+      "difficulty": "regular",
+      "fail": "cannery_deep_one_ambush",
+      "pushable": true,
+      "push_fail": "cannery_deep_one_ambush",
+      "great": {
+       "to": "cannery_weber_film",
+       "clue": "底片背面注记：沉没石柱与灯塔地窖暗渠呈直线贯通",
+       "text": "取出防水锡筒的同时，你还发现底片衬纸背面用铅笔写着一行坐标：魔鬼暗礁水下石柱与断崖灯塔地窖之间，竟有一条直通的退潮海底暗渠！"
+      },
+      "alternatives": [
+       {
+        "skill": "science",
+        "difficulty": "regular",
+        "label": "识别卤槽显影药水残留轨迹"
+       },
+       {
+        "skill": "mechanical_repair",
+        "difficulty": "regular",
+        "label": "拧开卤槽底层隐藏检修法兰"
+       }
+      ]
+     },
+     "repeat_text": "三号盐卤槽夹层已经掏空，只剩发咸冷风在铁壁里打旋。"
+    },
+    {
+     "label": "提灯下探【无光盐卤地下室】（需照明工具：light）",
+     "to": "cannery_brine_cellar",
+     "minutes": 10,
+     "requires_tool_tag": "light"
+    },
+    {
+     "label": "佩戴滤毒面具下潜【硫磺腐卤锅炉井】（需防毒工具：gas_mask）",
+     "to": "cannery_miasma_sump",
+     "minutes": 10,
+     "requires_tool_tag": "gas_mask"
+    },
+    {
+     "label": "屏住呼吸硬闯硫磺腐卤井边缘抢探一眼（体质困难检定，风险极高）",
+     "to": "cannery_miasma_sump",
+     "minutes": 10,
+     "check": {
+      "skill": "con",
+      "difficulty": "hard",
+      "fail": "cannery_miasma_choke",
+      "pushable": false
+     }
+    },
+    {
+     "label": "暂离红砖罐头厂，前往港湾十字路口或返回广场",
+     "to": "harbor_crossroads",
+     "minutes": 5
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_rf_skylight_chains",
+     "x": 0.54,
+     "y": 0.25,
+     "label": "破碎天窗吊链",
+     "desc": "冷绿月光穿过碎裂玻璃洒在锈蚀滑轮上，几条吊鱼铁链仍在无风自晃，挂钩末端挂着几丝惨白的半透明皮肤碎屑，绝非寻常海鱼鳞片。",
+     "clue": "罐头厂吊钩铁链残留半透明蜕皮碎屑"
+    },
+    {
+     "id": "hs_rf_brine_vat",
+     "x": 0.52,
+     "y": 0.55,
+     "label": "中央盐卤大槽",
+     "desc": "强光扫过砖砌槽沿，浓绿盐卤水面漂着一层油亮黑藻。三号槽外壁焊缝处被人撬出窄缝，湿水泥地面的连蹼脚印正从槽口直通地下暗窖。",
+     "clue": "罐头厂盐卤槽沿的撬痕与连蹼湿印",
+     "requires_tool_tag": "light"
+    }
+   ]
+  },
+  {
+   "id": "cannery_weber_film",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "暗礁湿板底片",
+   "place": "三号盐卤槽旁",
+   "objective": "检验底片内容并戒备车间排水槽动静",
+   "art": "rf_cannery",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "clue": "罐头厂车间遗落的韦伯测绘底片",
+   "text": "[[sfx:clue]]你撬开三号盐卤槽底部的隐蔽防水锡筒，小心抽出三张刚定影不久的玻璃湿板底片。借着破碎天窗洒下的惨绿月光举起细看，画面清晰得叫人指节骤然发冷：\n\n第一张是水下密闭铜箱拍得的魔鬼暗礁海底实景——十二寻漆黑海底林立着成排刻满海怪浮雕的巨型石柱；第二张摄于浓雾夜岸，几名脱去黑油布雨衣、肩背鼓起青黑鱼鳞的镇民正抬着黄金祭器步入海浪；第三张镜头剧烈歪斜，清晰定格了西拉斯高举马灯、面目狰狞扑向摄影师的瞬间。\n\n就在你将底片妥善装盒的刹那，车间南侧通海排水铁栅猛然响起湿重铁链拖拉声！\n\n装底片的防水锡筒内壁刻着几道凌乱抓痕，显然韦伯当时一边躲避追捕一边拼命拧紧密封盖。这三张玻璃湿板一旦送回波士顿暗房印制，任何官方遮掩都将彻底破产。",
+   "choices": [
+    {
+     "label": "收好湿板底片，继续留在车间探查无光盐卤地下室或锅炉井",
+     "to": "cannery_floor",
+     "minutes": 5
+    },
+    {
+     "label": "拔出武器迎向南侧排水铁栅的异常水声",
+     "to": "cannery_deep_one_ambush",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "cannery_brine_cellar",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "无光盐卤地窖",
+   "place": "鱼罐头厂地下一层",
+   "objective": "在强光照明下查验地窖深处的盐卤木桶与海闸",
+   "art": "rf_cannery",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "required_tool_tag": "light",
+   "text": "[[bgm:eerie]][[amb:echo_water]]强光灯柱劈开地窖厚重漆黑，照亮低矮砖石拱顶垂挂的灰白盐结晶钟乳。地窖深处直接凿通外海涨落暗渠，半米深的冰冷黑水里漂浮着碎烂渔网、发黑浮木以及几件被整片扯烂的粗布男装。\n\n靠北湿壁并排立着三只一人高的粗橡木腌渍大桶，铁箍早已锈涨发黑，桶身用焦油涂绘着达贡秘仪会的三叉浪纹圣徽。寂静水面骤然荡开一圈粘腻涟漪，最中间那只大桶的厚木盖已经向外歪斜掀开半边，浓绿盐卤顺着桶沿滴答砸进黑水。\n\n强光扫过石墙角落，照见几十只被啃得只剩白骨的巨型海蟹壳与锈断铁链。水底淤泥里隐约埋着几只破损的橡胶水手靴，靴筒内壁沾满未曾化净的浓盐结晶。",
+   "choices": [
+    {
+     "label": "举高强光灯靠近掀开的腌渍大桶查明真相（触目惊心，可能损耗理智）",
+     "to": "cannery_vat_truth",
+     "minutes": 10
+    },
+    {
+     "label": "察觉通海铁闸水声不对，立刻沿铁梯退回主车间",
+     "to": "cannery_floor",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "cannery_vat_truth",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "盐卤中的蜕变遗蜕",
+   "place": "无光盐卤地窖深处",
+   "objective": "稳住心神记录异变证据，并应对海闸涌出的伏兵",
+   "art": "rf_cannery",
+   "mood": "danger",
+   "speaker": "旁白",
+   "sanity_loss": [
+    1,
+    2
+   ],
+   "clue": "盐卤桶里的蜕皮人皮与黑礁镇民血脉异变铁证",
+   "text": "[[sfx:sanity_drop]][[shake]]光束直直打进发绿的浓盐卤水——桶里泡着的根本不是海鱼，而是一张自锁骨至指尖整片褪下的人类皮囊！皮囊边缘残存着苍白干瘪的旧指甲与人类耳廓，内层却布满半透明青黑硬鳞的脱壳印痕。\n\n潮湿橡木桶壁内侧刻满发狂抓痕与指甲刮出的潦草字迹：「马什家的血在三十五岁开始发痒……脖子两侧裂开了，不能再干活了……盐水浸着才不痛，海里在叫我回家……」\n\n黑礁镇人根本不是单纯向海怪进贡——他们自身正一代代褪去陆地皮囊！念头未落，通海铁闸轰然撞开，一头披满青黑湿鳞的两栖巨影踏浪扑上石阶！\n\n冰冷盐卤从桶壁裂缝渗出，在你鞋尖边汇成发绿细流。那张褪下的人皮竟还保持着中年男子的眉骨轮廓，双肩皮膜却已裂出鳞状细纹，令胃部翻涌起难以克制的寒颤。",
+   "choices": [
+    {
+     "label": "强压反胃记下血脉蜕变铁证，举起武器迎战扑出的深潜者！",
+     "to": "cannery_deep_one_ambush",
+     "minutes": 5
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "盐卤蜕壳",
+    "color_gel": "abyss_emerald",
+    "match_cut": true
+   },
+   "low_san_alt": "[[sfx:sanity_drop]]盐卤水面静得像一面磨亮的青铜镜。你俯身细看桶里那张浮起的人皮，它干瘪的眉骨与眼角细纹竟在手电摇晃间缓慢对齐了你的倒影。\n\n桶壁内侧那行指甲抓痕多出了一句干燥的新字：「别急，三十五岁之前皮肤还会贴得很牢。」"
+  },
+  {
+   "id": "cannery_miasma_sump",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "硫磺腐卤锅炉井",
+   "place": "罐头厂西南角地下毒井",
+   "objective": "在滤毒防护下勘查井底焦黑黏液与武器遗存",
+   "art": "rf_cannery",
+   "mood": "tense",
+   "speaker": "旁白",
+   "required_tool_tag": "gas_mask",
+   "clue": "罐头厂腐卤井底的焦黑原生质残痕",
+   "text": "[[sfx:clue]]双滤毒罐发出低沉平稳的吸气嘶声，将井下致命的硫化氢与氨水腐卤彻底隔在玻璃护目镜之外。你沿生锈铁梯下到四米深的旧锅炉集水井，强光立刻照出井壁一道半人宽的腐蚀暗槽。\n\n槽底残留着几滩已经炭化发黑、却仍泛着病态彩虹油光的胶质黏液，旁边滚落着两枚烧空的高温白磷信号罐残壳，以及一柄寒光犹存的【锻钢捕鲸短鱼叉】。\n\n这绝非两栖深潜者留下的痕迹——那是某种无定形巨型原生质怪物钻出海底暗渠时，被前人用高温白磷硬生生逼退留下的灼焦残躯！\n\n毒井石壁低处嵌着一根手臂粗的青铜泄压管，管口已被某种强腐蚀性黏液蚀出蜂窝状孔洞。你把炭化原生质样本封进玻璃瓶，瓶壁隔着手套仍透出淡淡腥冷余温。",
+   "choices": [
+    {
+     "label": "装瓶采样焦黑原生质残痕，并带走井壁旁的【锻钢捕鲸短鱼叉】",
+     "to": "cannery_floor",
+     "minutes": 10,
+     "take": "harpooning_spear",
+     "repeat_text": "焦黑原生质样本与捕鲸短鱼叉均已收好，毒井再无余物。"
+    },
+    {
+     "label": "只提取焦黑原生质样本，速返罐头厂主车间",
+     "to": "cannery_floor",
+     "minutes": 5
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_rf_sulfur_vent",
+     "x": 0.45,
+     "y": 0.42,
+     "label": "硫磺泄压暗管",
+     "desc": "过滤面具挡住呛喉黄绿毒雾，你贴近铜管口望见内壁已被强酸般的原生质黏液蚀出蜂窝孔洞，管底残留着被白磷烧焦的彩虹色胶质残渣。",
+     "clue": "罐头厂腐卤井底的焦黑原生质残痕",
+     "requires_tool_tag": "gas_mask"
+    }
+   ]
+  },
+  {
+   "id": "cannery_miasma_choke",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "腐卤毒烟呛咳",
+   "place": "锅炉井铁梯口",
+   "objective": "咳血撤离毒井，寻找防毒面具后再行下探",
+   "art": "rf_cannery",
+   "mood": "danger",
+   "speaker": "旁白",
+   "text": "[[sfx:hurt]][[flash:red]]才攀下三阶湿冷铁梯，滚烫刺喉的硫磺与腐卤毒瘴便狠狠灌进鼻腔与肺叶！你双眼瞬间被熏出灼痛酸泪，气管火烧般剧烈痉挛呛咳，指尖发麻险些脱手摔进四米深的黑水井底。\n\n你咬紧牙关拼力扒住井沿翻滚回主车间水泥地，扶着锈管剧烈喘息了好一阵才勉强止住干呕——没有专业【防毒面具】，绝不能拿性命硬闯这口毒井。\n\n胸口火辣灼痛持续了整整两分钟，连喉间都泛起浓重铁锈苦味。望向井口翻滚的黄绿毒雾，你暗自庆幸退得够快——若再迟两秒晕倒梯下，恐怕永远无人收尸。",
+   "choices": [
+    {
+     "label": "抹去眼泪喘匀气息，退回罐头厂主车间",
+     "to": "cannery_floor",
+     "minutes": 10
+    }
+   ]
+  },
+  {
+   "id": "cannery_deep_one_ambush",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "深潜者破水伏击",
+   "place": "罐头厂海闸水泥台",
+   "objective": "击退或逃离从海闸扑出的深潜者猎手",
+   "art": "rf_cannery",
+   "mood": "danger",
+   "speaker": "旁白",
+   "text": "[[bgm:danger]][[sfx:dread]][[shake:strong]]黑绿海浪轰然撞碎腐朽铁栅！一头近两米高的青灰两栖怪物弓背窜出黑水——宽扁蛙首生满永不闭合的惨白鼓眼，脊背竖起锯齿骨鳍，颈侧三道鲜红鳃裂随着粗重喘息剧烈张合。\n\n沉重连蹼双足踏上湿水泥地发出啪嗒黏响，它反手倒提一柄锈绿斑驳的异质暗金弯刀，喉腔滚出砂砾摩擦般的非人嘶嚎，贴地疾扑直取你的咽喉！\n\n怪物周身散发出腐烂海带与深海淤泥混杂的刺鼻腥臊，暗金弯刀刀背刻满细密波浪符文。它微微伏低湿滑宽背，强健蛙腿紧绷蓄力，水泥台积水在利爪下激起大片黑绿泥浆。",
+   "choices": [
+    {
+     "label": "迎战【深潜者】海闸猎手！（真实怪物对抗战斗，支持武器与法术施放）",
+     "to": "cannery_combat_win",
+     "minutes": 10,
+     "combat": {
+      "enemy": {
+       "monster_id": "deep_one",
+       "name": "黑礁深潜者猎手",
+       "hp": 14,
+       "brawl": 48,
+       "dodge": 28,
+       "damage": "1d6+2",
+       "armor": 1
+      },
+      "win": "cannery_combat_win",
+      "lose": "ending_ko_fallen",
+      "flee": "cannery_combat_flee",
+      "flee_skills": [
+       "dodge",
+       "swim",
+       "stealth"
+      ]
+     }
+    },
+    {
+     "label": "掀翻身旁空盐卤桶阻挡视野，借铁链翻出二层碎窗脱身（闪避 / 跳跃）",
+     "to": "cannery_combat_flee",
+     "minutes": 10,
+     "check": {
+      "skill": "dodge",
+      "difficulty": "regular",
+      "fail": "cannery_combat_flee",
+      "pushable": true,
+      "push_fail": "ending_ko_fallen",
+      "alternatives": [
+       {
+        "skill": "jump",
+        "difficulty": "regular",
+        "label": "纵身跃上吊钩输送架撤离"
+       }
+      ]
+     }
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "海闸来客",
+    "color_gel": "crimson_ritual",
+    "match_cut": false
+   }
+  },
+  {
+   "id": "cannery_combat_win",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "腥绿血泊与藏枪箱",
+   "place": "罐头厂海闸旁",
+   "objective": "搜检战利品并速离罐头厂",
+   "art": "rf_cannery",
+   "mood": "tense",
+   "speaker": "旁白",
+   "clue": "深潜者遗落的达贡礼拜堂后院暗门铜牌",
+   "text": "[[bgm:investigation_tense]][[sfx:clue]]深潜者发出凄厉刺耳的非人尖啸，踉跄撞翻铁桶仰面栽回浑浊海闸水渠，粘稠青绿血沫迅速在水面铺开一片恶臭油花，再无声息。\n\n怪物滑落的暗金弯刀在水泥台磕出沉闷响声，腰带断链旁掉落一枚刻着三叉浪纹的青铜牌——正是镇北【达贡礼拜堂后院暗门铜牌】！\n\n被撞开的海闸角落防潮木箱里，还躺着一杆前代逃亡水手藏匿的【M1897 战壕泵动霰弹枪】与一盒密封鹿弹，正是克制深海厚鳞的重火力利器。\n\n海闸水面漂浮的青绿血沫被外海倒灌暗流缓缓卷走，只留水泥台面几道深达半寸的利爪凿痕。你迅速检查霰弹枪管膛线与鹿弹盒，这件重火力足以令暗礁守卫付出惨重代价。",
+   "choices": [
+    {
+     "label": "背上【M1897 战壕泵动霰弹枪】并收好暗门铜牌，撤往港湾十字路口",
+     "to": "harbor_crossroads",
+     "minutes": 5,
+     "take": "trench_shotgun",
+     "repeat_text": "战壕霰弹枪已上膛背好，暗门铜牌贴身收妥。"
+    },
+    {
+     "label": "只收礼拜堂暗门铜牌，径直离开罐头厂前往港湾十字路口",
+     "to": "harbor_crossroads",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "cannery_combat_flee",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "碎窗惊逃",
+   "place": "罐头厂北侧雨巷",
+   "objective": "摆脱深潜者追击并重整节奏",
+   "art": "rf_cannery",
+   "mood": "tense",
+   "speaker": "旁白",
+   "text": "[[bgm:investigation_calm]]你猛蹬锈蚀铁架借吊钩铁链荡身翻出二层碎窗，重重落进泥泞堆满烂鱼骨的窄巷。身后厂房铁皮门被尖利蹼爪挠出令人牙酸的金属刮啸，但那两栖怪物显然忌惮主街煤气灯亮光，在暗影边缘嘶吼数声后便拖着湿重脚步退回海闸深水。\n\n冷雨狠狠拍打发烫的额角。刚才近在咫尺的鱼鳞与鳃裂彻底碾碎了任何理性借口，黑礁镇隐藏的绝非寻常走私团伙。\n\n湿滑鱼骨巷道尽头亮起一盏孤零零的煤气街灯，灯罩积满飞蛾残翅。你靠着潮湿红砖墙急促换气，掌心沾着攀窗时刮落的黑苔，身后罐头厂已重新沉回死寂。",
+   "choices": [
+    {
+     "label": "压下急促心跳，沿雨湿石巷赶往港湾十字路口",
+     "to": "harbor_crossroads",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "church_courtyard",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "达贡秘仪会黑石院墙",
+   "place": "镇北黑石礼拜堂前庭",
+   "objective": "侦察黑石礼拜堂动静，面见大祭司塞琳或潜入圣器档案室",
+   "art": "rf_church_dagon",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "text": "[[bgm:eerie]][[amb:bell_wind]]原本的新英格兰白木公理会教堂早被拆成瓦砾，取而代之的是一座由巨大漆黑玄武岩块垒砌的哥特尖顶礼拜堂。拱门正中不见十字架，只高悬一尊铜绿斑驳的深海浪纹圆盘，石阶缝里满是干涸海藻。\n\n狭长彩绘花窗透出幽冷病态的淡绿烛光，大殿深处持续传出低沉拖长、绝非拉丁语或英语的浑浊齐声吟唱。双开黑橡木正门虚掩着，侧院潮湿常春藤后方则藏着一扇刻有海螺印记的圣器档案室小铁门。\n\n黑石院墙内侧栽着几株扭曲枯死的海岸松，枝干向内陆剧烈倾斜。大门两侧石柱底座满是干涸蜡油与碎贝壳，每一次风啸掠过尖塔，都带起沉钟金属余振。",
+   "choices": [
+    {
+     "label": "先躲在黑石柱廊阴影里窃听吟唱与祷词内容（聆听 / 潜行 / 神秘学）",
+     "to": "church_courtyard_eavesdrop",
+     "minutes": 10,
+     "check": {
+      "skill": "listen",
+      "difficulty": "regular",
+      "fail": "church_inner_nave",
+      "pushable": true,
+      "push_fail": "church_selene_warded",
+      "alternatives": [
+       {
+        "skill": "stealth",
+        "difficulty": "regular",
+        "label": "贴近彩绘花窗窥探祭坛布局"
+       },
+       {
+        "skill": "occult",
+        "difficulty": "regular",
+        "label": "辨认异端吟唱中的古神名讳"
+       }
+      ]
+     },
+     "repeat_text": "柱廊阴影里只余潮汐般的单调吟唱回荡。"
+    },
+    {
+     "label": "整理衣领推开黑石正门，步入礼拜堂中殿面见大祭司塞琳",
+     "to": "church_inner_nave",
+     "minutes": 5
+    },
+    {
+     "label": "绕往礼拜堂后院小铁门，尝试潜入圣器档案室",
+     "to": "church_vestry_archive",
+     "minutes": 10
+    },
+    {
+     "label": "暂离黑石礼拜堂，返回港湾十字路口",
+     "to": "harbor_crossroads",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "church_courtyard_eavesdrop",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "窗下的深海祷词",
+   "place": "礼拜堂彩绘窗外廊",
+   "objective": "记下献祭时辰与暗门情报后进入礼拜堂",
+   "art": "rf_church_dagon",
+   "mood": "eerie",
+   "speaker": "塞琳·奥贝德",
+   "clue": "塞琳宣谕：零时三十分满潮将在暗礁献祭被囚灯塔的韦伯",
+   "text": "[[sfx:clue]]透过布满水珠的彩绘花窗窄缝，你看见数十名身披黑绿兜帽长袍的镇民正齐齐跪伏于黑石柱下。高台上传来一道清冷如冰水拍石的女声，以近乎歌剧咏叹的优雅语调宣谕：\n\n「满潮将于午夜零时三十分彻底覆没魔鬼暗礁第三级石阶。西拉斯港务官已将那名波士顿测绘员锁进断崖灯塔水牢，待三顶海金冠冕与血契原卷就位，父神达贡与母神海德拉的眷族便会再度登岸续约。」\n\n祷词落定，黑袍人群无声退入侧廊暗影，独留大祭司塞琳·奥贝德静立在摆着扭曲海金高冠的石讲台前。\n\n花窗彩玻璃以深绿与铅蓝为主色，拼出的并非圣徒受难，而是一幅幅巨浪吞没古船、海底石城升出海面的异端圣像。你记牢零点半的献祭时辰，悄然从窗台退回阴影。",
+   "choices": [
+    {
+     "label": "趁人群散去推门进入中殿，正面试探大祭司塞琳",
+     "to": "church_inner_nave",
+     "minutes": 5
+    },
+    {
+     "label": "直接绕往后院圣器档案室搜查秘典与旧印护符",
+     "to": "church_vestry_archive",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "church_inner_nave",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "黑石礼拜堂中殿",
+   "place": "达贡秘仪会主殿",
+   "objective": "与大祭司塞琳周旋，借心理学识破其真意并查探黑石浮雕",
+   "art": "rf_church_dagon",
+   "mood": "eerie",
+   "speaker": "塞琳·奥贝德",
+   "psychology": {
+    "speaker": "塞琳·奥贝德",
+    "difficulty": "hard",
+    "truth": "塞琳用宁静悲悯的语气宣称秘仪会只是安抚渔民风暴恐惧的古老海神会，但她心底毫无半分慈悲。",
+    "lie_tell": "她淡青色瞳孔在提及「旧印」与「灯塔地窖」时微不可察地收缩了一瞬——她极度忌惮刻有五芒星的古灰岩石板，且已将最后一块克制仪轨的拓片锁在后方圣器室里。",
+    "clue": "心理学识破：塞琳极度忌惮五芒星旧印，并将克制仪轨拓片锁在圣器室"
+   },
+   "text": "[[bgm:investigation_tense]][[show:npc_rf_priestess:center]][[expr:npc_rf_priestess:neutral]]高耸的黑色玄武岩巨柱直抵阴冷拱顶，石面凿满层叠巨浪与奇异长尾海怪浮雕。讲台黑石桌上安放着一顶泛着暗绿幽光的扭曲黄金高冠，轮廓高耸宽大，绝非普通人类头颅所能佩戴。\n\n身着黑绿嵌金祭袍的塞琳·奥贝德缓步转身。她肌肤苍白如深海贝母，深色帽兜下露出一双透亮淡青、毫无人类温度的眼眸，嗓音平缓而空灵：\n\n「风暴夜迷路的异乡客，黑礁的雨很冷。达贡秘仪会不过是替老水手传唱安抚狂涛的旧海神圣歌——世人听惯了阿卡姆牧师的陈词，便对我们这片古朴净土心生偏见，何必执着于一场无谓的误会？」\n\n大殿长椅早已拆空，光滑黑石地面用铜丝嵌出一幅覆盖整座中殿的巨型星潮圆图。冷绿鲸油烛火在塞琳苍白颊侧投下冷硬阴影，她说话时连呼吸白雾都淡得近乎看不见。",
+   "choices": [
+    {
+     "label": "借秘术或考古话术追问暗金高冠与1848年奥贝德血誓（神秘学 / 心理学 / 人类学）",
+     "to": "church_selene_confront",
+     "minutes": 10,
+     "trust": {
+      "selene": -1
+     },
+     "check": {
+      "skill": "occult",
+      "difficulty": "regular",
+      "fail": "church_selene_warded",
+      "pushable": true,
+      "push_fail": "church_selene_warded",
+      "alternatives": [
+       {
+        "skill": "psychology",
+        "difficulty": "regular",
+        "label": "以言语刺探她对五芒星旧印的忌讳"
+       },
+       {
+        "skill": "anthropology",
+        "difficulty": "regular",
+        "label": "指出南太平洋波纳佩异教仪轨渊源"
+       }
+      ]
+     },
+     "repeat_text": "塞琳只是垂眸浅笑，不再回应任何质问。"
+    },
+    {
+     "label": "假装虔诚瞻仰，趁机细看石柱深海浮雕与高台异质金冠（可能损耗理智）",
+     "to": "church_basalt_relief",
+     "minutes": 10
+    },
+    {
+     "label": "致意告退，绕去礼拜堂后方的圣器档案室",
+     "to": "church_vestry_archive",
+     "minutes": 5
+    },
+    {
+     "label": "暂离礼拜堂，返回港湾十字路口",
+     "to": "harbor_crossroads",
+     "minutes": 5
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_rf_basalt_pillar",
+     "x": 0.31,
+     "y": 0.38,
+     "label": "螺纹玄武岩柱",
+     "desc": "黑石柱面凿满违反透视规律的巨浪与鱼首长尾生物浮雕，石缝间渗着常年不干的冰冷盐露，底座镌刻着一八四八年奥贝德船长立誓的古拉丁铭文。",
+     "clue": "黑石礼拜堂的深海通婚浮雕拓文"
+    },
+    {
+     "id": "hs_rf_stained_glass",
+     "x": 0.68,
+     "y": 0.36,
+     "label": "彩绘深海花窗",
+     "desc": "铅条嵌拼的幽绿玻璃并非基督圣徒，而是一座沉睡在十二寻海底的翡翠巨城与血红日蚀。烛火斜映之下，花窗底部隐约标着五芒星旧印的克制方位。",
+     "clue": "彩绘花窗暗藏的翡翠沉城与旧印方位"
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "达贡潮音",
+    "color_gel": "abyss_emerald",
+    "match_cut": true
+   },
+   "low_san_alt": "[[show:npc_rf_priestess:center]][[expr:npc_rf_priestess:whisper]]黑石柱上的浮雕在你眨眼的瞬间换了一组位置——原先排成长队走入海浪的镇民里，最前排那人拎着一只与你完全相同的手提皮箱。\n\n塞琳没有开口，可你清清楚楚听见她用你母亲晚年嘶哑的嗓音说：「水底下不冷，别再数钟点了。」"
+  },
+  {
+   "id": "church_selene_confront",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "非人的安宁",
+   "place": "礼拜堂黑石高台前",
+   "objective": "在塞琳揭露部分真相后决定下一步查探方向",
+   "art": "rf_church_dagon",
+   "mood": "tense",
+   "speaker": "塞琳·奥贝德",
+   "text": "[[expr:npc_rf_priestess:smirk]][[sfx:clue]]听到「波纳佩暗礁」与「一八四八年奥贝德船长」几个字眼，塞琳苍白绝美的面容上掠过一丝俯瞰蝼蚁般的冷冽笑意：\n\n「看来阿卡姆密斯卡托尼克图书馆的残卷还没被虫蛀光。陆地人的生命何等短促、脆弱、在泥土里腐烂发臭；而大海底下矗立着永不坍塌的翡翠巨城与近乎永恒的寿数。八十年前祖父以金与血签下誓约，今夜满潮将再次兑现。」\n\n[[expr:npc_rf_priestess:whisper]]「趁零点半尚未敲响，识趣些带着你的理智离开黑礁吧。若执意踏上魔鬼暗礁，神坛底下的碧黑海水会温柔地替你洗净凡胎血肉。」[[hide:npc_rf_priestess]]她提袍转入侧廊黑幕，只留幽绿烛火在冷殿中摇曳。\n\n塞琳离去后，中殿只剩海风挤过花窗铅条的尖细哨音。高台石桌上那顶海金高冠在烛光中泛出冷硬绿芒，底座镌刻的波纳佩古神名讳与密斯卡托尼克禁书录完全一致。",
+   "choices": [
+    {
+     "label": "趁塞琳退离大殿，立刻细查黑石浮雕与暗金高冠（可能损耗理智）",
+     "to": "church_basalt_relief",
+     "minutes": 10
+    },
+    {
+     "label": "立刻绕入祭坛后方的圣器档案室搜查旧印典籍与护符",
+     "to": "church_vestry_archive",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "church_selene_warded",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "黑袍逐客",
+   "place": "黑石礼拜堂大门阶梯",
+   "objective": "躲避礼拜堂护卫并伺机从后院潜入",
+   "art": "rf_church_dagon",
+   "mood": "danger",
+   "speaker": "塞琳·奥贝德",
+   "text": "[[expr:npc_rf_priestess:tense]][[sfx:trust_down]]塞琳纤细双掌轻轻一击，六名肩背佝偻、步履僵硬的黑袍助祭瞬间自玄武岩巨柱阴影合围而来，宽大袍袖底下齐齐露出一截泛青的青铜短杖。\n\n「心怀亵渎的异邦人不配聆听潮汐圣音。请他离开圣殿——若敢再多看祭台半眼，今夜就提前送去喂暗礁底下的守卫。」\n\n[[hide:all]]在十余道冰冷无睑的目光逼视下，你只得退回雨幕滂沱的前庭。转过院角时，你瞥见黑袍守卫并未把守常春藤掩映下的后院圣器室小铁门。\n\n黑袍助祭合拢厚重橡木正门时发出沉闷轰响，门内随之落下一道粗大青铜横闩。暴雨敲打在玄武岩台阶上，侧院常春藤缝隙透出圣器室窗格微弱的油灯暗火。",
+   "choices": [
+    {
+     "label": "绕到侧院常春藤掩映处，潜探圣器档案室",
+     "to": "church_vestry_archive",
+     "minutes": 10
+    },
+    {
+     "label": "先退出礼拜堂片区，返回港湾十字路口",
+     "to": "harbor_crossroads",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "church_basalt_relief",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "沉城浮雕与海金冠冕",
+   "place": "礼拜堂主殿黑石祭台",
+   "objective": "记录浮雕拓文，克制异质金冠引发的幻听",
+   "art": "rf_church_dagon",
+   "mood": "danger",
+   "speaker": "旁白",
+   "sanity_loss": [
+    1,
+    3
+   ],
+   "clue": "黑石礼拜堂的深海通婚浮雕拓文",
+   "text": "[[sfx:sanity_drop]][[flash:white]]你提灯凑近那排巨型黑石浅浮雕，胃部骤然抽紧——所有石刻角度都违背人类几何透视法则，刻画着密密麻麻鱼首蛙身、披满骨鳍的深海种族托起一座沉于万寻海沟的翡翠巨城，而无数黑礁镇民正褪去衣衫、排成长队走入浪涛与它们交合。\n\n指尖不慎擦过石讲台那顶扭曲海金高冠冰冷边缘的刹那，刺骨金属寒意顺着尺骨直贯颅顶，耳膜深处轰然灌满千万道海底沉钟般的浑浊齐诵！\n\n你猛地抽手按住剧烈跳动的太阳穴，强压眩晕与呕意，用炭笔飞快拓下石基底部那段记载一八四八年血誓通婚始末的拉丁与英文双语铭文。\n\n指尖残留的金属寒意久久未散，拓纸上的炭笔线条因手腕颤抖而略显凌乱，但一八四八年奥贝德船长与深海眷族立誓的年份与人名清晰可辨，足以钉死整座礼拜堂的罪证。",
+   "choices": [
+    {
+     "label": "收好【黑石礼拜堂的深海通婚浮雕拓文】，转往后院圣器档案室",
+     "to": "church_vestry_archive",
+     "minutes": 5
+    },
+    {
+     "label": "强压耳鸣速离大殿，前往港湾十字路口整理线索",
+     "to": "harbor_crossroads",
+     "minutes": 5
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "伊哈-恩斯雷之铭",
+    "color_gel": "abyss_emerald",
+    "match_cut": true
+   }
+  },
+  {
+   "id": "church_vestry_archive",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "圣器档案室铁门",
+   "place": "黑石礼拜堂后院侧室",
+   "objective": "开启圣器室，寻找封印旧印护符与反制古卷",
+   "art": "rf_church_dagon",
+   "mood": "tense",
+   "speaker": "旁白",
+   "text": "[[bgm:investigation_tense]]后院海螺纹小铁门嵌在厚实黑石墙凹槽里，黄铜锁孔早已爬满铜绿。门缝间渗出陈年羊皮卷、干燥海草与发霉乳香混杂的干涩气味。\n\n这里正是达贡秘仪会存放历代禁忌航海抄本与没收辟邪遗物的密室。塞琳极度忌惮的五芒星旧印与反制古拓片，极可能就锁在这扇门后。\n\n圣器室门廊石檐下吊着一串风干的深海海星与鱼骨护符，海风一吹便喀嗒轻撞。门后既无脚步声也无交谈声，正是趁大殿空虚潜入搜检禁书与旧印的绝佳窗口。",
+   "choices": [
+    {
+     "label": "用罐头厂缴获的礼拜堂暗门铜牌直接启锁入室",
+     "to": "church_vestry_scroll",
+     "minutes": 5,
+     "requires": "深潜者遗落的达贡礼拜堂后院暗门铜牌",
+     "repeat_text": "暗门铜牌顺滑转动锁芯，你再次悄然步入圣器室。"
+    },
+    {
+     "label": "撬开海螺铁锁潜入圣器档案室搜查（开锁 / 潜行 / 图书馆使用）",
+     "to": "church_vestry_scroll",
+     "minutes": 10,
+     "check": {
+      "skill": "locksmith",
+      "difficulty": "regular",
+      "fail": "church_vestry_caught",
+      "pushable": true,
+      "push_fail": "church_vestry_caught",
+      "great": {
+       "to": "church_vestry_scroll",
+       "clue": "密录批注：旧印护符须于满潮高点按入黑曜石坛心五芒槽",
+       "text": "你无声开锁后直奔锁链书架，在一本拉丁注疏夹页中翻到最核心的施法口诀：旧印护符必须在满潮高点按入黑曜石坛心凹槽，方可令深潜者祭司魔力反噬。"
+      },
+      "alternatives": [
+       {
+        "skill": "stealth",
+        "difficulty": "regular",
+        "label": "趁助祭换烛溜进虚掩侧扉"
+       },
+       {
+        "skill": "library_use",
+        "difficulty": "hard",
+        "label": "速翻外间残架锁定禁书暗匣"
+       }
+      ]
+     }
+    },
+    {
+     "label": "放弃强闯圣器室，退回港湾十字路口",
+     "to": "harbor_crossroads",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "church_vestry_scroll",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "锁链书架与旧印护符",
+   "place": "礼拜堂圣器档案室",
+   "objective": "带走旧印护符与拓片残卷，准备赶赴断崖灯塔",
+   "art": "rf_church_dagon",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "clue": "《旧印封潮古石板拓片》",
+   "text": "[[sfx:clue]]圣器室铁架上用细铜链锁着十几本浸泡过鲸油的厚重兽皮秘典。你在最下层封蜡铅盒里掀开红绸，里面赫然封存着一枚被秘仪会没收的【五芒星灰岩旧印护符】——盒盖内侧贴着塞琳亲笔警示封条：「旧印邪蚀圣水，切忌近坛，候满潮焚毁。」\n\n铅盒底下还压着半卷一八四九年老水手冒死拓印的《旧印封潮古石板拓片》，详尽绘出了驱散黑石结界、嵌入黑曜石坛心凹槽逆转深海门户的星图方位，并注明完整的血契原卷正藏在断崖灯塔地窖下方的暗礁沉没金库中！\n\n青灰五芒星旧印护符握在掌心沉甸甸的，岩面温度竟与周围阴冷潮湿截然不同，隐隐透着一股令人心神清明的温润质感。古石板拓片边角印着前代守塔人的朱砂锚印。",
+   "choices": [
+    {
+     "label": "带走【五芒星灰岩旧印护符】（工具标签：occult_ward）并撤往港湾十字路口",
+     "to": "harbor_crossroads",
+     "minutes": 5,
+     "take": "elder_sign_ward",
+     "repeat_text": "铅盒内的旧印护符与封潮拓片已妥善贴身藏好。"
+    },
+    {
+     "label": "仅携《旧印封潮古石板拓片》速离礼拜堂，前往港湾十字路口",
+     "to": "harbor_crossroads",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "church_vestry_caught",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "铜炉倾倒",
+   "place": "礼拜堂后院暗巷",
+   "objective": "甩开黑袍助祭与混血镇民的雨巷围堵",
+   "art": "rf_church_dagon",
+   "mood": "danger",
+   "speaker": "旁白",
+   "clue": "《旧印封潮古石板拓片》",
+   "text": "[[sfx:dread]][[shake]]你推开铁门半步，门背暗挂的黄铜熏香炉砰然坠地，滚烫炭灰与海藻残屑洒满黑石板！圣器室内侧立刻响起刺耳尖利的海螺警号，院墙外围瞬间涌出七八名提着捕鲸叉与短棍的混血镇民。\n\n危急关头，你顺手抓起木桌边那卷《旧印封潮古石板拓片》塞进怀里，脚蹬青石台翻越后院矮栏，一头扎进黑雾浓重得伸手不见五指的渔港鱼骨窄巷！\n\n身后海螺号角一长两短连绵吹响，整片北街立刻沸腾起来。你把古石板拓片死死按进怀里，脚下踩过打滑的青苔石阶，凭着直觉一头扎进最昏暗狭窄的渔港后巷。",
+   "choices": [
+    {
+     "label": "冲进雨雾窄巷展开甩尾突围！",
+     "to": "harbor_alley_chase",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "harbor_alley_chase",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "雾巷围猎",
+   "place": "黑礁镇北街鱼骨窄巷",
+   "objective": "摆脱混血镇民围堵，脱险抵达港湾十字路口",
+   "art": "rf_harbor_fog",
+   "mood": "danger",
+   "speaker": "旁白",
+   "text": "[[bgm:danger]][[amb:echo_rain]][[sfx:heartbeat]]前后巷口同时亮起惨黄煤油马灯，十余道驼背宽肩、头颅前倾的黑影迈着僵硬奇异的蛙跳步幅飞速合拢，湿冷喉腔发出断续嘶哑的呼应哨音。\n\n暴雨顺着青苔石阶汇成混浊急流。左侧是堆满腌鱼橡木大桶的陡坡死胡同，右侧是通向海岸防波堤的低矮栈桥缺口，前后只剩不到二十步腾挪空间！\n\n雨点打在油布雨衣上劈啪作响，那些追兵跑动时双臂异常垂长，步幅却快得惊人。前方木桶堆顶摇摇欲坠，只要选准时机借地形发难，就能硬生生撕开一道生门。",
+   "choices": [
+    {
+     "label": "蹬翻腌鱼木桶滚落陡坡阻滞追兵，借势冲出包围（闪避 / 射击 / 斗殴 / 游泳）",
+     "to": "harbor_alley_escaped",
+     "minutes": 10,
+     "check": {
+      "skill": "dodge",
+      "difficulty": "regular",
+      "fail": "harbor_alley_bruised",
+      "pushable": true,
+      "push_fail": "harbor_alley_bruised",
+      "alternatives": [
+       {
+        "skill": "firearms",
+        "difficulty": "regular",
+        "label": "鸣枪击碎巷口煤气灯制造暗影"
+       },
+       {
+        "skill": "brawl",
+        "difficulty": "regular",
+        "label": "贴身夺棍放倒堵口打手"
+       },
+       {
+        "skill": "swim",
+        "difficulty": "regular",
+        "label": "纵身入海借潮水绕回栈桥"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "harbor_alley_escaped",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "甩脱追猎",
+   "place": "港湾十字路口雨棚下",
+   "objective": "核对现有线索与推论，进军断崖灯塔",
+   "art": "rf_harbor_fog",
+   "mood": "calm",
+   "speaker": "旁白",
+   "text": "[[bgm:investigation_calm]]一连串滚落的沉重橡木鱼桶顺着陡坡呼啸而下，狠狠撞翻前排两名提灯追兵，碎裂的煤气灯罩瞬间令窄巷陷入彻底漆黑。\n\n你贴着冰冷潮湿的砖墙连拐三道暗弯，稳稳甩开身后混乱踩水声与怒骂，闪身钻进港湾十字路口的避雨石亭下大口喘息，手头证物分毫未损。\n\n远处北街仍回荡着混血镇民翻找木箱的怒喝与鱼叉敲地声，可海雾已把你的脚印冲刷得一干二净。稍事喘息后，你拧干袖口冷水，重新校准怀表上的满潮倒计时。",
+   "choices": [
+    {
+     "label": "整理衣襟与证物，在十字路口核对推论并规划路线",
+     "to": "harbor_crossroads",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "harbor_alley_bruised",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "擦伤突围",
+   "place": "港湾十字路口石阶",
+   "objective": "包扎擦伤后前往十字路口休整",
+   "art": "rf_harbor_fog",
+   "mood": "tense",
+   "speaker": "旁白",
+   "text": "[[sfx:hurt]][[flash:red]]一柄生锈捕鲸叉擦着你左肩外衣狠狠划过，割裂油布留下一道火辣渗血的擦伤！你咬牙顺手抄起断木板猛击堵口打手下颌，借力翻过低矮砖墙跌进积水巷道。\n\n冷雨冲刷着肩头血痕，你在浓雾掩护下疾奔百余步，总算摆脱追猎踉跄抵达港湾十字路口。\n\n你撕下一截干布草草按紧左肩划口，温热血渍很快被外衣冷雨洇成暗红。好在这帮镇民并不敢离北街核心太远，追出半里后便在浓雾尽头止步退回。",
+   "choices": [
+    {
+     "label": "按住肩头血口，步入港湾十字路口整理线索",
+     "to": "harbor_crossroads",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "harbor_crossroads",
+   "chapter": "第二幕：红砖罐头厂与达贡礼拜堂",
+   "title": "港湾十字路口 · 推论汇总",
+   "place": "黑礁镇北坡岔路口",
+   "objective": "整合阶段推论，前往风暴灯塔、走私码头补给或返回广场",
+   "art": "rf_harbor_fog",
+   "mood": "calm",
+   "speaker": "旁白",
+   "text": "[[bgm:investigation_calm]][[hide:all]]北坡海风骤紧，狂浪砸向玄武岩峭壁的轰鸣顺着潮湿地面不断震颤脚底。你躲在十字路口石亭避雨处，借煤油灯昏黄微光把迄今截获的湿板底片、走私总账、黑石拓文与失踪日记逐一摊开对照。\n\n北方悬崖尽头的黑礁风暴灯塔已穿透浓雾射出惨红定光，那是囚禁韦伯与通向海底暗礁隧道的枢纽；南坡则是米拉随时待命的黑市走私栈桥，西面可折返黑礁镇主广场查漏补缺。\n\n石亭梁柱刻满百年前渔民祈求平安归港的旧船名，如今大多已被咸雾蚀得模糊不清。远海雷光划破铅云的瞬间，断崖灯塔的惨红光柱与魔鬼暗礁轮廓同时映入眼底。",
+   "choices": [
+    {
+     "label": "【推论】拼合韦伯失踪全貌（需测绘箱、暗金粉、罐头厂底片）",
+     "to": "harbor_crossroads",
+     "minutes": 5,
+     "deduce": "ded_weber_trail",
+     "repeat_text": "韦伯遭西拉斯劫持至灯塔地窖的轨迹已经铁证如山。"
+    },
+    {
+     "label": "【推论】揭露黑礁百年血誓链（需走私总账、礼拜堂拓文、扎多克旧事）",
+     "to": "harbor_crossroads",
+     "minutes": 5,
+     "deduce": "ded_reef_oath",
+     "repeat_text": "黑礁镇八十年深海血誓与00:30满潮献祭链已完全贯通。"
+    },
+    {
+     "label": "【推论】研判暗礁隧道修格斯弱点（需腐卤井残痕、退潮暗渠海图）",
+     "to": "harbor_crossroads",
+     "minutes": 5,
+     "deduce": "ded_shoggoth_lock",
+     "repeat_text": "你已掌握以高温白磷或火系秘术压制暗渠幼年修格斯的对策。"
+    },
+    {
+     "label": "沿悬崖石阶直上【黑礁风暴灯塔】，寻找老守塔人扎多克与水下地窖",
+     "to": "lighthouse_approach",
+     "minutes": 10
+    },
+    {
+     "label": "前往【走私暗渡码头】补买潜水具/防毒面具/无线电或联络米拉",
+     "to": "smuggler_dock_hub",
+     "minutes": 10
+    },
+    {
+     "label": "返回【黑礁镇雾钟广场】查漏补缺",
+     "to": "harbor_town_square",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "lighthouse_approach",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "风暴断崖灯塔",
+   "place": "黑礁北岸玄武岩断崖",
+   "objective": "进入风暴灯塔盘问老守塔人扎多克，查探塔顶电台与地下地窖",
+   "art": "rf_lighthouse_exterior",
+   "mood": "tense",
+   "speaker": "旁白",
+   "text": "[[title:第三幕 · 风暴灯塔与退潮暗礁]][[bgm:investigation_tense]][[amb:bell_wind]][[sfx:chapter_card]]狂风裹着咸雨抽打在陡峭玄武岩断崖上，百尺高的哥特石砌灯塔如同一柄刺向墨色雷云的巨钉。塔顶原本旋转的雪白光束已被换作暗红定光，死死钉在两海里外翻涌白沫的魔鬼暗礁上。\n\n灯塔西侧是一块相对平整的玄武岩碎石崖坪，四周无高大林木遮挡——若能用短波无线电接通外海巡逻队并在暴风眼间隙发射红磷信号弹，这里正是唯一可供海岸警卫直升机低空悬停拉升的撤离点。\n\n厚重铁皮包裹的塔门在风中微微晃动，虚掩窄缝里透出一缕摇晃煤油火光，夹杂着老者沙哑断续的疯癫喃喃。\n\n通往灯塔的玄武岩盘山石阶早被浪花浇成黑镜，铁制扶手锈蚀得一握满手红渣。悬崖脚下十余丈深的海水如黑锅翻滚，每记巨浪砸上来都激起数丈雪白盐雾。",
+   "choices": [
+    {
+     "label": "推开铁皮塔门，前往值守室面见老守塔人扎多克·海尔",
+     "to": "lighthouse_keeper_room",
+     "minutes": 5
+    },
+    {
+     "label": "先沿外侧盘旋铁梯直上【灯塔顶层无线电室】（需无线电工具：radio）",
+     "to": "lighthouse_radio_tower",
+     "minutes": 10,
+     "requires_tool_tag": "radio"
+    },
+    {
+     "label": "顶风检查塔顶废弃电台（无便携无线电时尝试现场查验）",
+     "to": "lighthouse_radio_static",
+     "minutes": 10
+    },
+    {
+     "label": "暂离断崖灯塔，返回港湾十字路口或镇中心广场",
+     "to": "harbor_crossroads",
+     "minutes": 10
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_rf_red_beacon",
+     "x": 0.68,
+     "y": 0.26,
+     "label": "红光灯塔警灯",
+     "desc": "原本旋转的白炽灯罩被换上厚重暗红滤镜，死死锁住两海里外的魔鬼暗礁。窗框外那根避雷铜缆仍完好垂落，接上便携电台即可向海岸警卫队呼救。",
+     "clue": "灯塔避雷铜缆可搭接外海救援电台",
+     "requires_tool_tag": "radio"
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "赤光指礁",
+    "color_gel": "crimson_ritual",
+    "match_cut": false
+   }
+  },
+  {
+   "id": "lighthouse_keeper_room",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "老守塔人的战栗",
+   "place": "灯塔一层值守石室",
+   "objective": "借心理学识破扎多克的恐惧推诿，取得地窖铁匙与暗渠海图",
+   "art": "rf_lighthouse_exterior",
+   "mood": "eerie",
+   "speaker": "扎多克·海尔",
+   "psychology": {
+    "speaker": "扎多克·海尔",
+    "difficulty": "regular",
+    "truth": "老守塔人扎多克发誓自己没听见任何惨叫、也绝没打开过地窖铁栅，但他只是吓破了胆。",
+    "lie_tell": "他嘴上连连摆手，枯瘦右手却死死按在油布雨衣内袋——那里隔布硌出一把长柄地窖铁匙的轮廓，他亲眼看见西拉斯把韦伯拖下了水淹石阶。",
+    "clue": "心理学识破：扎多克怀中藏着灯塔地窖铁匙，因惧怕深潜者报复不敢吐实"
+   },
+   "text": "[[show:npc_rf_zadok:left]][[expr:npc_rf_zadok:shock]]潮湿圆形石室充斥着劣质黑麦威士忌、鲸油与海盐混杂的浊重余味。须发灰白凌乱的老守塔人扎多克·海尔缩在铸铁煤炉旁，破烂黑油布雨衣还在往下滴水，布满老茧的双手紧攥一盏微微打颤的黄铜风暴灯。\n\n听见你推开铁门，老人布满血丝的双眼骤然瞪大，像受惊老海鸥般连退两步重重撞上冰冷石墙：\n\n「外、外乡人快滚出去！灯塔今夜不开白光，我什么都没瞧见，更没见过什么波士顿测绘员！北角那扇地窖铁板早锈死几十年了——夜里底下响的都是海风灌礁洞，绝对不是铁链子声，更不是人泡在黑水里唱歌！」\n\n值守室石壁挂满泛黄的十九世纪灯塔值班日志与生锈六分仪，唯独最近三年的日志页全被撕得干干净净。铁炉里的煤块早已燃成暗红残炭，根本挡不住地窖石缝渗上的海寒。",
+   "choices": [
+    {
+     "label": "递上烈酒温言安抚，拆穿他怀中铁匙并套出1848年暗礁真相（心理学 / 说服 / 魅力）",
+     "to": "lighthouse_zadok_truth",
+     "minutes": 10,
+     "trust": {
+      "zadok": 2
+     },
+     "check": {
+      "skill": "psychology",
+      "difficulty": "regular",
+      "fail": "lighthouse_zadok_panic",
+      "pushable": true,
+      "push_fail": "lighthouse_zadok_panic",
+      "great": {
+       "to": "lighthouse_zadok_truth",
+       "clue": "扎多克密告：修格斯被铜闸锁在退潮隧道，极怕白磷烈焰",
+       "text": "扎多克彻底崩溃痛哭，除了交出铁匙与海图，还抓紧你袖口嘶喊：退潮隧道铜闸后锁着一团长满绿眼的黑泥巨怪，唯有白磷火罐和秘术烈焰能逼它退回深槽！"
+      },
+      "alternatives": [
+       {
+        "skill": "persuade",
+        "difficulty": "regular",
+        "label": "承诺带铁证召来海岸警卫清剿黑礁"
+       },
+       {
+        "skill": "charm",
+        "difficulty": "regular",
+        "label": "以老水手义气唤起他的良知"
+       }
+      ]
+     },
+     "repeat_text": "扎多克已把半生积压的秘密倒净，只反复催你赶在满潮前脱身。"
+    },
+    {
+     "label": "直接走向石室北角刻着残缺五芒星的地窖活板门",
+     "to": "lighthouse_crypt_entry",
+     "minutes": 5
+    },
+    {
+     "label": "退出值守石室，返回灯塔外断崖坪",
+     "to": "lighthouse_approach",
+     "minutes": 5
+    }
+   ],
+   "low_san_alt": "[[show:npc_rf_zadok:left]][[expr:npc_rf_zadok:shock]]老守塔人扎多克缩在炉边发抖，可当他抬头望向你颈侧时，惊恐忽然变成了某种近乎熟稔的怜悯。\n\n「又换了一件干净羊毛大衣回来？」他喃喃嘀咕着，枯瘦食指隔空描摹你衣领边缘，「上礼拜你把地窖铁匙塞回我手里时，可没忘了先抖干袖口里的海盐。」"
+  },
+  {
+   "id": "lighthouse_zadok_truth",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "一八四八年血誓旧事",
+   "place": "灯塔值守室炉边",
+   "objective": "收下地窖铁匙与退潮暗渠海图，深入灯塔地下地窖",
+   "art": "rf_lighthouse_exterior",
+   "mood": "eerie",
+   "speaker": "扎多克·海尔",
+   "clue": "扎多克供出的1848年暗礁献祭旧事",
+   "text": "[[expr:npc_rf_zadok:whisper]][[sfx:clue]]老人干裂发紫的嘴唇剧烈打战，沉默良久终于溃堤般瘫坐回木凳，从油布内袋颤巍巍摸出一把冰冷长柄地窖铁匙，连同半卷浸蜡羊皮海图一起塞进你掌心。\n\n「一八四八年黑礁闹大饥荒，奥贝德·马什船长从南太平洋岛屿带回那些邪门暗金饰件，半夜划船去魔鬼暗礁吹响铅笛，招来海底那些鱼头两栖东西！从此鱼获满舱、海底黄金源源不断，可代价是镇上每代都要交人下海通婚，还得在满潮大祭献上活口！」\n\n他颤手指向北墙地窖铁板：「叫韦伯的年轻人还活着，前晚被西拉斯锁进了地窖三号水牢！这卷【灯塔地窖的退潮暗渠海图】不仅标着通往暗礁沉库的路，还藏着一条通向北岸无名海湾的水下逃生暗道——有潜水具就能借退潮潜出去保命！」[[hide:npc_rf_zadok]]\n\n老人说完最后一字，苍老身躯像是被抽空骨髓般靠在铁炉旁剧烈喘息。你接过沉甸甸的长柄铁匙，上面还沾着地窖石阶特有的青绿潮苔与铁锈。",
+   "choices": [
+    {
+     "label": "收好【灯塔地窖的退潮暗渠海图】与铁匙，立刻开启地窖活板门",
+     "to": "lighthouse_crypt_entry",
+     "minutes": 5,
+     "clue": "灯塔地窖的退潮暗渠海图",
+     "repeatable": true
+    },
+    {
+     "label": "先带好海图退回灯塔外断崖坪，核查无线电台与装备",
+     "to": "lighthouse_approach",
+     "minutes": 5,
+     "clue": "灯塔地窖的退潮暗渠海图",
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "lighthouse_zadok_panic",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "失魂老者",
+   "place": "灯塔石梯口",
+   "objective": "拾起老人掉落的铁匙与海图，自行下探地窖",
+   "art": "rf_lighthouse_exterior",
+   "mood": "tense",
+   "speaker": "扎多克·海尔",
+   "clue": "灯塔地窖的退潮暗渠海图",
+   "text": "[[expr:npc_rf_zadok:mad]][[sfx:trust_down]]你紧逼不放的追问彻底压垮了扎多克紧绷的神经。老人捂住耳朵发出凄厉尖叫，反手打翻桌边铜灯，踉跄扑上通往塔顶的螺旋铸铁楼梯，把顶层厚重铁门在头顶反锁得叮当作响。\n\n[[hide:npc_rf_zadok]]混乱奔逃间，他油布雨衣口袋里甩出一把沉重长柄地窖铁匙，以及一卷浸蜡防潮的【灯塔地窖的退潮暗渠海图】，正巧滚落在铸铁炉灰堆旁。你拾起海图展开一瞥，通往沉库与北岸逃生礁洞的水下路径赫然在目。\n\n塔顶铁门紧闭后，楼上只剩老守塔人压抑的干咳与铁链碰撞声。你弯腰拾起炉灰边的长柄铁匙与浸蜡海图，借着炉膛余火快速辨明地窖下方水牢与暗渠的相对方位。",
+   "choices": [
+    {
+     "label": "拾起地窖铁匙与退潮暗渠海图，掀开石室北角地窖活板门",
+     "to": "lighthouse_crypt_entry",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "lighthouse_radio_tower",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "断崖短波接频",
+   "place": "黑礁灯塔顶层信号室",
+   "objective": "利用便携海事无线电对接海岸警卫救援直升机频段",
+   "art": "rf_lighthouse_exterior",
+   "mood": "calm",
+   "speaker": "旁白",
+   "required_tool_tag": "radio",
+   "clue": "海岸警卫巡逻机呼号：断崖红磷信号弹接应",
+   "text": "[[bgm:investigation_calm]][[sfx:echo_contact]]塔顶厚重弧形玻璃罩在百尺高空狂风里嗡嗡震颤，原有的固定式短波发报机早被西拉斯的手下砸成废铁。所幸你随身携带着无线电装备，立刻把铜鳄鱼夹搭上灯塔高空避雷引线作为强力外接天线！\n\n滋滋作响的雷暴静电持续了十余秒，耳机深处骤然清晰切入波士顿海岸警卫外海巡逻队的回应：「海鸥七号收到黑礁镇紧急求救！气象台确认暴风眼将在午夜前后短暂停歇十五分钟——若你们确有铁证，请在断崖灯塔坪发射红磷信号弹，我们的重型救援直升机立即低空悬停拉人！」\n\n接应频段与信号约定全部敲定，只要手中握有《黑礁异质金饰走私总账》，随时可以登坪升空突围。\n\n高空狂风拍打得厚玻璃灯罩嘎吱直响，暗红滤光片把整个信号室染成血窖。你小心收好便携无线电的铜鳄鱼夹与红磷信号弹，心头悬着的那块巨石总算落下一半。",
+   "choices": [
+    {
+     "label": "保持静默待命频道，顺铁梯下楼深入探查灯塔地窖",
+     "to": "lighthouse_crypt_entry",
+     "minutes": 10
+    },
+    {
+     "label": "若已掌握走私总账铁证，立刻前往断崖坪启动【直升机信号弹撤离】",
+     "to": "evac_heli_prep",
+     "minutes": 5,
+     "requires": "《黑礁异质金饰走私总账》"
+    }
+   ]
+  },
+  {
+   "id": "lighthouse_radio_static",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "砸毁的真空管",
+   "place": "灯塔顶层信号室",
+   "objective": "确认电台损毁，需携便携无线电方可呼救",
+   "art": "rf_lighthouse_exterior",
+   "mood": "tense",
+   "speaker": "旁白",
+   "text": "[[sfx:clock_warning]]灯塔顶层信号台一片狼藉，原有的固定短波电台铜壳满是铁锤砸痕，玻璃真空管碎成一地亮晶晶的残渣，蓄电池也被故意倒满海水短路烧毁。\n\n唯有窗框外侧通往避雷针的高空铜缆依然完好无损。单靠徒手无法修复这套报废机器——唯有携便携【短波无线电台】（工具标签：radio，可向南岸米拉黑市采购）搭接铜缆，方能联络外海海岸警卫直升机。\n\n碎裂的真空管残渣在鞋底发出细碎脆响，发报机铭牌上还刻着一九二四年波士顿海事局的检验印。若想叫来外海海岸警卫救援机，看来必须先设法弄到一台完好的短波无线电台。",
+   "choices": [
+    {
+     "label": "顺着螺旋铁梯下返灯塔外断崖坪",
+     "to": "lighthouse_approach",
+     "minutes": 5
+    },
+    {
+     "label": "直接步入灯塔底层查看值守室与地窖",
+     "to": "lighthouse_keeper_room",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "lighthouse_crypt_entry",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "裂开的五芒星地窖",
+   "place": "黑礁灯塔地下玄武岩地窖",
+   "objective": "勘查地窖残阵与潜水护甲，并照明下探淹水石阶",
+   "art": "rf_lighthouse_crypt",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "text": "[[bgm:eerie]][[amb:bell_cave]]沉重包铁活板门掀开时，混着深海烂海带、百年潮泥与冰冷咸雾的气流直冲面门。顺着石梯下到地窖前厅，只见地面中央铺砌着一块直径两米的古旧灰岩石板，上面深深凿刻着一道巨型五芒星旧印——可如今星阵核心被重斧硬生生劈出一道焦黑深裂。\n\n裂阵旁靠墙堆着一只铜扣锈蚀的老式潜水员器材木箱与防潮医药盒，西侧则是向下没入漆黑海水的古老石阶。幽暗水底不时浮起细密水泡，伴随极轻的铁链拖曳碰撞声。\n\n石阶两侧岩壁凿着几十个陈旧油灯壁龛，壁龛底积满干硬黑绿蜡泪。地窖里不见半缕陆地风声，唯余远海潮压顺着水下岩洞传来的沉闷脉动，如同巨兽心脏在脚底缓慢搏动。",
+   "choices": [
+    {
+     "label": "勘查裂开的旧印星阵并搜捡墙角潜水器材箱（可取护甲或急救箱）",
+     "to": "crypt_ward_inspect",
+     "minutes": 5,
+     "clue": "灯塔地窖的退潮暗渠海图",
+     "repeat_text": "裂开的五芒星石板与器材箱已被你仔细搜检过。"
+    },
+    {
+     "label": "高举强光灯踏下【水淹古老石阶】（需照明工具：light）",
+     "to": "crypt_flooded_stair",
+     "minutes": 10,
+     "requires_tool_tag": "light"
+    },
+    {
+     "label": "摸黑贴墙试探水淹石阶下方动静（侦查困难检定，无强光易遇险）",
+     "to": "crypt_flooded_stair",
+     "minutes": 10,
+     "check": {
+      "skill": "spot_hidden",
+      "difficulty": "hard",
+      "fail": "crypt_weber_ambush",
+      "pushable": true,
+      "push_fail": "crypt_weber_ambush"
+     }
+    },
+    {
+     "label": "暂退回灯塔一层值守室",
+     "to": "lighthouse_keeper_room",
+     "minutes": 5
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_rf_flooded_stair",
+     "x": 0.32,
+     "y": 0.46,
+     "label": "水淹古老石阶",
+     "desc": "强光灯刺破湿暗拱廊，攀满藤壶的青灰石阶一路没入翻涌微泡的墨绿黑水。石壁凿痕显示百年前有人试图以五芒星旧印强行封死这条通海暗渠。",
+     "clue": "灯塔地窖的退潮暗渠海图",
+     "requires_tool_tag": "light"
+    }
+   ]
+  },
+  {
+   "id": "crypt_ward_inspect",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "前代守塔人的遗备",
+   "place": "灯塔地窖五芒星阵旁",
+   "objective": "补给防护装备或急救品，继续下探水淹石阶",
+   "art": "rf_lighthouse_crypt",
+   "mood": "calm",
+   "speaker": "旁白",
+   "text": "[[sfx:clue]]裂开的灰岩旧印边缘残留着干涸蜡泪与陈年火药灼痕——几十年前曾有清醒的前代守塔人试图以五芒星旧印永久封死海底海窟入口，却终究寡不敌众，遭马什家破阵灭口。\n\n器材木箱里躺着一副铆工扎实的【铆钉黄铜护胸潜装背心】，隔层里还藏着一只蜡封防水的【船医缝合急救箱】，箱盖内侧用炭笔细细标着灯塔地窖退潮暗渠的水深与方位。\n\n你在裂开的五芒星石板边缘拾起半枚生锈铜钉，钉帽上刻着密斯卡托尼克古籍里常见的驱邪短铭。前代守塔人虽已丧命，他留下的护甲与急救盒却成了今夜救命的依仗。",
+   "choices": [
+    {
+     "label": "穿戴【铆钉黄铜护胸潜装背心】（护甲减伤 3）并返回地窖入口",
+     "to": "lighthouse_crypt_entry",
+     "minutes": 5,
+     "take": "brass_diving_breastplate",
+     "repeat_text": "黄铜护胸潜装背心已扣紧在肩背上。"
+    },
+    {
+     "label": "收起密封的【船医缝合急救箱】（医疗 2 次）并返回地窖入口",
+     "to": "lighthouse_crypt_entry",
+     "minutes": 5,
+     "take": "maritime_medkit",
+     "repeat_text": "船医缝合急救箱已收入背包。"
+    },
+    {
+     "label": "装备已足，直接返回地窖入口准备下阶",
+     "to": "lighthouse_crypt_entry",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "crypt_flooded_stair",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "黑水石阶",
+   "place": "灯塔地窖下层半淹通道",
+   "objective": "在强光掩护下穿过水牢前廊，查明水底异声并搜寻韦伯",
+   "art": "rf_lighthouse_crypt",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "required_tool_tag": "light",
+   "text": "[[amb:echo_water]]冰冷刺骨的墨绿海水漫过小腿肚，强光灯柱把拱形玄武岩壁上密密麻麻的锋利藤壶与磷光海藻照得清晰分明。古老石阶尽头分作两翼：左侧是一排浸在半腰深黑水里的锈蚀铁牢，右侧则是一道刻满海浪浮雕、通往海底玄武岩潮汐隧道的厚重石拱闸。\n\n最左侧两座几乎全淹的铁牢水面浮着几道苍白静止的头顶轮廓，水面正有节奏地咕嘟冒出一串串细密气泡，伴随低频浑浊的震颤共鸣。\n\n寒彻骨髓的黑绿海水顺着靴筒渗进袜底，每迈一步都能听见水波撞击铁牢栏杆的清脆回音。强光灯柱尽头，岩拱顶壁倒悬着数以百计紧闭外壳的惨白海贝，反射出点点冷光。",
+   "choices": [
+    {
+     "label": "压低强光束照向浸水铁牢看清水底人影（可能损耗理智）",
+     "to": "crypt_drowned_choir",
+     "minutes": 5
+    },
+    {
+     "label": "无视低沉诡异的水泡震颤，径直涉水奔向尽头三号铁笼搜救韦伯",
+     "to": "crypt_weber_cell",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "crypt_drowned_choir",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "水底的静默合唱",
+   "place": "灯塔地下浸水囚笼前",
+   "objective": "稳住心神，立刻赶往三号铁笼营救尚在挣扎的韦伯",
+   "art": "rf_lighthouse_crypt",
+   "mood": "danger",
+   "speaker": "旁白",
+   "sanity_loss": [
+    1,
+    3
+   ],
+   "text": "[[sfx:sanity_drop]][[shake]]雪亮光束刺穿浑浊墨绿水面，映出令血液骤冷的骇人画面：三名被铁链拴在浸水石柱上的年老黑礁镇民整颗头颅完全没于水面之下，却全都大睁着惨白鼓突、毫无眼睑的双眼直勾勾盯住你！\n\n他们颈侧三道鲜红鳃裂在冰冷咸水里整齐翕张，浮肿双唇在水下同步开合，吐出细密银泡与低沉浑浊、令颅骨发麻的奇异共振圣歌！他们并非溺毙的受害者，而是自愿沉水迎接最终蜕变的黑礁长老。\n\n唯有走廊最尽头三号铁牢里突然传出急促微弱的剧烈咳嗽声——那是真正属于活人肺腑的求救声！\n\n水底那三张浮肿惨白的脸庞随暗流微微晃动，颈侧鲜红鳃裂在光柱下清晰得令人头皮发炸。他们吐出的银白气泡在水面破开，汇成一股直钻天灵盖的低频震颤。",
+   "choices": [
+    {
+     "label": "强压反胃与寒意，立刻涉水冲向三号铁笼营救韦伯！",
+     "to": "crypt_weber_cell",
+     "minutes": 5
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "水底合唱",
+    "color_gel": "cold_fluorescent",
+    "match_cut": true
+   },
+   "low_san_alt": "[[sfx:sanity_drop]]浸水铁笼里的三张惨白面孔安静浮在水面以下。你强迫自己移开视线，却听见胸腔里的心跳不知何时与他们吐出的银泡完全同步——每呼出一口气，喉根两侧便传来一阵奇异而冰冷的发痒。\n\n三号铁笼里那阵剧烈的咳嗽声，听起来越来越像你自己的嗓子。"
+  },
+  {
+   "id": "crypt_weber_cell",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "三号水牢与测绘员韦伯",
+   "place": "地窖三号锈铁囚笼",
+   "objective": "救出或急救托马斯·韦伯，获取沉没金库与坛心关键情报",
+   "art": "rf_lighthouse_crypt",
+   "mood": "tense",
+   "speaker": "托马斯·韦伯",
+   "clue": "地窖囚徒名册：韦伯被押往魔鬼暗礁",
+   "text": "[[bgm:investigation_tense]]三号铁牢建在高出水面半尺的残破石台上。齐膝冰冷海水里蜷缩着满脸淤青、眼镜摔碎一半的测绘员托马斯·韦伯，原本整洁的粗花呢西装早已泡成沉重烂布。\n\n见你提灯奔来，他死死扣住生锈铁栅栏，嘴唇发紫却目光清醒，嘶哑压低嗓音道：「谢天谢地……你终于赶到了！西拉斯搜走了海图册，却没摸出我缝在衬衫内领里的青铜闸匙！」\n\n他颤声指着右侧石拱急促补充：「塞琳很快就会派深潜者押我去魔鬼暗礁献祭——快帮我开锁！潮汐隧道尽头就是暗礁底下的沉没金库，八十年前的血契原卷与近路全在那里！」\n\n三号铁牢外的石柱上挂着一块湿冷木牌，用焦油草草写着「11/14 00:30 暗礁主祭」。海水正随着外海潮信一寸寸上涨，再拖半刻，连这座高台铁牢也会被彻底没顶。",
+   "choices": [
+    {
+     "label": "迅速开锁拉出韦伯并替他急救止寒（开锁 / 急救 / 力量）",
+     "to": "crypt_weber_freed",
+     "minutes": 10,
+     "check": {
+      "skill": "locksmith",
+      "difficulty": "regular",
+      "fail": "crypt_weber_ambush",
+      "pushable": true,
+      "push_fail": "crypt_weber_ambush",
+      "great": {
+       "to": "crypt_weber_freed",
+       "clue": "韦伯亲口证实：暗礁坛心藏有旧印凹槽",
+       "text": "铁锁应声弹开！韦伯紧紧攥住你的手补充道：他在水下测绘时亲眼看见黑曜石神坛正中留有一道古代五芒星凹槽，那是前人留下的反制机关。"
+      },
+      "alternatives": [
+       {
+        "skill": "first_aid",
+        "difficulty": "regular",
+        "label": "用扎多克铁匙开门并紧急施救"
+       },
+       {
+        "skill": "str",
+        "difficulty": "hard",
+        "label": "发力掰断锈穿的铁栅插销"
+       }
+      ]
+     },
+     "repeat_text": "三号铁笼门已敞开，韦伯正躲在干燥石阶暗龛里等候接应。"
+    },
+    {
+     "label": "先接过韦伯撕出的沉库青铜闸匙，承诺扫清通道后再接他撤离",
+     "to": "tidal_tunnel_entry",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "crypt_weber_freed",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "脱困的测绘员",
+   "place": "灯塔地窖干燥石阶暗龛",
+   "objective": "安置韦伯后沿退潮玄武岩隧道前往沉没金库或撤离",
+   "art": "rf_lighthouse_crypt",
+   "mood": "calm",
+   "speaker": "托马斯·韦伯",
+   "text": "[[sfx:heal]]你迅速架起冻得浑身发僵的韦伯扶上干燥石阶，喂他喝下两口辛辣朗姆酒并缠紧裂开的额角擦伤。他剧烈喘息几口，将领口暗缝里拆出的沉重青铜闸匙稳稳塞进你掌心：\n\n「我双腿在冷水里泡麻了，跟着冲阵只会拖累你。我先藏进上层石梯旁扎多克囤酒的隐蔽石龛——只要断崖灯塔坪升起红磷信号弹，或者暗礁祭典彻底中止，我就立刻爬出去汇合！」\n\n他神色凝重地望向右侧潮汐石拱：「拿着青铜闸匙穿过退潮玄武岩隧道，再潜过水下虹吸口就能直抵沉没金库。但千万当心铁闸后面那团会吞掉强光的活体黑泥怪物！」\n\n韦伯咬牙扶着岩壁挪进干燥石龛，临别前用力攥紧你冰冷手背，叮嘱你无论如何活着离开黑礁。青铜闸匙在你掌心泛着沉郁冷光，那是打开海底潮汐隧道的唯一凭证。",
+   "choices": [
+    {
+     "label": "收妥青铜闸匙，大步迈向【退潮玄武岩隧道】",
+     "to": "tidal_tunnel_entry",
+     "minutes": 5
+    },
+    {
+     "label": "先返回南岸【午夜走私码头】采购潜水具或重火力后再探暗渠",
+     "to": "smuggler_dock_night",
+     "minutes": 10
+    }
+   ]
+  },
+  {
+   "id": "crypt_weber_ambush",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "提灯截杀",
+   "place": "水牢拱门退潮口",
+   "objective": "冲进退潮玄武岩隧道甩开西拉斯护卫",
+   "art": "rf_lighthouse_crypt",
+   "mood": "danger",
+   "speaker": "旁白",
+   "text": "[[sfx:dread]][[shake]]锈蚀铁锁在撬动时发出刺耳金属崩响，上方石梯猛地扑下四名举着捕鲸叉与短铳的黑礁混血护卫，领头者正是神色阴毒的西拉斯亲信！\n\n「别管我，拿闸匙走隧道去毁了暗礁神坛！」韦伯猛地把领口拆出的青铜闸匙甩出铁栅，同时用肩膀死死抵住外侧栏门替你抢出两秒空当。枪弹擦着石壁迸出火星，你俯身抄起钥匙，一头冲进拱形石闸另一侧的退潮玄武岩隧道！\n\n铁门插销落下的刹那，沉重捕鲸叉尖狠狠撞在门背溅出一串火星。身后传来护卫愤怒砸门与韦伯高声牵制的呼喊，你顾不得回头，咬牙沿着漆黑湿滑的隧道深处疾奔。",
+   "choices": [
+    {
+     "label": "反手拉下铁插销挡住追兵，疾步深入退潮玄武岩隧道",
+     "to": "tidal_tunnel_entry",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "tidal_tunnel_entry",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "退潮玄武岩隧道",
+   "place": "灯塔与魔鬼暗礁间海底隧道",
+   "objective": "在退潮窗口通过锈蚀潮汐铁闸，警惕暗渠守卫",
+   "art": "rf_tidal_tunnel",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "text": "[[bgm:eerie]][[amb:echo_water]]午夜满潮大祭前的反常低潮把海水抽低了两丈，露出一条由天然玄武岩海蚀洞与古代巨石拱券拼接而成的海底隧道。潮湿岩壁爬满散发冷绿微光的发光海藻，头顶岩缝不断垂落冰凉咸水，空气里弥漫着类似腐败海胆与臭氧混杂的呛人异味。\n\n前方五十步外矗立着一道高逾三米的锈蚀铁栅潮闸，厚重闸杆上刻满古代封印纹饰。铁闸背后却隐约传来沉闷黏腻的挤压蠕动声，宛如数十吨混着机油的沸腾泥浆正在狭管深处缓慢翻滚。\n\n隧道地面铺着历经千年潮水磨平的巨型青黑条石，石缝间卡着古代沉船的腐朽橡木片与锈绿铜钉。每隔数十步，头顶海岩便传来一声沉闷水压闷响，催促你尽快通过。",
+   "choices": [
+    {
+     "label": "先在铁闸外侧查验铜锁机括与通道震动规律（聆听 / 机械维修 / 神秘学）",
+     "to": "tidal_tunnel_sluice",
+     "minutes": 10,
+     "check": {
+      "skill": "listen",
+      "difficulty": "regular",
+      "fail": "tunnel_shoggoth_sight",
+      "pushable": true,
+      "push_fail": "tunnel_shoggoth_sight",
+      "alternatives": [
+       {
+        "skill": "mechanical_repair",
+        "difficulty": "regular",
+        "label": "小心松开潮闸配重滑轮减少噪音"
+       },
+       {
+        "skill": "occult",
+        "difficulty": "regular",
+        "label": "以古代铜锁刻纹预判原生质习性"
+       }
+      ]
+     }
+    },
+    {
+     "label": "直接用青铜闸匙拉动潮闸手轮，强行穿越玄武岩隧道！",
+     "to": "tunnel_shoggoth_sight",
+     "minutes": 5
+    },
+    {
+     "label": "趁潮位尚低先退回灯塔地窖重整装备",
+     "to": "lighthouse_crypt_entry",
+     "minutes": 5
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_rf_sluice_gears",
+     "x": 0.6,
+     "y": 0.29,
+     "label": "锈蚀潮闸齿轮",
+     "desc": "拱顶两枚巨型铸铁齿轮缠满湿滑铁链与海藻，齿槽间竟涂着新鲜鲸油——显然昨夜仍有人拉起过这道铁闸，向黑暗彼端投喂活口。",
+     "clue": "潮闸齿轮留有近期涂抹的鲸油滑痕"
+    },
+    {
+     "id": "hs_rf_spiked_gate",
+     "x": 0.58,
+     "y": 0.47,
+     "label": "尖齿铁栅潮闸",
+     "desc": "锈迹斑斑的钢刺闸板横截在发光海藻通道中央，铁板下半截被某种重逾数吨的柔韧巨物撞出凹陷，金属表面残存几道散发臭氧味的彩虹油膜。",
+     "clue": "尖齿潮闸内侧有巨型原生质撞击凹痕"
+    }
+   ]
+  },
+  {
+   "id": "tidal_tunnel_sluice",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "配重滑轮与黏液恶潮",
+   "place": "潮汐铁闸控制室",
+   "objective": "做好防备开启潮闸，直面或智取暗渠内的幼年修格斯",
+   "art": "rf_tidal_tunnel",
+   "mood": "tense",
+   "speaker": "旁白",
+   "text": "[[sfx:clue]]你轻手轻脚给锈死铸铁齿轮抹上墙角鲸油，借着极微弱的配重链声分辨出闸后那股低频震颤正来回巡游——达贡秘仪会用古老铜锁在这里圈禁了一头幼年修格斯充当地下清道夫，它正盘踞在通往沉没金库的必经主道！\n\n一旦开启铁闸，暗渠气流剧变必定瞬间惊醒这头原生质噩梦。好在你提前看准了前方三十米右壁那道仅容一人穿行的狭窄玄武岩缝，也确认了高温白磷、燃烧瓶与秘术烈焰能有效逼退它的表层伪足。\n\n青铜锁芯在鲸油润滑下终于松动半寸，露出一道可供一人迅速钻过的狭窄闸缝。你默默检查武器弹仓、白磷火罐与随身秘术法力，做好了直面原生质噩梦的心理准备。",
+   "choices": [
+    {
+     "label": "握紧武器与火种，深吸一口气拉起潮汐铁闸！",
+     "to": "tunnel_shoggoth_sight",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "tunnel_shoggoth_sight",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "百眼黑潮 · 修格斯苏醒",
+   "place": "玄武岩隧道中段",
+   "objective": "在30分钟狂潮倒灌前击退或甩开幼年修格斯！",
+   "art": "rf_tidal_tunnel",
+   "cg": "rf_cg_shoggoth_tunnel",
+   "mood": "danger",
+   "speaker": "旁白",
+   "sanity_loss": [
+    2,
+    5
+   ],
+   "text": "[[bgm:danger]][[cg:rf_cg_shoggoth_tunnel]][[sfx:sanity_drop]][[shake:strong]]锈铁潮闸才升起半尺，整条海底玄武岩隧道骤然发出崩塌般的沉闷轰鸣！漆黑隧道尽头如列车脱轨般涌来一堵塞满石拱的彩虹色漆黑胶质巨浪——那绝非海水，而是一头彻底苏醒的幼年修格斯！\n\n沸腾翻滚的原生质表面刹那裂开数十只泛着病态绿金荧光的巨大眼珠，转瞬又化作满布吸盘的惨白口器与巨蟒般的鞭状触肢，在狭窄岩道间模仿旧日主人的腔调发出震碎耳膜的尖啸：「泰克利-利！泰克利-利！」\n\n铁闸滑轮已被震断，暗渠开始剧烈倒灌，你必须在三十分钟内击退或突破修格斯封锁！\n\n整座玄武岩隧道的发光海藻在修格斯逼近的刹那竟齐齐黯淡，刺鼻臭氧与腐泥恶臭瞬间灌满肺腑。那团沸腾黑潮每向前蠕动一丈，岩壁藤壶便被活生生碾成惨白碎末！",
+   "choices": [
+    {
+     "label": "正面迎战【幼年修格斯】！（神话怪物战，白磷燃烧罐、燃烧瓶与火/秘术法术有奇效！）",
+     "to": "tunnel_shoggoth_repelled",
+     "minutes": 10,
+     "start_task": "task_shoggoth_surge",
+     "combat": {
+      "enemy": {
+       "monster_id": "shoggoth",
+       "name": "暗渠幼年修格斯",
+       "hp": 22,
+       "brawl": 55,
+       "dodge": 15,
+       "damage": "2d6",
+       "armor": 2
+      },
+      "win": "tunnel_shoggoth_repelled",
+      "lose": "ending_ko_fallen",
+      "flee": "tunnel_shoggoth_sprint",
+      "flee_skills": [
+       "dodge",
+       "swim",
+       "climb"
+      ]
+     }
+    },
+    {
+     "label": "投掷烈火制造火墙并全速冲刺钻进右侧狭窄岩缝（闪避 / 投掷 / 游泳）",
+     "to": "tunnel_shoggoth_sprint",
+     "minutes": 10,
+     "start_task": "task_shoggoth_surge",
+     "check": {
+      "skill": "dodge",
+      "difficulty": "hard",
+      "fail": "tunnel_shoggoth_sprint",
+      "pushable": true,
+      "push_fail": "ending_ko_fallen",
+      "alternatives": [
+       {
+        "skill": "throw",
+        "difficulty": "regular",
+        "label": "精准投掷燃烧物灼烧修格斯眼簇"
+       },
+       {
+        "skill": "swim",
+        "difficulty": "hard",
+        "label": "借退潮急流俯冲滑过狭窄岩隙"
+       }
+      ]
+     }
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "泰克利-利",
+    "color_gel": "crimson_ritual",
+    "match_cut": true
+   }
+  },
+  {
+   "id": "tunnel_shoggoth_repelled",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "烈焰逼退原生质",
+   "place": "玄武岩隧道北岔口",
+   "objective": "趁修格斯退缩，立刻穿越水下虹吸口进入沉没金库或撤离暗道",
+   "art": "rf_tidal_tunnel",
+   "mood": "tense",
+   "speaker": "旁白",
+   "text": "[[cg:none]][[bgm:investigation_tense]][[sfx:echo_release]]炽烈火焰与秘术光辉狠狠撕裂修格斯表层油亮的彩虹黑膜，数十只病态绿眼在爆鸣声中接连焦黑收缩。庞大无形的原生质发出刺耳尖啸，猛地倒卷缩回幽深排水竖井，头顶簌簌下落的碎石随之止息。\n\n你扶着湿冷玄武岩壁大口喘息，抬头看清前方三十米处分作两路：向下潜入磷光闪烁的水下虹吸拱门便是秘仪会核心的【魔鬼暗礁沉没金库】，而沿北侧凿出的礁石暗梯攀升则可直登【魔鬼暗礁栈道枢纽】。\n\n空气里弥漫着类似焦灼沥青与沸腾海水的刺鼻白烟，地面留下一条宽达两米的焦黑黏液拖痕。你顾不上细看这头远古奴役生物的残迹，借着通道敞开的宝贵空窗火速前冲。",
+   "choices": [
+    {
+     "label": "继续前进，抵达沉没金库入口【水下虹吸暗口】",
+     "to": "vault_submerged_siphon",
+     "minutes": 5,
+     "complete_task": "task_shoggoth_surge"
+    },
+    {
+     "label": "直接沿北侧暗礁石梯上行，前往【魔鬼暗礁栈道枢纽】",
+     "to": "reef_causeway_hub",
+     "minutes": 10,
+     "complete_task": "task_shoggoth_surge"
+    }
+   ]
+  },
+  {
+   "id": "tunnel_shoggoth_sprint",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "绝命钻隙",
+   "place": "隧道北侧狭窄裂隙",
+   "objective": "摆脱修格斯狂潮后继续潜向沉没金库或暗礁栈道",
+   "art": "rf_tidal_tunnel",
+   "mood": "tense",
+   "speaker": "旁白",
+   "text": "[[cg:none]][[sfx:hurt]][[bgm:investigation_tense]]一根滚烫腥臭的漆黑胶质触肢擦着你后背狠狠抽在玄武岩壁上，崩飞的尖锐石渣划破颧骨！你借着扑倒惯性连滚带爬钻进仅容一人侧身挤过的狭窄岩缝，身后重达数吨的沸腾躯体被死死卡在岩隙之外，疯狂挤压出一串气泡爆裂声。\n\n暂时甩开了那头噩梦——顺着岩缝尽头向下是通往沉没金库的水下虹吸暗口，向上则是直抵暗礁表面的螺旋礁梯。\n\n狭窄玄武岩裂隙磨破了你的大衣肘部，冰冷碎石顺着衣领直往下掉。身后修格斯撞击岩壁的闷响震得碎灰簌簌滚落，你咬牙踩着齐踝急流跌跌撞撞冲出裂隙另一端。",
+   "choices": [
+    {
+     "label": "沿着岩缝前行至【水下虹吸暗口】探查沉没金库",
+     "to": "vault_submerged_siphon",
+     "minutes": 5,
+     "complete_task": "task_shoggoth_surge"
+    },
+    {
+     "label": "直接攀出岩缝，前往【魔鬼暗礁栈道枢纽】",
+     "to": "reef_causeway_hub",
+     "minutes": 10,
+     "complete_task": "task_shoggoth_surge"
+    }
+   ]
+  },
+  {
+   "id": "vault_submerged_siphon",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "水下虹吸暗口",
+   "place": "魔鬼暗礁水下三十尺虹吸拱洞",
+   "objective": "穿戴潜水呼吸器具潜过虹吸洞，进入沉没金库或启动退潮暗渠撤离",
+   "art": "rf_tidal_tunnel",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "text": "[[amb:echo_water]]玄武岩隧道尽头被一道宽约三米、完全浸没在漆黑海水下的古代巨石拱门拦腰截断。借着水下透出的幽冷蓝绿磷光，能隐约望见十五米水洞另一侧气室里堆积如山的异质黄金与珊瑚祭坛——那里正是魔鬼暗礁正下方的【沉没金库】。\n\n拱洞右侧还分出一条斜向北岸外海延伸的水下暗渠，正是老守塔人扎多克海图上标出的秘密逃生水路，趁满潮封死前穿戴潜水具便可悄然撤出黑礁镇。\n\n虹吸拱门顶沿镌刻着一圈扭曲繁复的海底星图，退潮水位恰巧停在拱顶上方三尺处。透过晃动墨绿水面望去，暗礁沉库里的异质黄金正泛着妖异冷冽的青金光泽。",
+   "choices": [
+    {
+     "label": "穿戴潜水呼吸器稳健潜过虹吸拱门，进入【暗礁沉没金库】（需潜水工具：diving）",
+     "to": "sunken_vault_hub",
+     "minutes": 10,
+     "requires_tool_tag": "diving"
+    },
+    {
+     "label": "若已备齐潜水具与暗渠海图，直接沿北岸暗渠启动【退潮隧道备用撤离】",
+     "to": "evac_tunnel_escape",
+     "minutes": 10,
+     "requires_tool_tag": "diving",
+     "requires": "灯塔地窖的退潮暗渠海图"
+    },
+    {
+     "label": "无潜水器具时深吸一口气，强行闭气潜游穿过虹吸洞（游泳困难检定）",
+     "to": "sunken_vault_hub",
+     "minutes": 10,
+     "check": {
+      "skill": "swim",
+      "difficulty": "hard",
+      "fail": "vault_siphon_holdbreath",
+      "pushable": true,
+      "push_fail": "vault_siphon_holdbreath"
+     }
+    },
+    {
+     "label": "暂不下潜，折返【午夜走私码头】补买潜水具或改道暗礁栈道",
+     "to": "smuggler_dock_night",
+     "minutes": 10
+    }
+   ]
+  },
+  {
+   "id": "vault_siphon_holdbreath",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "呛水退回",
+   "place": "虹吸暗口水岸",
+   "objective": "喘匀气息，另备潜水呼吸器或转往暗礁栈道",
+   "art": "rf_tidal_tunnel",
+   "mood": "danger",
+   "speaker": "旁白",
+   "text": "[[sfx:hurt]][[flash:black]]冰冷暗流在水下十米处骤然倒卷，胸腔像被生铁箍带死死勒紧。你眼前爆出大片惨白星点，只得狠蹬长满藤壶的石拱拼命浮回原岸，趴在湿冷黑岩上剧烈咳出几口辛辣咸水。\n\n满潮前的暗涌实在太急，没有专业潜水呼吸器具（水肺潜水套件 / 闭式水下潜水呼吸器），极难徒手潜过这段幽深虹吸洞。\n\n浑身湿透的寒意让你牙齿不住打战，刚才差点溺死水下的窒息感仍死死攥着咽喉。你拧干大衣下摆，抬头望向通往南岸码头的湿滑暗梯，决定先备齐潜水器材或另谋出路。",
+   "choices": [
+    {
+     "label": "先折返南岸【午夜走私码头】黑市购置水肺潜水套件",
+     "to": "smuggler_dock_night",
+     "minutes": 10
+    },
+    {
+     "label": "放弃沉没金库，直接攀上【魔鬼暗礁栈道枢纽】",
+     "to": "reef_causeway_hub",
+     "minutes": 10
+    }
+   ]
+  },
+  {
+   "id": "sunken_vault_hub",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "魔鬼暗礁沉没金库",
+   "place": "暗礁正下方巨石海窟",
+   "objective": "取得《黑礁深潜者之誓》血契原卷与反制旧印，并推演封潮仪轨",
+   "art": "rf_sunken_vault",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "text": "[[bgm:eerie]][[amb:bell_cave]]破开磷光水面浮入地下气室，一座令人呼吸凝滞的非欧几里得巨石海窟豁然展现在眼前。十余米高的青黑石柱以违背力学常理的锐角斜插进无底暗潭，穹顶之上竟是靠海窟气压托住的碧绿海水，映照出光怪陆离的波动水纹。\n\n海窟正中耸立着一座苍白巨珊瑚砌成的祭台，四周堆满造型妖异的海底异质黄金冠冕、蛇鳞臂环与青铜鱼人像。祭台中央的玄武岩石匣里，静静供奉着一卷以暗红人血与深海墨汁书就的巨型兽皮契约。\n\n海窟四周石壁嵌满硕大无朋的珍珠母贝与暗绿海金饰板，许多冠冕的尺寸大得堪比马车轮毂，显然绝非为人类头骨锻造。气室上方的碧绿海水缓缓涌动，映得整座沉库宛如海底宫殿。",
+   "choices": [
+    {
+     "label": "走上珊瑚祭台，展开石匣内的《黑礁深潜者之誓》血契原卷（可能损耗理智）",
+     "to": "vault_oath_ledger",
+     "minutes": 10
+    },
+    {
+     "label": "检查珊瑚坛底暗格并整合【旧印封潮反制仪轨】推论",
+     "to": "vault_coral_treasure",
+     "minutes": 5
+    },
+    {
+     "label": "顺着海窟北壁凿出的螺旋礁梯，直上【魔鬼暗礁栈道枢纽】",
+     "to": "reef_causeway_hub",
+     "minutes": 10
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_rf_monolith_tilt",
+     "x": 0.34,
+     "y": 0.34,
+     "label": "倾斜巨石柱群",
+     "desc": "数根十余米高的青黑巨柱以违背力学常理的锐角斜插深潭，柱身裂缝涌动着幽青荧光，细看之下竟与韦伯海底湿板底片里的沉没石柱如出一辙。",
+     "clue": "沉没金库倾斜石柱与韦伯底片吻合"
+    },
+    {
+     "id": "hs_rf_coral_altar",
+     "x": 0.68,
+     "y": 0.55,
+     "label": "珊瑚黄金祭台",
+     "desc": "浸泡过半的石台上堆满造型妖异的海底异质金杯、扭曲高冠与青铜弯刃，尺寸大得绝非人类头颅所能佩戴，金面沾满干涸暗红血迹。",
+     "clue": "沉库祭台陈列非人尺度的暗绿金冠",
+     "requires_tool_tag": "diving"
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "十二寻之下",
+    "color_gel": "abyss_emerald",
+    "match_cut": true
+   },
+   "low_san_alt": "穹顶上方的碧绿海水静止不动，你低头望向脚边水潭，倒影里却没有提灯与大衣，只有一条覆满暗青硬鳞、颈侧轻颤的陌生剪影。非欧几里得石柱的夹角不断在余光里缓慢收窄，像是在替你量好尺寸。"
+  },
+  {
+   "id": "vault_oath_ledger",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "深潜者之誓原卷",
+   "place": "沉没金库珊瑚祭坛",
+   "objective": "承受血契真相的冲击，带走血契原卷与古石板拓片",
+   "art": "rf_sunken_vault",
+   "mood": "danger",
+   "speaker": "旁白",
+   "sanity_loss": [
+    1,
+    3
+   ],
+   "clue": "《黑礁深潜者之誓》血契原卷",
+   "text": "[[sfx:sanity_drop]][[flash:white]]厚重兽皮血契缓缓展开，冰冷腥咸的深海压迫感直贯眉心。卷面用十九世纪花体英文与扭曲象形海文并列记下黑礁镇八十年来的卖身契约——自奥贝德·马什、西拉斯·马什乃至半数镇民的暗褐血指印密密麻麻爬满整张羊皮。\n\n末段契文以刺目金墨刻写：「凡立誓者之嗣，年逾三十五皆褪陆皮、生鳃蹼、归于沉没翡翠巨城伊哈-恩斯雷，永侍父神达贡与母神海德拉，直至群星归位。」\n\n石匣夹层底下还压着一枚备用的【五芒星灰岩旧印护符】，显然是百年前试图毁约的清醒水手偷偷封入的最后克星。\n\n血契最末一行还留着几格空白名栏，墨盒里盛着尚未干涸的暗红血汁与鹅毛铜笔——今晚零点半，塞琳原定要让新一轮黑礁镇民与祭品在这张魔鬼契约上摁下血印。",
+   "choices": [
+    {
+     "label": "收起【五芒星灰岩旧印护符】（工具标签：occult_ward）并检查珊瑚坛暗格",
+     "to": "vault_coral_treasure",
+     "minutes": 5,
+     "take": "elder_sign_ward",
+     "repeat_text": "血契原卷与五芒星旧印护符已在手，随时可直捣神坛。"
+    },
+    {
+     "label": "携《黑礁深潜者之誓》血契原卷直接查探珊瑚坛底座暗格",
+     "to": "vault_coral_treasure",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "vault_coral_treasure",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "珊瑚坛底与反制推论",
+   "place": "沉没金库石梯口",
+   "objective": "完成最终反制推论，携装备直上魔鬼暗礁或撤离",
+   "art": "rf_sunken_vault",
+   "mood": "calm",
+   "speaker": "旁白",
+   "clue": "《旧印封潮古石板拓片》",
+   "text": "[[sfx:clue]]你撬开珊瑚坛底座一块松动的青灰石砖，在防水铜桶里起出一具前代失踪潜水员留下的【闭式水下潜水呼吸器】，以及一块完好无损的《旧印封潮古石板拓片》原拓。\n\n头顶玄武岩穹顶传来愈发狂暴的雷鸣与巨浪撞击声——00:30 午夜满潮已进入最后倒计时，你掌握的血契铁证与封印反制仪轨即将决定黑礁镇与自己的终局。\n\n你把《黑礁深潜者之誓》原卷与古石板拓片一同封进防水油布筒。螺旋礁梯尽头透出狂风呼啸的缝隙，外海雷声如战鼓滚滚压来，最终决战的时刻已然降临。",
+   "choices": [
+    {
+     "label": "【推论】推演旧印封潮反制仪轨（需血契原卷、旧印封潮拓片）",
+     "to": "vault_coral_treasure",
+     "minutes": 5,
+     "deduce": "ded_elder_counter",
+     "repeat_text": "逆转满潮封死深海裂隙的仪轨步骤已烂熟于心。"
+    },
+    {
+     "label": "收起备用的【闭式水下潜水呼吸器】（工具标签：diving）",
+     "to": "vault_coral_treasure",
+     "minutes": 5,
+     "take": "rebreather_rig",
+     "repeat_text": "潜水呼吸器与古石板拓片已全数带齐。"
+    },
+    {
+     "label": "顺北壁螺旋礁梯直登【魔鬼暗礁栈道枢纽】迎接终局",
+     "to": "reef_causeway_hub",
+     "minutes": 10
+    },
+    {
+     "label": "先循暗道折返【午夜走私码头】做最后一次黑市整备",
+     "to": "smuggler_dock_night",
+     "minutes": 10
+    }
+   ]
+  },
+  {
+   "id": "smuggler_dock_night",
+   "chapter": "第三幕：风暴灯塔与退潮暗礁",
+   "title": "满潮前夜 · 码头终极补给",
+   "place": "风暴中的石拱走私栈桥",
+   "objective": "决战或撤离前的最后一次信用采购与路线抉择",
+   "art": "rf_smuggler_dock",
+   "mood": "tense",
+   "speaker": "米拉·科尔",
+   "shop": {
+    "title": "米拉船长的午夜应急军械与撤离器材柜",
+    "max_tier": "black_market",
+    "price_mult": 1.0,
+    "items": [
+     "水肺潜水套件",
+     "防毒面具",
+     "防风煤油提灯",
+     "短波无线电台",
+     "高空求救信号弹",
+     "旧印银质护符",
+     "12 号霰弹枪(泵动)",
+     "莫洛托夫燃烧瓶",
+     "信号枪(信号弹枪)",
+     "护胸板",
+     "野战外科手术箱",
+     "急救包"
+    ]
+   },
+   "text": "[[bgm:investigation_tense]][[amb:echo_rain]][[show:npc_rf_mira:left]][[expr:npc_rf_mira:tense]]翻涌黑浪已经猛拍上石拱栈桥最底两级石阶，米拉的深灰铁壳装甲走私艇引擎低沉咆哮，排气管在冰冷雨幕中不断喷出滚烫白烟。\n\n米拉抹去脸颊雨水，一脚踢开最后几只军用防水货箱摆到你眼前：「离零点半满潮彻底封港只剩最后关头！要水肺潜水套件、短波无线电台、旧印银质护符，还是要泵动霰弹枪、燃烧瓶和外科手术箱，现在赶紧照信用额度买齐。拿定了主意，要么上我的铁壳艇冲雾，要么杀去魔鬼暗礁把那鬼祭坛连根封死！」\n\n石拱码头的绿玻璃航灯被狂风吹得几乎横平，浪花时不时翻过石阶浇湿货箱底板。米拉随手把一盒擦亮的信号弹塞进腰带，目光锐利地等待你做出今夜最终决断。",
+   "choices": [
+    {
+     "label": "整备完毕，冲向镇北【魔鬼暗礁栈道枢纽】迎来终局决战",
+     "to": "reef_causeway_hub",
+     "minutes": 10
+    },
+    {
+     "label": "立即登上米拉的装甲快艇，启动【走私快艇破浪突围撤离】",
+     "to": "evac_boat_launch",
+     "minutes": 5,
+     "requires": "米拉船长的暗礁航道水深图"
+    },
+    {
+     "label": "返回断崖灯塔准备无线电与信号弹撤离或继续调查",
+     "to": "lighthouse_approach",
+     "minutes": 10
+    },
+    {
+     "label": "返回黑礁镇雾钟广场核对遗漏线索",
+     "to": "harbor_town_square",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "reef_causeway_hub",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "魔鬼暗礁黑石栈道",
+   "place": "黑礁北岸退潮玄武岩长堤",
+   "objective": "选择直捣黑曜石潮汐神坛封印裂隙，或启动三条撤离路线携证脱险",
+   "art": "rf_tidal_shrine",
+   "mood": "danger",
+   "speaker": "旁白",
+   "text": "[[title:第四幕 · 魔鬼暗礁决战与黎明突围]][[bgm:task_timer]][[amb:bell_wind]][[sfx:chapter_card]]暴风雨将海天搅成一锅沸腾墨汁。反常急退的潮水在镇北礁岸露出一条长达半里的锯齿玄武岩长堤，直通狂浪翻涌、雷电低悬的魔鬼暗礁核心。\n\n暗礁高处的黑曜石神坛已燃起七座幽绿鲸油铜盆，数十道身披黑绿祭袍的镇民跪在湿滑石阶两侧，伴着外海非人蛙鸣齐声低颂。此时此刻，你手中的线索、护符、武器与撤离器材都已摊上最终赌桌。\n\n是踏上黑石长堤迎战深海祭司、以旧印彻底终结百年血誓；还是趁满潮合拢前的最后窗口，循断崖直升机、米拉装甲快艇或退潮水下暗渠携铁证杀出黑礁镇？\n\n玄武岩长堤两侧不断有惨白浪峰拍碎成十丈水幕，咸冷雨点打在脸上生疼。远方黑曜石神坛燃起的七座幽绿火盆在墨云下宛如七只睁开的邪目，倒计时秒针已滑向午夜零时。",
+   "choices": [
+    {
+     "label": "踏上黑石长堤迎战巡礁守卫，直取魔鬼暗礁黑曜石神坛！",
+     "to": "shrine_causeway_fight",
+     "minutes": 5
+    },
+    {
+     "label": "【撤离路线一】直奔断崖灯塔坪，无线电呼叫+信号弹乘直升机携证突围（需 radio）",
+     "to": "evac_heli_prep",
+     "minutes": 5,
+     "requires_tool_tag": "radio",
+     "requires": "《黑礁异质金饰走私总账》"
+    },
+    {
+     "label": "【撤离路线二】冲回南岸石拱栈桥，登米拉装甲走私快艇破浪突围",
+     "to": "evac_boat_launch",
+     "minutes": 5,
+     "requires": "米拉船长的暗礁航道水深图"
+    },
+    {
+     "label": "【撤离路线三】潜入灯塔地窖退潮暗渠，穿戴潜水具隐秘撤离（需 diving）",
+     "to": "evac_tunnel_escape",
+     "minutes": 5,
+     "requires_tool_tag": "diving",
+     "requires": "灯塔地窖的退潮暗渠海图"
+    },
+    {
+     "label": "返回【午夜走私码头】做最后一次黑市采购与休整",
+     "to": "smuggler_dock_night",
+     "minutes": 10
+    },
+    {
+     "label": "放弃取证与封印，抢一艘岸边无名小渔划子仓促逃离黑礁",
+     "to": "ending_oath_broken_escape",
+     "minutes": 5
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_rf_red_lightning",
+     "x": 0.38,
+     "y": 0.31,
+     "label": "绯红风暴电云",
+     "desc": "铅黑雷云在魔鬼暗礁正上方反常地拧成旋涡，绯红闪电笔直劈向海面却几乎不带雷鸣，连风向都违背秋末季风规律地向神坛中心倒卷。",
+     "clue": "魔鬼暗礁上空凝聚异常绯红电涡"
+    },
+    {
+     "id": "hs_rf_obsidian_obelisk",
+     "x": 0.66,
+     "y": 0.33,
+     "label": "黑曜石巨碑",
+     "desc": "耸立暗礁之巅的黑曜石碑表面镌满发光金纹，怀中五芒星旧印护符随之微微发烫共鸣——石碑底座那道凹槽正是逆转满潮封死裂隙的唯一机关。",
+     "clue": "黑曜石巨碑底座与旧印护符产生共鸣",
+     "requires_tool_tag": "occult_ward"
+    }
+   ]
+  },
+  {
+   "id": "shrine_causeway_fight",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "礁道截击",
+   "place": "魔鬼暗礁黑石长堤中段",
+   "objective": "突破深潜者礁道巡哨，抵达神坛结界边缘",
+   "art": "rf_tidal_shrine",
+   "mood": "danger",
+   "speaker": "旁白",
+   "text": "[[bgm:danger]][[amb:echo_water]]数丈高的冰冷浪花劈头盖脸砸在锯齿黑石长堤上，湿滑海苔令每一步都险象环生。礁石缝隙里猛然跃出一尊披挂锈绿青铜护臂的深潜者锐士，手里三叉铜戟在紫白闪电下反射森冷青光！\n\n它鼓突如鱼泡的惨白双眼瞬间锁死你，双腮充气鼓胀，宽阔蹼掌在黑石上抓出尖利碎响，喉腔滚出震耳欲聋的尖厉战嚎朝你疾扑过来。\n\n长堤宽不过两丈，脚下满是湿滑黑苔与尖锐贝壳，稍有失足便会滚落咆哮深海。深潜者锐士挥动三叉铜戟划出尖啸风声，青黑鳞甲在冷电下闪烁金属般的光泽。",
+   "choices": [
+    {
+     "label": "正面迎战【深潜者】礁道锐士！（神话怪物战斗）",
+     "to": "shrine_ward_crossing",
+     "minutes": 10,
+     "combat": {
+      "enemy": {
+       "monster_id": "deep_one",
+       "name": "暗礁深潜者锐士",
+       "hp": 15,
+       "brawl": 50,
+       "dodge": 30,
+       "damage": "1d6+2",
+       "armor": 1
+      },
+      "win": "shrine_ward_crossing",
+      "lose": "ending_ko_fallen",
+      "flee": "shrine_priest_flee",
+      "flee_skills": [
+       "dodge",
+       "swim",
+       "climb"
+      ]
+     }
+    },
+    {
+     "label": "借巨浪掩护贴着礁壁潜行绕过巡哨（潜行 / 攀爬 / 游泳）",
+     "to": "shrine_ward_crossing",
+     "minutes": 10,
+     "check": {
+      "skill": "stealth",
+      "difficulty": "hard",
+      "fail": "shrine_priest_flee",
+      "pushable": true,
+      "push_fail": "shrine_ward_backlash",
+      "alternatives": [
+       {
+        "skill": "climb",
+        "difficulty": "hard",
+        "label": "攀越长堤外侧湿滑礁岩绕后"
+       },
+       {
+        "skill": "swim",
+        "difficulty": "hard",
+        "label": "潜游避开深潜者视野登礁"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "shrine_ward_crossing",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "黑石诅咒结界",
+   "place": "魔鬼暗礁神坛石阶前",
+   "objective": "以旧印护符破开秘仪会黑石结界，直捣潮汐神坛",
+   "art": "rf_tidal_shrine",
+   "mood": "eerie",
+   "speaker": "塞琳·奥贝德",
+   "required_tool_tag": "occult_ward",
+   "text": "[[show:npc_rf_priestess:right]][[expr:npc_rf_priestess:mad]]黑曜石神坛七级台阶前矗立着两根刻满深海恶咒的青铜镇石，青石之间横亘着一层肉眼可见的微绿海雾屏障。只要凡俗血肉踏前一步，便觉太阳穴如遭重锤敲击、双膝阵阵发软。\n\n高台上的大祭司塞琳·奥贝德双手高举那顶扭曲暗金高冠，港务官西拉斯·马什提着浸血长刀护在她身侧，高领早已扯裂，露出颈侧开合渗血的青黑鳃裂。\n\n塞琳淡青双眸在狂雷闪电间灼灼生辉，清冷声线压过浪涛：「没有旧印护佑的陆地凡胎，也敢硬闯达贡圣坛？让黑石结界碾碎你的微末神智吧！」\n\n青铜镇石顶端燃着永不熄灭的冷绿磷火，石阶两侧跪伏的黑袍镇民齐齐转头望向你，一张张苍白无睑的脸庞在闪电下透出狂热与麻木。空气沉重得连呼吸都变得艰难。",
+   "choices": [
+    {
+     "label": "高举【五芒星旧印护符】破除黑石结界直登神坛！（需 occult_ward）",
+     "to": "shrine_deep_one_rise",
+     "minutes": 5,
+     "requires_tool_tag": "occult_ward"
+    },
+    {
+     "label": "无护符时凭借强横意志或秘术硬冲黑石结界（意志 / 神秘学 困难检定）",
+     "to": "shrine_deep_one_rise",
+     "minutes": 5,
+     "check": {
+      "skill": "pow",
+      "difficulty": "hard",
+      "fail": "shrine_ward_backlash",
+      "pushable": true,
+      "push_fail": "ending_mad_call",
+      "alternatives": [
+       {
+        "skill": "occult",
+        "difficulty": "hard",
+        "label": "以古拉丁反咒强行撕开结界缝隙"
+       }
+      ]
+     }
+    },
+    {
+     "label": "发觉结界难以力敌，退回暗礁栈道枢纽改走撤离路线",
+     "to": "reef_causeway_hub",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "shrine_ward_backlash",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "咒浪反噬",
+   "place": "黑石神坛阶下",
+   "objective": "稳住溃散心神，决定硬闯还是撤离",
+   "art": "rf_tidal_shrine",
+   "mood": "danger",
+   "speaker": "旁白",
+   "text": "[[hide:all]][[sfx:hurt]][[flash:red]][[shake]]青铜镇石骤然迸发一圈幽绿冲击涟漪，耳膜在尖啸中剧烈轰鸣，一股裹挟深海巨压的狂暴意念狠狠撞进你眉心！你闷哼一声单膝跪倒在积水礁石上，鼻腔渗出一缕温热鲜血，险些握不住手中兵器。\n\n头顶墨云炸开惨白电蛇，魔鬼暗礁外缘的海面突然违背风向鼓起一道数十丈高的翠黑狂涛！\n\n喉头涌起腥甜铁锈味，刚才那一记咒压几乎震裂你的耳膜。远处黑曜石高台上的齐诵声拔高八度，塞琳高举暗金高冠的剪影在紫白电光下显得越发高大森冷。",
+   "choices": [
+    {
+     "label": "咬破舌尖强撑站起，顶着咒压冲上黑曜石神坛！",
+     "to": "shrine_deep_one_rise",
+     "minutes": 5
+    },
+    {
+     "label": "趁尚未被彻底合围，滚落礁道退回撤离枢纽",
+     "to": "reef_causeway_hub",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "shrine_deep_one_rise",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "碧浪擎天 · 深潜者登礁",
+   "place": "魔鬼暗礁黑曜石神坛",
+   "objective": "直面破浪而出的深潜者祭司与深海卫队",
+   "art": "rf_tidal_shrine",
+   "cg": "rf_cg_deep_one_rising",
+   "mood": "danger",
+   "speaker": "旁白",
+   "sanity_loss": [
+    2,
+    4
+   ],
+   "text": "[[bgm:danger]][[cg:rf_cg_deep_one_rising]][[sfx:sanity_drop]][[shake:strong]]一道刺目闪电将漆黑风暴劈作两半！黑曜石神坛外侧数十丈高的碧黑怒涛轰然炸裂，上百头青鳞闪烁的深潜者踏浪浮出海面，惨白鼓眼在墨夜里连成一片密密麻麻的幽冷鬼火。\n\n浪尖最前方缓步登礁的是一尊高达两米半的巨型【深潜者祭司】——它头戴扭曲暗金高冠，布满惨白珊瑚瘤结的肩背披着腐绿海藻法袍，蹼掌紧握一柄流淌磷火的仪式弯刃，深海闷雷般的咆哮震得整座暗礁不住颤抖！\n\n西拉斯与塞琳狂喜跪伏石阶高呼：「父神使者降临！以异邦人之血续签百年大誓！」\n\n海面翻涌的磷绿泡沫瞬间淹没暗礁外缘石阶，上百头深潜者喉间滚出雷鸣般的潮汐齐吼。高冠深潜者祭司每踏前一步，黑曜石坛面便被沉重蹼足踩出蛛网状细密裂纹！",
+   "choices": [
+    {
+     "label": "迎击【深潜者祭司】！挥动武器与旧印秘术打断血誓仪轨！",
+     "to": "shrine_priest_combat",
+     "minutes": 5
+    },
+    {
+     "label": "趁深潜者群登礁混乱，立刻沿栈道杀出血路撤离！",
+     "to": "shrine_priest_flee",
+     "minutes": 5
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "满潮降临",
+    "color_gel": "crimson_ritual",
+    "match_cut": true
+   },
+   "low_san_alt": "[[cg:rf_cg_deep_one_rising]][[sfx:sanity_drop]]上百头深潜者破浪登礁时没有发出野兽般的吼叫，反而像阔别多年的旧邻般发出整齐、克制、几乎礼貌的低沉哼鸣。\n\n高冠祭司垂下惨白鼓眼静静望向你——它手腕上套着的那枚蛇鳞金环，内圈清晰刻着你童年时遗失在海边的乳名。"
+  },
+  {
+   "id": "shrine_priest_combat",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "潮汐神坛决死战",
+   "place": "黑曜石神坛正中",
+   "objective": "击败深潜者祭司，夺取启动旧印封潮仪轨的窗口",
+   "art": "rf_tidal_shrine",
+   "mood": "danger",
+   "speaker": "旁白",
+   "text": "[[cg:none]][[bgm:danger]][[sfx:dread]]巨型深潜者祭司迈着沉重得令黑石开裂的步伐踏上坛心，暗金冠冕在雷雨中爆出刺目绿电，流淌磷火的仪式弯刃裹挟腥冷飓风朝你当头劈落！\n\n它周身缠绕深海秘术水盾，寻常钝击极难破开厚鳞——重火力枪械贯穿、高温白磷燃烧罐，以及【旧印】【驱逐术】【光箭】等正统秘术法咒，将是击溃这位海底祭司的决胜底牌！\n\n仪式弯刃挥过空气竟拖出一道幽绿水雾残影，西拉斯躲在石柱后方举枪冷笑观战。此刻已无退让余地——唯有击倒这尊深海祭司，方能抢到开启旧印封潮仪轨的唯一空档！",
+   "choices": [
+    {
+     "label": "正面决战【深潜者祭司】！（Boss战，强烈建议使用重火力或战斗法术）",
+     "to": "shrine_abyssal_glimpse",
+     "minutes": 10,
+     "combat": {
+      "enemy": {
+       "monster_id": "deep_one_priest",
+       "name": "魔鬼暗礁深潜者大祭司",
+       "hp": 20,
+       "brawl": 55,
+       "dodge": 35,
+       "damage": "1d8+3",
+       "armor": 2
+      },
+      "win": "shrine_abyssal_glimpse",
+      "lose": "ending_ko_fallen",
+      "flee": "shrine_priest_flee",
+      "flee_skills": [
+       "dodge",
+       "swim",
+       "stealth"
+      ]
+     }
+    },
+    {
+     "label": "见势不可敌，佯攻逼退祭司半步并转身冲回黑石长堤撤离",
+     "to": "shrine_priest_flee",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "shrine_priest_flee",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "礁道突围撤退",
+   "place": "狂浪拍击的黑石长堤",
+   "objective": "趁满潮未完全淹没长堤，选择最终撤离途径",
+   "art": "rf_tidal_shrine",
+   "mood": "danger",
+   "speaker": "旁白",
+   "text": "[[cg:none]][[bgm:task_timer]][[sfx:heartbeat]]你掷出强光与碎石逼偏迎面劈落的暗金弯刃，反身冲下湿滑黑石长堤。身后深潜者祭司的暴怒长嚎穿透雷雨，西拉斯正嘶声喝令全镇混血打手封锁所有港湾出路。\n\n发绿的冰冷涨潮已经漫过脚踝，随时会吞没整条玄武岩长堤——你必须立刻选定一条生还路线冲出黑礁镇！\n\n黑石长堤两翼海浪越涌越高，几处低洼石块已没入发绿白沫。你一手死死按住怀里装满账册与底片的防水油布袋，一手扶稳大衣枪套，全速奔回黑礁岸边最后的生门。",
+   "choices": [
+    {
+     "label": "奔向断崖灯塔坪启动【无线电+信号弹直升机撤离】（需 radio 与总账）",
+     "to": "evac_heli_prep",
+     "minutes": 5,
+     "requires_tool_tag": "radio",
+     "requires": "《黑礁异质金饰走私总账》"
+    },
+    {
+     "label": "冲向南岸石拱码头登上【米拉装甲走私快艇】（需航道水深图）",
+     "to": "evac_boat_launch",
+     "minutes": 5,
+     "requires": "米拉船长的暗礁航道水深图"
+    },
+    {
+     "label": "折回灯塔地窖潜入【退潮暗渠备用路线】（需 diving 与暗渠海图）",
+     "to": "evac_tunnel_escape",
+     "minutes": 5,
+     "requires_tool_tag": "diving",
+     "requires": "灯塔地窖的退潮暗渠海图"
+    },
+    {
+     "label": "抢夺岸边无名旧渔船，孤注一掷划向风暴外海",
+     "to": "ending_oath_broken_escape",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "shrine_abyssal_glimpse",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "深海裂隙一瞥",
+   "place": "黑曜石神坛坛心裂隙边缘",
+   "objective": "顶住海底巨影的理智冲击，立刻启动旧印封潮仪轨",
+   "art": "rf_tidal_shrine",
+   "mood": "danger",
+   "speaker": "旁白",
+   "sanity_loss": [
+    2,
+    4
+   ],
+   "text": "[[sfx:sanity_drop]][[shake:strong]]巨型深潜者祭司轰然单膝跪倒，头顶暗金高冠碎作几截滚落进咆哮白沫！塞琳与西拉斯骇然失色，在狂风暴雨里连连退向祭坛边缘。\n\n然而祭坛正中那口直径丈余的圆形黑石深坑已然彻底洞开——你低头望向坑底疯狂旋转的翠黑漩涡，在千百寻幽暗无光的海沟最深处，一座绵延数十里的非欧几里得翡翠巨城赫然显露轮廓，一尊大如山岳、披满巨鳞的巍峨阴影正缓缓抬头凝视人间！\n\n若不趁此刻将旧印护符按入坛心凹槽逆转潮压，整条新英格兰海岸线都将在今夜化作深海牧场！\n\n深海裂隙吹出的刺骨罡风卷起你的大衣下摆，十二寻之下的翡翠巨城倒影不断放大扭曲，仅仅直视半秒便令双目酸涩流泪。坛心那道古旧五芒星凹槽正等待着真正的旧印落下！",
+   "choices": [
+    {
+     "label": "将【五芒星旧印护符】按入坛心凹槽，吟诵封潮仪轨！（需 occult_ward 与古石板拓片）",
+     "to": "shrine_ritual_start",
+     "minutes": 5,
+     "requires_tool_tag": "occult_ward",
+     "requires": "《旧印封潮古石板拓片》"
+    },
+    {
+     "label": "纵使缺少完整拓片，也以血肉意志高举旧印或火器强行封锁坛心！（困难意志检定）",
+     "to": "shrine_ritual_start",
+     "minutes": 5,
+     "check": {
+      "skill": "resolve",
+      "difficulty": "hard",
+      "fail": "shrine_ritual_push",
+      "pushable": true,
+      "push_fail": "ending_mad_call"
+     }
+    },
+    {
+     "label": "趁深潜者阵脚大乱，携证据折返撤离枢纽求生",
+     "to": "shrine_priest_flee",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "shrine_ritual_start",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "旧印封潮仪轨",
+   "place": "黑曜石神坛五芒星槽",
+   "objective": "完成旧印封潮的最终吟唱与嵌入检定，终结百年血誓",
+   "art": "cg_v5_reef_ritual",
+   "mood": "danger",
+   "speaker": "旁白",
+   "text": "[[cg:cg_v5_reef_ritual]][[bgm:task_timer]][[sfx:echo_surge]]你踏过碎裂的暗金冠冕与湿滑青血，将刻着燃烧之眼的五芒星旧印护符狠狠按进黑曜石坛心凹槽！刹那间，灼热古金星芒顺着百年石刻沟槽疯狂蔓延，与海底冲天而起的翠黑水柱正面轰撞，炸开满天咸雾与电火。\n\n塞琳·奥贝德发出一声绝望凄厉的尖叫扑来阻拦，十级海风几乎要把你整个人掀离礁石。只要咬牙稳住神智，念出《旧印封潮古石板拓片》最后三句拉丁净印真言，这座深海裂隙便会被永久逆转闭合！\n\n金芒沿着坛心五芒星沟槽奔涌如熔金，黑曜石祭坛发出不堪重负的剧烈爆裂声。塞琳披散长发冲上石阶企图扯走护符，却被旧印迸出的炽烈金色气浪狠狠掀翻在地！",
+   "choices": [
+    {
+     "label": "高声念诵旧印封潮真言，以全身意志镇压深海漩涡！（神秘学 / 意志 / 克苏鲁神话 / 考古学）",
+     "to": "ending_elder_seal",
+     "minutes": 5,
+     "complete_task": "task_midnight_tide",
+     "check": {
+      "skill": "occult",
+      "difficulty": "regular",
+      "fail": "shrine_ritual_push",
+      "pushable": true,
+      "push_fail": "ending_mad_call",
+      "great": {
+       "to": "ending_elder_seal",
+       "text": "旧印星光化作炽烈金雷直贯万寻海沟，将整座魔鬼暗礁的深海门户连根震碎！"
+      },
+      "alternatives": [
+       {
+        "skill": "resolve",
+        "difficulty": "regular",
+        "label": "以钢铁意志死死按紧坛心旧印"
+       },
+       {
+        "skill": "cthulhu_mythos",
+        "difficulty": "regular",
+        "label": "逆用深海真名切断达贡共鸣"
+       },
+       {
+        "skill": "archaeology",
+        "difficulty": "regular",
+        "label": "精准校准石板星图嵌入角度"
+       }
+      ]
+     }
+    },
+    {
+     "label": "察觉漩涡吸力过猛，果断抽手退离坛心改走撤离路线",
+     "to": "shrine_priest_flee",
+     "minutes": 5
+    }
+   ],
+   "cg": "cg_v5_reef_ritual"
+  },
+  {
+   "id": "shrine_ritual_push",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "濒临失控的漩涡",
+   "place": "震颤欲裂的黑曜石坛心",
+   "objective": "拼尽最后一线清醒压下旧印，否则将被深海吞噬",
+   "art": "rf_tidal_shrine",
+   "mood": "danger",
+   "speaker": "旁白",
+   "text": "[[sfx:heartbeat]][[shake:strong]]狂暴翠黑海潮猛然掀飞石槽边缘大块玄武岩，滚烫的五芒星护符几乎灼穿你的掌心皮肉！海底千万道宏大而低沉的齐诵同时涌入耳蜗，诱惑你松开双手投入那片冰冷无痛的永恒碧海。\n\n黑曜石神坛已开始寸寸下沉，这是决定生死的最后十秒——要么压碎杂念引燃旧印，要么趁长堤尚未沉没退回岸边求生！\n\n雷电在头顶十丈处连环炸裂，咸雨化作白茫茫水帘浇透全身。你双肘撑住冰冷颤抖的祭坛石沿，指节因死死按紧滚烫旧印护符而发白痉挛，绝不肯松手退让半寸！",
+   "choices": [
+    {
+     "label": "燃尽全部勇气与理智，双手死压旧印强行合拢裂隙！（幸运 / 意志 检定）",
+     "to": "ending_elder_seal",
+     "minutes": 5,
+     "complete_task": "task_midnight_tide",
+     "check": {
+      "skill": "luck",
+      "difficulty": "regular",
+      "fail": "ending_mad_call",
+      "pushable": false,
+      "alternatives": [
+       {
+        "skill": "pow",
+        "difficulty": "regular",
+        "label": "以最后一份精神力强行稳住星阵"
+       }
+      ]
+     }
+    },
+    {
+     "label": "抽手向后跃离神坛，冲回暗礁栈道改走撤离路线",
+     "to": "shrine_priest_flee",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "evac_heli_prep",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "断崖坪 · 发射红磷信号弹",
+   "place": "黑礁风暴灯塔外碎石断崖坪",
+   "objective": "架设短波电台发射红磷信号弹，顶住西拉斯截杀登上救援直升机",
+   "art": "rf_lighthouse_exterior",
+   "mood": "danger",
+   "speaker": "西拉斯·马什",
+   "required_tool_tag": "radio",
+   "text": "[[bgm:task_timer]][[amb:bell_wind]][[show:npc_rf_silas:right]][[expr:npc_rf_silas:mad]]暴风眼如海岸警卫气象台预报那般，在午夜前于黑礁上空撕开一道短暂晴隙！你冲上断崖灯塔坪架起短波无线电，耳机瞬间爆出清晰呼号，远海低空已传来沉重有力的双旋翼轰鸣！\n\n可就在你拧开红磷信号弹拉环的刹那，港务官西拉斯·马什率着最后六名狂乱混血打手冲上悬崖石阶。他浆硬的白领早已彻底崩裂，露出颈侧鲜红开合的鳃缝，目眦尽裂地咆哮：「总账和底片留下！绝不许任何人把黑礁的秘密带回波士顿！」\n\n断崖坪碎石在狂风中呼啸翻滚，远处云隙里两盏雪白航空着陆灯已穿透雨幕急速逼近！西拉斯彻底撕去儒雅港务官的假面，挥舞长刀嘶吼着率领混血打手踏上最后十级崖阶。",
+   "choices": [
+    {
+     "label": "拉响红磷信号弹冲天照亮夜空，并举枪/格斗死守崖坪三十秒！（射击 / 斗殴 / 威吓）",
+     "to": "evac_heli_flare",
+     "minutes": 5,
+     "check": {
+      "skill": "firearms",
+      "difficulty": "regular",
+      "fail": "evac_heli_flare",
+      "pushable": true,
+      "push_fail": "ending_ko_fallen",
+      "alternatives": [
+       {
+        "skill": "brawl",
+        "difficulty": "regular",
+        "label": "以近身武器扼守崖阶隘口"
+       },
+       {
+        "skill": "intimidate",
+        "difficulty": "regular",
+        "label": "以探照灯与连发警告震慑混血打手"
+       }
+      ]
+     }
+    },
+    {
+     "label": "发现西拉斯火力太猛，暂撤回暗礁栈道枢纽改换撤离方式",
+     "to": "reef_causeway_hub",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "evac_heli_flare",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "强光悬停绞索",
+   "place": "灯塔断崖上空探照光柱下",
+   "objective": "扣紧救援绞索带同证据升空突围",
+   "art": "rf_evac_dawn",
+   "mood": "calm",
+   "speaker": "旁白",
+   "text": "[[hide:all]][[sfx:gunshot]][[flash:white]]炽烈赤红的磷火呼啸冲上墨夜云层，瞬间把整座玄武岩悬崖照成森冷白昼！海岸警卫重型救援直升机顶着横风低空悬停，数千瓦白色探照灯直刺得西拉斯与混血打手嘶嚎着掩面暴退，舱门机枪手的警告点射在石阶前溅起一排耀眼火星！\n\n钢缆绞索垂落到你身前，脱困的测绘员韦伯也跌跌撞撞冲出灯塔铁门。你迅速将韦伯与自己一同扣死在双人安全挂钩上，怀中紧护《黑礁异质金饰走私总账》与湿板底片，伴着绞盘轰鸣腾空离地！\n\n悬停旋翼卷起的狂暴下洗气流吹得石坪碎沙四溅，将冲在最前的两名打手掀翻滚下石阶。钢缆绞盘飞速收紧，你的双靴终于脱离湿滑黑礁悬崖，朝明亮机舱稳步攀升。",
+   "choices": [
+    {
+     "label": "紧握钢索随救援直升机拔高冲出黑礁风暴云层！",
+     "to": "ending_heli_extract",
+     "minutes": 5,
+     "complete_task": "task_midnight_tide"
+    }
+   ]
+  },
+  {
+   "id": "evac_boat_launch",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "铁壳快艇解缆",
+   "place": "黑礁南岸石拱走私栈桥",
+   "objective": "配合米拉船长驾驶装甲快艇冲破深潜者海上围堵",
+   "art": "rf_smuggler_dock",
+   "mood": "danger",
+   "speaker": "米拉·科尔",
+   "text": "[[bgm:danger]][[amb:echo_water]][[show:npc_rf_mira:left]][[expr:npc_rf_mira:smirk]]你飞身跃上在狂浪里剧烈起伏的深灰铁壳装甲艇，米拉反手推满航空汽油节流阀，双缸增压引擎爆出震耳咆哮，砍断缆绳如离弦黑箭冲出石拱栈桥！\n\n可外港浓雾里已浮起十余道青鳞闪烁的恐怖背影，三头强壮深潜者借巨浪纵身扒住船帮钢板，尖利蹼爪疯狂抠刮驾驶舱防弹铁窗，锯齿般的魔鬼暗礁石阵更在前方百米雾墙中骤然显形！\n\n冰冷海浪不断拍碎在防弹玻璃前窗上，雨刮器疯狂摆动发出刺耳吱嘎声。米拉咬紧牙关把舵轮转到极限，船尾螺旋桨卷起滔天白沫，在黑礁迷雾与暗礁锯齿间死命穿梭！",
+   "choices": [
+    {
+     "label": "按水深航图替米拉领航，同时开火/近战清扫扒船的深潜者！（领航 / 射击 / 驾驶 / 斗殴）",
+     "to": "evac_boat_breakout",
+     "minutes": 5,
+     "check": {
+      "skill": "navigate",
+      "difficulty": "regular",
+      "fail": "evac_boat_breakout",
+      "pushable": true,
+      "push_fail": "ending_ko_fallen",
+      "alternatives": [
+       {
+        "skill": "firearms",
+        "difficulty": "regular",
+        "label": "探窗近距点射轰落扒船深潜者"
+       },
+       {
+        "skill": "pilot",
+        "difficulty": "regular",
+        "label": "协助米拉急转舵躲避锯齿暗礁"
+       },
+       {
+        "skill": "brawl",
+        "difficulty": "regular",
+        "label": "挥鱼叉或枪托猛砸船舷利爪"
+       }
+      ]
+     }
+    },
+    {
+     "label": "趁快艇尚在近岸，放弃硬冲跳回栈桥改走别路",
+     "to": "smuggler_dock_night",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "evac_boat_breakout",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "撞碎黑礁雾墙",
+   "place": "魔鬼暗礁外缘深水航道",
+   "objective": "全速冲出外海封锁线，迎接黎明",
+   "art": "rf_evac_dawn",
+   "mood": "calm",
+   "speaker": "米拉·科尔",
+   "text": "[[expr:npc_rf_mira:neutral]][[sfx:echo_release]]焊着精钢撞角的铁壳艇狠狠碾过最后一头拦路海怪，顺着水深图标注的深水窄缝擦着漆黑锯齿礁尖疾掠而出！雪白浪墙在船尾轰然炸开，黑礁镇那盏渗血般的红色灯塔光束迅速退缩成黑夜尽头的一粒微弱红点。\n\n米拉长舒一口气松开紧绷舵轮，扯下滴水的暗红围巾朗声大笑：「漂亮极了！再熬三小时就能靠泊阿卡姆外港，你付的那笔船费和胆识，可比波士顿银行家值钱十倍！」\n\n最后一道暗礁浪墙被铁壳艇硬生生撞成漫天水花，驶入开阔外海的刹那，引擎轰鸣终于变得平顺高亢。你回头望去，黑礁镇与魔鬼暗礁已彻底隐没在翻滚的铅灰浓雾尽头。",
+   "choices": [
+    {
+     "label": "清点怀中防水证物袋，随装甲快艇驶向寒雾破晓的阿卡姆港",
+     "to": "ending_smuggler_boat",
+     "minutes": 5,
+     "complete_task": "task_midnight_tide"
+    }
+   ]
+  },
+  {
+   "id": "evac_tunnel_escape",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "退潮暗渠水下潜行",
+   "place": "灯塔地窖北岸水下逃生暗渠",
+   "objective": "穿戴潜水呼吸器具，在满潮倒灌前潜出北岸秘密礁洞",
+   "art": "rf_tidal_tunnel",
+   "mood": "tense",
+   "speaker": "旁白",
+   "required_tool_tag": "diving",
+   "text": "[[bgm:task_timer]][[amb:echo_water]]你咬紧闭式潜水呼吸器橡皮咬嘴，扣严防水护目镜，默记老守塔人扎多克海图上的三处转向标志，纵身滑入冰冷漆黑的北岸水下逃生暗渠。咸涩海水瞬间合拢头顶，唯有防水强光手电切出一道孤零零的惨白光锥。\n\n午夜满潮前的倒灌暗流正疯狂提速，前方岔洞顶壁碎石不断滑落，暗渠深处隐约传来修格斯沉闷的尾波震颤。唯有精准辨明海流走向，方能在出口被海水彻底封死前冲上北岸海湾！\n\n防水手电的惨白光束在浑浊海水里只能照出不到三丈远，岩壁不时擦过你的潜水气瓶发出沉闷金属刮响。依靠扎多克海图上标出的三处石刻箭标，你硬是在暗涌中死死咬住航向。",
+   "choices": [
+    {
+     "label": "依暗渠海图借潜流全速潜泳冲出北岸隐秘礁洞！（游泳 / 领航 / 敏捷）",
+     "to": "evac_tunnel_surface",
+     "minutes": 10,
+     "check": {
+      "skill": "swim",
+      "difficulty": "regular",
+      "fail": "evac_tunnel_surface",
+      "pushable": true,
+      "push_fail": "ending_ko_fallen",
+      "alternatives": [
+       {
+        "skill": "navigate",
+        "difficulty": "regular",
+        "label": "以罗盘与海流方向精准穿出岔洞"
+       },
+       {
+        "skill": "dex",
+        "difficulty": "regular",
+        "label": "灵巧钻过塌落岩梁抢出出口"
+       }
+      ]
+     }
+    },
+    {
+     "label": "察觉暗流过急，立刻退回虹吸暗口水岸重择路径",
+     "to": "vault_submerged_siphon",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "evac_tunnel_surface",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "北岸破晓礁洞",
+   "place": "黑礁镇外三里北岸无名海湾",
+   "objective": "爬上礁岩脱离险境，携防水封存的证物步行前往公路求援",
+   "art": "rf_evac_dawn",
+   "mood": "calm",
+   "speaker": "旁白",
+   "text": "[[sfx:echo_release]]肺叶与四肢几乎同时触及体能极限的刹那，头顶幽暗水面骤然透出冷灰鱼肚白！你猛蹬光滑玄武岩壁破水浮出，一把吐掉橡胶咬嘴，大口吞咽带着新英格兰松针清气的凛冽陆地晨风。\n\n这里是黑礁镇势力鞭长莫及的北岸废弃渔湾，翻过两里碎石坡便是通往纽伯里波特的州际公路。防水油布袋里的湿板底片、账页与手记安然无恙，身后那座被海雾吞没的诅咒渔港已被彻底甩在礁脊之后。\n\n北岸礁湾的细砾滩冷清寂静，远方松林梢头已透出淡青晨光。你跪在碎石滩上缓了好一阵，直到僵冷四肢重新恢复知觉，才背好防水证物袋迎着破晓微风踏上岸坡。",
+   "choices": [
+    {
+     "label": "褪下沉重潜水装具，迎着微亮晨雾走向北岸公路",
+     "to": "ending_tidal_tunnel",
+     "minutes": 5,
+     "complete_task": "task_midnight_tide"
+    }
+   ]
+  },
+  {
+   "id": "ending_elder_seal",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "真结局 · 旧印封潮",
+   "place": "晨光初露的魔鬼暗礁",
+   "objective": "结案归档",
+   "art": "rf_evac_dawn",
+   "cg": "rf_cg_elder_seal",
+   "mood": "calm",
+   "speaker": "旁白",
+   "ending": "真结局 · 旧印封潮",
+   "tone": "good",
+   "text": "[[bgm:ending_good]][[cg:rf_cg_elder_seal]][[sfx:ending]][[flash:white]]随着最后一句古拉丁净印真言响彻雷雨，嵌入黑曜石坛心的五芒星旧印骤然爆发出刺穿厚重墨云的古金色烈芒！炽烈金雷顺着碧黑漩涡直劈万寻海底，非欧几里得翡翠巨城的恐怖倒影在凄厉非人哀鸣中轰然坍塌碎裂。\n\n奔涌而来的午夜满潮如遭无形巨闸硬生生截断，数百头深潜者嘶嚎着逃回深海沟壑，黑曜石祭坛寸寸龟裂沉入雪白浪沫。塞琳的暗金高冠在金焰里化作焦黑死灰，港务官西拉斯则在疯狂与绝望中被拂晓赶来的联邦武装巡逻队当场缴械。\n\n次日清晨，冷冽淡红的朝阳终于刺破黑礁镇盘踞八十年的腥湿浓雾。测绘员托马斯·韦伯平安获救送医，深潜者之誓就此彻底斩断——但每逢秋末远海起雾，你仍会忆起十二寻水下那座翡翠巨城，以及掌心永不褪色的灼热五芒星印痕。\n\n数日后，阿卡姆与波士顿的档案卷宗里只多出一份盖着最高保密火漆的海岸调查结案书。魔鬼暗礁外缘的海水重新恢复了澄澈深蓝，潮汐起落间再无非人齐诵穿透夜雾。",
+   "choices": [],
+   "cinema_cue": {
+    "intertitle": "终幕 · 旧印封潮",
+    "color_gel": "noir_mono",
+    "match_cut": true
+   }
+  },
+  {
+   "id": "ending_heli_extract",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "生还结局 · 雾顶信号弹",
+   "place": "波士顿海岸警卫救援机舱",
+   "objective": "结案归档",
+   "art": "rf_evac_dawn",
+   "mood": "calm",
+   "speaker": "旁白",
+   "ending": "生还结局 · 雾顶信号弹",
+   "tone": "good",
+   "text": "[[bgm:ending_good]][[sfx:ending]]重型双旋翼卷碎黑礁上空的墨色雨云，你裹着军用羊毛毯坐在剧烈震动的救援机舱里，俯瞰脚下被红磷余烬与漆黑狂潮缓缓吞没的魔鬼暗礁与黑礁渔港。\n\n三天后，凭借你冒死带出的《黑礁异质金饰走私总账》、罐头厂湿板底片与测绘员韦伯的联名证词，联邦财政部与海军陆战队秘密封锁整座黑礁镇，并调派驱逐舰对魔鬼暗礁外缘水下石柱群实施了为期两周的深水炸弹清剿。\n\n波士顿晨报只轻描淡写称其为「特大跨国私酒与违禁黄金窝点查封行动」。唯有波士顿海事保险协会地下铁柜最深处，永久封存着你亲笔签字的绝密卷宗《暗礁之下调查报告》。\n\n回到波士顿海事协会的第一个晴朗清晨，你站在窗前望着港口往来如织的白色帆影，指尖摩挲着那枚留作纪念的暗礁铜罗盘残环，终于把黑礁之夜的寒湿彻底锁进了铁柜。",
+   "choices": []
+  },
+  {
+   "id": "ending_smuggler_boat",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "生还结局 · 铁壳破浪",
+   "place": "驶向阿卡姆外港的装甲走私艇",
+   "objective": "结案归档",
+   "art": "rf_evac_dawn",
+   "mood": "calm",
+   "speaker": "旁白",
+   "ending": "生还结局 · 铁壳破浪",
+   "tone": "neutral",
+   "text": "[[bgm:ending_good]][[sfx:ending]]拂晓凛冽海风吹散了船尾滚烫的柴油黑烟，米拉的深灰铁壳装甲走私艇遍体鳞伤，却依然稳稳靠泊在阿卡姆外港偏僻木鱼棚边。船舷加厚钢板上赫然留着三道深达半寸的恐怖利爪抓痕，令清晨前来卸货的老码头工当场失声后退。\n\n你与米拉在甲板上各分一杯辛辣牙买加朗姆酒后就此道别，随后将携出的走私账页、暗金碎屑与测绘底片分别呈交波士顿高层与密斯卡托尼克大学特殊档案室。\n\n尽管联邦舰队尚未彻底肃清魔鬼暗礁底下的深海族群，但黑礁镇的暗金走私网已被彻底斩断，你与米拉也都从死神潮口硬生生抢回了一条命。\n\n阿卡姆港清晨的鱼市喧嚣热闹，阳光把湿润木栈桥晒出淡淡木香。你收好米拉留下的联络暗号，转身汇入石板街人潮——这场深海噩梦虽未根除，你已亲手撬开了它的铁幕。",
+   "choices": []
+  },
+  {
+   "id": "ending_tidal_tunnel",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "隐秘退路 · 退潮暗渠",
+   "place": "纽伯里波特州际公路晨雾中",
+   "objective": "结案归档",
+   "art": "rf_evac_dawn",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "ending": "隐秘退路 · 退潮暗渠",
+   "tone": "neutral",
+   "text": "[[bgm:eerie]][[sfx:ending]]新英格兰冬日微亮晨雾中，你在州际公路边拦下一辆开往波士顿的早班运奶货车。浑身浸透海盐水、背着潜水具的狼狈模样让司机一路神色惊疑，却没人敢追问你防水油布袋里那些暗绿金屑与玻璃底片的来历。\n\n你凭冷静筹划避开达贡秘仪会主锋孤身生还，并将黑礁镇百年血誓的骇人真相匿名投递给联邦稽查部门与阿卡姆学者。\n\n数月后，报端角落刊出一则黑礁渔港遭遇「离奇海啸失联」的简讯。你平安回到了陆地人群之中，可每逢满月大潮之夜，梦里总有玄武岩暗渠冰冷刺骨的海水无声漫过脚踝。\n\n波士顿的壁炉火光驱散了渗进骨缝的海盐寒意，可桌案上那张画满水下暗渠的浸蜡羊皮海图始终未能真正晒干。你很清楚，只要那座海底巨城仍在沉睡，黑礁就不会是终点。",
+   "choices": []
+  },
+  {
+   "id": "ending_oath_broken_escape",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "残缺逃亡 · 血浪未止",
+   "place": "漂泊外海的破旧木渔船",
+   "objective": "结案归档",
+   "art": "rf_harbor_fog",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "ending": "残缺逃亡 · 血浪未止",
+   "tone": "bad",
+   "text": "[[bgm:ending_bad]][[sfx:game_over]]你在狂风暴雨里抢下一艘船底渗水的破旧木渔划子，拼尽双臂力气摇桨冲出防波堤外缘，在漆黑怒涛中漂泊整夜，直到天明后才被一艘路过的缅因州运煤货轮从冰冷海面捞起。\n\n你侥幸捡回了一条性命，却未能带出足以说服联邦出兵清剿的铁证，也没能阻止黑礁镇午夜零点半的血潮大誓。\n\n回到波士顿后，海事协会冷漠驳回了你语无伦次的口头报告——而在两百海里外的魔鬼暗礁上，今夜之后，黑礁镇又多了一批披着黑油布雨衣、永不眨眼的新港民。\n\n煤轮甲板的蒸汽暖气烘不透你浸透海盐的大衣，也洗不净袖口残留的那几粒暗绿金屑。每当夜半雨点敲打波士顿公寓玻璃窗时，你总会听见远方黑礁港务钟楼沉闷的七声钟鸣。",
+   "choices": []
+  },
+  {
+   "id": "ending_tide_drowned",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "超时结局 · 满潮吞港",
+   "place": "被碧黑狂潮彻底封锁的黑礁镇",
+   "objective": "结案归档",
+   "art": "rf_tidal_shrine",
+   "mood": "danger",
+   "speaker": "旁白",
+   "ending": "超时结局 · 满潮吞港",
+   "tone": "bad",
+   "text": "[[bgm:ending_bad]][[sfx:game_over]][[shake]]午夜零时三十分的最后钟声已过！魔鬼暗礁方向冲起一道接天连地的翠黑水柱，黑石礼拜堂的青铜沉钟震响整片新英格兰海岸。狂暴满潮翻越防波堤、吞没石拱走私栈桥，也瞬间灌满灯塔地窖与玄武岩海底隧道。\n\n数百道湿滑披鳞的非人身影顺着倒灌街巷的墨绿海水成群登岸，惨白无睑的鼓眼在煤气灯碎裂的雨夜里四面合拢。\n\n外港航道彻底断绝，无线电只剩尖锐海底噪鸣——你与未能送出的真相一道，被黑礁镇八十年的血潮永远留在了一九二八年深秋。\n\n次日清晨，外海经过的渔船只看见黑礁镇空荡荡的木栈桥上漂满破损油布雨衣，镇上再无半缕炊烟升起。魔鬼暗礁水下十二寻深处，冰冷潮水静静掩埋了所有挣扎与秘密。",
+   "choices": []
+  },
+  {
+   "id": "ending_ko_fallen",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "重伤坠海 · 礁底长眠",
+   "place": "魔鬼暗礁十二寻深水沟",
+   "objective": "结案归档",
+   "art": "rf_sunken_vault",
+   "mood": "danger",
+   "speaker": "旁白",
+   "ending": "重伤坠海 · 礁底长眠",
+   "tone": "bad",
+   "text": "[[bgm:ending_bad]][[sfx:game_over]][[flash:red]]尖锐剧痛撕裂胸腹，你耗尽最后一丝气力重重栽倒在湿滑黑礁上。温热鲜血迅速被翻涌漫过的冰冷海浪卷散，视野边缘化作翻腾不息的深绿气泡与漆黑盐水。\n\n几只冰冷粗糙、指间生蹼的巨爪攥住你的大衣衣领，无声将你拖离人间岸线，缓缓沉向十二寻之下那座永不见天日的巨石海沟。\n\n波士顿海事保险协会的失踪卷宗上，一九二八年十一月的黑礁镇一栏，今夜又多了一个再无回音的名字。\n\n冰冷无光的海沟深处没有钟表，也没有陆地上的日升月落。随你一道沉入黑礁淤泥的，还有未曾送达波士顿的走私总账、测绘底片，以及那场无人知晓的雨夜独战。",
+   "choices": []
+  },
+  {
+   "id": "ending_mad_call",
+   "chapter": "第四幕：魔鬼暗礁决战与黎明突围",
+   "title": "理智崩溃 · 聆听深海之誓",
+   "place": "满潮漫涌的魔鬼暗礁岸边",
+   "objective": "结案归档",
+   "art": "rf_tidal_shrine",
+   "mood": "eerie",
+   "speaker": "旁白",
+   "ending": "理智崩溃 · 聆听深海之誓",
+   "tone": "bad",
+   "text": "[[bgm:ending_bad]][[sfx:sanity_drop]][[fade:black]]紧绷到极致的理智防线终于无声崩断。原本刺骨如刀的新英格兰寒风骤然变得温润如母腹暖流，魔鬼暗礁深处那千百道非人齐诵不再令你战栗，反倒化作久别重逢的亲切召唤。\n\n你轻笑着松开手中染血的武器、账册与护符，从容脱去浸透雨水的皮鞋与厚重羊毛大衣，赤脚踏进泛着磷绿泡沫的冰冷涨潮。\n\n墨绿海水温柔漫过膝盖、腰际与肩颈，你闭目微笑着向十二寻之下的翡翠巨城游去——从此不再衰老，不再流血，也不再属于干涸短暂的陆地。\n\n岸上的煤气灯火、海事卷宗与人类姓名都在漫过耳际的涛声中化作遥远尘埃。在碧绿幽暗的十二寻深渊最底层，巍峨翡翠石柱群正无声迎接着又一位归乡的誓约之子。",
+   "choices": []
+  }
+ ],
+ "evidence_docs": [
+  {
+   "id": "doc_smuggling_ledger",
+   "title": "《黑礁异质金饰走私总账》",
+   "category": "港务密账",
+   "clue_trigger": "《黑礁异质金饰走私总账》",
+   "seal_tag": "港务绝密 · 马什私印",
+   "body": "鲨鱼皮装订，内页以极工整的铜版体英文记录一八四八年至一九二八年间「远洋渔获与黄金抵押」往来：每隔六至九个月，船只自魔鬼暗礁外海载回成箱暗绿金锭，经波士顿典当行分批变现。边栏偶见简写「入潮 · 壹人」，账房批注称作海难失踪抚恤核销。",
+   "hidden_note": "【提灯/紫外显影 · 夹层暗墨】抚恤核销栏的柠檬汁隐墨显出真名与生辰：所谓「入潮」全是活口献祭！末行红圈写着：「一九二八年十一月十四日 00:30 — 波士顿测绘员托马斯·韦伯（灯塔水牢三号）」。"
+  },
+  {
+   "id": "doc_weber_journal",
+   "title": "《测绘员韦伯的浸水手记》",
+   "category": "个人证物",
+   "clue_trigger": "韦伯日记残页：直指港务署铁柜、罐头厂与灯塔地窖",
+   "seal_tag": "海事协会 · 残页封存",
+   "body": "牛皮封皮已被海水泡胀，墨迹在后半本大幅晕开。前几页仅是常规经纬仪读数与潮汐表：「魔鬼暗礁水下十二寻读数异常，回声呈垂直规则反射。西拉斯坚持禁止我租用机动测深艇。」末尾折角撕毁，仅剩画在页边的一只歪斜五芒星草图。",
+   "hidden_note": "【提灯/紫外显影 · 铅笔压痕】强光斜照纸背凸纹现出韦伯留下的应急呼号：「海岸警卫海鸥七号 · 备频 4820kHz · 灯塔避雷铜缆直连 · 红磷信号弹登坪撤离」。"
+  },
+  {
+   "id": "doc_elder_rubbing",
+   "title": "《旧印封潮古石板拓片》",
+   "category": "秘术古卷",
+   "clue_trigger": "《旧印封潮古石板拓片》",
+   "seal_tag": "达贡圣器室 · 禁封",
+   "body": "粗纤维麻纸上拓着一座残缺五芒星与燃烧之眼的石刻星图，四角镌有十九世纪前叶的古拉丁星历符号。边角留有前代守塔人的褪色朱砂锚印，正文只记载「以石镇潮，星位正北，满月勿启」。",
+   "hidden_note": "【提灯/紫外显影 · 反刻咒文】紫外光下浮出纸背反向朱砂小字——逆向封潮真言！「满潮高点，以旧印护符垂直嵌入黑曜石坛心凹槽，倒诵三遍 Ph'nglui 逆韵，可断海门共振。」"
+  },
+  {
+   "id": "doc_oath_parchment",
+   "title": "《黑礁深潜者之誓》血契原卷",
+   "category": "异端原典",
+   "clue_trigger": "《黑礁深潜者之誓》血契原卷",
+   "seal_tag": "沉没金库 · 血印",
+   "body": "厚重兽皮卷散出不散的咸腥冷气，左侧为十九世纪花体英文，右侧并排刻满扭曲细长的深海象形符号。条款载明马什与奥贝德后裔可享海底异质黄金与丰饶渔获，代偿则是每逢满潮献祭活人并让后代于三十五岁后回归海城。",
+   "hidden_note": "【提灯/紫外显影 · 毁约附款】羊皮底角缝隙透出前代叛逆长老留下的银盐注脚：「唯有斩断高冠祭司的水脉共鸣并封死坛心裂隙，已受血誓侵蚀的海岸方能重归陆地法则。」"
+  },
+  {
+   "id": "doc_reef_chart",
+   "title": "《退潮暗渠与礁道水深图》",
+   "category": "航海图籍",
+   "clue_trigger": "灯塔地窖的退潮暗渠海图",
+   "seal_tag": "守塔人扎多克 · 蜡封",
+   "body": "浸蜡羊皮绘制的黑礁北岸暗道剖面图，标注了灯塔地窖水牢通往玄武岩隧道的闸门位置，以及两海里外魔鬼暗礁在退潮窗口露出的黑石长堤走向，图面几处水深被反复涂改。",
+   "hidden_note": "【提灯/紫外显影 · 潜逃密线】灯油透光处显现一条隐藏于隧道右侧的北岸水下虹吸逃生支渠，标明「需闭式潜水呼吸器 · 三次右拐浮出无名北湾 · 避开正坛暗流」。"
+  }
+ ],
+ "map_nodes": [
+  {
+   "id": "node_harbor",
+   "scene_id": "harbor_town_square",
+   "label": "黑礁雾钟广场",
+   "x": 0.44,
+   "y": 0.62,
+   "danger": 1,
+   "is_evac": false,
+   "links": [
+    "node_inn",
+    "node_office",
+    "node_dock",
+    "node_cannery",
+    "node_church"
+   ]
+  },
+  {
+   "id": "node_inn",
+   "scene_id": "boarding_house_parlor",
+   "label": "咸雾旅馆",
+   "x": 0.69,
+   "y": 0.63,
+   "danger": 1,
+   "is_evac": false,
+   "links": [
+    "node_harbor",
+    "node_office"
+   ]
+  },
+  {
+   "id": "node_office",
+   "scene_id": "harbor_office_entry",
+   "label": "马什港务署",
+   "x": 0.6,
+   "y": 0.78,
+   "danger": 2,
+   "is_evac": false,
+   "links": [
+    "node_harbor",
+    "node_inn",
+    "node_dock"
+   ]
+  },
+  {
+   "id": "node_dock",
+   "scene_id": "smuggler_dock_hub",
+   "label": "走私栈桥 · 快艇撤离",
+   "x": 0.3,
+   "y": 0.79,
+   "danger": 1,
+   "is_evac": true,
+   "links": [
+    "node_harbor",
+    "node_office",
+    "node_cannery"
+   ]
+  },
+  {
+   "id": "node_cannery",
+   "scene_id": "cannery_floor",
+   "label": "废弃鱼罐头厂",
+   "x": 0.19,
+   "y": 0.56,
+   "danger": 2,
+   "is_evac": false,
+   "links": [
+    "node_harbor",
+    "node_dock",
+    "node_church"
+   ]
+  },
+  {
+   "id": "node_church",
+   "scene_id": "church_inner_nave",
+   "label": "达贡黑石礼拜堂",
+   "x": 0.5,
+   "y": 0.42,
+   "danger": 2,
+   "is_evac": false,
+   "links": [
+    "node_harbor",
+    "node_cannery",
+    "node_lighthouse",
+    "node_shrine"
+   ]
+  },
+  {
+   "id": "node_lighthouse",
+   "scene_id": "lighthouse_approach",
+   "label": "断崖灯塔 · 无线电撤离",
+   "x": 0.76,
+   "y": 0.32,
+   "danger": 2,
+   "is_evac": true,
+   "links": [
+    "node_church",
+    "node_shrine"
+   ]
+  },
+  {
+   "id": "node_shrine",
+   "scene_id": "reef_causeway_hub",
+   "label": "魔鬼暗礁神坛",
+   "x": 0.34,
+   "y": 0.22,
+   "danger": 3,
+   "is_evac": true,
+   "links": [
+    "node_church",
+    "node_lighthouse"
+   ]
+  }
+ ]
+}

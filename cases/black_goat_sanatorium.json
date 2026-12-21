@@ -1,0 +1,4013 @@
+{
+ "id": "black_goat_sanatorium",
+ "title": "黑山羊之院·黄衣残卷",
+ "subtitle": "灰岭雾峰 · 一九九六年深秋",
+ "description": "深秋暴雨即将切断灰岭山道。三周前，研究禁忌戏剧的古籍学者亚瑟·范斯携一册未删节《黄衣之王》第二幕残卷入住山顶黑松圣院，自此人间蒸发。在哥特石厅、铁栅东翼、锐角观测室与地底黑木祭坛之间，你将直面廷达罗斯猎犬、拜亚基、米-戈与黑山羊幼崽，在双日蚀彻底落定前破局求生。",
+ "briefing": "一九九六年十月二十九日晚七时四十分，冷锋暴雨正沿阿卡姆北境灰岭峰急速下压。受范斯教授家系委托，你持私家医疗审计公函赶赴孤悬崖顶的黑松圣院。院长维克托·马伦在电报中坚称教授已自焚手稿并秘密转院，但封山前夜仍有未登记的冷藏货机与武装救护车出入此地。查明真相，追回残卷，并备好撤离退路。",
+ "entry": "gate_arrival",
+ "starting_sanity": 75,
+ "field_rules": true,
+ "pack_slots": 5,
+ "loadout": true,
+ "clock_start": "19:40",
+ "default_minutes": 8,
+ "time_limit": 260,
+ "music": "yellow_sanatorium",
+ "ko_scene": "ending_ko_harvested",
+ "mad_scene": "ending_mad_carcosa",
+ "portraits": {
+  "维克托·马伦院长": "npc_bg2_director",
+  "克拉拉·维斯护士长": "npc_bg2_nurse",
+  "亚瑟·范斯教授": "npc_bg2_patient",
+  "雷诺兹·克劳": "npc_bg2_pilot",
+  "苍白面具传道者": "npc_bg2_herald",
+  "吉迪恩·霍尔特": "npc_bg2_orderly"
+ },
+ "chapter_recaps": {
+  "第一幕：灰岭雾门与圣院前厅": "暴雨夜抵灰岭山门，你从湿滑车辙与守夜护工吉迪恩的黑市药库撬开了黑松圣院的体面表皮。马伦院长言辞滴水不漏，怀表却在提及东翼地下时逆跳半格；包机飞行员雷诺兹·克劳与装甲救护车库则为你埋下了两道撤离暗线。",
+  "第二幕：东翼病区、禁卷库与锐角裂隙": "识破克拉拉护士长指缝间的赭黄墨渍后，你在档案库暗格找到了苟延残喘的范斯教授与《黄衣之王》第二幕主本。踏入铅封的锐角几何观测室时，蓝白烟雾自一百二十度尖角渗出，廷达罗斯猎犬险些将你拖入时间夹缝。",
+  "第三幕：绝壁、停机坪与地下黑木": "后山岩钉索道与屋顶暴风停机坪逐一暴露出圣院的空域危机，拜亚基自钟塔俯冲而下。沿地下铁梯深入石灰岩层后，米-戈脑缸外科室的求救声与黑木祭坛拔地而起的黑山羊幼崽，彻底撕开了星外交易与孕育秘仪的狰狞全貌。",
+  "第四幕：黄印剧场与双日蚀终局": "礼拜堂下方的沉降黄印剧场已备妥午夜诵读。揭穿苍白面具传道者的共鸣傀儡真相后，灰岭云层裂开两轮漆黑太阳。驱逐仪式、屋顶包机、装甲车冲关抑或绝壁绳降，最后的选择将裁定灰岭峰与你的命运。"
+ },
+ "objectives_checklist": [
+  {
+   "id": "obj_locate_vance",
+   "title": "查明失踪病患亚瑟·范斯教授的下落",
+   "required_clues": [
+    "范斯教授藏身档案库暗格并曾被列入开颅排期"
+   ]
+  },
+  {
+   "id": "obj_recover_folio",
+   "title": "追回《黄衣之王》第二幕残卷并掌握逆序祝词",
+   "required_clues": [
+    "《黄衣之王》第二幕完整残卷与逆序驱逐祝词"
+   ]
+  },
+  {
+   "id": "obj_expose_pact",
+   "title": "揭露马伦院长与地下米-戈脑缸、黑木祭坛的交易链",
+   "required_clues": [
+    "推论：马伦以米-戈脑缸与黑木孢子支撑黄印降临仪式"
+   ]
+  },
+  {
+   "id": "obj_secure_ward",
+   "title": "取得黑木共振镇石或铜铸旧印护符（可选）",
+   "required_clues": [
+    "黑木共振镇石与观测室第二幕尾页"
+   ],
+   "optional": true
+  },
+  {
+   "id": "obj_escape_or_banish",
+   "title": "在双日蚀前完成驱逐仪式或择路撤离灰岭峰",
+   "required_scene": "finale_decision_hub"
+  }
+ ],
+ "evacuation_options": [
+  {
+   "id": "evac_helipad",
+   "title": "屋顶停机坪包机强行撤离",
+   "method": "helicopter",
+   "scene_id": "evac_helipad_launch",
+   "requires_tool_tag": "radio",
+   "min_credit": 45,
+   "requires_clue": "屋顶停机坪联络频段与包机暗号",
+   "description": "凭高频电台呼叫包机飞行员雷诺兹·克劳顶风降落钟楼停机坪，携带范斯教授与核心证物空路突围。"
+  },
+  {
+   "id": "evac_armored_van",
+   "title": "装甲诊所救护车撞闸突围",
+   "method": "vehicle",
+   "scene_id": "evac_van_breakthrough",
+   "requires_tool_tag": "lockpick",
+   "requires_clue": "车库装甲救护车备用钥匙位与封锁闸门电路图",
+   "description": "撬启车库暗盒启动重型装甲救护车，强行撞断黑松藤蔓封锁的铸铁院门，沿七号盘山道杀出重围。"
+  },
+  {
+   "id": "evac_cliff_rope",
+   "title": "后山绝壁旧岩钉索道绳降",
+   "method": "climbing",
+   "scene_id": "evac_cliff_descent",
+   "requires_tool_tag": "climbing",
+   "requires_clue": "后山峭壁旧岩钉索道测绘图",
+   "description": "借暴雨掩护避开主路封锁，利用攀岩索具沿后山湿滑花岗岩峭壁分段垂降，悄然脱离灰岭峰。"
+  },
+  {
+   "id": "evac_banish_ritual",
+   "title": "黄印剧场逆序驱逐终极仪式",
+   "method": "ritual",
+   "scene_id": "finale_ritual_start",
+   "requires_tool_tag": "occult_ward",
+   "requires_clue": "《黄衣之王》第二幕完整残卷与逆序驱逐祝词",
+   "description": "在沉降黄印剧场布下完整旧印星阵并倒诵第二幕祝词，直接缝合卡尔克萨双日裂隙、彻底根除山腹祸源。"
+  }
+ ],
+ "contacts": [
+  {
+   "id": "director_maren",
+   "name": "维克托·马伦院长"
+  },
+  {
+   "id": "nurse_clara",
+   "name": "克拉拉·维斯护士长"
+  },
+  {
+   "id": "prof_vance",
+   "name": "亚瑟·范斯教授"
+  },
+  {
+   "id": "pilot_crow",
+   "name": "雷诺兹·克劳"
+  },
+  {
+   "id": "orderly_gideon",
+   "name": "吉迪恩·霍尔特"
+  },
+  {
+   "id": "pallid_herald",
+   "name": "苍白面具传道者"
+  }
+ ],
+ "equipment": [
+  {
+   "id": "silver_elder_amulet",
+   "name": "古铜旧印护符",
+   "slot": "tool",
+   "scene_tag": "occult_ward",
+   "skill_tags": [
+    "occult",
+    "cthulhu_mythos",
+    "resolve"
+   ],
+   "minutes_saved": 5,
+   "description": "档案库铁柜中封印的五芒星古铜旧印，刻痕锐利如新，能稳定驱逐阵脚并震慑异界存在（含 occult_ward 标签）。"
+  },
+  {
+   "id": "blackwood_resonator",
+   "name": "黑木共振镇石",
+   "slot": "tool",
+   "scene_tag": "occult_ward",
+   "skill_tags": [
+    "occult",
+    "reason",
+    "science"
+   ],
+   "minutes_saved": 5,
+   "description": "从锐角几何观测室夺回的玄黑多棱矿石，敲击时会发出抵消黄印音律的低频余震。"
+  },
+  {
+   "id": "migo_flame_gel",
+   "name": "星外催化火焰凝胶罐",
+   "slot": "weapon",
+   "skill": "throw",
+   "damage": "3d6",
+   "impale": false,
+   "db": false,
+   "description": "米-戈地下实验室截获的高纯度冷燃凝胶，遇空气瞬间爆燃白紫高热，对黑山羊幼崽与菌丝体杀伤极高（投掷 3d6）。"
+  },
+  {
+   "id": "storm_vhf_radio",
+   "name": "抗干扰军用短波步话机",
+   "slot": "tool",
+   "scene_tag": "radio",
+   "skill_tags": [
+    "electrical_repair",
+    "navigate",
+    "listen"
+   ],
+   "minutes_saved": 5,
+   "description": "配备双频降噪天线的防水短波电台，可在灰岭强电磁暴中稳定呼通屋顶包机频道（含 radio 标签）。"
+  },
+  {
+   "id": "alpine_piton_kit",
+   "name": "山岳攀岩绳索与岩钉组",
+   "slot": "tool",
+   "scene_tag": "climbing",
+   "skill_tags": [
+    "climb",
+    "jump",
+    "navigate"
+   ],
+   "minutes_saved": 10,
+   "description": "三十米静力主绳、八字环与六枚锻钢岩钉，足以应对暴雨夜湿滑花岗岩峭壁垂降（含 climbing 标签）。"
+  },
+  {
+   "id": "charcoal_gas_mask",
+   "name": "双滤罐防毒呼吸面罩",
+   "slot": "tool",
+   "scene_tag": "gas_mask",
+   "skill_tags": [
+    "con",
+    "medicine",
+    "track"
+   ],
+   "minutes_saved": 5,
+   "description": "活性炭与微孔陶瓷双层滤毒面具，可彻底阻隔地底黑松剧毒致幻孢子（含 gas_mask 标签）。"
+  },
+  {
+   "id": "clinic_trauma_pack",
+   "name": "圣院外科缝合急救箱",
+   "slot": "medical",
+   "heal": 5,
+   "charges": 2,
+   "skill_tags": [
+    "first_aid",
+    "medicine"
+   ],
+   "description": "装有止血钳、无菌缝线、肾上腺素与氯丙嗪镇静剂的医疗箱（可用 2 次，每次恢复至多 5 HP）。"
+  }
+ ],
+ "deductions": [
+  {
+   "id": "ded_vance_coverup",
+   "title": "404 隔离室与转院伪造案",
+   "text": "把来访登记簿上被涂改的 404 入账日期、克拉拉护士长指缝间的赭黄墨渍，以及 404 室床垫里的半页戏剧手稿并列核对，马伦院长的谎言彻底穿帮。范斯教授根本没有自焚手稿或转院，而是被列进了开颅排期，正靠克拉拉冒险藏在档案库夹层。",
+   "requires_all": [
+    "登记簿上的404号异常入账与金属圆筒签收单",
+    "404室墙面120度锐角刻痕与残卷编号"
+   ],
+   "clue": "推论：范斯教授未曾转院，马伦正企图强行夺取第二幕残卷并对教授施术",
+   "clue_a": "登记簿上的404号异常入账与金属圆筒签收单",
+   "clue_b": "404室墙面120度锐角刻痕与残卷编号",
+   "insight": "前厅伪造的转院日期与 404 室的颅腔剥离排期互相戳穿：马伦从未放范斯离开灰岭，而是将教授视为补全《黄衣之王》第二幕的最后活体钥匙。",
+   "reward_clue": "推论：范斯教授未曾转院，马伦正企图强行夺取第二幕残卷并对教授施术"
+  },
+  {
+   "id": "ded_migo_blackwood_pact",
+   "title": "星外脑缸与黑木祭坛的双向供养",
+   "text": "米-戈脑缸室的 09 号求救录音、星外交易清单与黑木祭坛的血誓印章严丝合缝地咬合在了一起。马伦定期将高敏感度病患的活体大脑装入金属圆筒交付星外菌族，换取高频共振器；同时以黑山羊幼崽分泌的黑色孢子麻痹全院心智。",
+   "requires_all": [
+    "09号金属脑缸录音与米-戈星外交易清单",
+    "黑木祭坛马伦血誓印章与剧场通行钥"
+   ],
+   "clue": "推论：马伦以米-戈脑缸与黑木孢子支撑黄印降临仪式",
+   "clue_a": "09号金属脑缸录音与米-戈星外交易清单",
+   "clue_b": "黑木祭坛马伦血誓印章与剧场通行钥",
+   "insight": "米-戈星外脑缸提供高频精神共振阵列，黑山羊幼崽的黑松孢子瓦解全院意志防线——双线邪恶生态共同托起了马伦的黄印降临舞台。",
+   "reward_clue": "推论：马伦以米-戈脑缸与黑木孢子支撑黄印降临仪式"
+  },
+  {
+   "id": "ded_carcosa_anchor",
+   "title": "双日蚀午夜剧场锚点",
+   "text": "将范斯教授口述的逆序驱逐祝词、观测室夺回的黑木共振镇石与沉降剧场的未删节剧本对照，马伦的终极企图清晰浮现：他并不满足于长生药剂，而是企图在午夜双日星位以脑缸共振放大第二幕诵读，将整座灰岭峰作为锚点拖入苍白哈利湖。",
+   "requires_all": [
+    "《黄衣之王》第二幕完整残卷与逆序驱逐祝词",
+    "黑木共振镇石与观测室第二幕尾页",
+    "推论：马伦以米-戈脑缸与黑木孢子支撑黄印降临仪式"
+   ],
+   "clue": "推论：午夜双日蚀须以旧印星阵配合逆序祝词方可逆转锚点",
+   "clue_a": "《黄衣之王》第二幕完整残卷与逆序驱逐祝词",
+   "clue_b": "黑木共振镇石与观测室第二幕尾页",
+   "insight": "完整残卷的逆序音节与黑木共振镇石的反相音波彼此契合，只要以古铜旧印立下五芒星阵眼，便能在午夜双日蚀顶点强行逆转卡尔克萨锚点。",
+   "reward_clue": "推论：午夜双日蚀须以旧印星阵配合逆序祝词方可逆转锚点"
+  },
+  {
+   "id": "ded_herald_puppet",
+   "title": "瓷面传道者的电控本质",
+   "text": "把 09 号金属脑缸磁带中那段高频调制电流杂音，与苍白面具传道者瓷面裂纹下同步渗出的暗金浊液对照，傀儡真相彻底败露：那具黄衣使徒并非神明真身，而是借外科室共振铜缆驱动的肉身扬声器。",
+   "requires_all": [
+    "09号金属脑缸录音与米-戈星外交易清单",
+    "心理学破绽：苍白面具传道者实为借脑缸频段驱动的共鸣傀儡"
+   ],
+   "clue": "推论：斩断舞台共振铜缆即可同步瘫痪黄衣传道者傀儡",
+   "clue_a": "09号金属脑缸录音与米-戈星外交易清单",
+   "clue_b": "心理学破绽：苍白面具传道者实为借脑缸频段驱动的共鸣傀儡",
+   "insight": "苍白瓷面后的金光与语尾静电并非神谕，而是米-戈脑缸共振线缆驱动的傀儡回声；截断铜缆与电极即可大幅削弱这具黄衣化身。",
+   "reward_clue": "推论：斩断舞台共振铜缆即可同步瘫痪黄衣传道者傀儡"
+  }
+ ],
+ "timeline": [
+  {
+   "at": "20:20",
+   "title": "山顶电网骤降",
+   "text": "暴雨中一声闷雷滚过灰岭，圣院主楼所有钨丝吊灯齐齐暗下三秒。应急柴油发电机启动的轰鸣从地底深处传来，伴随一阵微弱的铜管共振。"
+  },
+  {
+   "at": "21:05",
+   "title": "黑松孢子起雾",
+   "text": "浓稠的黑绿色湿雾顺着冷杉树冠倒灌进中庭，院墙石缝间浮起细密的黑点粉尘。未加防护的呼吸会迅速在咽喉留下苦涩树脂余味。"
+  },
+  {
+   "at": "21:55",
+   "title": "钟楼自鸣十三响",
+   "text": "屋顶哥特钟楼的铸铁大钟在无人拉索的情况下缓缓摆动，沉闷钟声连敲十三下。最后一响落定时，窗玻璃上短暂浮现出一圈赭黄色霜纹。"
+  },
+  {
+   "at": "22:40",
+   "title": "短波频段异响",
+   "text": "圣院内部广播与手持电台的空闲波段同时炸出刺耳静电，杂音缝隙里夹杂着一段缓慢而冰冷的戏剧独白：“沿着哈利湖苍白堤岸，黑星升起。”",
+   "clue": "短波静电中截获的哈利湖黑星唱段"
+  },
+  {
+   "at": "23:25",
+   "title": "风暴眼撕裂前兆",
+   "text": "山顶狂雨骤然变斜，厚重黑云中心旋开一道病态淡黄色的漩涡缺口。距离午夜双日蚀彻底合拢，已只剩最后三十分钟。"
+  }
+ ],
+ "timed_tasks": [
+  {
+   "id": "storm_eclipse_countdown",
+   "title": "午夜双日蚀合拢前阻断仪式或撤离灰岭峰",
+   "deadline": "23:55",
+   "warn_minutes": 25,
+   "expire_scene": "ending_timeout_convergence"
+  },
+  {
+   "id": "helipad_fuel_window",
+   "title": "屋顶暴风停机坪包机接应窗口",
+   "minutes": 50,
+   "warn_minutes": 15,
+   "expire_scene": "helipad_window_missed"
+  }
+ ],
+ "events": [
+  {
+   "id": "ev_spore_draft",
+   "title": "通风口黑松孢子倒灌",
+   "text": "走廊高处的铸铁通风栅突然吐出一团冰冷黑雾，带着潮湿腐木与苦杏仁般的刺鼻苦味，你立刻屏息掩鼻退开两步，眼眶被熏得酸胀。"
+  },
+  {
+   "id": "ev_distant_bell",
+   "title": "地下铜钟微震",
+   "text": "脚下大理石地砖传来两记极轻的低频震颤，像是地底深处有人用铁锤轻叩巨钟。你的腕表秒针停顿了两秒才重新跳动。"
+  },
+  {
+   "id": "ev_yellow_scrap",
+   "title": "门缝飘落的戏单残角",
+   "text": "冷风从铁门底缝卷进半张泛黄脆纸，边缘焦黑，背面只印着一枚残缺的曲线徽记与手写批注“第四幕无词”。",
+   "clue": "走廊拾获的残缺黄印戏单边角"
+  },
+  {
+   "id": "ev_orderly_patrol",
+   "title": "巡夜护工手电扫过",
+   "text": "两束惨白手电光从拱廊拐角划过，胶底皮靴踩过水洼的节奏呆板得像钟摆。你紧贴冰冷石柱屏住呼吸，待光柱远去才重新迈步。"
+  }
+ ],
+ "characters": [
+  {
+   "id": "gu_ye",
+   "name": "顾夜",
+   "role": "危机审计师 / 前安保顾问",
+   "occupation": "private_investigator",
+   "portrait": "cast_gu_ye",
+   "bio": "专接棘手家族委托与高危现场核查的独立调查顾问。出身战术安保，习惯用现钞、枪械与冷硬证据拆穿体面人的伪装。此行受范斯教授亲属高薪聘请，随身带着充足备用资金与全套开锁、防身装备。",
+   "hp": 13,
+   "san": 70,
+   "mp": 13,
+   "luck": 60,
+   "credit_rating": 75,
+   "cash": 4500,
+   "attributes": {
+    "str": 65,
+    "con": 65,
+    "siz": 65,
+    "dex": 70,
+    "app": 60,
+    "int": 75,
+    "pow": 65,
+    "edu": 70
+   },
+   "skills": {
+    "observe": 70,
+    "reason": 68,
+    "resolve": 65,
+    "fight": 68,
+    "agility": 68
+   },
+   "skills_ext": {
+    "spot_hidden": 72,
+    "listen": 62,
+    "library_use": 50,
+    "occult": 20,
+    "cthulhu_mythos": 5,
+    "history": 30,
+    "psychology": 68,
+    "persuade": 65,
+    "fast_talk": 62,
+    "intimidate": 68,
+    "charm": 52,
+    "stealth": 60,
+    "dodge": 62,
+    "climb": 58,
+    "jump": 50,
+    "swim": 40,
+    "brawl": 62,
+    "throw": 55,
+    "firearms": 75,
+    "first_aid": 55,
+    "medicine": 20,
+    "locksmith": 68,
+    "mechanical_repair": 55,
+    "navigate": 58,
+    "track": 55,
+    "credit_rating": 75,
+    "archaeology": 15,
+    "anthropology": 15,
+    "natural_world": 30,
+    "science": 25,
+    "electrical_repair": 45,
+    "drive_auto": 70,
+    "pilot": 25,
+    "disguise": 40,
+    "sleight_of_hand": 45,
+    "appraisal": 55,
+    "law": 58
+   },
+   "backstory": "重要之人：多年前在海上失踪的同袍兄长。宝贵之物：一枚刻有应急电台频段的钛壳打火机。信念：再体面的高墙背后，只要沿着钱流与锁孔追查，总能撬出见不得光的骨头。",
+   "inventory": [
+    {
+     "name": ".38(9mm)左轮手枪",
+     "qty": 1,
+     "slot": "weapon",
+     "skill": "firearms",
+     "damage": "1d10",
+     "impale": true,
+     "db": false,
+     "description": "六发转轮防身手枪，阴雨天依旧可靠。"
+    },
+    {
+     "name": "防刺西服",
+     "qty": 1,
+     "slot": "armor",
+     "guard": 5,
+     "description": "内衬芳纶纤维的深灰哥特剪裁大衣西服，兼顾体面与防护。"
+    },
+    {
+     "name": "精密开锁套装",
+     "qty": 1,
+     "slot": "tool",
+     "scene_tag": "lockpick",
+     "skill_tags": [
+      "locksmith",
+      "mechanical_repair"
+     ],
+     "minutes_saved": 10,
+     "description": "碳钢拨片、扭力扳手与镜检钩组合，无声突破机械门锁（含 lockpick 标签）。"
+    },
+    {
+     "name": "强光战术手电",
+     "qty": 1,
+     "slot": "tool",
+     "scene_tag": "light",
+     "skill_tags": [
+      "spot_hidden",
+      "track"
+     ],
+     "minutes_saved": 8,
+     "description": "高流明金属外壳强光手电，可穿透浓雾与深井黑暗。"
+    },
+    {
+     "name": "军用止血绷带组",
+     "qty": 1,
+     "slot": "medical",
+     "heal": 4,
+     "charges": 3,
+     "skill_tags": [
+      "first_aid"
+     ],
+     "description": "含凝血粉与加压绷带的便携医疗包，适合多次应急止血。"
+    }
+   ]
+  },
+  {
+   "id": "wen_yu",
+   "name": "温渝",
+   "role": "秘术学者 / 禁卷档案员",
+   "occupation": "occultist",
+   "portrait": "cast_wen_yu",
+   "bio": "米斯卡托尼克大学特聘古籍修复师兼范斯教授旧日学生。常年与手抄残卷、石碑拓片和禁书目录打交道，通晓数道古老防护与驱逐法阵，随身携带电磁探测仪与旧印银徽。",
+   "hp": 11,
+   "san": 75,
+   "mp": 16,
+   "luck": 55,
+   "credit_rating": 45,
+   "cash": 1200,
+   "spells": [
+    "elder_sign",
+    "banish",
+    "mind_shield",
+    "reveal_illusion"
+   ],
+   "attributes": {
+    "str": 45,
+    "con": 55,
+    "siz": 55,
+    "dex": 60,
+    "app": 65,
+    "int": 85,
+    "pow": 80,
+    "edu": 85
+   },
+   "skills": {
+    "observe": 72,
+    "reason": 80,
+    "resolve": 78,
+    "fight": 45,
+    "agility": 58
+   },
+   "skills_ext": {
+    "spot_hidden": 70,
+    "listen": 65,
+    "library_use": 82,
+    "occult": 78,
+    "cthulhu_mythos": 14,
+    "history": 75,
+    "psychology": 70,
+    "persuade": 58,
+    "fast_talk": 45,
+    "intimidate": 35,
+    "charm": 60,
+    "stealth": 55,
+    "dodge": 55,
+    "climb": 45,
+    "jump": 40,
+    "swim": 35,
+    "brawl": 42,
+    "throw": 45,
+    "firearms": 40,
+    "first_aid": 55,
+    "medicine": 52,
+    "locksmith": 35,
+    "mechanical_repair": 30,
+    "navigate": 50,
+    "track": 40,
+    "credit_rating": 45,
+    "archaeology": 68,
+    "anthropology": 62,
+    "natural_world": 48,
+    "science": 58,
+    "electrical_repair": 35,
+    "drive_auto": 45,
+    "pilot": 10,
+    "disguise": 30,
+    "sleight_of_hand": 35,
+    "appraisal": 65,
+    "law": 40
+   },
+   "backstory": "重要之人：失踪的导师亚瑟·范斯教授。宝贵之物：导师赠予的青铜星盘书签与手抄旧印笔记。信念：人类无法消灭星海之外的注视，但仍能亲手合上被人私自撬开的门扉。",
+   "inventory": [
+    {
+     "name": "轻型剑（花剑、剑杖）",
+     "qty": 1,
+     "slot": "weapon",
+     "skill": "brawl",
+     "damage": "1d6",
+     "impale": true,
+     "db": true,
+     "description": "乌木手杖内藏细钢剑刃，银质杖头刻有细微星纹。"
+    },
+    {
+     "name": "厚重皮夹克",
+     "qty": 1,
+     "slot": "armor",
+     "guard": 1,
+     "description": "深黑双排扣油蜡风衣，抵御山顶寒风与轻微刮擦。"
+    },
+    {
+     "name": "旧印银质护符",
+     "qty": 1,
+     "slot": "tool",
+     "scene_tag": "occult_ward",
+     "skill_tags": [
+      "occult",
+      "cthulhu_mythos"
+     ],
+     "minutes_saved": 5,
+     "description": "镌刻古老五芒星纹的纯银护符，能抵御邪祟窥伺并强化封印（含 occult_ward 标签）。"
+    },
+    {
+     "name": "电磁异常探测仪",
+     "qty": 1,
+     "slot": "tool",
+     "scene_tag": "emf",
+     "skill_tags": [
+      "science",
+      "spot_hidden",
+      "occult"
+     ],
+     "minutes_saved": 8,
+     "description": "高灵敏电磁频谱仪，可提前预警时空裂缝与异界仪式能量场（含 emf 标签）。"
+    },
+    {
+     "name": "强效镇静剂针筒",
+     "qty": 1,
+     "slot": "medical",
+     "heal": 2,
+     "charges": 2,
+     "skill_tags": [
+      "medicine",
+      "psychology"
+     ],
+     "description": "医用金属注射器与定量镇静安瓿，用于急救稳神或制服狂乱者。"
+    }
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "gate_arrival",
+   "title": "灰岭铁门",
+   "place": "黑松圣院山门",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_mountain_gate",
+   "mood": "tense",
+   "speaker": "吉迪恩·霍尔特",
+   "objective": "设法进入黑松圣院前厅，并留意铁门外的车辙与守夜护工的口风",
+   "bribe": {
+    "contact": "orderly_gideon",
+    "cost": 180,
+    "trust": 2,
+    "clue": "护工吉迪恩私给的东翼副门牌与地下黑市药库暗语",
+    "to": "gate_bribe_pass",
+    "difficulty": "regular"
+   },
+   "text": "[[bgm:yellow_sanatorium]] [[amb:bell_wind]] [[title:第一幕 · 灰岭雾门]] [[wait:0.8]]\n\n十月底的冷雨抽打着灰岭峰顶。两排扭曲的黑松在崖风里发出钝重摩擦声，铁艺拱门上方那座尖顶哥特石楼像一只伏在雾里的黑兽。\n\n[[show:npc_bg2_orderly:right]] [[expr:npc_bg2_orderly:smirk]]门房小窗推开一条缝。满脸旧疤的守夜护工吉迪恩·霍尔特提着防风油灯踱出来，铁链钥匙串在腰间撞出脆响。\n\n“封山前最后两小时，院长交代闲客免进。”他眯眼打量你大衣领口与皮箱成色，指尖慢悠悠搓着铜锁，“当然，规矩是死的，雨夜赶路总得讲究体面。”\n\n铁门两侧的花岗岩门柱上嵌着锈黑的羊首浮雕，雨水顺着弯曲羊角滴进积水洼，荡出一圈圈泛油光的冷纹。头顶几株百岁黑松的枝干歪斜得违背风向，像无数枯瘦手指正从山脊边缘探向悬崖。\n\n吉迪恩把防风油灯往你脸侧又凑近半寸。灯光照亮他左眉骨那道一直斜劈到耳根的旧刀疤，也映出他皮围裙下隐约鼓出的黄铜药盒与厚皮革弹袋。门房石阶背后隐隐飘来松脂、消毒水与冷铁混杂的潮味。",
+   "choices": [
+    {
+     "label": "递出家系医疗审计函，正门步入圣院前厅",
+     "to": "foyer_hall",
+     "minutes": 6
+    },
+    {
+     "label": "趁雨雾未散，蹲身勘验门前碎石路的车辙与黑渍",
+     "to": "gate_tracks_check",
+     "minutes": 8,
+     "repeat_text": "雨水已把浅痕冲糊，只有装甲车的深胎印与那抹黑绿黏液还嵌在碎石缝里。",
+     "check": {
+      "skill": "spot_hidden",
+      "difficulty": "regular",
+      "fail": "gate_tracks_slip",
+      "pushable": true,
+      "push_fail": "gate_tracks_slip",
+      "alternatives": [
+       {
+        "skill": "track",
+        "difficulty": "regular",
+        "label": "以追踪辨识胎距与载重"
+       },
+       {
+        "skill": "natural_world",
+        "difficulty": "hard",
+        "label": "辨认黏液中的黑松菌丝"
+       }
+      ]
+     }
+    },
+    {
+     "label": "塞给吉迪恩一叠现钞，买通东翼副门牌与黑市路子（贿赂 $180）",
+     "to": "gate_bribe_pass",
+     "minutes": 6,
+     "bribe": {
+      "contact": "orderly_gideon",
+      "cost": 180,
+      "trust": 2,
+      "clue": "护工吉迪恩私给的东翼副门牌与地下黑市药库暗语",
+      "to": "gate_bribe_pass",
+      "difficulty": "regular"
+     }
+    }
+   ],
+   "vo": "black_goat_sanatorium/gate_arrival_p0",
+   "hotspots": [
+    {
+     "id": "hs_bg2_gate_carving",
+     "x": 0.3,
+     "y": 0.32,
+     "label": "羊首门柱浮雕",
+     "desc": "花岗岩羊首的角环内刻着细小曲线徽记，凹槽里积着暗黑松脂，指腹轻触仍能感到雨夜中反常的温热与黏性。",
+     "clue": "山门羊首柱隐藏的曲线徽记与温热黑松脂",
+     "requires_tool_tag": "",
+     "san_hint": ""
+    },
+    {
+     "id": "hs_bg2_gate_tire",
+     "x": 0.66,
+     "y": 0.5,
+     "label": "重车深辙碎石",
+     "desc": "碎石坡道留着两道超宽防滑胎印，槽缝卡着半片定制防弹厢车的镀铬铆钉，直指西侧密封车库。",
+     "clue": "山门外重型装甲车深胎印与活体黑松树脂黏液",
+     "requires_tool_tag": "light",
+     "san_hint": ""
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "灰岭峰 · 禁门初启",
+    "color_gel": "noir_mono",
+    "match_cut": false
+   }
+  },
+  {
+   "id": "gate_tracks_check",
+   "title": "碎石车辙与黑渍",
+   "place": "黑松圣院山门外",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_mountain_gate",
+   "mood": "tense",
+   "clue": "山门外重型装甲车深胎印与活体黑松树脂黏液",
+   "text": "[[sfx:investigated]]你借手电低光扫过拱门内侧的碎石斜坡。两道宽得异常的防滑轮胎深辙切进湿泥，重量远超普通救护车，直拐向西侧车库铁门。\n\n胎纹边缘粘着几缕暗绿发黑的拉丝黏液。用指背略一靠近，竟能感到微弱温热——在这零上四度的山顶暴雨夜，寻常松脂绝不会带着体温。\n\n门房阴影里，吉迪恩隔着铁栅吹了声低哨，却什么也没点破，只抬手朝主楼大理石台阶歪了歪下巴。\n\n你拔出钢笔尖挑起一缕黑绿黏液对着强光端详。拉丝内部悬浮着肉眼勉强可辨的极细白丝，在冷风中竟然缓慢向中心回缩，如同活体菌丝本能避开强光。普通针叶树绝不会分泌这种带有微弱弹性与体温的树脂。\n\n循着车辙再往前看两步，鹅卵石缝里还卡着半片脱落的镀铬挡泥板铆钉，标号属于定制重型防弹厢车。这辆车绝不只是拉病患上山那么简单，它更像专门用来封运高危活物的铁壳载具。",
+   "choices": [
+    {
+     "label": "收好样本，步入圣院哥特前厅",
+     "to": "foyer_hall",
+     "minutes": 5
+    },
+    {
+     "label": "绕过主阶，先拐向西侧暴雨中庭与车库",
+     "to": "courtyard_rain_hub",
+     "minutes": 6
+    }
+   ]
+  },
+  {
+   "id": "gate_tracks_slip",
+   "title": "湿阶失足",
+   "place": "黑松圣院山门外",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_mountain_gate",
+   "mood": "danger",
+   "hp_delta": -1,
+   "text": "[[sfx:hurt]] [[shake]]你俯身去刮石缝里的黑渍时，脚底青苔猛地一滑，整个人顺着湿冷花岗岩台阶磕了半尺，左肘撞在铸铁栏杆上生疼。\n\n屋顶角楼的一束探照灯刷地打在门前，停顿了三秒才移开。吉迪恩在铁栅后嗤笑一声，把门锁拉开半掌宽：“客人，山顶石头吃人，进屋说话吧。”\n\n左肘隔着湿大衣传出钝痛，雨水立刻顺着破开的袖口渗进衬衣。你单手撑住冰冷石栏稳住呼吸，目光顺势扫过门房檐下——那束探照灯并未真正移远，灯座正对着西侧车库与东翼二楼的铁栏窗。\n\n吉迪恩把油灯挂回铁钩，嘴角扯起冷淡笑纹：“真讲究的客人不会趴在雨地里闻泥巴。马伦院长最讨厌来历不明的人在门前转悠，早点进厅暖暖手吧。”",
+   "choices": [
+    {
+     "label": "拍净泥水，冷着脸步入圣院前厅",
+     "to": "foyer_hall",
+     "minutes": 6
+    }
+   ]
+  },
+  {
+   "id": "gate_bribe_pass",
+   "title": "门房私契",
+   "place": "黑松圣院门房暗檐",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_mountain_gate",
+   "mood": "calm",
+   "speaker": "吉迪恩·霍尔特",
+   "clue": "护工吉迪恩私给的东翼副门牌与地下黑市药库暗语",
+   "text": "[[show:npc_bg2_orderly:right]] [[expr:npc_bg2_orderly:smirk]] [[sfx:trust_up]]钞票刚滑进他湿漉漉的围裙兜，吉迪恩的眉毛便舒展开来。他飞快撇了眼二楼拉紧的百叶窗，反手将一枚磨得发亮的黄铜副门牌拍进你掌心。\n\n“这牌子能刷开东翼一楼消防铁门，省得你被马伦的眼线盯死。”他压低嗓门，嘴角挂着老油条的精明笑意，“要是缺防毒面具、攀岩绳或者能打穿厚甲的硬货，去中庭北坡地下药库敲三长两短——报‘灰岭松脂’，我给你开铁栅。”\n\n说完他顺手拉开了主门铁栓，装作公事公办地朝主楼摆了个请的手势。\n\n[[sfx:coin_bribe]]你低头端详掌心那枚沉甸甸的黄铜副门牌。边缘被无数次刷卡磨出了温润包浆，背面用钢针刻着极小的编号“E-02”。有这枚牌子在手，东翼隔离区的第一道铁栅就不再是铁板一块。\n\n吉迪恩顺手拧暗油灯火苗，临关门房前又补了一句：“顺带提个醒，今晚别往礼拜堂底下的旧石阶凑。十一点往后那儿会响铜管，听久了连守夜犬都要往铁笼上撞脑袋。”",
+   "choices": [
+    {
+     "label": "收好黄铜副门牌，步入圣院前厅",
+     "to": "foyer_hall",
+     "minutes": 5
+    },
+    {
+     "label": "先拐进中庭北坡，去地下黑市药库置办装备",
+     "to": "apothecary_counter",
+     "minutes": 6
+    }
+   ],
+   "vo": "black_goat_sanatorium/gate_bribe_pass_p1"
+  },
+  {
+   "id": "foyer_hall",
+   "title": "圣院哥特前厅",
+   "place": "黑松圣院一层前厅",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_foyer_hall",
+   "mood": "calm",
+   "objective": "会晤马伦院长或核查来访登记簿，同时打通通往中庭、东翼病区与档案库的路线",
+   "text": "[[hide:all]] [[bgm:investigation_calm]] [[amb:ward_pipes]]沉重的橡木双开门在身后合拢，将山顶风声压成闷响。挑高十二米的尖拱大厅铺着黑白棋盘大理石，黄铜吊灯昏黄的光线切割着长窗上蜿蜒的雨痕。\n\n前台无人值守，只摊着一本厚重的黑色皮面来访登记簿。东侧一道加装铁栅的拱门挂着“隔离病区·闲人止步”的铜牌；北面旋转石梯通向二层环形档案库；西侧玻璃偏门外便是风雨交加的中庭与车库院落。\n\n大厅正中的红木办公室门半掩着，暖黄壁炉火光斜斜投在棋盘地砖上。\n\n大厅正中悬挂着一幅两米高的旧油画，画着百年前捐建黑松圣院的家族先祖站在一片浓雾松林前。画布年久发暗，唯独背景天空角落那两抹病态淡黄色的冷晕，在吊灯光影下格外扎眼。\n\n脚下黑白棋盘地砖冰冷得像停尸台石板，墙角铸铁暖气管每隔十几秒便发出一声沉闷的金属回震。整栋建筑安静得反常——明明登记着近三十名住院病患，大厅里却听不到半声咳嗽、脚步或护工交谈。",
+   "choices": [
+    {
+     "label": "叩门进入院长办公室，会晤维克托·马伦院长",
+     "to": "foyer_director_interview",
+     "minutes": 8,
+     "repeatable": true
+    },
+    {
+     "label": "趁前台空档，细查来访登记簿与货运签收单",
+     "to": "foyer_register_ledger",
+     "minutes": 8,
+     "repeat_text": "登记簿的墨迹已被你抄录清楚，404 号涂改痕迹与金属圆筒签收单都在掌握中。",
+     "check": {
+      "skill": "library_use",
+      "difficulty": "regular",
+      "fail": "foyer_register_caught",
+      "pushable": true,
+      "push_fail": "foyer_register_caught",
+      "alternatives": [
+       {
+        "skill": "spot_hidden",
+        "difficulty": "regular",
+        "label": "以侦查辨别涂改墨色"
+       },
+       {
+        "skill": "sleight_of_hand",
+        "difficulty": "hard",
+        "label": "以妙手快速翻拍底联"
+       }
+      ]
+     }
+    },
+    {
+     "label": "穿过东侧铁栅门，前往东翼精神病区长廊",
+     "to": "east_wing_corridor",
+     "minutes": 6
+    },
+    {
+     "label": "推开西侧玻璃偏门，步入暴雨中庭与车库院落",
+     "to": "courtyard_rain_hub",
+     "minutes": 5
+    },
+    {
+     "label": "沿北侧旋转石梯登上二层环形医学档案库",
+     "to": "archive_library",
+     "minutes": 6
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_bg2_foyer_painting",
+     "x": 0.5,
+     "y": 0.26,
+     "label": "先祖双日油画",
+     "desc": "建院先祖身后的灰暗天际角落点着两枚病态淡黄的圆晕，画框铜牌背面的捐建年份恰好与百年地基蓝晒图吻合。",
+     "clue": "前厅先祖油画角落的淡黄双日暗记",
+     "requires_tool_tag": "",
+     "san_hint": "直视那两枚淡黄圆晕时，眼眶泛起短暂酸涩。"
+    },
+    {
+     "id": "hs_bg2_foyer_ledger",
+     "x": 0.31,
+     "y": 0.48,
+     "label": "前厅残墨页角",
+     "desc": "接待台吸墨纸上倒印着“404 转院”的新近笔迹，墨色比旁边旧记录浅了整整一档，旁侧还留有一枚低温货单印压。",
+     "clue": "吸墨纸倒印的新近伪造转院笔迹",
+     "requires_tool_tag": "",
+     "san_hint": ""
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "欢迎入住 · 微笑的石厅",
+    "color_gel": "cold_fluorescent",
+    "match_cut": false
+   },
+   "low_san_alt": "接待台的黑色来访登记簿不知何时翻到了扉页。泛黄的棉纸最顶行印着一九一九年的入院编号，钢笔签名的笔锋与落款折钩，竟与你此刻握笔的右手一模一样——只是日期比你出生早了半个多世纪。吊灯黄光静静垂落，棋盘地砖上的影长了半寸。"
+  },
+  {
+   "id": "foyer_director_interview",
+   "title": "院长书房对谈",
+   "place": "马伦院长办公室",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_foyer_hall",
+   "mood": "tense",
+   "speaker": "维克托·马伦院长",
+   "psychology": {
+    "speaker": "维克托·马伦院长",
+    "truth": "马伦确实掌控着范斯的《黄衣之王》行踪，且极度忌讳外人靠近东翼地下三层与礼拜堂地基。",
+    "lie_tell": "每当他声称“范斯已转院且手稿焚毁”时，左手拇指总会无意识按紧那枚指针逆跳半格的黄铜怀表，眼神瞬间避开东翼方向。",
+    "difficulty": "regular",
+    "clue": "心理学破绽：马伦提及转院时怀表逆跳，正刻意隐瞒东翼地下真相"
+   },
+   "text": "[[show:npc_bg2_director:center]] [[expr:npc_bg2_director:neutral]]维克托·马伦院长从高背皮椅起身。他瘦削修长，深灰双排扣毛呢大衣一丝不苟，银边眼镜后的琥珀色瞳孔冷得像两块切磨过的矿物。\n\n“审计函我收到了。很遗憾让你冒雨白跑一趟。”他合上手中一枚旧黄铜怀表，语调平稳得像在宣读病理解剖报告，“亚瑟·范斯教授入院时便已出现严重听幻觉。上周三夜里他亲手将随身旧稿投入壁炉，随后家系代表签字将他转往波士顿静养。”\n\n壁炉里的松木噼啪作响。你注意到他左手拇指始终抵着怀表表冠，而桌角那份转院回执上，签发人印泥仍泛着湿亮的新红。\n\n书房四壁嵌满深胡桃木药理典籍，壁炉上方却没有挂医学誓词，而是一具陈旧的黄铜双环浑天仪。两个刻度环并非同心嵌套，而是以某种令人眼酸的偏心倾角彼此咬合。\n\n马伦院长端起骨瓷杯抿了一口红茶，手腕平稳得连瓷匙都没发出一声轻碰。“范斯教授在阿卡姆的朋友很多，但情绪崩溃的人往往把妄想写成诗稿。出于对他家族声誉的保护，我们签署了保密转院协议。您大可不必在暴风雨夜徒劳奔波。”",
+   "choices": [
+    {
+     "label": "不动声色套问“东翼地下三层”与转院车队细节",
+     "to": "foyer_director_watch_great",
+     "minutes": 10,
+     "repeat_text": "马伦已对你起了戒心，再追问只会换来客套的逐客令。",
+     "check": {
+      "skill": "psychology",
+      "difficulty": "regular",
+      "fail": "foyer_director_press_fail",
+      "pushable": true,
+      "push_fail": "foyer_director_press_fail",
+      "great": {
+       "to": "foyer_director_watch_great",
+       "clue": "马伦怀表逆跳异象与东翼地下三层内部编号",
+       "text": "你的目光锁死了他表盘上逆跳半格的分针，顺带记下了压在镇纸底下的内部编号“B3-卡耳”。"
+      },
+      "alternatives": [
+       {
+        "skill": "persuade",
+        "difficulty": "regular",
+        "label": "以医疗审计合规条款施压"
+       },
+       {
+        "skill": "law",
+        "difficulty": "regular",
+        "label": "指出转院回执缺少法定见证人"
+       },
+       {
+        "skill": "intimidate",
+        "difficulty": "hard",
+        "label": "直接点破山门外重型装甲车辙"
+       }
+      ]
+     }
+    },
+    {
+     "label": "收起审计函，佯装接受解释退回前厅",
+     "to": "foyer_hall",
+     "minutes": 4
+    }
+   ],
+   "vo": "black_goat_sanatorium/foyer_director_interview_p1",
+   "cinema_cue": {
+    "intertitle": "逆跳之表",
+    "color_gel": "carcosa_ochre",
+    "match_cut": false
+   },
+   "low_san_alt": "马伦院长合上黄铜怀表的一瞬，咔哒声并未从他掌心传来，而是紧贴着你自己的大衣内袋响起。你低头摸索时，他仍保持着端庄克制的浅笑：“审计官，你刚才也是这么说的。两个小时前，你坐在这张椅子上问过一模一样的问题。”"
+  },
+  {
+   "id": "foyer_director_press_fail",
+   "title": "冷硬逐客",
+   "place": "马伦院长办公室",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_foyer_hall",
+   "mood": "tense",
+   "speaker": "维克托·马伦院长",
+   "text": "[[show:npc_bg2_director:center]] [[expr:npc_bg2_director:tense]] [[sfx:trust_down]]马伦合上文件夹，镜片映出一道冰冷的炉火反光。“客人，黑松圣院是私人疗养机构，不是地方法院的审讯室。”\n\n他伸指按下桌沿黄铜呼叫铃。两秒后，门外走廊响起沉重胶靴声。“暴雨封路，你可以在客房待到天亮。但若擅闯东翼或地下机电层，护工有权采取约束措施。”\n\n你收起公函缓缓起身，眼角余光仍扫见壁炉灰堆干干净净——里面根本没有半片烧焦的羊皮纸灰。\n\n走廊外的胶靴声停在门框三步之外，厚重的阴影透过磨砂玻璃落在地毯边缘。马伦重新坐回高背皮椅，将那枚黄铜怀表稳稳放回书案左角，连语气里的礼节都撤去了大半。\n\n“客房钥匙在楼梯转角。明早山道清雪前，请管好自己的脚步与好奇心。”你不动声色地合上审计夹，记牢壁炉里一尘不染的灰槽——如果范斯真在此处烧过厚重稿册，铁栅底下绝不可能干净得像刚刷过。",
+   "choices": [
+    {
+     "label": "记住壁炉无灰的疑点，转身离开办公室",
+     "to": "foyer_hall",
+     "minutes": 5,
+     "repeatable": true
+    }
+   ],
+   "vo": "black_goat_sanatorium/foyer_director_press_fail_p0",
+   "clue": "院长壁炉中并无任何焚烧手稿的纸灰残留"
+  },
+  {
+   "id": "foyer_director_watch_great",
+   "title": "逆跳的怀表",
+   "place": "马伦院长办公室",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_foyer_hall",
+   "mood": "tense",
+   "speaker": "维克托·马伦院长",
+   "clue": "马伦怀表逆跳异象与东翼地下三层内部编号",
+   "text": "[[show:npc_bg2_director:center]] [[expr:npc_bg2_director:tense]] [[sfx:clue]]当你轻声念出“转院记录缺省签收车牌，且贵院东翼地下三层并无消防备案”时，马伦的喉结极轻地滑动了一下。\n\n他掌中敞开半寸的黄铜怀表发出“咔哒”一声反常轻响——细长黑钢分针竟然在表盘上逆向回跳了半格。马伦立刻啪地合上表盖，语气却慢了半拍：“旧地窖早已封填。范斯先生的事到此为止。”\n\n就在他俯身整理镇纸的半秒里，你清清楚楚看见那张红印未干的内部调度单角落写着一行钢笔字：“B3-脑缸转运 / 午夜双日校频”。\n\n你没有揭穿怀表逆跳的细节，只装作低头记录日期，目光却顺着他微僵的肩线落向书案侧屉。半开的铜锁缝隙里露出几张银灰色的金属冷库入库联，抬头印着与山门外装甲车同款的徽记。\n\n马伦迅速察觉到你的视线，起身为你拉开房门，语气恢复了惯常的体面冷漠：“暴雨将至，审计官请便。圣院的夜间作息容不得打扰。”这一回合，你已稳稳撕开了他完美伪装的第一道裂口。",
+   "choices": [
+    {
+     "label": "不动声色告退，立刻返回前厅展开暗查",
+     "to": "foyer_hall",
+     "minutes": 5
+    },
+    {
+     "label": "直趋东翼隔离病区查访 404 号室",
+     "to": "east_wing_corridor",
+     "minutes": 6
+    }
+   ]
+  },
+  {
+   "id": "foyer_register_ledger",
+   "title": "涂改的入账簿",
+   "place": "圣院前厅接待台",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_foyer_hall",
+   "mood": "calm",
+   "clue": "登记簿上的404号异常入账与金属圆筒签收单",
+   "text": "[[sfx:page_turn]] [[sfx:clue]]你借台灯余光迅速翻过登记簿十月页。亚瑟·范斯的姓名赫然留在 10 月 8 日一栏，房号标为“东翼 404 隔离室”，而转院栏里那行“10 月 23 日离院”是用新钢笔硬添上去的，墨色甚至还没完全氧化变灰。\n\n更耐人寻味的是夹在账本封底的一张无抬头货运回执：“特种低温金属圆筒 × 4，签收人：V. Maren，卸货点：地下三层外科冷库，承运方：米格尔山岳包机。”\n\n你把这两页关键数字默记于心，轻轻合回皮面。\n\n把两页数字前后一比对，破绽立刻跃然纸上：范斯教授 10 月 8 日入院时注明“自带密封古籍一箱、清醒、配合检查”，仅仅六天后备注栏就突兀变成了“重度妄想、强制转入 404 软包隔离”。\n\n而在那张“米格尔山岳包机”的金属圆筒签收单背面，还用铅笔草草算过一组电压与液氮损耗率。普通精神疗养院根本用不到零下九十度的特种低温金属罐。",
+   "choices": [
+    {
+     "label": "退回前厅，决定下一步行动",
+     "to": "foyer_hall",
+     "minutes": 4
+    },
+    {
+     "label": "带着货运线索去中庭车库找包机飞行员对质",
+     "to": "courtyard_rain_hub",
+     "minutes": 6
+    }
+   ]
+  },
+  {
+   "id": "foyer_register_caught",
+   "title": "铜灯惊响",
+   "place": "圣院前厅接待台",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_foyer_hall",
+   "mood": "tense",
+   "text": "[[sfx:hurt]]你刚翻到封底夹页，手肘不慎碰倒台角黄铜摇铃，脆响在空旷大理石厅堂里荡开一圈回音。\n\n二楼栏杆处立刻探出一名值班护工的身影。你只能迅速合拢登记簿，只瞥见“404 隔离室”与“低温金属圆筒”几个字样，便装作整理大衣袖口退回厅心。\n\n护工冷着脸从二楼缓步踱下，手里提着一根包皮橡胶警棍，手电光柱直直射在你脸上停了足足五秒。“接待台登记簿属于病患隐私，外客不得翻阅。”他一把合死皮面账本锁进抽屉。\n\n你举起审计公函淡淡敷衍了两句，趁他低头核对印章时迅速记清了抽屉侧面贴着的东翼值班表——今晚值守东翼的正是护士长克拉拉·维斯。",
+   "choices": [
+    {
+     "label": "记住零星字样，退回前厅另寻切入口",
+     "to": "foyer_hall",
+     "minutes": 6,
+     "repeatable": true
+    }
+   ],
+   "clue": "登记簿上的404号异常入账与金属圆筒签收单"
+  },
+  {
+   "id": "courtyard_rain_hub",
+   "title": "暴雨中庭与车库院落",
+   "place": "圣院西侧车库中庭",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_garage_courtyard",
+   "mood": "tense",
+   "objective": "接触包机飞行员雷诺兹、勘查装甲救护车，或下坡探访黑市药库与后山峭壁",
+   "text": "[[hide:all]] [[amb:echo_rain]]冰冷斜雨砸在鹅卵石中庭里溅起白雾。西侧半敞的车库屋檐下停着一辆漆黑哑光的重型装甲诊所救护车，前保险杠加焊了厚钢防撞架，正对着被铁链绞死的铸铁侧门。\n\n雨檐阴影里一点橘红烟头明灭。身穿厚皮飞行夹克的男人在车旁低头校对气象图，脖颈挂着军规航空耳机。\n\n院落北侧是一条斜向地下的石阶，铁门后透出微弱油灯暖光；再往后院松林深处走，则是紧贴悬崖边缘的湿滑检修小径。\n\n中庭地面铺着被雨水洗得乌亮的青灰鹅卵石，墙角排水沟里积满黑绿色松针，隐约夹杂着几撮滑腻黏稠的黑泥。风卷过车库铁皮顶棚，发出连续不断的低沉隆响。\n\n装甲救护车后车厢完全密封，连侧窗都被铆死的钢板替代，唯独车顶装着一只大功率低温换气扇。车库铁门外便是漆黑如墨的七号盘山公路，狂风正把整排黑松压得吱呀作响。",
+   "choices": [
+    {
+     "label": "上前与雨檐下的包机飞行员雷诺兹·克劳搭话",
+     "to": "garage_pilot_crow",
+     "minutes": 8,
+     "repeatable": true
+    },
+    {
+     "label": "绕到车库内侧，勘察装甲救护车与铁链闸门电路",
+     "to": "garage_van_inspect",
+     "minutes": 8,
+     "repeatable": true
+    },
+    {
+     "label": "沿北坡石阶下探地下黑市药库与军械铁栅（商店）",
+     "to": "apothecary_counter",
+     "minutes": 5
+    },
+    {
+     "label": "穿过黑松矮墙，去勘查后山悬崖检修小径",
+     "to": "cliff_path_hub",
+     "minutes": 8
+    },
+    {
+     "label": "返回温暖的圣院哥特前厅",
+     "to": "foyer_hall",
+     "minutes": 5
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_bg2_van_vent",
+     "x": 0.62,
+     "y": 0.38,
+     "label": "救护车冷排口",
+     "desc": "装甲救护车顶部的低温换气扇缝隙凝着淡紫微霜，排风管边缘黏着几缕活体黑松孢子壳，绝非普通急救转运车。",
+     "clue": "装甲救护车车顶的低温换气冷霜",
+     "requires_tool_tag": "lockpick",
+     "san_hint": ""
+    }
+   ]
+  },
+  {
+   "id": "garage_pilot_crow",
+   "title": "雨檐下的雇佣飞行员",
+   "place": "西侧车库雨檐",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_garage_courtyard",
+   "mood": "tense",
+   "speaker": "雷诺兹·克劳",
+   "psychology": {
+    "speaker": "雷诺兹·克劳",
+    "truth": "雷诺兹早年服役于山地搜救与雇佣航运，他怀疑马伦运送上山的金属圆筒绝非普通药剂，只要报酬到位且有真凭实据，他愿意在屋顶停机坪接应你撤离。",
+    "lie_tell": "他嘴上说“只管拉药箱不过问内容”，提及金属圆筒时却下意识摸向腰间折叠刀柄，视线频频瞟向屋顶钟楼风向标。",
+    "difficulty": "regular",
+    "clue": "心理学破绽：飞行员克劳同样忌惮金属圆筒，愿凭高额信用包机接应"
+   },
+   "bribe": {
+    "contact": "pilot_crow",
+    "cost": 350,
+    "trust": 2,
+    "clue": "屋顶停机坪联络频段与包机暗号",
+    "to": "garage_pilot_deal",
+    "difficulty": "regular"
+   },
+   "text": "[[show:npc_bg2_pilot:left]] [[expr:npc_bg2_pilot:neutral]]男人听见脚步声，只偏过半张布满胡茬的脸。厚重的羊羔毛皮飞行夹克挡住了大半湿寒，脖颈那副降噪航空耳机一看就是高海拔特种机型配装。\n\n“雷诺兹·克劳，灰岭包机驾驶员。”他吐出一口青烟，目光利落地把你从头到脚扫了一遍，“我的直升机停在屋顶北坪。马伦付钱让我拉冷链药罐，暴风眼过去前谁也别想飞——除非你想给老子另开一笔买命价。”\n\n提到“冷链药罐”四个字时，他左手指节轻轻敲了敲皮衣下隐约隆起的枪套轮廓。\n\n雷诺兹弹了弹烟灰，火星在雨丝里瞬间熄灭。他左手腕戴着一块老式机械航空计时表，表盘边缘磕满金属划痕，显然在山地与恶劣空域里摸爬滚打过十几年。\n\n“马伦给的运费是市价三倍，但天下没有白拿的三倍工钱。”他压低帽檐瞥了一眼亮着惨白灯光的东翼铁窗，“上回我帮他们卸那四个银色铁罐子，抱起来轻得怪异，贴着耳边却听见里头有东西在敲铁皮。那绝对不是胰岛素。”",
+   "choices": [
+    {
+     "label": "预付包机买命定金，买断屋顶停机坪撤离频段（贿赂 $350）",
+     "to": "garage_pilot_deal",
+     "minutes": 8,
+     "start_task": "helipad_fuel_window",
+     "bribe": {
+      "contact": "pilot_crow",
+      "cost": 350,
+      "trust": 2,
+      "clue": "屋顶停机坪联络频段与包机暗号",
+      "to": "garage_pilot_deal",
+      "difficulty": "regular"
+     }
+    },
+    {
+     "label": "凭信用与口才拆穿他的戒心，谈妥应急包机协议",
+     "to": "garage_pilot_deal",
+     "minutes": 10,
+     "start_task": "helipad_fuel_window",
+     "repeat_text": "雷诺兹冲你扬了扬步话机，示意频段和暗号都已经锁死，只等你发讯。",
+     "check": {
+      "skill": "credit_rating",
+      "difficulty": "regular",
+      "fail": "garage_pilot_fail",
+      "pushable": true,
+      "push_fail": "garage_pilot_fail",
+      "alternatives": [
+       {
+        "skill": "persuade",
+        "difficulty": "regular",
+        "label": "以山顶异变实情说服他留退路"
+       },
+       {
+        "skill": "pilot",
+        "difficulty": "regular",
+        "label": "以专业山地航线术语博取同行信任"
+       },
+       {
+        "skill": "fast_talk",
+        "difficulty": "hard",
+        "label": "以高额尾款承诺先套取频道"
+       }
+      ]
+     }
+    },
+    {
+     "label": "暂不表态，退回暴雨中庭",
+     "to": "courtyard_rain_hub",
+     "minutes": 4
+    }
+   ],
+   "vo": "black_goat_sanatorium/garage_pilot_crow_p1"
+  },
+  {
+   "id": "garage_pilot_deal",
+   "title": "风暴包机暗号",
+   "place": "西侧车库雨檐",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_garage_courtyard",
+   "mood": "calm",
+   "speaker": "雷诺兹·克劳",
+   "clue": "屋顶停机坪联络频段与包机暗号",
+   "text": "[[show:npc_bg2_pilot:left]] [[expr:npc_bg2_pilot:smirk]] [[sfx:trust_up]]雷诺兹在烟盒背面刷刷写下一串数字撕给你，神情总算松弛三分：“VHF 123.45 兆赫，暗号‘黑松折翼’。我也受够了马伦那帮神棍半夜往机舱里塞发冷的铁罐子。”\n\n他抬手指向浓雾中隐约亮起红灯的钟楼屋顶：“我回机舱热车待命，但山顶油料和风切变窗口最多撑五十分钟。只要你拿抗干扰步话机清场发讯，哪怕头顶打雷我也给你强拉升空。”\n\n他拉高衣领钻进通往钟楼楼梯的侧门，背影很快融进雨幕。\n\n[[sfx:coin_bribe]]你把写着 123.45 兆赫与“黑松折翼”的烟盒纸折好贴身藏进防水内袋。雷诺兹拍了拍腰间皮革枪套，难得露出一丝干脆利落的军旅式笑意。\n\n“记着，我只认钱和活命，不陪疯子殉葬。你若要带范斯那老头一起走，尽量别拖到风切变彻底锁死山顶——我给你留五十分钟的热车窗口，到了停机坪先打亮红灯。”",
+   "choices": [
+    {
+     "label": "牢记频段暗号，返回暴雨中庭",
+     "to": "courtyard_rain_hub",
+     "minutes": 4
+    },
+    {
+     "label": "顺势去地下黑市药库配齐无线电与防护装备",
+     "to": "apothecary_counter",
+     "minutes": 5
+    }
+   ],
+   "vo": "black_goat_sanatorium/garage_pilot_deal_p0"
+  },
+  {
+   "id": "garage_pilot_fail",
+   "title": "冷眼闭口",
+   "place": "西侧车库雨檐",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_garage_courtyard",
+   "mood": "tense",
+   "speaker": "雷诺兹·克劳",
+   "text": "[[show:npc_bg2_pilot:left]] [[expr:npc_bg2_pilot:tense]]雷诺兹把烟蒂按熄在潮湿石柱上，冷哼一声：“空口画饼可买不动我的旋翼叶片。要么拿真金白银出来，要么自己爬上屋顶停机坪调通塔台电台再跟我说话。”\n\n他转身扣好飞行夹克拉链，不再理睬你的搭话。看来要启用空路撤离，要么备足现金贿赂，要么亲自去屋顶修通电台信号。\n\n冷雨打湿了他肩头的羊羔毛领，雷诺兹把半截湿烟揉碎扔进排水沟，转身靠向车库水泥柱不再多说半字。他显然被马伦的古怪货箱吓住了，却又不肯在没见到真凭实据或现钞前得罪金主。\n\n你记下他刚才无意间提到的“屋顶北坪”，暗忖只要设法拿到现钞或是亲自爬上钟楼修通塔台短波，依然能把这名飞行员拉回己方阵营。",
+   "choices": [
+    {
+     "label": "暂且退回暴雨中庭",
+     "to": "courtyard_rain_hub",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "id": "garage_van_inspect",
+   "title": "装甲诊所救护车",
+   "place": "圣院西侧车库",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_garage_courtyard",
+   "mood": "tense",
+   "required_tool_tag": "lockpick",
+   "text": "[[hide:all]]这辆改装重型诊所救护车全车铆接四毫米防弹钢板，车窗加装了钢网，油表指针稳稳停在满格。驾驶室门锁着，方向盘下方的金属暗盒贴着封条。\n\n车头三米外，那扇通往七号盘山道的铸铁院门被拇指粗的链条锁死，但电动闸机控制箱就在柱脚旁，箱门只有一把老式弹子挂锁。\n\n若能用开锁工具无声撬开暗盒与闸机箱，这辆钢铁怪兽便是绝佳的陆路强突载具。\n\n你蹲身检查装甲救护车的底盘与轮胎。四只越野防滑胎气压饱满，轮毂边缘沾满刚才在山门外见过的同款黑绿黏液；底盘加焊了厚钢护板，哪怕硬撞断木或低矮路障也不会拖底熄火。\n\n车厢尾门锁得极死，但驾驶室门锁仍是九十年代常见的双排机械弹子结构。柱脚的闸门控制箱盖板边沿已经轻微锈蚀，正适合精密拨片无声切入。",
+   "choices": [
+    {
+     "label": "【撬锁工具】无声启封驾驶室暗盒与闸机电路箱",
+     "to": "garage_van_wired",
+     "minutes": 6,
+     "requires_tool_tag": "lockpick",
+     "clue": "车库装甲救护车备用钥匙位与封锁闸门电路图",
+     "repeat_text": "备用钥匙位和闸机短接点都已经做好记号，随时可以发动强冲。"
+    },
+    {
+     "label": "徒手以发卡与铁丝硬撬车门与控制箱",
+     "to": "garage_van_wired",
+     "minutes": 10,
+     "repeat_text": "控制箱接线已被你记下，无需再次冒险撬动。",
+     "check": {
+      "skill": "locksmith",
+      "difficulty": "hard",
+      "fail": "garage_van_alarm",
+      "pushable": true,
+      "push_fail": "garage_van_alarm",
+      "alternatives": [
+       {
+        "skill": "mechanical_repair",
+        "difficulty": "hard",
+        "label": "以机械维修拆开控制箱背板"
+       },
+       {
+        "skill": "electrical_repair",
+        "difficulty": "regular",
+        "label": "直接跨接闸门外露继电器"
+       }
+      ]
+     }
+    },
+    {
+     "label": "暂不打草惊蛇，返回暴雨中庭",
+     "to": "courtyard_rain_hub",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "id": "garage_van_wired",
+   "title": "铁甲退路就绪",
+   "place": "圣院西侧车库",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_garage_courtyard",
+   "mood": "calm",
+   "clue": "车库装甲救护车备用钥匙位与封锁闸门电路图",
+   "text": "[[sfx:clue]]锁芯轻响两声应手而开。你在方向盘下方磁吸暗盒里摸到了一把重型点火备用钥匙，车厢后排居然还固定着两罐灭火器与一把防爆撬棍。\n\n顺手揭开柱脚闸机盒，你记下了电动闸门的直连跳线位置：只要合上红色备用闸刀，哪怕全院断电，装甲车也能顶着铁链直接撞开出口。\n\n你把钥匙原样扣回暗盒，擦去门把上的雨水指印。\n\n把备用钥匙试插进点火孔轻转半格，仪表盘背光立刻稳定亮起——蓄电池满电，油箱加满，甚至连副驾驶储物箱里都塞着两根防水红光照明棒。\n\n你顺手用防水记号笔在闸机控制箱内侧标出红色跨接端子。一旦山顶局势彻底失控，只需三十秒即可拉闸点火，借这副钢铁外壳碾开黑松林封锁冲下盘山公路。",
+   "choices": [
+    {
+     "label": "陆路撤离方案已明朗，返回暴雨中庭",
+     "to": "courtyard_rain_hub",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "id": "garage_van_alarm",
+   "title": "短路蜂鸣",
+   "place": "圣院西侧车库",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_garage_courtyard",
+   "mood": "danger",
+   "text": "[[sfx:clock_warning]]铁丝刚插进锁孔，控制箱底部的防拆触点便爆出一蓬青白电火花，刺耳蜂鸣响了两秒又被你一把扯断线头掐灭。\n\n远处主楼二层一扇百叶窗哗啦拉开。你迅速闪身躲进车底阴影，等巡夜护工骂骂咧咧地转身离去，耽搁了不少工夫。看来最好先去地下药库备齐正规撬锁工具。\n\n躲在冰冷潮湿的车底时，你清楚听见两双胶靴绕着车头踱了两圈。其中一名护工拿铁棍敲了敲引擎盖，嘟囔着“又是雨水泡坏了老电路”，骂骂咧咧地打着手电拐回了主楼侧廊。\n\n虽然没暴露行踪，但手忙脚乱间耗去了宝贵时间，控制箱外锁也被电弧烧得略微发涩。下次若想彻底备妥装甲车退路，必须带齐正规撬锁工具再来。",
+   "choices": [
+    {
+     "label": "趁雨幕掩护退回中庭",
+     "to": "courtyard_rain_hub",
+     "minutes": 8
+    }
+   ]
+  },
+  {
+   "id": "apothecary_counter",
+   "title": "地下黑市药库与军械柜",
+   "place": "圣院地下一层药库铁栅",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_apothecary_armory",
+   "mood": "calm",
+   "speaker": "吉迪恩·霍尔特",
+   "shop": {
+    "title": "吉迪恩的黑市药库与地下军械柜",
+    "max_tier": "black_market",
+    "price_mult": 1.0,
+    "items": [
+     {
+      "name": "防毒面具",
+      "cost": 45
+     },
+     {
+      "name": "电磁异常探测仪",
+      "cost": 160
+     },
+     {
+      "name": "全套攀岩装具",
+      "cost": 55
+     },
+     {
+      "name": "精密开锁套装",
+      "cost": 42
+     },
+     {
+      "name": "旧印银质护符",
+      "cost": 160
+     },
+     {
+      "name": "驱邪圣水与粉笔",
+      "cost": 26
+     },
+     {
+      "name": "短波无线电台",
+      "cost": 120
+     },
+     {
+      "name": "12 号霰弹枪(双管)",
+      "cost": 380
+     },
+     {
+      "name": "莫洛托夫燃烧瓶",
+      "cost": 90
+     },
+     {
+      "name": "常规防弹衣",
+      "cost": 260
+     },
+     {
+      "name": "野战外科手术箱",
+      "cost": 120
+     }
+    ]
+   },
+   "text": "[[show:npc_bg2_orderly:right]] [[expr:npc_bg2_orderly:smirk]] [[bgm:investigation_calm]]敲过三长两短，沉重的铸铁栅栏哗啦拉开半人宽。温暖的煤油灯光洒在满架深色玻璃药瓶、黄铜天平与涂油木枪架上。\n\n吉迪恩·霍尔特靠在 oak 柜台后擦拭一杆双管猎枪，冲你扬起下巴：“山顶上马伦院长玩他的神经实验，我做我的保命买卖。防毒面具、EMF 探测仪、攀岩绳、撬锁组、抗干扰步话机，连压箱底的铜印和霰弹枪都有——只要信用够硬、现钱管够，挑完自己装包。”\n\n柜台角落压着一册沾满黑绿树胶的供货簿，趁他俯身取货的瞬间或许能瞄上一眼。\n\n铁栅后方弥漫着樟脑、枪油与干草药混杂的辛辣气息。木架最上层码着成箱军用级滤毒罐与尼龙攀岩主绳，下层铁柜里则是涂满保养油的霰弹枪、防弹插板与外伤缝合箱。\n\n吉迪恩敲了敲黄铜天平，目光精明地盯着你的大衣口袋：“这山上没人问来路，只认信用和现钞。马伦那帮人整天摆弄黑木孢子和电弧罐，没一副防毒面具或 EMF 探测仪，下到地下三层连怎么死的都不知道。”",
+   "choices": [
+    {
+     "label": "打开黑市军械与特勤工具清单（自由组合选购）",
+     "to": "apothecary_counter",
+     "minutes": 4,
+     "repeatable": true,
+     "shop": {
+      "title": "吉迪恩的黑市药库与地下军械柜",
+      "max_tier": "black_market",
+      "price_mult": 1.0,
+      "items": [
+       {
+        "name": "防毒面具",
+        "cost": 45
+       },
+       {
+        "name": "电磁异常探测仪",
+        "cost": 160
+       },
+       {
+        "name": "全套攀岩装具",
+        "cost": 55
+       },
+       {
+        "name": "精密开锁套装",
+        "cost": 42
+       },
+       {
+        "name": "旧印银质护符",
+        "cost": 160
+       },
+       {
+        "name": "驱邪圣水与粉笔",
+        "cost": 26
+       },
+       {
+        "name": "短波无线电台",
+        "cost": 120
+       },
+       {
+        "name": "12 号霰弹枪(双管)",
+        "cost": 380
+       },
+       {
+        "name": "莫洛托夫燃烧瓶",
+        "cost": 90
+       },
+       {
+        "name": "常规防弹衣",
+        "cost": 260
+       },
+       {
+        "name": "野战外科手术箱",
+        "cost": 120
+       }
+      ]
+     }
+    },
+    {
+     "label": "趁吉迪恩转身配货，速扫柜角那册粘着黑胶的供货簿",
+     "to": "apothecary_ledger_sniff",
+     "minutes": 6,
+     "repeat_text": "吉迪恩已经把那本供货簿塞回了铁抽屉，但你早把黑松孢子提取液的流向记牢了。",
+     "check": {
+      "skill": "spot_hidden",
+      "difficulty": "regular",
+      "fail": "interlude_vance_diary",
+      "pushable": true,
+      "push_fail": "interlude_vance_diary",
+      "alternatives": [
+       {
+        "skill": "sleight_of_hand",
+        "difficulty": "regular",
+        "label": "以妙手轻拨账页瞄清数字"
+       },
+       {
+        "skill": "appraisal",
+        "difficulty": "regular",
+        "label": "借鉴货名义顺势细看配料表"
+       }
+      ]
+     }
+    },
+    {
+     "label": "整顿装备，返回暴雨中庭",
+     "to": "courtyard_rain_hub",
+     "minutes": 5
+    },
+    {
+     "label": "借地下维护暗阶直上东翼精神病区",
+     "to": "east_wing_corridor",
+     "minutes": 6
+    }
+   ],
+   "vo": "black_goat_sanatorium/apothecary_counter_p1",
+   "hotspots": [
+    {
+     "id": "hs_bg2_apothecary_jar",
+     "x": 0.34,
+     "y": 0.34,
+     "label": "黑胶药瓶标签",
+     "desc": "木架角落的深色药瓶贴着撕毁一半的出库签：“B3 孢子浓缩液 · 每日零点配发”，瓶底沉淀着缓慢蠕动的细微黑粒。",
+     "clue": "药库残留的B3黑松孢子浓缩液标签",
+     "requires_tool_tag": "",
+     "san_hint": ""
+    }
+   ]
+  },
+  {
+   "id": "apothecary_ledger_sniff",
+   "title": "黑胶供货簿",
+   "place": "地下药库柜台",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_apothecary_armory",
+   "mood": "tense",
+   "clue": "药库供货簿：大量神经保存液与黑松孢子提取剂直送地下三层",
+   "text": "[[sfx:clue]]趁吉迪恩弯腰开弹药箱的工夫，你指尖轻拨账页，迅速扫清最近三周的出库记录。\n\n“高纯度脑脊液代用缓冲剂：24 升；液氮恒温罐阀：12 套；黑松黑木树脂蒸馏浓缩液：每日零点送往 B3 祭坛风道。”最底一行被红笔重重圈起：“404 号样本抗药性强，须加大孢子熏蒸剂量。”\n\n你刚松开账角，脚步声转回柜前。思绪顺着“三周前”这个日期骤然一沉，一幕不属于此刻的画面掠过脑海。\n\n账页边缘粘着几粒已经干硬的黑松孢子壳，用指甲一碾便碎成带苦味的黑粉。你迅速记下供货单底部的经手签字——领料人竟然同时出现马伦院长与一名代号“苍白领唱”的未知署名。\n\n吉迪恩拎着油纸包转回柜台，似笑非笑地合上供货簿压进肘底：“客人，买货看货架，看账本伤和气。黑松圣院地底下埋着百年老债，好奇心太重容易丢了脑袋。”",
+   "choices": [
+    {
+     "label": "步出铁栅，思索三周前范斯入住当夜的经过",
+     "to": "interlude_vance_diary",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "id": "interlude_vance_diary",
+   "title": "里篇 · 三周前的电报",
+   "place": "灰岭雾峰 · 三周前秋夜",
+   "chapter": "第一幕：灰岭雾门与圣院前厅",
+   "art": "bg2_mountain_gate",
+   "mood": "eerie",
+   "text": "[[fade:black]] [[bgm:eerie]] [[amb:bell_wind]] [[hide:all]] [[title:里篇 · 三周前的电报]] [[wait:1.0]]\n\n[[show:npc_bg2_patient:left]]三周前的雾夜没有暴雨，只有缠满黑松针叶的死沉冷雾。亚瑟·范斯教授将一册裹在防水油布里的赭黄线装残卷紧贴胸口，踉跄跨进黑松圣院的铁艺拱门。\n\n他以为这里能隔绝那段在书房午夜反复响起的诡秘节拍。却不知三楼尖拱窗后，[[show:npc_bg2_director:right]] [[expr:npc_bg2_director:smirk]]维克托·马伦正捏着一张绘有双黑日与羊角环徽的旧戏单，静静目送猎物自己走入石牢。\n\n风声回切。你手心触到冰冷门把，重返一九九六年十月二十九日的暴雨暗廊。\n\n雾夜画面里，范斯教授跨进铁门前曾回头望过灰岭山脚一眼。他冻得发紫的指节死死扣紧油布包角，喃喃念出一句几乎散在风里的低语：“不能让第二幕落进有铜管共鸣的地方……”\n\n阁楼窗玻璃倒映出马伦院长苍白狭长的手指。他轻轻拨动怀表表冠，三周前的时钟便从那一夜起被强行扳离了人间轨道。回忆骤断，你握紧掌中冷汗，决意立刻杀入东翼寻找教授踪迹。",
+   "choices": [
+    {
+     "label": "推开东翼铁栅门，直奔隔离病区长廊",
+     "to": "east_wing_corridor",
+     "minutes": 4
+    },
+    {
+     "label": "返回暴雨中庭重新规划路线",
+     "to": "courtyard_rain_hub",
+     "minutes": 4
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "三周前 · 未寄出的电报",
+    "color_gel": "noir_mono",
+    "match_cut": true
+   }
+  },
+  {
+   "id": "east_wing_corridor",
+   "title": "东翼精神病区长廊",
+   "place": "黑松圣院东翼二层",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_ward_corridor",
+   "mood": "tense",
+   "event": true,
+   "objective": "盘问克拉拉护士长、勘查 404 隔离室，并寻找通往档案库与锐角观测室的路径",
+   "text": "[[hide:all]] [[bgm:investigation_tense]] [[amb:ward_pipes]] [[title:第二幕 · 铁栅东翼]] [[wait:0.6]]\n\n铁栅后的东翼长廊阴冷潮湿。暗绿墙漆成片剥落，铁丝网罩着的壁灯时明时暗，水渍沿踢脚线洇出两条杂乱的湿脚印，直没入尽头那道钉着铅皮封条的厚重双门。\n\n护士站值班玻璃后站着一道清瘦剪影，正低头整理冷色调的钢夹病历；右侧第三间房门挂着磨亮的“404”铜牌；走廊北端则是直通环形档案库的螺旋铁梯，以及一扇通往地下三层的维修铁门。\n\n长廊每隔五米便嵌着一扇厚重铸铁观察窗，玻璃早已蒙满水汽与抓痕。最深处那扇贴着铅皮的双门周围异常冰冷，连墙皮上凝结的水珠都顺着违背重力的斜线微微偏移。\n\n护士站顶灯发出轻微电流嘶响，衬得整条东翼走廊像一截沉在海底的旧船舱。你放轻脚步贴着墙根移动，随时准备应对突发盘问或潜藏在门后的异象。",
+   "choices": [
+    {
+     "label": "走近护士站，与克拉拉·维斯护士长正面交谈",
+     "to": "ward_nurse_clara",
+     "minutes": 8,
+     "repeatable": true
+    },
+    {
+     "label": "拧开 404 隔离室铁门，勘查范斯教授曾住过的病房",
+     "to": "room_404_inspect",
+     "minutes": 8,
+     "repeatable": true
+    },
+    {
+     "label": "推敲已有病区证物，尝试拆穿院方的转院谎言",
+     "to": "ward_deduce_coverup",
+     "minutes": 5,
+     "requires_all": [
+      "登记簿上的404号异常入账与金属圆筒签收单",
+      "404室墙面120度锐角刻痕与残卷编号"
+     ],
+     "deduce": "ded_vance_coverup"
+    },
+    {
+     "label": "走近走廊尽头那扇铅封的“锐角几何观测室”",
+     "to": "angled_room_door",
+     "minutes": 6
+    },
+    {
+     "label": "沿螺旋铁梯前往环形医学档案库",
+     "to": "archive_library",
+     "minutes": 5
+    },
+    {
+     "label": "借东翼电梯井维护门下探地下三层（需知密码或硬闯）",
+     "to": "underground_lift_entry",
+     "minutes": 8
+    },
+    {
+     "label": "退回圣院哥特前厅",
+     "to": "foyer_hall",
+     "minutes": 5
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_bg2_ward_footprints",
+     "x": 0.56,
+     "y": 0.52,
+     "label": "铅门前湿足印",
+     "desc": "两条混着黑绿泥渣的湿脚印从护士站外斜斜拖向尽头铅封双门，鞋底边缘还刮着细微的白色石膏与白垩粉末。",
+     "clue": "通向铅封观测室的湿脚印与白垩粉",
+     "requires_tool_tag": "light",
+     "san_hint": ""
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "东翼 · 铁栅回声",
+    "color_gel": "cold_fluorescent",
+    "match_cut": false
+   },
+   "low_san_alt": "长廊壁灯熄灭半秒又重新亮起。每扇铁栏观察窗里都倒映着你走过的背影，唯有尽头那扇铅皮门的玻璃里，多站着一道低头看表的人影——它正比你慢半拍地抬起右手，轻轻叩响门板内侧。"
+  },
+  {
+   "id": "ward_nurse_clara",
+   "title": "疤面护士长的戒备",
+   "place": "东翼护士值班站",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_ward_corridor",
+   "mood": "tense",
+   "speaker": "克拉拉·维斯护士长",
+   "psychology": {
+    "speaker": "克拉拉·维斯护士长",
+    "truth": "克拉拉痛恨马伦把活人送去地下开颅，暗中把范斯教授藏进了档案库暗格，并每日偷偷替他涂药换纱布。",
+    "lie_tell": "她冷脸坚称 404 室自周二起就空置无人，可右手食指指甲缝里却卡着新沾的赭黄旧书墨粉，白袖口还浸着一丝刚拆封的碘伏渍。",
+    "difficulty": "regular",
+    "clue": "心理学破绽：克拉拉指缝有赭黄墨粉与新碘伏渍，正暗中庇护范斯教授"
+   },
+   "text": "[[show:npc_bg2_nurse:left]] [[expr:npc_bg2_nurse:tense]]深炭灰滚边制服衬得她脸色近乎苍白。克拉拉·维斯护士长抬起眼，左颊一道细直的旧银疤在灯光下微亮。她怀里紧抱一块冰冷的钢制病历夹，指节因用力而泛白。\n\n“外客不该滞留东翼。”她的嗓音克制而紧绷，像拉到极限的琴弦，“如果你在找 404 号病患，他周二上午就已经办妥转院。这里只剩需要静养的重度失眠者。”\n\n她翻动病历纸时，你分明看见她右手虎口残留着几点极细的赭黄色旧纸墨尘，还有刚洗过却未散尽的碘伏药味。\n\n细看之下，克拉拉护士长制服袖口内侧还藏着几道新鲜的爪状抓痕，像是安抚躁狂病患时被硬生生抠出来的。她的眼底没有马伦那种冷酷傲慢，只有长期熬夜与强压恐惧留下的青黑倦意。\n\n“我再说一次，404 室已经消毒清空了。”她把钢制病历夹往胸口又抱紧一寸，嘴唇抿成一条苍白直线，“如果您真的关心范斯先生，现在就该下山报警，而不是一个人留在黑松圣院过夜。”",
+   "choices": [
+    {
+     "label": "轻声点破她指缝的赭黄墨渍与碘伏味，表明来救教授而非替马伦办事",
+     "to": "ward_nurse_confess",
+     "minutes": 8,
+     "repeat_text": "克拉拉朝档案库方向递了个眼神，低声催促你动作快些，别让马伦的巡夜护工起疑。",
+     "check": {
+      "skill": "psychology",
+      "difficulty": "regular",
+      "fail": "ward_nurse_cold",
+      "pushable": true,
+      "push_fail": "ward_nurse_cold",
+      "great": {
+       "to": "ward_nurse_great",
+       "clue": "地下三层维护电梯密码与午夜黑木输送规律",
+       "text": "你的坦诚彻底击穿了她的防线，她不仅托出教授藏身处，还把地下三层的维护密码塞进你手心。"
+      },
+      "alternatives": [
+       {
+        "skill": "persuade",
+        "difficulty": "regular",
+        "label": "以范斯家系委托书温和说服"
+       },
+       {
+        "skill": "medicine",
+        "difficulty": "regular",
+        "label": "以同行眼光指出碘伏与镇痛药异常"
+       },
+       {
+        "skill": "charm",
+        "difficulty": "hard",
+        "label": "放缓态度安抚她紧绷的戒心"
+       }
+      ]
+     }
+    },
+    {
+     "label": "不再追逼，点头致意退回东翼长廊",
+     "to": "east_wing_corridor",
+     "minutes": 4
+    }
+   ],
+   "vo": "black_goat_sanatorium/ward_nurse_clara_p1",
+   "cinema_cue": {
+    "intertitle": "白袍旧疤",
+    "color_gel": "cold_fluorescent",
+    "match_cut": false
+   },
+   "low_san_alt": "克拉拉护士长微笑着把钢制病历夹抱回胸口，一字不差地重复了你刚踏进东翼时听过的那句开场白，连嘴角牵动旧疤的角度都分毫不差。走廊墙上的挂钟分针却悄悄倒跳了两格。她眼底没有敌意，只有礼貌得让人发冷的耐心。"
+  },
+  {
+   "id": "ward_nurse_confess",
+   "title": "暗廊托付",
+   "place": "东翼护士值班站",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_ward_corridor",
+   "mood": "calm",
+   "speaker": "克拉拉·维斯护士长",
+   "clue": "范斯教授藏身档案库暗格并曾被列入开颅排期",
+   "text": "[[show:npc_bg2_nurse:left]] [[expr:npc_bg2_nurse:whisper]] [[sfx:trust_up]]克拉拉的肩膀微微塌下一寸。她迅速左右扫视长廊，压低声音几乎擦着耳膜道：“别大声。马伦上周三把范斯教授写进了‘B3 神经采集排期’，那是去地下活体开颅的代号。”\n\n她从制服内袋摸出一枚细长黄铜钥匙滑进你掌心：“我趁暴雨停电把教授藏进了二层档案库‘拉丁神学’书架后的夹层。他发着高烧，手里死攥着半册黄纸残卷，你快去看看他——他撑不到天亮。”\n\n[[sfx:psych_ping]]她把钥匙按进你掌心时，指尖冰凉得像刚从冷水里捞出来。“上周五夜里我亲眼看见吉迪恩和两个穿灰袍的人把 309 号老病患推进地下三层，第二天电梯井里只剩半片带血的银色金属屑。”\n\n克拉拉深吸一口气，强迫自己恢复护士长的镇定仪态：“档案库螺旋梯门没反锁。去拉丁神学书架后面轻敲三下，报范斯教授的书房暗号‘苍白书签’，他才会开门见你。”",
+   "choices": [
+    {
+     "label": "收好暗格钥匙，立刻沿螺旋梯赶往环形档案库",
+     "to": "archive_library",
+     "minutes": 5
+    },
+    {
+     "label": "先去 404 隔离室查清教授留下的记号",
+     "to": "room_404_inspect",
+     "minutes": 5
+    }
+   ],
+   "vo": "black_goat_sanatorium/ward_nurse_confess_p0"
+  },
+  {
+   "id": "ward_nurse_cold",
+   "title": "合上的病历夹",
+   "place": "东翼护士值班站",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_ward_corridor",
+   "mood": "tense",
+   "speaker": "克拉拉·维斯护士长",
+   "text": "[[show:npc_bg2_nurse:left]] [[expr:npc_bg2_nurse:tense]] [[sfx:trust_down]]克拉拉啪地合上钢制病历夹，眼底闪过一丝失望与寒意：“审计员？还是马伦请来试探我的新说客？我没有任何违反院规的事可谈。”\n\n她拉上值班窗玻璃落了锁，只在台面留下一截忘记收走的旧书签带——那布条染着与档案库古籍一样的赭黄纤维。你仍可自行去 404 室和档案库寻找线索。\n\n值班玻璃后的灯光骤然拉暗一档。克拉拉背过身去整理药瓶，紧绷的肩背线条像一块拒绝融化的坚冰。显然马伦对东翼医护人员的高压监控让她不敢轻信任何来历不明的外客。\n\n你隔着玻璃扫了一眼台面那截赭黄书签带——边角印着拉丁字母“LAT”，与二层环形档案库的分类铜标正好吻合。即使没有她的直接引路，你依然拿到了下一步的突破口。",
+   "choices": [
+    {
+     "label": "记下那截赭黄书签带，退回东翼长廊",
+     "to": "east_wing_corridor",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "ward_nurse_great",
+   "title": "护士长的绝密口信",
+   "place": "东翼护士值班站",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_ward_corridor",
+   "mood": "calm",
+   "speaker": "克拉拉·维斯护士长",
+   "clue": "范斯教授藏身档案库暗格并曾被列入开颅排期",
+   "text": "[[show:npc_bg2_nurse:left]] [[expr:npc_bg2_nurse:whisper]] [[sfx:trust_up]] [[sfx:clue]]克拉拉凝视着你的眼睛，长久紧绷的戒备终于化作疲惫的决断。她从袖口抽出一张折成方块的处方笺塞进你指缝。\n\n“教授被我藏在档案库‘拉丁神学’书架后的维修夹层里，他随时可能撑不住。”她语速极快，“更糟的是，马伦今晚零点前就要启动地下三层的礼拜堂沉降剧场。维护电梯暗码是 0-4-1-9，若你要救人或去后山崖壁找旧逃生绳道，我随时在东翼暗门替你留灯。”\n\n说罢，她顺手递给你一盒备用的外科急救药包。\n\n[[sfx:psych_ping]]克拉拉将那张折好的处方笺展开半角给你看清背面手绘的草图：上面不仅标着地下三层维护电梯密码 0-4-1-9，还画出了后山崖壁旧岩钉索道的隐蔽入口位置。\n\n“万一今晚天台和车库都被他们封死，带范斯教授去后山找旧岩钉，我提前去把铁门插销松开。”她直视你的眼睛，语气低沉而决绝，“我在这里当了六年护士长，绝不能再看着活人被拖进地底。”",
+   "choices": [
+    {
+     "label": "收下圣院外科缝合急救箱与情报，赶赴档案库",
+     "to": "archive_library",
+     "take": "clinic_trauma_pack",
+     "clue": "地下三层维护电梯密码与午夜黑木输送规律",
+     "minutes": 5
+    },
+    {
+     "label": "先回东翼长廊统筹路线",
+     "to": "east_wing_corridor",
+     "clue": "地下三层维护电梯密码与午夜黑木输送规律",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "id": "room_404_inspect",
+   "title": "404 号隔离病房",
+   "place": "东翼 404 隔离室",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_ward_corridor",
+   "mood": "eerie",
+   "text": "[[hide:all]]铁门推开时铰链发出一声尖锐摩擦。狭小的软包隔离室里空荡荡的，唯有一张焊死在地砖上的铁架病床与一扇镶着铁条的高窗。\n\n灰白软垫墙壁上布满用指甲与碎炭划出的锐利几何折线，几乎每一条夹角都精准逼近一百二十度。折线中央歪斜地刻着几行断续英文诗句与日期：“别看墙角。它沿着折角追来。第二幕缺页在观测室。”\n\n床垫接缝处被人仓促撕开过一指宽的口子，通风百叶栅格后还隐约卡着半片反光银箔。\n\n你蹲在焊死的铁床架旁，借手电低光检视地板缝隙。床脚螺丝周围撒着一圈早已踩散的白垩粉，显出有人曾拼命想在墙角画出完整圆弧，却在画到东北角时被人强行拖出了房间。\n\n高窗外的黑松枝叶在风雨中剧烈抽打铁栏，投进室内的枝影交错凌乱。那片卡在通风百叶后的银箔在微风里轻轻震颤，反射出一丝冰冷金属光。",
+   "choices": [
+    {
+     "label": "仔细辨读墙面炭迹诗句并探手摸索床垫夹缝",
+     "to": "room_404_wall_read",
+     "minutes": 8,
+     "repeat_text": "墙上的 120 度折角刻痕和残卷编号你已全部抄录在案。",
+     "check": {
+      "skill": "occult",
+      "difficulty": "regular",
+      "fail": "room_404_trap_fail",
+      "pushable": true,
+      "push_fail": "room_404_trap_fail",
+      "alternatives": [
+       {
+        "skill": "spot_hidden",
+        "difficulty": "regular",
+        "label": "以侦查细索床垫与通风口"
+       },
+       {
+        "skill": "library_use",
+        "difficulty": "regular",
+        "label": "比对残句与禁忌戏剧版本"
+       }
+      ]
+     }
+    },
+    {
+     "label": "退出 404 室，返回东翼长廊",
+     "to": "east_wing_corridor",
+     "minutes": 4
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_bg2_404_chalk",
+     "x": 0.28,
+     "y": 0.44,
+     "label": "中断的白垩弧",
+     "desc": "铁床脚下铺着半圈被靴底踩散的白垩弧线，弧口精准停在东北角之前，旁侧地板留有指甲抠进石缝的仓促抓痕。",
+     "clue": "404室床脚中断的防角白垩弧线",
+     "requires_tool_tag": "",
+     "san_hint": ""
+    }
+   ]
+  },
+  {
+   "id": "room_404_wall_read",
+   "title": "炭笔刻下的残句",
+   "place": "东翼 404 隔离室",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_ward_corridor",
+   "mood": "tense",
+   "clue": "404室墙面120度锐角刻痕与残卷编号",
+   "text": "[[sfx:clue]]你用铅笔在笔记本上快速摹下墙面铭文。那些断句正是《黄衣之王》失传第二幕的场记，旁边标注着档案库索书号“LAT-09”以及一行极急促的警示：“弧线能挡住锐角猎犬；白垩涂圆墙角。”\n\n从床垫夹缝里，你摸出了一枚染血的银质星盘书签与半页撕碎的医疗排期表——上面清晰印着“404 号·亚瑟·范斯·预定 B3 颅腔剥离”的红章。\n\n马伦口中“已转院”的谎言，此刻已铁证如山。\n\n银质星盘书签入手沉重，背面用极细的刻刀蚀刻着一句拉丁铭文：“锐角乃猎犬之道，圆弧乃生者之盾。”这显然是范斯教授仓促间留给后来者的保命警句。\n\n你把撕碎的 B3 颅腔剥离排期表折好贴身藏起，上面赫然盖着维克托·马伦的私印。此刻你不仅确定教授仍在院内，更提前掌握了应对观测室异界威胁的关键原则。",
+   "choices": [
+    {
+     "label": "带着铁证退回东翼长廊",
+     "to": "east_wing_corridor",
+     "minutes": 5
+    },
+    {
+     "label": "循着索书号 LAT-09 直奔二层环形档案库",
+     "to": "archive_library",
+     "minutes": 6
+    }
+   ]
+  },
+  {
+   "id": "room_404_trap_fail",
+   "title": "通风栅割伤",
+   "place": "东翼 404 隔离室",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_ward_corridor",
+   "mood": "danger",
+   "hp_delta": -1,
+   "clue": "404室墙面120度锐角刻痕与残卷编号",
+   "text": "[[sfx:hurt]] [[shake]]你伸手去抠高处通风栅格后的反光银片，锈蚀铁片猛地割开掌缘，藏在栅格内侧的细铜丝也被扯断，走廊顶灯瞬间闪了两下红灯。\n\n你忍痛抽回手，用帕子勒住伤口，抓起掉落的半页排期表并拍下墙面“LAT-09”索书号与 120 度折角警示，赶在巡夜护工折返前溜出病房。\n\n温热的血珠迅速洇透手帕，掌缘火辣刺痛。走廊尽头响起一阵急促脚步声，又在护士站附近被克拉拉低声支开了。你紧贴门后屏息十秒，确认无人靠近才轻轻旋开门把。\n\n尽管挂了轻伤，好在“LAT-09”索书号、120 度折角刻痕与 B3 剥离排期表都已牢牢抓在手里，这趟 404 室之行绝不算白走。",
+   "choices": [
+    {
+     "label": "捂紧伤口，退回东翼长廊",
+     "to": "east_wing_corridor",
+     "minutes": 6
+    }
+   ]
+  },
+  {
+   "id": "ward_deduce_coverup",
+   "title": "拼合伪造转院案",
+   "place": "东翼隔离病区",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_ward_corridor",
+   "mood": "calm",
+   "text": "[[sfx:inference]]你在灯影下摊开所有线索：前厅登记簿上墨迹未干的伪造离院日期、货运回执里的低温金属圆筒、404 室床垫里的 B3 颅腔剥离排期，以及墙上直指档案库 LAT-09 的炭笔提示。\n\n整桩骗局严丝合缝地亮出了骨头：范斯教授从未离开黑松圣院。马伦之所以对外宣称手稿烧毁，是因为他尚未从教授手里逼出完整的第二幕真本——而教授极可能就藏在档案库内。\n\n推演落定的瞬间，所有原本零散的异常全部严丝合缝地扣成一条铁链：马伦伪造转院是为了挡住家系与警方追查，将范斯转入 404 隔离是为了逼问残卷下落，而低温金属圆筒则是留给教授大脑的最终容器。\n\n既然克拉拉冒险把教授转移了出去，二层环形档案库的 LAT-09 书架后便是此刻最紧迫的落脚点。",
+   "choices": [
+    {
+     "label": "立刻赶往二层环形医学档案库寻访范斯教授",
+     "to": "archive_library",
+     "minutes": 5
+    },
+    {
+     "label": "继续留在东翼长廊排查锐角观测室",
+     "to": "east_wing_corridor",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "id": "archive_library",
+   "title": "环形哥特医学档案库",
+   "place": "圣院二层环形档案库",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_archive_library",
+   "mood": "calm",
+   "objective": "寻找拉丁神学书架后的范斯教授，并设法开启角落的禁卷铁柜",
+   "text": "[[hide:all]] [[bgm:investigation_calm]] [[amb:glass_room]]双层挑高的圆形石厅内，暗红橡木书架沿弧墙直抵穹顶。清冷月光穿过高窄玫瑰花窗，与长桌上一盏祖母绿玻璃罩台灯交错，照亮铜制浑天仪上积满灰尘的刻环。\n\n弧墙西侧挂着“拉丁神学 / LAT-09”铜标，书架底板边缘留有一道极浅的新鲜鞋跟拖痕；东侧角落则立着一只铆钉密布的黑色禁卷铁柜，锁孔旁贴着马伦亲笔签封条。\n\n高耸的环形橡木书架散发出陈年羊皮纸、松节油与潮湿石壁交融的古旧气息。长桌中央那具黄铜浑天仪静静悬在月光下，地面大理石拼出一幅褪色的黄道十二宫星图。\n\n二楼环廊栏杆外有一扇通向哥特钟楼屋顶停机坪的铸铁小门，门缝正嗖嗖灌入带着雨腥味的山顶冷风。书架深处偶尔传来极轻的干咳声，细听之下正来自“LAT-09”铜标后方。",
+   "choices": [
+    {
+     "label": "推开“拉丁神学 / LAT-09”暗格书架，探查内部夹层",
+     "to": "archive_vance_hidden",
+     "minutes": 6,
+     "repeatable": true
+    },
+    {
+     "label": "靠近角落的黑色禁卷铁柜，设法启封内部秘档",
+     "to": "archive_vault_lock",
+     "minutes": 8,
+     "repeatable": true
+    },
+    {
+     "label": "沿旋转楼梯登上哥特钟楼与屋顶暴风停机坪",
+     "to": "helipad_stair_ascent",
+     "minutes": 8
+    },
+    {
+     "label": "沿螺旋铁梯返回东翼精神病区长廊",
+     "to": "east_wing_corridor",
+     "minutes": 5
+    },
+    {
+     "label": "返回一层圣院哥特前厅",
+     "to": "foyer_hall",
+     "minutes": 5
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_bg2_archive_astrolabe",
+     "x": 0.52,
+     "y": 0.33,
+     "label": "偏心黄铜浑天",
+     "desc": "长桌上的双环浑天仪被人为拨停在“十月二十九日 23:55”，两道偏心黄铜刻度环在午夜位置重叠成双日交蚀角。",
+     "clue": "浑天仪被锁定在午夜双日交蚀星位",
+     "requires_tool_tag": "",
+     "san_hint": ""
+    },
+    {
+     "id": "hs_bg2_archive_scuff",
+     "x": 0.3,
+     "y": 0.5,
+     "label": "神学架底拖痕",
+     "desc": "“LAT-09”铜标正下方的橡木踢脚线留着一道新鲜弧形划痕，缝隙里飘出碘伏与温热暖气管交杂的淡淡气味。",
+     "clue": "LAT-09书架底板的暗门滑动新痕",
+     "requires_tool_tag": "",
+     "san_hint": ""
+    }
+   ],
+   "low_san_alt": "月光从玫瑰花窗斜切在浑天仪刻环上。你扫过“拉丁神学”书架中层，一册未标书名的黑色精装卷宗书脊上，正用烫金楷体印着你的姓名与今晚的入山时间。翻开扉页前，那行金字已在余光里退成一片普通灰尘。"
+  },
+  {
+   "id": "archive_vault_lock",
+   "title": "铆钉禁卷铁柜",
+   "place": "环形档案库东侧",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_archive_library",
+   "mood": "tense",
+   "required_tool_tag": "lockpick",
+   "text": "这只老式银行级禁卷铁柜采用双弹子机械锁，封条下还连着一根极细的玻璃酸液管防拆机关。强行砸撬势必毁掉柜中手稿，唯有精密开锁工具或极稳的手艺才能无伤启封。\n\n你俯身贴近锁孔，借手电微光看清了封条下那根细如麦秆的玻璃酸液管——它被一根透明尼龙丝与主锁舌死死挂在一起。只要蛮力撬动锁芯超过三毫米，玻璃管就会立刻折断，浓酸会在十秒内将柜内档案烧成黑渣。\n\n正因设计如此阴毒，柜中封存的必然是马伦绝不愿见光的铁证。",
+   "choices": [
+    {
+     "label": "【撬锁工具】稳手拨开双弹子锁芯并解除玻璃酸液管",
+     "to": "archive_vault_open",
+     "minutes": 6,
+     "requires_tool_tag": "lockpick",
+     "clue": "黑松圣院地基百年测绘与米-戈脑缸交接日志",
+     "repeat_text": "禁卷铁柜已被你彻底清空，地基测绘图与古铜旧印都已到手。"
+    },
+    {
+     "label": "借桌角细钢拆信刀与浑天仪游标尺手动试探锁簧",
+     "to": "archive_vault_open",
+     "minutes": 10,
+     "repeat_text": "铁柜里的重要卷宗与铜印已经取出，只剩些无用的行政账簿。",
+     "check": {
+      "skill": "locksmith",
+      "difficulty": "hard",
+      "fail": "archive_vault_jam",
+      "pushable": true,
+      "push_fail": "archive_vault_jam",
+      "great": {
+       "to": "archive_vault_open",
+       "clue": "黑松圣院地基百年测绘与米-戈脑缸交接日志",
+       "text": "你听清第三枚锁簧落位的微响，顺带完好无损地拆下了防拆酸液管。"
+      },
+      "alternatives": [
+       {
+        "skill": "mechanical_repair",
+        "difficulty": "hard",
+        "label": "拆解门轴外露插销"
+       },
+       {
+        "skill": "sleight_of_hand",
+        "difficulty": "extreme",
+        "label": "以极稳手法绕开酸管拨锁"
+       }
+      ]
+     }
+    },
+    {
+     "label": "暂不动它，退回档案库中央",
+     "to": "archive_library",
+     "minutes": 3
+    }
+   ]
+  },
+  {
+   "id": "archive_vault_open",
+   "title": "百年地基与古铜旧印",
+   "place": "环形档案库禁卷柜",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_archive_library",
+   "mood": "calm",
+   "clue": "黑松圣院地基百年测绘与米-戈脑缸交接日志",
+   "text": "[[sfx:clue]] [[sfx:page_flip_big]]铁柜无声弹开。最上层是一卷发脆的 1894 年蓝晒地基图——黑松圣院竟直接建在一座天然溶洞与沉降石剧场之上，地下三层标注着“黑木根窟”“外科冷库”与“礼拜堂古剧场”三处禁区。\n\n蓝晒图旁压着马伦的私人交接日志，详录了近五年向“翼足访客”交付九尊金属脑缸的明细。绒布木匣底层还静静躺着一枚刻纹锐利的五芒星古铜旧印护符，显然是当年封山先祖留下的镇物。\n\n摊开 1894 年蓝晒地基图，你能清楚看见黑松圣院并非顺应地势修建，而是刻意像一枚石楔般精准压在山腹天然溶洞与沉降古剧场的正上方。百年前的建院者早已知道地底埋着什么。\n\n那枚五芒星古铜旧印护符握在掌心时微微发暖，表面铭文虽历经百年仍锋利如新。带上这件护身重器，无论是踏入锐角观测室还是直面午夜剧场，你都多了几分实打实的底气。",
+   "choices": [
+    {
+     "label": "收起古铜旧印护符（occult_ward）与日志，返回档案库",
+     "to": "archive_library",
+     "take": "silver_elder_amulet",
+     "minutes": 5
+    },
+    {
+     "label": "暂不换装，直接返回档案库中央",
+     "to": "archive_library",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "id": "archive_vault_jam",
+   "title": "酸管碎裂",
+   "place": "环形档案库禁卷柜",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_archive_library",
+   "mood": "danger",
+   "hp_delta": -1,
+   "clue": "黑松圣院地基百年测绘与米-戈脑缸交接日志",
+   "text": "[[sfx:hurt]]锁芯卡死的瞬间，门缝内侧那根细玻璃管啪地崩裂，几滴辛辣酸液溅上你的指背，焦灼刺痛逼得你倒吸冷气。\n\n柜门随之弹开半寸。你迅速扯出未烧透的半卷地下三层蓝晒测绘与交接日志残页，并用大衣裹手捞出了绒匣里不怕腐蚀的古铜旧印护符。\n\n白烟混着刺鼻硫味从柜缝冒出，半卷蓝晒图边缘瞬间卷焦发黑。你咬牙顶着指背灼痛一把抽出未烧毁的核心图纸与脑缸交接单，再把耐酸的古铜旧印护符攥进掌心。\n\n迅速拿衣袖扑灭柜底零星焦烟后，你把受腐蚀的铁柜门重新掩紧。虽付出了皮肉代价，最致命的百年地基图与古铜旧印总算保住了。",
+   "choices": [
+    {
+     "label": "收起古铜旧印护符（occult_ward）并退回档案库",
+     "to": "archive_library",
+     "take": "silver_elder_amulet",
+     "minutes": 6,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "archive_vance_hidden",
+   "title": "暗格中的失踪教授",
+   "place": "档案库 LAT-09 暗格",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_archive_library",
+   "mood": "tense",
+   "speaker": "亚瑟·范斯教授",
+   "clue": "范斯教授藏身档案库暗格并曾被列入开颅排期",
+   "text": "[[show:npc_bg2_patient:center]] [[expr:npc_bg2_patient:tense]]暗门滑开一道窄缝，霉旧纸香混着浓重碘酒味扑面而来。蜷在暖气管旁毛毯里的男人猛地抬头，灰白乱发下那双眼睛布满血丝，却烧着近乎锋利的清醒。\n\n正是失踪三周的亚瑟·范斯教授。破旧病号服外披着一条褪色赭黄羊毛披肩，沾满黑墨的颤抖手指死死按着一本焦边线装稿册。\n\n“别点灯……千万别把这房间照出尖角！”他压抑着剧烈咳嗽，喘息道，“马伦拿走了第二幕最后两页放进锐角观测室，他要在午夜剧场补完诵读！帮我稳住高烧……我能把逆序驱逐祝词写给你！”\n\n狭小的维修夹层不足两米宽，暖气管道上挂着两条湿毛巾与半瓶已经见底的退烧药水。范斯教授脚边散落着十余张画满扭曲双日与尖角几何的草稿纸，墨迹已被冷汗晕开。\n\n他听见你的脚步声先是本能缩紧肩膀，直到认出家系委托信与你的来意，那双被高烧折磨得通红的眼睛才骤然涌出近乎哽咽的宽慰：“谢谢天……总算不是马伦的人。我把主本藏在贴身夹层里，绝不能让他补全第二幕。”",
+   "choices": [
+    {
+     "label": "立刻为范斯教授清创镇静，助他稳住神智口述祝词",
+     "to": "archive_vance_treat",
+     "minutes": 8,
+     "repeatable": true
+    },
+    {
+     "label": "先替教授合上暗门，承诺拿到尾页后带他撤离",
+     "to": "archive_library",
+     "minutes": 4
+    }
+   ],
+   "vo": "black_goat_sanatorium/archive_vance_hidden_p2"
+  },
+  {
+   "id": "archive_vance_treat",
+   "title": "寒夜施救",
+   "place": "档案库 LAT-09 暗格",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_archive_library",
+   "mood": "tense",
+   "speaker": "亚瑟·范斯教授",
+   "text": "[[show:npc_bg2_patient:center]] [[expr:npc_bg2_patient:shock]]范斯教授手腕内侧布满强行注射镇静剂留下的淤青，太阳穴脉搏跳得极快，嘴唇干裂发紫，正处于高热与黄印低频精神干扰的临界点。\n\n若能妥善施以医学急救，或以秘术、心理学锚定他的意识，便能让他完整吐出《黄衣之王》第二幕的逆序驱逐祝词。\n\n你伸手搭上教授滚烫的额头与脉搏——体温已逼近四十度，脉律细速不齐，颈侧留着两处发青的粗针眼，显系被人连续注射过过量东莨菪碱与黑松孢子提取剂。\n\n夹层里空间局促，但若处置得当，足以在十分钟内帮他压下高热、驱散致幻药性，让他把关键的逆序祝词完整口述下来。",
+   "choices": [
+    {
+     "label": "为教授退热清创并稳定呼吸节奏",
+     "to": "archive_vance_lucid",
+     "minutes": 10,
+     "repeat_text": "范斯教授已喝下温水睡稳了些，手边留着为你写好的逆序驱逐祝词。",
+     "check": {
+      "skill": "medicine",
+      "difficulty": "regular",
+      "fail": "archive_vance_relapse",
+      "pushable": true,
+      "push_fail": "archive_vance_relapse",
+      "great": {
+       "to": "archive_vance_lucid",
+       "clue": "《黄衣之王》第二幕完整残卷与逆序驱逐祝词",
+       "text": "你的处置精准果断，教授不仅神智大清，还亲自标出了黄印剧场舞台下方的旧印阵眼位置。"
+      },
+      "alternatives": [
+       {
+        "skill": "first_aid",
+        "difficulty": "regular",
+        "label": "以物理降温与压迫包扎稳住体征"
+       },
+       {
+        "skill": "occult",
+        "difficulty": "regular",
+        "label": "以旧印安神口诀隔断黄印回响"
+       },
+       {
+        "skill": "psychology",
+        "difficulty": "hard",
+        "label": "以认知锚点引导教授脱离幻听"
+       }
+      ]
+     }
+    },
+    {
+     "label": "暂缺药械，先退回档案库筹备后再来",
+     "to": "archive_library",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "id": "archive_vance_lucid",
+   "title": "逆序驱逐祝词",
+   "place": "档案库 LAT-09 暗格",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_archive_library",
+   "mood": "calm",
+   "speaker": "亚瑟·范斯教授",
+   "clue": "《黄衣之王》第二幕完整残卷与逆序驱逐祝词",
+   "text": "[[show:npc_bg2_patient:center]] [[expr:npc_bg2_patient:neutral]] [[sfx:heal]] [[sfx:clue]]冷毛巾与镇静处置让教授的颤抖渐渐平息。他深吸一口气，将胸前那本焦边线装稿册郑重交到你手里，又拿钢笔在扉页背面飞快写下三段拉丁与古法文夹杂的逆序诗节。\n\n“记牢了。第二幕正读是开门，倒诵配合旧印五芒星与黑木共振镇石便是合闸。”范斯紧紧攥住你的腕骨，目光灼灼，“锐角观测室里的东西只从一百二十度以内的尖角钻出，进去前务必拿白垩把死角涂成圆弧！如果仪式不可为，带上我的笔记逃下山，别让马伦得逞。”\n\n范斯教授靠着暖气管缓缓喘定，接过你递去的清水连喝三大口。钢笔落在焦边扉页背面时，他的笔锋虽然发颤，每一个拉丁词根与停顿韵脚却准确得像刻在石碑上。\n\n“听好，观测室里那头东西不属于任何尘世物种。马伦故意把第二幕尾页与黑木共振镇石锁在那里，就是为了借时间猎犬阻挡外人。”教授紧紧握了握你的手，“拿回尾页后，无论驱逐还是带我撤离，都千万别看任何一百二十度的尖角。”",
+   "choices": [
+    {
+     "label": "郑重收好残卷主本与逆序祝词，返回档案库",
+     "to": "archive_library",
+     "minutes": 5
+    },
+    {
+     "label": "直趋东翼尽头的锐角几何观测室追回尾页与镇石",
+     "to": "angled_room_door",
+     "minutes": 6
+    }
+   ],
+   "vo": "black_goat_sanatorium/archive_vance_lucid_p1"
+  },
+  {
+   "id": "archive_vance_relapse",
+   "title": "断续呓语",
+   "place": "档案库 LAT-09 暗格",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_archive_library",
+   "mood": "eerie",
+   "speaker": "亚瑟·范斯教授",
+   "clue": "《黄衣之王》第二幕完整残卷与逆序驱逐祝词",
+   "text": "[[show:npc_bg2_patient:center]] [[expr:npc_bg2_patient:mad]]教授忽然浑身抽搐，喉间涌出一串失真的双音节吟诵：“卡西露达……双日升起……”你立刻捂住他的口鼻轻声呼唤他的全名，足足两分钟后他才脱力软倒在毯子上。\n\n清醒的最后十秒里，他咬牙把怀里的残卷主本和一张皱巴巴的逆序祝词手抄纸塞进你大衣兜：“快走……观测室里那东西已经闻到我的墨味了……”\n\n教授的瞳孔短暂失焦，十指死死抠进暖气管锈壳里，喉头挤出一连串冰冷得不像他本人嗓音的法文诗节。那股声音在狭小夹层里荡开诡异回音，震得你太阳穴一阵发紧。\n\n好在几秒后他凭多年学者的顽强意志硬生生咬破下唇醒转过来，颤抖着把主本和逆序祝词手抄纸塞入你怀中。你替他垫好毛毯，承诺很快回来带他离开这座疯人山峰。",
+   "choices": [
+    {
+     "label": "替教授拉紧暗门，带着残卷退回档案库",
+     "to": "archive_library",
+     "minutes": 6
+    }
+   ],
+   "vo": "black_goat_sanatorium/archive_vance_relapse_p0"
+  },
+  {
+   "id": "angled_room_door",
+   "title": "铅封观测室门前",
+   "place": "东翼尽头铅封暗门",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_angled_room",
+   "mood": "eerie",
+   "objective": "探测锐角观测室内的异常曲率并布设防角结界，夺回黑木共振镇石与尾页",
+   "text": "[[hide:all]] [[bgm:eerie]] [[amb:dread]]厚重的橡木双门表面钉满压平的灰色铅皮，门缝里正丝丝缕缕渗出泛着冷蓝紫微光的薄雾。隔着三寸门板，你能听见室内玻璃量具在无风状态下发出极高频率的清脆碰撞声。\n\n门框左侧堆着半桶尚未干透的湿石膏与几支粗白垩粉笔，显然是此前有人仓皇修补墙角时留下的。\n\n推门之前，最好先用电磁仪测清异常折角方位，或设法备好防角结界。\n\n走廊天花板的石膏线条到了这扇门前竟突然收束歪斜，让人站定三秒便觉脚底重心微微发飘。铅皮门板上钉着一块斑驳黄铜牌：“声学与几何异常观察室——严禁携带锐角镜面入内”。\n\n贴耳细听，玻璃器皿自鸣的间隙里，还夹杂着一种干涩、拖长、像粗砂纸刮过冰面的喘息声。门后之物显然已经察觉到了门外活人的体温。",
+   "choices": [
+    {
+     "label": "【EMF 探测仪】贴门扫描室内电磁尖峰与 120° 异常折角坐标",
+     "to": "angled_room_scan",
+     "minutes": 5,
+     "requires_tool_tag": "emf"
+    },
+    {
+     "label": "提上白垩与旧印，直接推门步入观测室布设弧形防角阵",
+     "to": "angled_ward_circle",
+     "minutes": 6
+    },
+    {
+     "label": "暂不冒险入内，退回东翼长廊",
+     "to": "east_wing_corridor",
+     "minutes": 4
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_bg2_angled_gap",
+     "x": 0.48,
+     "y": 0.36,
+     "label": "门缝冷蓝烟丝",
+     "desc": "铅皮门缝里溢出的蓝紫薄雾落地不散，反而在靠近墙角处倒流回升。EMF 探头贴近三寸即响起犬喘般的锯齿蜂鸣。",
+     "clue": "EMF读数：观测室北角存在120度时空折角奇点",
+     "requires_tool_tag": "emf",
+     "san_hint": "门缝后的呼吸声冷硬得像冰面刮擦。"
+    }
+   ],
+   "low_san_alt": "铅门表面钉死的灰铅皮凉得像刚从井底捞出。你伸耳贴近听辨室内玻璃自鸣，却发现那清脆撞击声的节奏，正严格复述着你童年记忆里某扇深夜敲响的卧室门。门缝里溢出的冷蓝雾气顺着鞋带往上轻攀。"
+  },
+  {
+   "id": "angled_room_scan",
+   "title": "非欧几里得读数",
+   "place": "锐角观测室门外",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_angled_room",
+   "mood": "tense",
+   "clue": "EMF读数：观测室北角存在120度时空折角奇点",
+   "text": "[[sfx:clue]]便携 EMF 探测仪刚凑近铅门缝，表盘指针便猛地打满红区，液晶屏跳出一串违背常规热力学的负温度频谱。蜂鸣器发出的不是连续噪音，而是某种犬类喘息般的急促节拍。\n\n你根据方向性天线迅速锁定了奇点位置——就在室内东北天花板与黑石梁交汇的那处锋利夹角。心里有了精准坐标，接下来进屋布阵与躲避扑击都将从容得多。\n\n探测仪屏幕上的波形呈现出违背常规电磁学定律的锯齿状折跃，每一次波峰跳起都精确间隔一点二秒。你顺着探头方向在笔记本上快速标出奇点仰角与房内测绘台的直线距离。\n\n有了这组精确坐标，进门后你甚至无需抬头直视东北顶角，就能抢先抢占圆弧死角位置，避免在第一时间被时间裂隙里的猎手扑中咽喉。",
+   "choices": [
+    {
+     "label": "收好读数，推开铅门进入锐角观测室布阵",
+     "to": "angled_ward_circle",
+     "minutes": 5
+    },
+    {
+     "label": "先回东翼长廊补充防护装备",
+     "to": "east_wing_corridor",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "id": "angled_ward_circle",
+   "title": "违背透视的石室",
+   "place": "锐角几何观测室",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_angled_room",
+   "mood": "danger",
+   "required_tool_tag": "occult_ward",
+   "text": "踏入观测室的一瞬，你的双眼立刻传来针扎般的错位酸胀。四壁黑灰石板并非垂直相交，而是向东北角收束成一道锐利得违背建筑力学的尖角。\n\n房中央黄铜测绘台上压着两页泛黄手稿，旁侧嵌着一块玄黑多棱矿石——正是范斯提到的尾页与黑木共振镇石。然而东北顶角那团蓝紫烟雾骤然翻涌，浓烈臭氧与腐尸冷气扑面砸下！\n\n房间里的每一样陈设都显得极不协调：三角黑木桌、菱形铜镜架、斜切的百叶窗棂，全都在刻意制造一百二十度以内的锐利夹角。黄铜测绘台就立在距东北尖角不足三米之处。\n\n冷蓝紫色的细烟正从顶角石缝里丝丝渗落，落地不散，反而像活水般朝你的鞋尖蔓延。空气温度在三秒内骤降十度，呼出的白气几乎凝成冰碴！",
+   "choices": [
+    {
+     "label": "【旧印护符】以旧印为阵眼飞快画圆抹平近身折角",
+     "to": "angled_hound_manifest",
+     "minutes": 4,
+     "requires_tool_tag": "occult_ward",
+     "repeatable": true
+    },
+    {
+     "label": "抓起石膏与白垩粉在地面硬画弧形避角圈",
+     "to": "angled_hound_manifest",
+     "minutes": 6,
+     "check": {
+      "skill": "occult",
+      "difficulty": "regular",
+      "fail": "angled_hound_manifest",
+      "pushable": true,
+      "push_fail": "angled_hound_scarred",
+      "alternatives": [
+       {
+        "skill": "dex",
+        "difficulty": "regular",
+        "label": "以敏捷身手飞速涂圆最近墙角"
+       },
+       {
+        "skill": "science",
+        "difficulty": "hard",
+        "label": "以非欧几何推算死角盲区"
+       }
+      ]
+     }
+    },
+    {
+     "label": "寒雾逼近太快，趁裂隙未完全敞开急退门外",
+     "to": "angled_room_door",
+     "minutes": 3,
+     "repeatable": true
+    }
+   ],
+   "clue": "观测室白垩圆弧防角结界已就位"
+  },
+  {
+   "id": "angled_hound_manifest",
+   "title": "尖角裂隙的猎手",
+   "place": "锐角几何观测室",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_angled_room",
+   "cg": "bg2_cg_hound_angles",
+   "mood": "danger",
+   "sanity_loss": [
+    2,
+    5
+   ],
+   "text": "[[cg:bg2_cg_hound_angles]] [[bgm:danger]] [[sfx:sanity_drop]] [[shake:strong]] [[flash:white]]\n\n东北顶角那道一百二十度的黑石锐角无声裂开。冰冷的蓝白色烟雾像粘稠冷液般倒淌而出，一只完全不属于地球生物谱系的枯瘦躯干头朝下钻出了墙面。\n\n那是一头**廷达罗斯猎犬**。它没有血肉丰满的轮廓，肢体全由干瘪、棱角分明的灰青角质与裸露筋膜拼成，细长颌骨张开，一根中空带倒钩的惨白长舌颤动着扫过桌面。它从时间的缝隙里嗅到了你的呼吸，泛着冷琥珀光的双瞳死死钉住了你的喉咙！\n\n[[sfx:monster_roar]]房间里所有黄铜仪器的指针同时疯狂倒转，两只玻璃烧杯在极寒低频震颤中啪地炸裂成粉。白垩圆弧在地面亮起一层微弱却坚韧的冷光，勉强拦住了第一股扑面而来的蓝白寒烟。\n\n廷达罗斯猎犬前半身彻底脱离黑石尖角，干瘪焦青的骨爪扣进大理石地砖抠出三寸深沟。它喉间发出非兽非人的干裂嘶嚎，那根滴淌蓝液的带钩长舌直直弹向你的面门！",
+   "choices": [
+    {
+     "label": "举起武器或吟诵法术，迎击钻出尖角的廷达罗斯猎犬！",
+     "to": "angled_hound_combat",
+     "minutes": 4
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "锐角 · 百二十度裂隙",
+    "color_gel": "noir_mono",
+    "match_cut": true
+   }
+  },
+  {
+   "id": "angled_hound_combat",
+   "title": "时间裂隙死斗",
+   "place": "锐角几何观测室",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_angled_room",
+   "mood": "danger",
+   "text": "[[cg:clear]]蓝白烟雾在石室内疯狂卷旋，廷达罗斯猎犬的四肢踩着违背重力的斜角墙面疾掠扑来！常规钝击与铅弹打在它干枯多棱的躯壳上只能溅起零星冷灰，唯有旧印、法术、猛火或贴身重创方能迫它退回时间夹缝。\n\n石室空间逼仄，每退一步都要小心避开身后的死角阴影。廷达罗斯猎犬的动作快得带出残影，每一次扑击都夹杂着撕裂空气的冰寒尖啸。\n\n无论是倾泻大口径火力、施放旧印与驱逐类法术击破其物理抗性，还是掀翻整桶湿石膏强行抹平墙角切断它的落脚点，你都必须在下一秒做出决断！",
+   "choices": [
+    {
+     "label": "死守弧线阵脚，与廷达罗斯猎犬正面交锋！（可使用武器或施放法术）",
+     "combat": {
+      "enemy": {
+       "monster_id": "hound_of_tindalos",
+       "name": "廷达罗斯猎犬（尖角猎手）",
+       "hp": 14,
+       "brawl": 52,
+       "dodge": 32,
+       "damage": "1d6+2",
+       "armor": 2
+      },
+      "win": "angled_hound_victory",
+      "lose": "ending_ko_harvested",
+      "flee": "angled_hound_scarred",
+      "flee_skills": [
+       "dodge",
+       "agility",
+       "occult"
+      ]
+     },
+     "minutes": 10
+    },
+    {
+     "label": "掀翻整桶湿石膏狠狠糊死北壁尖角，趁烟雾中断夺物撤离",
+     "to": "angled_hound_victory",
+     "minutes": 8,
+     "check": {
+      "skill": "throw",
+      "difficulty": "hard",
+      "fail": "angled_hound_scarred",
+      "pushable": true,
+      "push_fail": "angled_hound_scarred",
+      "alternatives": [
+       {
+        "skill": "occult",
+        "difficulty": "hard",
+        "label": "高举旧印逼散蓝白时空烟雾"
+       },
+       {
+        "skill": "dodge",
+        "difficulty": "regular",
+        "label": "借桌案掩护顺手抄走镇石冲门"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "angled_hound_victory",
+   "title": "坍缩的蓝雾",
+   "place": "锐角几何观测室",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_angled_room",
+   "mood": "calm",
+   "clue": "黑木共振镇石与观测室第二幕尾页",
+   "text": "[[bgm:investigation_tense]] [[sfx:clue]]尖锐的撕裂哀鸣在室内回荡。受创的廷达罗斯猎犬化作一缕倒卷的蓝白冷烟，被那道一百二十度石缝猛地吸回虚空，天花板只余一圈冻霜焦痕。\n\n你喘着粗气冲向黄铜测绘台，一把收起《黄衣之王》第二幕缺失的最后两页手稿，以及那块入手冰沉、轻叩即鸣的玄黑多棱矿石——**黑木共振镇石**。\n\n石室内不再有玻璃自鸣，窗外山风卷着暴雨狠拍窗棂。\n\n你死死盯着那道东北尖角足足十秒，确认再无蓝白烟雾渗出，才抄起门旁剩下的湿石膏狠狠糊了上去，将锋利的石角彻底抹成一道笨拙却保命的圆弧。\n\n入手冰沉的黑木共振镇石表面刻着微小的螺旋纹路，与范斯教授交给你的焦边残卷拼在一起时，两页失落的尾稿严丝合缝地补齐了《黄衣之王》第二幕的全部页码。",
+   "choices": [
+    {
+     "label": "收起黑木共振镇石与第二幕尾页，退回东翼长廊",
+     "to": "east_wing_corridor",
+     "take": "blackwood_resonator",
+     "minutes": 5
+    },
+    {
+     "label": "不换装备，携带尾页直奔地下三层入口",
+     "to": "underground_lift_entry",
+     "minutes": 6
+    }
+   ]
+  },
+  {
+   "id": "angled_hound_scarred",
+   "title": "时空冻伤逃生",
+   "place": "东翼尽头走廊",
+   "chapter": "第二幕：东翼病区、禁卷库与锐角裂隙",
+   "art": "bg2_ward_corridor",
+   "mood": "danger",
+   "hp_delta": -2,
+   "clue": "黑木共振镇石与观测室第二幕尾页",
+   "text": "[[sfx:hurt]] [[shake]]一道冰冷彻骨的利爪擦着你肩胛掠过，大衣呢料连同皮肉瞬间泛起焦蓝冻伤。你咬牙抓起测绘台边缘的尾页与黑木共振镇石，反身撞开铅皮双门狠狠落栓！\n\n铅门剧震两下便归于沉寂——门外走廊的圆拱廊柱救了你的命。你靠墙剧烈喘息，知道绝不能再回那间房里去。\n\n肩胛处的焦蓝冻伤传来针扎般的麻痛，大衣袖口被冷雾蚀出一道脆裂缺口。你靠着圆形石柱缓了好几口气，确认铅皮双门再无震动，才颤抖着检查怀里抢出的物品。\n\n所幸《黄衣之王》第二幕尾页与那块冰沉的黑木共振镇石都完好无损地抓在手里。付出这点伤势换回终局破局的两件核心重器，这笔买卖不算亏。",
+   "choices": [
+    {
+     "label": "草草包扎冻伤，返回东翼长廊整理线索",
+     "to": "east_wing_corridor",
+     "take": "blackwood_resonator",
+     "minutes": 6,
+     "repeatable": true
+    }
+   ]
+  },
+  {
+   "id": "cliff_path_hub",
+   "title": "后山雨夜绝壁小径",
+   "place": "灰岭峰北侧崖壁",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_cliff_path",
+   "mood": "tense",
+   "objective": "勘察后山岩钉索道作为备用撤离路线，或循雨水暗道潜入地下三层",
+   "text": "[[hide:all]] [[bgm:eerie]] [[amb:bell_wind]] [[title:第三幕 · 雾崖与深窟]] [[wait:0.6]]\n\n穿过后院低矮的黑松树篱，石径骤然收窄为紧贴花岗岩峭壁的一米检修道。脚下三百米是翻涌着灰白云雾的深涧，强风卷着松针与雨滴斜刮过脸颊。\n\n崖缘一棵雷劈黑松的树根上拴着几段发黑的旧攀岩索，岩缝里钉着一排锈迹斑斑的锻铁岩钉——显然是早期工程队绕开盘山主路修建的应急垂降通道。再往崖底岩凹走十步，还能看见一道通往山腹蓄水井的铁栅暗门。\n\n峭壁外侧的山风猛烈得几乎让人站不稳脚跟，雨水打在深褐花岗岩面上汇成细流直坠无底雾渊。抬头望去，黑松圣院背面高耸的哥特尖顶与钟塔轮廓被乌云压得极低。\n\n你蹲身查看崖壁那棵雷劈黑松的根系，树皮表面凝结着几滴与山门车辙同源的黑绿黏液，但远离山体主建筑十几米外孢子浓度已明显稀释。只要把这条绝壁索道摸清，真到退无可退时便是救命的后门。",
+   "choices": [
+    {
+     "label": "检查岩钉受力并测绘后山峭壁绳降退路",
+     "to": "cliff_rope_rig",
+     "minutes": 8,
+     "repeatable": true
+    },
+    {
+     "label": "掀开岩凹蓄水井铁栅，悄悄潜入圣院地下三层",
+     "to": "underground_lift_entry",
+     "minutes": 8
+    },
+    {
+     "label": "沿松林矮墙返回暴雨中庭",
+     "to": "courtyard_rain_hub",
+     "minutes": 6
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_bg2_cliff_pitons",
+     "x": 0.68,
+     "y": 0.46,
+     "label": "锈松岩钉锚点",
+     "desc": "黑松树根下三枚锻铁岩钉已有松动迹象，但借强光下照仍可见下方二十米处有一道干燥避风的花岗岩中继岩棚。",
+     "clue": "后山峭壁旧岩钉索道测绘图",
+     "requires_tool_tag": "climbing",
+     "san_hint": ""
+    }
+   ]
+  },
+  {
+   "id": "cliff_rope_rig",
+   "title": "湿岩与旧锚点",
+   "place": "后山峭壁锚点",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_cliff_path",
+   "mood": "tense",
+   "required_tool_tag": "climbing",
+   "text": "雨水顺着花岗岩裂缝倾泻成细瀑。原留的麻绳早已沤烂，若要把它变成生死关头能保命的备用退路，必须重新打入新岩钉、挂好静力主绳并记清下方两处避风岩台方位。\n\n低头俯瞰，下方二十米处有一道凸出两米宽的天然花岗岩檐，足以挡住落石与横风，作为分段绳降的中继平台。但最上方三枚老岩钉已被山顶潮气锈松，受力超过五十公斤便可能连石崩脱。\n\n如果手里有成套攀岩装具重新打钉建锚，便能稳妥吃住两三人的负重；徒手硬测则只能靠丰富的山地攀岩经验在湿岩上强寻新缝。",
+   "choices": [
+    {
+     "label": "【攀岩绳具】打入锻钢岩钉、架设双锚点并绘下垂降图",
+     "to": "cliff_route_mapped",
+     "minutes": 8,
+     "requires_tool_tag": "climbing",
+     "clue": "后山峭壁旧岩钉索道测绘图",
+     "repeat_text": "新打的岩钉与静力主绳已牢牢固定在树根锚点下，随时可供紧急垂降。"
+    },
+    {
+     "label": "仅凭徒手与随身工具试探崖壁旧钉并测绘落脚点",
+     "to": "cliff_route_mapped",
+     "minutes": 10,
+     "repeat_text": "峭壁下两处避风岩台与旧锚点的位置都已经清晰标在你的笔记里。",
+     "check": {
+      "skill": "climb",
+      "difficulty": "hard",
+      "fail": "cliff_slip_injury",
+      "pushable": true,
+      "push_fail": "cliff_slip_injury",
+      "great": {
+       "to": "cliff_route_mapped",
+       "clue": "后山峭壁旧岩钉索道测绘图",
+       "text": "你在避风岩缝里竟然还找到前任测绘员遗落的半卷防水钢缆与岩钉锤，顺手加固了全部锚点。"
+      },
+      "alternatives": [
+       {
+        "skill": "navigate",
+        "difficulty": "hard",
+        "label": "以山岳测绘经验标出安全绕行线"
+       },
+       {
+        "skill": "natural_world",
+        "difficulty": "hard",
+        "label": "借岩层走向判断稳固岩缝"
+       }
+      ]
+     }
+    },
+    {
+     "label": "雨势太急，先退回后山小径",
+     "to": "cliff_path_hub",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "id": "cliff_route_mapped",
+   "title": "绝壁退路标定",
+   "place": "后山峭壁锚点",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_cliff_path",
+   "mood": "calm",
+   "clue": "后山峭壁旧岩钉索道测绘图",
+   "text": "[[sfx:clue]]你逐一敲实三处主锚点，借强光手电照清下方四十米处的天然岩棚——只要避开主路滑坡带，从这里分段绳降二十分钟便能直抵山脚松林公路。\n\n你在树根背面留下反光标记，又顺手把山岳攀岩绳具藏在干燥石缝里备急。即便空中与车库双双失守，你也握住了一张无声脱险的底牌。\n\n你拉紧静力主绳用力蹬试三下，锻钢岩钉在湿冷花岗岩缝里纹丝不动。在笔记本上画清两处岩檐的下降米数与山脚林道出口方位后，你顺手把反光胶带贴在雷劈黑松背风面。\n\n即便今晚圣院大门与屋顶停机坪同时化作绝境，带着范斯教授与克拉拉从这里悄然滑下绝壁，依然是一条切切实实能活着走出灰岭的备用生路。",
+   "choices": [
+    {
+     "label": "拾取崖缝备用的山岳攀岩绳索与岩钉组（climbing），返回小径",
+     "to": "cliff_path_hub",
+     "take": "alpine_piton_kit",
+     "minutes": 4
+    },
+    {
+     "label": "不占行囊，直接退回后山绝壁小径",
+     "to": "cliff_path_hub",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "id": "cliff_slip_injury",
+   "title": "青苔失足",
+   "place": "后山峭壁锚点",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_cliff_path",
+   "mood": "danger",
+   "hp_delta": -2,
+   "clue": "后山峭壁旧岩钉索道测绘图",
+   "text": "[[sfx:hurt]] [[shake]]湿滑的花岗岩棱角突然崩碎一角。你脚底踩空整个人朝雾谷滑下半身，千钧一发间右手死死扣住粗粝黑松根才没坠崖，手腕却被石棱划出一道深血口。\n\n咬牙撑回小径后，你低头记下了下方岩棚的精确方位——但没有正规攀岩绳具，绝不能贸然从这里下去。\n\n鲜血顺着冰凉雨水迅速冲淡，手腕火辣刺痛。你趴在湿滑松针地上喘息十秒，听着下方深谷里延迟了好几秒才传回的碎石坠响，背后浸透了冷汗。\n\n虽然摸清了避风岩棚的精确方位与下降路线，但这面被暴雨泡透的花岗岩壁实在太滑，没有正规攀岩索具绝不能硬下。",
+   "choices": [
+    {
+     "label": "包扎手腕，退回后山绝壁小径",
+     "to": "cliff_path_hub",
+     "minutes": 6
+    }
+   ]
+  },
+  {
+   "id": "helipad_stair_ascent",
+   "title": "哥特钟楼与暴风停机坪",
+   "place": "圣院屋顶钟塔停机坪",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_helipad_storm",
+   "mood": "tense",
+   "objective": "校准停机坪无线电与红色信标，确认空中包机撤离条件并防备空域威胁",
+   "text": "[[hide:all]] [[bgm:investigation_tense]] [[amb:bell_wind]]推开沉重的铁皮天台门，灰岭顶峰的狂风像一堵冷墙拍面而来。哥特式石砌钟塔耸立在停机坪南侧，两盏红色航空障碍灯在浓雾中忽明忽暗。\n\n湿滑的混凝土停机坪边停着一架哑光深灰色的山地多用途直升机，旋翼用防风缆暂时锁着。塔台控制箱外壳焦黑，天线明显被强电磁流打偏了角度。\n\n上方钟塔阴影里，忽然传来一阵极低沉、类似皮革鼓翼摩擦石壁的怪响。\n\n屋顶风压极大，脚下积水被狂风吹出一层细密白浪。停机坪边缘的防撞护栏结满雨水，远处漆黑山脊线在偶发的紫白闪电中一闪而没，整座灰岭峰孤悬在墨海般的云层之上。\n\n深灰直升机的旋翼系留缆在风中绷得嗡嗡作响，机舱仪表板隐约透出待机绿光——雷诺兹果然把引擎保持在随时可热车起飞的状态。只要校通塔台频段，空中退路便能立刻激活。",
+   "choices": [
+    {
+     "label": "冲向塔台控制箱，借步话机或电工技术校通包机频段与信标",
+     "to": "helipad_radio_contact",
+     "minutes": 6,
+     "repeatable": true
+    },
+    {
+     "label": "警惕撤回天台门内，沿旋转楼梯返回环形档案库",
+     "to": "archive_library",
+     "minutes": 5
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_bg2_helipad_tower",
+     "x": 0.44,
+     "y": 0.25,
+     "label": "钟塔骨翼刮痕",
+     "desc": "红色信标映亮的石雕滴水兽肩部留着几道深达半寸的新鲜爪槽，槽缘挂着一层未融化的冷硬白霜与黑褐色膜翼碎屑。",
+     "clue": "屋顶钟塔石雕上的星际寒霜与钩爪痕",
+     "requires_tool_tag": "radio",
+     "san_hint": ""
+    }
+   ]
+  },
+  {
+   "id": "helipad_radio_contact",
+   "title": "风暴讯号塔",
+   "place": "屋顶停机坪塔台",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_helipad_storm",
+   "mood": "tense",
+   "required_tool_tag": "radio",
+   "text": "塔台短波机在雨幕里噼啪冒着蓝火，高频静电中不断混入不知来自何处的低哑咏叹。只有用抗干扰军用短波步话机桥接天线，或者迅速修好滤波电容，才能穿透灰岭上空的电磁死区呼叫雷诺兹·克劳。\n\n暴雨拍打着塔台铁皮箱顶，雨水顺着仪表玻璃不断滑落。静电尖啸中夹杂着一阵低沉的节奏，像极了有人在遥远云层之上缓慢拍打潮湿皮革，连指南针指针都在表盘上剧烈摆动。\n\n必须尽快锁死 123.45 兆赫的航空频段并点亮降落红标，否则雷诺兹根本无法在能见度不足二十米的山顶浓雾里安全拉起航线。",
+   "choices": [
+    {
+     "label": "【军用步话机】强频桥接 123.45 兆赫并点亮降落红标",
+     "to": "helipad_byakhee_descent",
+     "minutes": 5,
+     "requires_tool_tag": "radio",
+     "clue": "屋顶停机坪联络频段与包机暗号"
+    },
+    {
+     "label": "冒雨撬开塔台机箱，抢修烧焦的短波滤波电路",
+     "to": "helipad_byakhee_descent",
+     "minutes": 8,
+     "check": {
+      "skill": "electrical_repair",
+      "difficulty": "regular",
+      "fail": "helipad_byakhee_descent",
+      "pushable": true,
+      "push_fail": "helipad_window_missed",
+      "alternatives": [
+       {
+        "skill": "mechanical_repair",
+        "difficulty": "hard",
+        "label": "手扳校正定向天线并搭接电源"
+       },
+       {
+        "skill": "science",
+        "difficulty": "hard",
+        "label": "以无线电频谱原理绕过干扰频段"
+       }
+      ]
+     }
+    },
+    {
+     "label": "风声不对，立刻退回钟楼楼梯口",
+     "to": "helipad_stair_ascent",
+     "minutes": 3
+    }
+   ]
+  },
+  {
+   "id": "helipad_byakhee_descent",
+   "title": "钟塔俯冲的星际坐骑",
+   "place": "屋顶暴风停机坪",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_helipad_storm",
+   "mood": "danger",
+   "sanity_loss": [
+    1,
+    4
+   ],
+   "text": "[[bgm:danger]] [[sfx:sanity_drop]] [[shake:strong]] [[flash:red]]\n\n红色航空信标亮起的刹那，头顶哥特钟楼的石雕滴水兽之间骤然张开一双宽达四米的破败漆黑膜翼！冰雨在它周身凝成细碎白霜，那根本不是猛禽，而是一头听命于星海传道者的**拜亚基**。\n\n它兼具腐败猛禽的钩爪、蝙蝠般的骨质肉翼与节肢昆虫的冰冷复眼，喉管震出一声撕裂雨幕的尖厉嘶鸣，直接朝塔台控制箱与你的头顶俯冲扑落！\n\n[[sfx:monster_roar]]那声嘶鸣绝非地球大气中的声带所能发出，冷冽的星际死寂随翅风扑面压下，塔台铁栏瞬间凝出一层白花花的冰霜！\n\n拜亚基漆黑如焦骨的肉翼猛然一敛，两排镰刀状骨爪撕开雨幕直抓向你的双肩！难怪黑松圣院从不担心外人呼叫空中救援——苍白传道者早已在钟塔顶端豢养了一头封锁空域的星海猎鹰。",
+   "choices": [
+    {
+     "label": "护住信标塔台，迎击俯冲而下的拜亚基！",
+     "to": "helipad_byakhee_combat",
+     "minutes": 4
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "星际翼影",
+    "color_gel": "crimson_ritual",
+    "match_cut": false
+   }
+  },
+  {
+   "id": "helipad_byakhee_combat",
+   "title": "暴风屋顶空战",
+   "place": "屋顶暴风停机坪",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_helipad_storm",
+   "mood": "danger",
+   "text": "拜亚基贴着停机坪积水低掠而过，带起的星际寒气险些冻僵你的扣扳机手指！必须击退或重创这头星际坐骑，否则雷诺兹的直升机绝无可能安全起降。\n\n停机坪空旷无遮，强风不断把你的大衣下摆吹得猎猎作响。拜亚基盘旋拉升的速度快得惊人，每一次俯冲都带起刺骨寒流，试图将你逼下没有护栏的钟楼边缘。\n\n抓住它俯冲减速的刹那倾泻火力或吟诵秘术，一旦击碎它的骨翼平衡，这头星际坐骑便再难在狂风中稳住身形！",
+   "choices": [
+    {
+     "label": "端稳武器或发动法术，在暴雨停机坪击退拜亚基！",
+     "combat": {
+      "enemy": {
+       "monster_id": "byakhee",
+       "name": "拜亚基（星际封空者）",
+       "hp": 13,
+       "brawl": 50,
+       "dodge": 30,
+       "damage": "1d6+2",
+       "armor": 2
+      },
+      "win": "helipad_beacon_clear",
+      "lose": "ending_ko_harvested",
+      "flee": "helipad_window_missed",
+      "flee_skills": [
+       "dodge",
+       "agility",
+       "stealth"
+      ]
+     },
+     "minutes": 10
+    }
+   ]
+  },
+  {
+   "id": "helipad_beacon_clear",
+   "title": "信标常亮",
+   "place": "屋顶暴风停机坪",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_helipad_storm",
+   "mood": "calm",
+   "speaker": "雷诺兹·克劳",
+   "clue": "屋顶停机坪联络频段与包机暗号",
+   "text": "[[bgm:investigation_tense]] [[sfx:clue]]一记精准打击撕裂了拜亚基的左侧骨翼。星际怪兽发出刺耳尖啸，拍打着失衡的肉翅翻滚进漆黑雷云，瞬间不见踪影。\n\n[[show:npc_bg2_pilot:left]] [[expr:npc_bg2_pilot:shock]]步话机里顿时炸出雷诺兹·克劳变了调的粗口：“见鬼！刚从塔尖翻下去那玩意儿是什么？！老兄，不管底下藏着什么疯子，信标灯已经绿了——只要你拿到要救的人和证据发讯，老子随时在屋顶拉起旋翼带你冲出灰岭！”\n\n你从塔台防雨箱里顺手拎出一台满电的抗干扰军用短波步话机。\n\n[[sfx:evac_heli]]停机坪四角的高亮红色航空信标随之齐齐亮起，穿透灰黑雨雾在屋顶撑开一圈清晰的起降轮廓。你抹去脸上的冷雨，听着步话机里终于恢复清晰的航空频道电流声，长长吐出一口白气。\n\n空中撤离的最后一道阻碍已彻底扫平。只要在地下拿齐证物并接上范斯教授，随时可以呼叫雷诺兹顶风强起冲出灰岭。",
+   "choices": [
+    {
+     "label": "收起抗干扰军用短波步话机（radio），完成包机窗口校准并返回档案库",
+     "to": "archive_library",
+     "take": "storm_vhf_radio",
+     "complete_task": "helipad_fuel_window",
+     "minutes": 5
+    },
+    {
+     "label": "保留现行装备，确认空路通畅后直返档案库",
+     "to": "archive_library",
+     "complete_task": "helipad_fuel_window",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "helipad_window_missed",
+   "title": "风切变逼退",
+   "place": "哥特钟楼楼梯间",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_helipad_storm",
+   "mood": "tense",
+   "speaker": "雷诺兹·克劳",
+   "text": "[[show:npc_bg2_pilot:left]] [[expr:npc_bg2_pilot:tense]] [[sfx:clock_warning]]强风切变夹着钟楼黑雾席卷天台，步话机里传来雷诺兹急促的吼声：“头顶气压骤降，我被迫先收起起落架绕到西山脊背风面盘旋！要是你还能带着抗干扰电台清理停机坪，或者走地面装甲车与后山峭壁，别等死！”\n\n你重重关上天台铁门喘定气息。所幸这并非绝路——你可以重整装备再上停机坪，也可以把重心转向地下三层的真相与其余三条撤离方案。\n\n铁门外狂风拍得钢板咣咣直响，隐约还能听见钟塔高处传来一阵低沉的翅膜刮石声。强风切变与星际生物的干扰让屋顶空域暂时陷入危险僵持。\n\n但你手里的底牌远不止这一张：你可以稍后备齐装备重夺停机坪，也可以把重心转向装甲救护车、后山绝壁索道，或是直入地下三层从根源上终结整场仪式。",
+   "choices": [
+    {
+     "label": "沿楼梯撤回环形档案库",
+     "to": "archive_library",
+     "minutes": 5
+    },
+    {
+     "label": "直趋地下三层铁梯井口查明马伦的底牌",
+     "to": "underground_lift_entry",
+     "minutes": 6
+    }
+   ]
+  },
+  {
+   "id": "underground_lift_entry",
+   "title": "地下三层石灰岩岔口",
+   "place": "黑松圣院地下三层",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_migo_lab",
+   "mood": "eerie",
+   "objective": "探查米-戈脑缸外科室与黑木祭坛洞窟，并夺取通往沉降黄印剧场的钥匙",
+   "text": "[[hide:all]] [[bgm:eerie]] [[amb:bell_cave]]顺着潮冷的维修铁梯下潜二十余米，现代疗养院的瓷砖与石膏彻底消失，取而代之的是滴水的古老石灰岩拱壁。\n\n淡紫色的微光菌丝像血管般攀附在潮湿岩顶。前方裂出三条阴冷岔道：左侧拱门内传来铜线圈低沉嗡鸣，标记为“B3 外科冷库”；中间是一道不断吐出黑绿孢子冷雾的检修风道，通往地底“黑木根窟”；右侧则是一扇刻满曲线浮雕的沉重黑石双门，门缝渗出隐约的赭金色光晕。\n\n地下三层的温度比山顶暴雨夜还要阴冷数度，岩壁渗出的地下水在脚边汇成细小暗渠，泛着微弱的紫灰油光。每呼吸一口，鼻腔里都残留着臭氧、福尔马林与湿腐松木混杂的沉闷气味。\n\n三条岔道分别对应百年地基蓝晒图上标注的三大核心区。你紧了紧手中武器与手电，决定先从哪一侧切入马伦的地下帝国。",
+   "choices": [
+    {
+     "label": "向左侧发出铜管嗡鸣的“B3 外科冷库”潜行靠近",
+     "to": "migo_lab_approach",
+     "minutes": 6,
+     "repeatable": true
+    },
+    {
+     "label": "踏入中间弥散黑松孢子的检修风道，探查黑木地底祭坛",
+     "to": "blackwood_spore_passage",
+     "minutes": 6,
+     "repeatable": true
+    },
+    {
+     "label": "凭黑木祭坛血誓钥或强行推开右侧石门，步入礼拜堂沉降黄印剧场",
+     "to": "interlude_lake_hali",
+     "minutes": 6
+    },
+    {
+     "label": "攀铁梯返回东翼精神病区长廊",
+     "to": "east_wing_corridor",
+     "minutes": 6
+    },
+    {
+     "label": "借地下蓄水暗渠折返后山绝壁小径",
+     "to": "cliff_path_hub",
+     "minutes": 6
+    }
+   ]
+  },
+  {
+   "id": "migo_lab_approach",
+   "title": "星外外科密室门廊",
+   "place": "B3 外科冷库拱门",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_migo_lab",
+   "mood": "tense",
+   "required_tool_tag": "emf",
+   "text": "厚重的铅玻璃观察窗蒙着冷雾。室内一排十二尊亮银色金属圆筒整齐码在石台上，每尊圆筒顶端都插着三支类似透镜、发声器与听筒的精密铜管，正随着交流电发出稳定低鸣。\n\n穹顶暗影里悬挂着一只双翼折拢、甲壳泛着湿润紫光的奇异躯体——它尚未察觉你的脚步。若先用 EMF 探测仪摸清脑缸电路频段或静步潜入，或许能抢占先机。\n\n透过布满冷凝水的铅玻璃，你能看清外科石台边缘整齐排列着手术锯、神经夹与银色电解导管。那些金属圆筒并非凡间工业制品，表面焊缝浑然一体，在暗紫菌丝微光下泛着冷硬的金属质感。\n\n穹顶上那道悬挂的黑影偶尔极其轻微地抖动一下膜翅，发出低不可闻的蜂鸣。在动手之前，任何多一秒的情报探测都可能救你一命。",
+   "choices": [
+    {
+     "label": "【EMF 探测仪】截获脑缸电路共振频率并避开感应死角潜入",
+     "to": "migo_cylinder_voice",
+     "minutes": 5,
+     "requires_tool_tag": "emf",
+     "clue": "EMF截获脑缸生物电波与米-戈高频弱点频段"
+    },
+    {
+     "label": "屏住呼吸贴着石柱阴影，无声滑进外科密室",
+     "to": "migo_cylinder_voice",
+     "minutes": 6,
+     "check": {
+      "skill": "stealth",
+      "difficulty": "regular",
+      "fail": "migo_lab_combat",
+      "pushable": true,
+      "push_fail": "migo_lab_combat",
+      "alternatives": [
+       {
+        "skill": "listen",
+        "difficulty": "regular",
+        "label": "听辨膜翅休眠节奏择隙潜入"
+       },
+       {
+        "skill": "science",
+        "difficulty": "hard",
+        "label": "从门外配电箱调暗紫外诱光"
+       }
+      ]
+     }
+    },
+    {
+     "label": "暂不惊动室内存在，退回地下三层岔口",
+     "to": "underground_lift_entry",
+     "minutes": 4
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_bg2_migo_cylinder",
+     "x": 0.42,
+     "y": 0.4,
+     "label": "银色脑缸铭牌",
+     "desc": "铅玻璃窗内靠前的金属圆筒铭牌刻着“09-林克记者”，顶端铜质发声管正随着绿灯闪烁发出微弱规律的摩斯震颤。",
+     "clue": "铅玻璃后09号金属脑缸的摩斯电波脉冲",
+     "requires_tool_tag": "emf",
+     "san_hint": "金属外壳内透出一声极轻的叹息。"
+    }
+   ]
+  },
+  {
+   "id": "migo_cylinder_voice",
+   "title": "09 号金属脑缸的求救",
+   "place": "B3 星外外科密室",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_migo_lab",
+   "mood": "eerie",
+   "sanity_loss": [
+    1,
+    4
+   ],
+   "text": "[[sfx:sanity_drop]] [[amb:echo_carrier]]你刚贴近石台，一尊刻着“09-林克记者”的亮银金属圆筒突然绿灯急闪。接在顶端的黄铜发声器震出一串失真、机械却带着撕心裂肺颤抖的人声：\n\n“有人在外面吗……求求你……不要拔掉我的视觉镜片！马伦切开我的头盖骨时我还醒着……我就在这个铁罐里泡着，听见那些长翅膀的粉红真菌用嗡嗡声商量把我运去冥王星之外的犹格斯……”\n\n金属圆筒随着无形情绪剧烈震颤。那冰冷外壳之下，赫然封存着一颗仍在清醒尖叫的活人头脑！\n\n你盯着 09 号金属圆筒顶端那三支插口——发声铜管正因为内部剧烈情绪波动而发出细碎电流杂音，光学透镜缓缓转动半寸，死死对准了你的眼睛。\n\n“别相信马伦……他在给这些东西画山谷星图……”扬声器里的声音越来越急促，“我的名字是埃德加·林克，阿卡姆晨报调查记者。九个月前我拍到了黑松圣院的冷链车队，醒来就只剩一颗泡在营养液里的脑袋……”",
+   "choices": [
+    {
+     "label": "强压反胃稳定 09 号电源，拷贝磁带并询问他愿求生还是解脱",
+     "to": "migo_cylinder_rescue",
+     "minutes": 6
+    },
+    {
+     "label": "只抄走桌上星外交易清单，趁穹顶怪影未醒立刻退走",
+     "to": "migo_lab_retreat",
+     "minutes": 5
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "〇九号 · 银缸独白",
+    "color_gel": "cold_fluorescent",
+    "match_cut": true
+   },
+   "low_san_alt": "09 号金属圆筒顶端的光学透镜缓缓旋正，红绿指示灯齐齐定格。发声器里的求救声突然停顿两秒，改用一种令你无比熟悉的嗓音——你自己的声音——平稳而疲惫地低问：“你确定站在铁罐外面的是我，还是你？”"
+  },
+  {
+   "id": "migo_cylinder_rescue",
+   "title": "铁罐中的证词",
+   "place": "B3 星外外科密室",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_migo_lab",
+   "mood": "tense",
+   "clue": "09号金属脑缸录音与米-戈星外交易清单",
+   "text": "[[sfx:clue]]你咬紧牙关稳住 09 号圆筒的电压旋钮，用随身磁带录下了他断断续续的控诉：过去三年，马伦将至少九名试图揭露黑松圣院的记者、学者与病患活体摘脑，装入米-戈提供的星外脑缸换取高频共振器与长生原液。\n\n“拿走桌上的白紫凝胶罐……它能烧穿黑木根窟那头巨怪的厚皮。”发声器最后一次轻颤，声音忽然平静下来，“走之前……请替我拧断那根绿色维生阀。别让我离开地球。”\n\n就在你伸手扣住交易清单的瞬间，穹顶阴影里骤然爆出一阵令人牙酸的翅膜高速振响！\n\n冷汗顺着你的脊梁滑进衣领。09 号金属圆筒里传出的那一声“谢谢你”带着非人的电流失真，却又沉重得像一块冷铁压在胸口。你迅速将录满证词的磁带卡进防水袋，同时记死了桌面交易清单上的每一个日期与经手人签名。\n\n就在指尖触到那罐散发白紫微光的凝胶时，头顶石拱猛然垂下一对冰冷的粉灰节肢！",
+   "choices": [
+    {
+     "label": "拧断 09 号维生阀送他最后一程，旋身迎战扑落的米-戈！",
+     "to": "migo_lab_combat",
+     "minutes": 4
+    },
+    {
+     "label": "保留他的维生阀发誓带专家来救，正面迎击苏醒的米-戈！",
+     "to": "migo_lab_combat",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "id": "migo_lab_combat",
+   "title": "犹格斯真菌外科医",
+   "place": "B3 星外外科密室",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_migo_lab",
+   "mood": "danger",
+   "text": "[[bgm:danger]] [[shake]]一只体长近两米的**米-戈**自潮湿石拱扑下！粉灰甲壳像巨型甲壳类昆虫般分节，背生两对在稀薄以太中都能振飞的暗红膜翅，本该是头颅的位置只有一团不断变换颜色的螺旋状肉质菌球。它的前螯举起一具嗡嗡作响的冷光电弧喷枪！\n\n[[sfx:monster_roar]]米-戈在狭小石室内发出令人头皮发麻的嗡鸣，那团螺旋状粉红菌球头颅迅速变幻成刺目紫红，显出星外生物极度的敌意！电弧喷枪的冷白电芒劈啪照亮了十二尊静默的银色脑缸。\n\n切勿被电弧正面命中，利用石台遮挡射界，以精准枪火、近战利刃或秘术痛击其相对脆弱的菌质躯干！",
+   "choices": [
+    {
+     "label": "借石台掩护开火或施放法术，击败星外菌族米-戈！",
+     "combat": {
+      "enemy": {
+       "monster_id": "migo",
+       "name": "米-戈（犹格斯星外外科医）",
+       "hp": 12,
+       "brawl": 48,
+       "dodge": 30,
+       "damage": "1d6+1",
+       "armor": 2
+      },
+      "win": "migo_lab_loot",
+      "lose": "ending_ko_harvested",
+      "flee": "migo_lab_retreat",
+      "flee_skills": [
+       "dodge",
+       "agility",
+       "stealth"
+      ]
+     },
+     "minutes": 10
+    }
+   ]
+  },
+  {
+   "id": "migo_lab_loot",
+   "title": "星外凝胶与铁证",
+   "place": "B3 星外外科密室",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_migo_lab",
+   "mood": "calm",
+   "clue": "09号金属脑缸录音与米-戈星外交易清单",
+   "text": "[[bgm:investigation_tense]] [[sfx:clue]]受创的米-戈在剧烈震颤中骤然崩解，甲壳与粉红菌球短短十秒内便化作一滩散发刺鼻臭氧味的淡紫粘液，彻底蒸发在冷湿石板上。\n\n你从实验台冷槽中拎起那罐沉甸甸的**星外催化火焰凝胶罐**——按 09 号留下的话，这种白紫冷燃剂正是焚毁黑木巨怪厚甲的利器。连同马伦签字的脑缸交接全单与证词磁带，全部收入囊中。\n\n淡紫粘液在冷空气中彻底挥发后，连半片残骸也没留下，只在湿石板上烙出一块淡淡的焦黑印记——若非亲眼目睹，世上绝无人会相信这间密室曾盘踞着来自太阳系边缘的星外外科医。\n\n你把星外催化火焰凝胶罐牢牢卡进腰袋，这罐冷燃白紫烈焰足以烧穿地底黑木根窟最厚实的异界甲壳。",
+   "choices": [
+    {
+     "label": "携带星外催化火焰凝胶罐（投掷 3d6）返回地下三层岔口",
+     "to": "underground_lift_entry",
+     "take": "migo_flame_gel",
+     "minutes": 5
+    },
+    {
+     "label": "暂不更换武器，带着交易清单退回地下三层岔口",
+     "to": "underground_lift_entry",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "id": "migo_lab_retreat",
+   "title": "铅门隔绝嗡鸣",
+   "place": "地下三层石廊",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_migo_lab",
+   "mood": "tense",
+   "clue": "09号金属脑缸录音与米-戈星外交易清单",
+   "text": "你一把拉死沉重的铅皮气密门并拧紧转轮手闸。门后随即传来两记尖锐的甲壳刮擦与高频电流爆鸣，却未能穿透三寸铅层。\n\n虽没来得及取走那罐火焰凝胶，但你大衣内袋里紧攥着的星外脑缸清单与录音碎片，已足够撕碎马伦院长的体面画皮。\n\n铅门外的撞击声持续了七八秒便戛然而止，转而化作一阵高频得刺痛耳膜的低沉嗡鸣，显是那只米-戈正急于检查脑缸与实验台损失。\n\n虽然暂时放弃了外科室里的星外凝胶，但交易清单与 09 号记者的控诉已牢牢握在手中，足以拼出马伦背地里最肮脏的那一环交易。",
+   "choices": [
+    {
+     "label": "平复呼吸，回到地下三层岔口",
+     "to": "underground_lift_entry",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "blackwood_spore_passage",
+   "title": "黑松孢子检修风道",
+   "place": "B3 黑木孢子风道",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_blackwood_altar",
+   "mood": "eerie",
+   "required_tool_tag": "gas_mask",
+   "text": "[[amb:bell_cave]]狭长的岩石风道里翻滚着浓得伸手不见五指的墨绿色湿雾。手电光柱打进去，只能照出亿万颗悬浮旋转的黑松致幻孢子，石壁上爬满像肌腱般微微搏动的漆黑树根。\n\n若无防毒面具过滤呼吸，贸然闯入这条通道必然会被孢子灼伤肺叶并诱发昏眩。\n\n手电光束勉强穿透前方三米墨绿湿雾。风道地面铺着一层松软厚实的黑松腐殖泥，踩上去发出粘腻轻响，两壁盘结的黑木根须表面甚至渗出微温的暗红树液。\n\n越往深处走，空气里的苦涩树脂味越发浓烈，连手电玻璃罩上都迅速蒙起一层细密的黑绿色粉尘。没有完善呼吸防护强闯此地，无异于以肉身硬抗致幻毒瘴。",
+   "choices": [
+    {
+     "label": "【防毒面罩】戴紧双滤罐面罩，稳步穿越黑松孢子风道",
+     "to": "blackwood_altar_cavern",
+     "minutes": 6,
+     "requires_tool_tag": "gas_mask"
+    },
+    {
+     "label": "用湿透的大衣领口死死捂住口鼻，屏息强冲风道",
+     "to": "blackwood_altar_cavern",
+     "minutes": 8,
+     "check": {
+      "skill": "con",
+      "difficulty": "hard",
+      "fail": "blackwood_spore_choke",
+      "pushable": true,
+      "push_fail": "blackwood_spore_choke",
+      "alternatives": [
+       {
+        "skill": "medicine",
+        "difficulty": "hard",
+        "label": "以急促浅呼吸法减少孢子吸入量"
+       }
+      ]
+     }
+    },
+    {
+     "label": "孢子太毒，先退回地下三层岔口（可去黑市药库买防毒面具）",
+     "to": "underground_lift_entry",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "id": "blackwood_spore_choke",
+   "title": "孢子灼肺",
+   "place": "B3 黑木孢子风道",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_blackwood_altar",
+   "mood": "danger",
+   "hp_delta": -2,
+   "text": "[[sfx:hurt]] [[shake]]刚冲过半程，一口冷雾便顺着布料缝隙钻进气管。苦辣树脂味瞬间在肺叶里炸开，你剧烈呛咳着单膝跪地，视野里一闪而过千百只漆黑山羊蹄踏碎枯骨的幻影。\n\n你狠咬舌尖借痛感拉回神智，连滚带爬扑出了风道尽头，大口喘着前窟略微稀薄的湿冷空气。\n\n剧烈的呛咳震得胸骨发痛，眼球血管充血发烫。湿雾中的黑松孢子不仅刺激肺叶，更带着微弱的神经致幻毒性，让石壁上的每一道根影都像扭动的黑色羊角。\n\n你强忍反胃灌下一口冷水压住喉头灼烧，拖着发沉的双腿迈出风道出口。前方火盆摇曳的绿红火光，终于驱散了一丝浓稠孢子雾。",
+   "choices": [
+    {
+     "label": "抹去嘴角苦沫，撑身步入黑木祭坛溶洞",
+     "to": "blackwood_altar_cavern",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "blackwood_altar_cavern",
+   "title": "黑木地底祭坛洞窟",
+   "place": "圣院地基深窟",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_blackwood_altar",
+   "mood": "eerie",
+   "text": "风道豁然开朗，眼前是一座穹顶深不见底的巨大石灰岩溶洞。粗达数人的漆黑松根像巨蟒般贯穿顶壁，紧紧咬合着上方黑松圣院的百年石基。\n\n洞窟中央矗立着一座暗血色巨石祭坛，四周四尊铜绿火盆燃着幽绿与暗红交错的油焰。祭坛正面刻着莎布·尼古拉丝的千子孕育符文，石台凹槽里赫然摆着一枚马伦院长佩戴的暗红火漆血誓印章与沉降剧场的青铜通行钥！\n\n就在你迈步靠近祭坛时，石台后方那棵“最粗的黑松巨树”忽然收紧了根须。\n\n整座石灰岩溶洞大得超乎想象，顶壁垂落的钟乳石早已被漆黑如铁的松根缠绕吞噬，支撑着整座山顶疗养院百年不倒。四尊半人高的铜绿火盆排在血石祭坛四角，燃烧着混入黑松脂的暗红油焰。\n\n祭坛石阶上残留着尚未干涸的暗红蜡泪与牲畜骨灰，显然每隔数日便有邪教徒在此举行丰饶血祭。那把沉降剧场的青铜通行钥就静静躺在血誓印章旁。",
+   "choices": [
+    {
+     "label": "举灯照向祭坛后方挪动的漆黑巨树！",
+     "to": "blackwood_dark_young_rise",
+     "minutes": 4
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_bg2_altar_seal",
+     "x": 0.5,
+     "y": 0.45,
+     "label": "血石凹槽铜钥",
+     "desc": "祭坛凹槽内暗红火漆尚未冷透，马伦私印旁压着一把刻有黄印曲线徽记的青铜通行钥，正对沉降剧场的石门。",
+     "clue": "血石祭坛残留的未冷火漆与剧场钥纹",
+     "requires_tool_tag": "gas_mask",
+     "san_hint": "祭坛背后那棵漆黑巨根微微收紧了一寸。"
+    }
+   ],
+   "low_san_alt": "四尊铜绿火盆的幽绿火光安静下来，洞顶滴落的水珠悬停在离祭坛石面一寸处。祭坛正面那些弯折的羊角符文里，有一道纹路恰好拼出你左手掌心最深的那条生命线。"
+  },
+  {
+   "id": "blackwood_dark_young_rise",
+   "title": "千子之黑山羊幼崽",
+   "place": "黑木地底祭坛洞窟",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_blackwood_altar",
+   "cg": "bg2_cg_dark_young",
+   "mood": "danger",
+   "sanity_loss": [
+    2,
+    6
+   ],
+   "text": "[[cg:bg2_cg_dark_young]] [[bgm:danger]] [[sfx:sanity_drop]] [[shake:strong]] [[flash:red]]\n\n那根本不是树干！整座祭坛后方的粗黑根柱在轰隆碎石声中骤然拔起五米高——一尊活生生的**黑山羊幼崽**展露出了令人窒息的庞大轮廓！\n\n它底部由两对粗壮湿滑、踏裂青石的漆黑偶蹄支撑；布满粗糙树皮状褶皱的躯干上裂开数张滴淌酸腐黑汁的巨口；头顶本该是树冠之处，几十条粗如缆绳、布满吸盘的乌黑触须疯狂抽打着岩柱，在绿红火盆映照下震得整个溶洞簌簌落灰！\n\n[[sfx:monster_roar]]溶洞穹顶震落大片碎石，四尊铜绿火盆的火舌被巨兽站起掀动的恶风压得几乎贴地！酸腐腥苦的黑汁顺着它躯干上裂开的无数巨口淅沥滴落，落在石灰岩上嘶嘶冒出白烟。\n\n这便是森之黑山羊莎布·尼古拉丝的直系幼嗣。马伦借它分泌的黑松孢子控制整座圣院，又以人牲血祭喂养它的根系。此刻它已彻底苏醒，几十条粗黑吸盘触须封死了溶洞大半退路！",
+   "choices": [
+    {
+     "label": "死守火盆阵地，迎战黑山羊幼崽并夺取剧场钥匙！",
+     "to": "altar_dark_young_combat",
+     "minutes": 4
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "千子之母 · 黑木拔根",
+    "color_gel": "crimson_ritual",
+    "match_cut": false
+   }
+  },
+  {
+   "id": "altar_dark_young_combat",
+   "title": "黑木溶洞血战",
+   "place": "黑木地底祭坛洞窟",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_blackwood_altar",
+   "mood": "danger",
+   "text": "[[cg:clear]]黑山羊幼崽扬起黑蹄踏碎石阶，绳索状触须带起恶风横扫而来！寻常子弹打进它坚韧如铁木的皮囊收效甚微，但火焰催化凝胶、猛火油盆与驱动秘术能狠狠灼伤这尊丰饶黑母的幼嗣！\n\n黑山羊幼崽每踏出一步，整座溶洞地砖便跟着剧烈震颤。它漆黑粗糙的树皮状外甲对普通铅弹具有极强韧性，唯有烈火、催化凝胶、火油盆爆燃与驱魔秘术才能撕开它的黑木躯壳。\n\n看准触须挥落的空隙果断出手，拿下血誓印章与剧场青铜钥，截断黑松圣院最深处的地底根脉！",
+   "choices": [
+    {
+     "label": "倾泻火焰、法术或重火力，正面迎击黑山羊幼崽！",
+     "combat": {
+      "enemy": {
+       "monster_id": "dark_young",
+       "name": "黑山羊幼崽（黑木主根守卫）",
+       "hp": 18,
+       "brawl": 55,
+       "dodge": 20,
+       "damage": "1d8+2",
+       "armor": 3
+      },
+      "win": "altar_nexus_severed",
+      "lose": "ending_ko_harvested",
+      "flee": "underground_lift_entry",
+      "flee_skills": [
+       "dodge",
+       "agility",
+       "climb"
+      ]
+     },
+     "minutes": 12
+    },
+    {
+     "label": "射爆祭坛四周四尊铜绿火油盆引燃主根，趁巨怪受创抢走血誓印与钥匙",
+     "to": "altar_nexus_severed",
+     "minutes": 10,
+     "check": {
+      "skill": "firearms",
+      "difficulty": "hard",
+      "fail": "blackwood_spore_choke",
+      "pushable": true,
+      "push_fail": "blackwood_spore_choke",
+      "great": {
+       "to": "altar_nexus_severed",
+       "clue": "黑木祭坛马伦血誓印章与剧场通行钥",
+       "text": "连发精准命中铜油盆焊缝，烈焰瞬间沿干枯黑根窜上穹顶，巨怪惨嚎着被火墙逼退深渊裂隙。"
+      },
+      "alternatives": [
+       {
+        "skill": "throw",
+        "difficulty": "hard",
+        "label": "猛掷油灯与燃烧瓶点燃黑木主根"
+       },
+       {
+        "skill": "occult",
+        "difficulty": "extreme",
+        "label": "以旧印真言截断黑木孕育灵脉"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "altar_nexus_severed",
+   "title": "焦黑的血誓祭坛",
+   "place": "黑木地底祭坛洞窟",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_blackwood_altar",
+   "mood": "tense",
+   "clue": "黑木祭坛马伦血誓印章与剧场通行钥",
+   "text": "[[bgm:investigation_tense]] [[sfx:clue]]白炽烈焰与法术辉光沿着漆黑树皮骤然炸裂！黑山羊幼崽发出震颤岩壁的嘶哑巨嚎，抽搐着拖曳冒烟的触须退入溶洞最深处的地下岩缝，大片黑木主根焦黑崩断。\n\n你在滚烫的血石祭坛凹槽中一把捞出**马伦血誓印章**与那把刻着曲线徽记的**沉降剧场青铜通行钥**。祭坛旁暗盒里还压着一只未开封的**双滤罐防毒呼吸面罩**。\n\n洞顶落石越来越密，礼拜堂地下的终局近在眼前。\n\n熊熊烈焰顺着断裂的黑木主根疯狂倒烧进溶洞深渊，刺鼻焦烟滚滚涌上岩顶。黑山羊幼崽发出一声震耳欲聋的闷吼，庞大的树形身躯在火光中狼狈缩退进黑暗裂谷，短时间内绝无可能再度逼近祭坛。\n\n你擦去脸颊上的焦灰，将马伦血誓印章与沉降剧场青铜通行钥贴身收好。地下三层的最后一道石门，此刻终于对你彻底敞开。",
+   "choices": [
+    {
+     "label": "顺手收起防毒面罩（gas_mask），手持青铜钥直趋沉降黄印剧场",
+     "to": "interlude_lake_hali",
+     "take": "charcoal_gas_mask",
+     "minutes": 6
+    },
+    {
+     "label": "手持青铜通行钥，立刻推开沉降黄印剧场的黑石双门",
+     "to": "interlude_lake_hali",
+     "minutes": 5
+    },
+    {
+     "label": "先退回地下三层岔口补齐米-戈外科室证据",
+     "to": "underground_lift_entry",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "interlude_lake_hali",
+   "title": "里篇 · 哈利湖的倒影",
+   "place": "沉降剧场黑石门前",
+   "chapter": "第三幕：绝壁、停机坪与地下黑木",
+   "art": "bg2_yellow_amphitheater",
+   "mood": "eerie",
+   "sanity_loss": [
+    1,
+    3
+   ],
+   "text": "[[fade:black]] [[bgm:eerie]] [[amb:ferry_fog]] [[hide:all]] [[title:里篇 · 哈利湖的倒影]] [[wait:1.0]] [[sfx:sanity_drop]]\n\n黑石双门向内缓缓旋开的刹那，灰岭峰潮湿的石灰岩与暴雨声统统褪去。你脚下不再是石砖，而是泛着病态苍白微光的死寂湖面——**哈利湖**。\n\n无风的水面倒映着两轮边缘淌血的漆黑太阳；遥远的对岸雾霭中，尖塔林立的失落古城**卡尔克萨**正沿着扭曲的地平线悄然倾覆。一袭破败的赭黄绸袍在湖岸回首，裂纹瓷面后没有眼睛，只有一片旋转的淡金星尘。\n\n冷湿石风猛地拍醒你的眉心。沉降黄印剧场的阶梯石座已在脚下铺开。\n\n幻象持续了不过三次心跳，冷白湖水却真切地浸湿了你的鞋底。你清楚地看见那座倾覆在苍白雾霭中的失落古城——无数违背几何比例的高塔、无风自摆的赭黄长幡，以及双黑日下彻底静止的时间。\n\n那并非普通的幻觉，而是卡尔克萨正顺着打开半寸的门缝向现实世界投下的倒影。若不赶在午夜彻底阻断仪式，整座灰岭峰都将成为倒影的一部分。",
+   "choices": [
+    {
+     "label": "稳住心神，踏入礼拜堂下方的沉降黄印剧场",
+     "to": "amphitheater_entry",
+     "minutes": 4
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "倒影 · 哈利湖畔",
+    "color_gel": "carcosa_ochre",
+    "match_cut": true
+   }
+  },
+  {
+   "id": "amphitheater_entry",
+   "title": "礼拜堂地下沉降黄印剧场",
+   "place": "B3 沉降黄印剧场",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_yellow_amphitheater",
+   "mood": "eerie",
+   "objective": "整合地下证物、直面苍白面具传道者与马伦院长，在双日蚀前打破午夜仪式",
+   "text": "[[hide:all]] [[bgm:eerie]] [[amb:dread]] [[title:第四幕 · 黄印剧场]] [[wait:0.8]]\n\n十二级半圆形暗灰石座逐层沉降，围合出一座直径二十米的赭金色古石舞台。穹顶裂缝高悬于礼拜堂废墟之下，几缕残旧发黑的黄丝帷幔无风自摆，空气中回荡着来自脑缸铜管的低沉共鸣。\n\n舞台中央的石案上摊着一本未删节的古旧剧本，两旁铜架接着从外科室引来的银色共振线缆。阶梯阴影处，身穿破败赭黄礼袍的苍白面具传道者正缓缓回身，维克托·马伦院长则站在高台铜闸前，冷眼俯视你的到来。\n\n沉降石座表面历经数百年风蚀，刻痕模糊却仍能辨出早年异端教团聚会留下的焦黑烛迹。舞台正上方礼拜堂残破的彩色玻璃穹顶早已裂开缝隙，冰冷暴雨顺着缺口垂直滴落，却在距离赭金舞台三米高处被一股无形热流蒸成淡黄薄雾。\n\n十二根银色共振线缆从外科室暗渠一路蜿蜒至此，像蛇群般死死缠住舞台石案。马伦院长与苍白面具传道者一高一低对立在台前，午夜终章的倒计时已近尾声。",
+   "choices": [
+    {
+     "label": "整合米-戈脑缸清单、黑木血誓与残卷，彻底拼出马伦的终极阴谋",
+     "to": "amphitheater_deduce_truth",
+     "minutes": 5,
+     "requires_all": [
+      "09号金属脑缸录音与米-戈星外交易清单",
+      "黑木祭坛马伦血誓印章与剧场通行钥"
+     ],
+     "deduce": "ded_migo_blackwood_pact"
+    },
+    {
+     "label": "走近舞台中央石案，强忍不适勘验摊开的未删节《黄衣之王》第二幕",
+     "to": "amphitheater_act_two",
+     "minutes": 6,
+     "once": true
+    },
+    {
+     "label": "直面赭黄礼袍的苍白面具传道者，试探其虚实与破绽",
+     "to": "amphitheater_herald_parley",
+     "minutes": 8,
+     "repeatable": true
+    },
+    {
+     "label": "越过看台直指高台上的维克托·马伦院长，展开最终对质",
+     "to": "amphitheater_director_confront",
+     "minutes": 8,
+     "repeatable": true
+    },
+    {
+     "label": "暂退黑石门外，返回地下三层岔口重整装备",
+     "to": "underground_lift_entry",
+     "minutes": 5
+    }
+   ],
+   "hotspots": [
+    {
+     "id": "hs_bg2_stage_cable",
+     "x": 0.58,
+     "y": 0.48,
+     "label": "银色共振线缆",
+     "desc": "十二根银色高频线缆从外科室暗渠蜿蜒而上，死死缠住舞台石案铜架，节点处贴着与传道者耳后同款的电极编号。",
+     "clue": "舞台共振铜缆与传道者电极同源编号",
+     "requires_tool_tag": "",
+     "san_hint": ""
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "第四幕 · 无座剧场",
+    "color_gel": "carcosa_ochre",
+    "match_cut": true
+   },
+   "low_san_alt": "十二排半圆形暗灰石座空无一人，可每张石椅扶手上都残留着温热掌汗。舞台正中摊开的未删节剧本并未落墨，你却清楚记得自己在二十分钟前读过终场台词——而且舞台边缘摆着一张写着你名字的导演席木牌。"
+  },
+  {
+   "id": "amphitheater_deduce_truth",
+   "title": "星外共振与黄印锚点",
+   "place": "沉降黄印剧场看台",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_yellow_amphitheater",
+   "mood": "tense",
+   "text": "[[sfx:inference]] [[sfx:clue]]看着舞台铜架上与外科密室完全同源的银色高频线缆，一切终于彻底贯通：马伦向米-戈献出活体大脑，换来的从来不只是延寿药剂，而是眼前这套足以放大精神波动的星外共振阵列。\n\n地底黑山羊幼崽的孢子负责削弱全院生灵的意志防线；米-戈共振器将舞台上诵读的《黄衣之王》第二幕广播至整座山峰；一旦午夜双日星位合拢，整座灰岭峰都将被钉成卡尔克萨降临人间的锚点。\n\n握住这道铁一般的真相，你在对质与仪式中都将占据决定性上风。\n\n三层黑幕至此再无一丝死角：表面上是封闭的高端精神疗养院，地底是米-戈星外脑缸与莎布·尼古拉丝黑木祭坛的邪恶共生，而最核心的舞台则是马伦企图借《黄衣之王》第二幕撬动卡尔克萨的疯狂豪赌。\n\n每一份物证、每一段录音与推论都在你脑海中清晰归位。今晚无论你选择亲手合上裂隙还是带范斯突围，黑松圣院的谎言都已彻底终结。",
+   "choices": [
+    {
+     "label": "进一步将残卷与镇石对照，推演午夜双日蚀逆转锚点之法",
+     "to": "amphitheater_entry",
+     "minutes": 4,
+     "requires_all": [
+      "《黄衣之王》第二幕完整残卷与逆序驱逐祝词",
+      "黑木共振镇石与观测室第二幕尾页",
+      "推论：马伦以米-戈脑缸与黑木孢子支撑黄印降临仪式"
+     ],
+     "deduce": "ded_carcosa_anchor"
+    },
+    {
+     "label": "收起证物，步向舞台中央直面传道者与马伦",
+     "to": "amphitheater_entry",
+     "minutes": 3
+    }
+   ]
+  },
+  {
+   "id": "amphitheater_act_two",
+   "title": "第二幕禁忌真迹",
+   "place": "沉降黄印剧场舞台石案",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_yellow_amphitheater",
+   "mood": "eerie",
+   "sanity_loss": [
+    2,
+    5
+   ],
+   "clue": "舞台真迹校对：确认第二幕终章与脑缸共振阵列的连接点",
+   "text": "[[sfx:sanity_drop]] [[sfx:page_flip_big]] [[flash:white]]你低头扫向石案上那册未删节的赭黄手抄本。墨迹并未干涸，每一行法文台词在视线聚焦的刹那竟然顺着纸纹自行滑移重组。\n\n“卡西露达唱起悲歌，苍白面具滑落于双日之下。”空无一人的十二排石阶看台四周，骤然响起数百个重叠而冰冷的呼吸与轻声合唱。你的耳膜嗡鸣刺痛，却在强行挪开视线的最后一秒，看清了共振铜缆接入剧本镇石的致命节点！\n\n纸页上的赭黄字迹带着畸变的金属光泽，你强迫自己移开视线盯住石案边缘的冷硬石头，才没被那段催眠般的法文韵律拖入意识深渊。\n\n在看清共振铜缆接点的一瞬，你也明白了为什么马伦执意抢夺范斯手里最后两页手稿——没有完整的逆序与终章校频，这套星外放大阵列随时可能失控反噬整座山峰。",
+   "choices": [
+    {
+     "label": "狠掐掌心驱散耳中合唱，退回剧场阶梯迎战真相",
+     "to": "amphitheater_entry",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "amphitheater_herald_parley",
+   "title": "裂纹瓷面后的传道者",
+   "place": "沉降黄印剧场舞台边",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_yellow_amphitheater",
+   "mood": "eerie",
+   "speaker": "苍白面具传道者",
+   "psychology": {
+    "speaker": "苍白面具传道者",
+    "truth": "苍白面具传道者并非真正的神明使者，而是马伦借前任失踪院长干瘪躯壳与米-戈脑缸共振频段拼合操控的肉身傀儡。",
+    "lie_tell": "他声称“黄印只予迷途者安宁”，但每次念到高音元音时，瓷面裂缝下都会渗出暗金浊液，且句尾停顿与外科室 09 号脑缸扬声器的电流杂音完全同步。",
+    "difficulty": "hard",
+    "clue": "心理学破绽：苍白面具传道者实为借脑缸频段驱动的共鸣傀儡"
+   },
+   "text": "[[show:npc_bg2_herald:center]] [[expr:npc_bg2_herald:neutral]]破败的赭黄与炭黑长袍拖过石阶。苍白面具传道者缓缓将那张爬满细密裂纹的瓷面垂下两寸，露出面具后一双过于平静、泛着冷紫与淡金光泽的瞳孔。\n\n“你带着暴雨的寒意而来，外乡人。”他的语调温和得近乎怜悯，却带着一丝微不可察的金属回声，“何必抗拒第二幕？当双日升过哈利湖，一切病痛、遗忘与徒劳的奔走都将归于寂静。脱下无用的执念，看台为你留着前排席位。”\n\n你凝神盯着他微微颤动的瓷面裂纹——一线粘稠暗金液体正顺着下颌缓缓渗下。\n\n苍白面具传道者走下石阶时脚步极轻，破旧赭黄礼袍下摆沾满地底黑泥。细看他垂在身侧的苍白双手，指关节呈现不自然的僵硬微曲，指甲发青，全无活人的血色循环。\n\n每当舞台两侧的共振铜架发出高频电流嗡鸣，他瓷面后的双瞳便随之闪过一圈细微金晕。这具端庄优雅的传道者外壳背后，藏着极其冷酷的真相。",
+   "choices": [
+    {
+     "label": "当众拆穿他语调里的电流杂音与脑缸傀儡本质，震裂剧场催眠力场",
+     "to": "amphitheater_herald_exposed",
+     "minutes": 8,
+     "repeat_text": "传道者的傀儡本质已被你当场揭穿，剧场的低频催眠再也动摇不了你。",
+     "check": {
+      "skill": "psychology",
+      "difficulty": "hard",
+      "fail": "amphitheater_herald_lured",
+      "pushable": true,
+      "push_fail": "amphitheater_herald_lured",
+      "great": {
+       "to": "amphitheater_herald_exposed",
+       "clue": "心理学破绽：苍白面具传道者实为借脑缸频段驱动的共鸣傀儡",
+       "text": "你准确报出了米-戈共振线的延迟节拍，传道者胸口的铜丝应声崩断两根，马伦在高台上脸色骤变！"
+      },
+      "alternatives": [
+       {
+        "skill": "occult",
+        "difficulty": "hard",
+        "label": "以禁忌学识驳斥伪造黄印仪轨"
+       },
+       {
+        "skill": "science",
+        "difficulty": "hard",
+        "label": "指出瓷面回声实为高频扬声器调制"
+       },
+       {
+        "skill": "resolve",
+        "difficulty": "regular",
+        "label": "死守心志冷然拒绝黄印诱惑"
+       }
+      ]
+     }
+    },
+    {
+     "label": "不再听他蛊惑，直接拔出武器或法术向黄衣传道者发起攻击！",
+     "to": "amphitheater_herald_combat",
+     "minutes": 4
+    },
+    {
+     "label": "后退半步，转向高台上的维克托·马伦院长",
+     "to": "amphitheater_director_confront",
+     "minutes": 4
+    }
+   ],
+   "vo": "black_goat_sanatorium/amphitheater_herald_parley_p1",
+   "cinema_cue": {
+    "intertitle": "裂纹瓷面",
+    "color_gel": "carcosa_ochre",
+    "match_cut": false
+   },
+   "low_san_alt": "苍白面具传道者将裂纹瓷面又压低半寸，面具内侧并非血肉或铜丝，而是一块狭窄的旧银镜片。镜片里映出的不是你此刻满身雨渍的脸，而是你安静端坐在第一排观众席上微笑鼓掌的模样。"
+  },
+  {
+   "id": "amphitheater_herald_exposed",
+   "title": "崩裂的瓷面假象",
+   "place": "沉降黄印剧场舞台",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_yellow_amphitheater",
+   "mood": "tense",
+   "speaker": "苍白面具传道者",
+   "clue": "心理学破绽：苍白面具传道者实为借脑缸频段驱动的共鸣傀儡",
+   "text": "[[show:npc_bg2_herald:center]] [[expr:npc_bg2_herald:shock]] [[sfx:clue]] [[shake]]“你根本不是卡尔克萨的使者！”你冷声指向他耳后隐没在衣领中的细银导线，“你不过是马伦拿失踪前任院长的躯壳、接上米-戈脑缸共振器拼出来的提线傀儡！”\n\n瓷面后的瞳孔剧烈收缩，剧场四周原本令人昏沉的低吟猛地一滞！裂纹瓷面啪地崩落半块，露出一张干瘪僵青、布满铜电极针脚的恐怖面孔。传道者发出刺耳的电流嘶啸，周身破败黄绸在异界狂风中骤然暴涨！\n\n[[sfx:psych_ping]]断落的半块瓷面摔在石阶上碎成几片白碴。露出真容的僵青面孔毫无表情，额骨两侧各嵌着一枚与脑缸同款的银色电极接柱，暗金浊液顺着导线滋滋冒烟。\n\n高台上的马伦院长脸色瞬间铁青：“闭嘴！你不配玷污卡尔克萨的回声！”失控的共鸣傀儡彻底舍弃了优雅假象，尖啸着挥起狂舞的赭黄绸刃扑面杀来！",
+   "choices": [
+    {
+     "label": "趁力场动摇，迎战失控的黄衣共鸣化身！",
+     "to": "amphitheater_herald_combat",
+     "minutes": 4
+    },
+    {
+     "label": "先逼向高台，趁马伦惊慌之际夺下总控铜闸",
+     "to": "amphitheater_director_confront",
+     "minutes": 4
+    }
+   ],
+   "vo": "black_goat_sanatorium/amphitheater_herald_exposed_p0"
+  },
+  {
+   "id": "amphitheater_herald_lured",
+   "title": "眼底浮现的黄印",
+   "place": "沉降黄印剧场舞台边",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_yellow_amphitheater",
+   "mood": "danger",
+   "speaker": "苍白面具传道者",
+   "hp_delta": -1,
+   "text": "[[show:npc_bg2_herald:center]] [[expr:npc_bg2_herald:smirk]] [[sfx:hurt]]你试图反驳，却不慎盯着瓷面裂纹后那片旋转的淡金星尘多看了两秒。剧烈的偏头痛像钢针贯入太阳穴，你踉跄后退一步，鼻腔溢出一道温热鼻血。\n\n高台上的马伦冷笑一声，挥手示意传道者动手：“既然不肯入席，便拿你的脑髓去补齐十号圆筒吧。”\n\n脑海里残余的淡金星尘仍在嗡嗡回响，好在你猛咬牙关借鼻血的腥咸强行压住了眩晕。苍白传道者轻轻抬手，破败黄袍无风鼓荡，舞台四周的共振铜缆骤然亮起刺目紫光。\n\n再多说一句都是徒劳。握紧手里的武器与法术，准备在沉降剧场里与这具亵渎死者的共鸣化身拼个你死我活！",
+   "choices": [
+    {
+     "label": "擦去鼻血，立刻迎击扑来的黄衣化身！",
+     "to": "amphitheater_herald_combat",
+     "minutes": 4
+    }
+   ],
+   "vo": "black_goat_sanatorium/amphitheater_herald_lured_p1"
+  },
+  {
+   "id": "amphitheater_director_confront",
+   "title": "高台铜闸前的对质",
+   "place": "沉降黄印剧场高台",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_yellow_amphitheater",
+   "mood": "tense",
+   "speaker": "维克托·马伦院长",
+   "text": "[[show:npc_bg2_director:right]] [[expr:npc_bg2_director:tense]]维克托·马伦院长站在三具闪烁紫光的共振铜闸前，银边眼镜后的眼神终于褪去了前厅那层优雅的文明油彩，只剩偏执学者的冷酷狂热。\n\n“别用凡俗伦理来审判黑松圣院！”他低头抚过掌中倒走的黄铜怀表，“人类在漫长衰老中腐烂成泥，而星外访客与卡尔克萨的王座赐予了跨越肉身边界的阶梯。交出范斯的残卷与镇石，我可以给你一张活命的离山通行证——或者留在这里见证双日升空。”\n\n暴雨透过礼拜堂裂穹顺着高台石柱淌下，打湿了马伦院长一贯一丝不苟的银灰鬓角。他一手紧按共振主闸，另一手仍死死捏着那枚指针不断逆跳的黄铜怀表。\n\n“看看窗外吧，审计官。”马伦的声音在高台回荡，带着孤注一掷的疯狂，“黑松圣院撑过了一百年风雪，今晚终于等来了双日星位。你是要用凡人的枪弹阻挡星海，还是趁早识相退出舞台？”",
+   "choices": [
+    {
+     "label": "亮出脑缸录音与血誓印章，以强硬威吓或口才逼马伦松手断闸",
+     "to": "amphitheater_maren_fled",
+     "minutes": 8,
+     "check": {
+      "skill": "intimidate",
+      "difficulty": "hard",
+      "fail": "amphitheater_herald_combat",
+      "pushable": true,
+      "push_fail": "amphitheater_herald_combat",
+      "great": {
+       "to": "amphitheater_maren_fled",
+       "clue": "马伦仓皇丢下的停机坪总控解锁钥与剧场主闸拉杆",
+       "text": "你的举枪与铁证彻底压垮了马伦的神经，他仓皇撞翻铜闸逃入侧廊，共振阵列瞬间断电大半！"
+      },
+      "alternatives": [
+       {
+        "skill": "persuade",
+        "difficulty": "hard",
+        "label": "点破双日蚀同样会吞噬他自己"
+       },
+       {
+        "skill": "credit_rating",
+        "difficulty": "hard",
+        "label": "亮出足以调动州警与联邦审计的势力背景"
+       },
+       {
+        "skill": "firearms",
+        "difficulty": "regular",
+        "label": "干脆一枪打爆马伦身旁的共振主闸"
+       }
+      ]
+     }
+    },
+    {
+     "label": "废话少说，先彻底解决他身前的黄衣使徒化身！",
+     "to": "amphitheater_herald_combat",
+     "minutes": 4
+    },
+    {
+     "label": "佯装动摇，探听马伦那份“封口密约”的真实条件",
+     "to": "finale_pact_choice",
+     "minutes": 6
+    }
+   ]
+  },
+  {
+   "id": "amphitheater_herald_combat",
+   "title": "黄衣使徒化身死斗",
+   "place": "沉降黄印剧场中央",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_yellow_amphitheater",
+   "mood": "danger",
+   "text": "[[bgm:danger]] [[shake:strong]]苍白传道者彻底撕开外袍，在星外共振电流的强行灌注下化作漂浮半空的**黄衣使徒化身**！破败赭黄长绸像数十柄无形剃刀卷裂石阶，冷紫电弧顺着舞台边缘疯狂炸裂！唯有倾尽火力或高阶驱魔秘术，方能砸碎这具共鸣容器！\n\n[[sfx:monster_roar]] [[sfx:spell_cast]]赭黄绸刃在剧场石柱间劈出成串火星，每一次横扫都裹挟着令人眼晕的淡金电弧！黄衣使徒化身借共振阵列悬于半空，攻势凌厉而刁钻。\n\n优先摧毁它胸前外露的共振电极，或以旧印、驱逐、光箭等秘术直接轰击其脆弱的精神核心，彻底撕碎马伦最后的护身王牌！",
+   "choices": [
+    {
+     "label": "迎着狂舞的赭黄绸刃，与黄衣使徒化身展开最终死斗！",
+     "combat": {
+      "enemy": {
+       "monster_id": "king_in_yellow",
+       "name": "黄衣使徒化身（共鸣傀儡）",
+       "hp": 16,
+       "brawl": 54,
+       "dodge": 34,
+       "damage": "1d8+1",
+       "armor": 2
+      },
+      "win": "amphitheater_maren_fled",
+      "lose": "ending_ko_harvested",
+      "flee": "finale_twin_suns",
+      "flee_skills": [
+       "dodge",
+       "agility",
+       "occult"
+      ]
+     },
+     "minutes": 12
+    }
+   ]
+  },
+  {
+   "id": "amphitheater_maren_fled",
+   "title": "崩溃的共振舞台",
+   "place": "沉降黄印剧场",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_yellow_amphitheater",
+   "mood": "danger",
+   "text": "[[bgm:task_timer]] [[sfx:gunshot]] [[shake]]随着最后一击撕碎瓷面与胸口铜缆，黄衣化身在刺眼金紫电弧中崩塌成一堆焦黑破绸，舞台两侧的星外共振铜架接连炸裂！\n\n[[show:npc_bg2_director:right]] [[expr:npc_bg2_director:shock]]马伦院长尖叫着捂住被飞溅火花烫伤的眼角，跌跌撞撞退向崩塌的北侧逃生梯，怀表摔落石阶发出最后一声脆响。\n\n然而头顶礼拜堂废墟却在剧烈震颤中彻底坍开一道巨口——午夜的狂雨并未熄灭星隙，反而映出了一片令人失语的异界苍穹！\n\n焦黑破绸落地化作冷灰，剧场里那股压迫肺腑的低频嗡鸣终于骤降大半。马伦摔落的黄铜怀表表盖弹开，黑钢分针在最后一阵颤抖中彻底卡死在了十一点五十五分。\n\n你顾不上追捕仓皇逃入崩塌暗梯的马伦——因为失去控制的共振阵列已经在最后三秒将信号打穿了云层，礼拜堂破穹之上，苍穹正发出玻璃崩裂般的巨响！",
+   "choices": [
+    {
+     "label": "冲向坍开的石阶仰望夜空，直面降临灰岭峰的双日蚀！",
+     "to": "finale_twin_suns",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "id": "finale_twin_suns",
+   "title": "灰岭双日蚀",
+   "place": "圣院裂穹剧场之上",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_yellow_amphitheater",
+   "cg": "bg2_cg_carcosa_eclipse",
+   "mood": "danger",
+   "sanity_loss": [
+    2,
+    5
+   ],
+   "text": "[[cg:bg2_cg_carcosa_eclipse]] [[hide:all]] [[bgm:danger]] [[sfx:sanity_drop]] [[shake:strong]] [[flash:white]]\n\n暴雨在灰岭峰正上方硬生生撕出一道直径数百米的圆洞。厚重乌云外没有繁星，也没有冷月——只有**两轮泛着病态苍白日冕的漆黑太阳**，正缓缓滑向彼此重叠的蚀点！\n\n整座山顶的松林同时朝天空拔直树梢，石头地面浮起苍白湖水的虚幻倒影。你耳边响起克拉拉护士长的呼喊、范斯教授的咳嗽，还有步话机里雷诺兹的嘶吼。时间只剩最后十余分钟——是留在此处以驱逐仪式强行合上苍穹裂口，还是携人与证物沿备好的三条退路杀出灰岭？\n\n冷白与病态暗黄交织的奇异光柱直射山顶，所有落向黑松圣院的雨滴都在半空诡异地放缓了速度。远方黑松林发出成片折断的悲鸣，灰岭峰的岩石在双日蚀引力下开始剥落碎裂。\n\n克拉拉扶着范斯教授冲上崩裂的廊口，朝你嘶声大喊：“不能再等了！要么立刻布阵合上那道裂口，要么趁山体彻底错位前马上带教授撤离！”",
+   "choices": [
+    {
+     "label": "咬牙收拢心神，立刻做出最终决断！",
+     "to": "finale_decision_hub",
+     "minutes": 2
+    }
+   ],
+   "cinema_cue": {
+    "intertitle": "双日合蚀 · 午夜终演",
+    "color_gel": "crimson_ritual",
+    "match_cut": true
+   }
+  },
+  {
+   "id": "finale_decision_hub",
+   "title": "四路终局总汇",
+   "place": "灰岭峰顶中枢廊道",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_foyer_hall",
+   "mood": "danger",
+   "objective": "在双日蚀彻底落定前，择定四大终局路线之一（驱逐仪式 / 屋顶包机 / 装甲车冲关 / 绝壁绳降）",
+   "text": "[[cg:clear]] [[bgm:task_timer]] [[amb:bell_wind]]整座黑松圣院在双日引力下发出骨骼错位般的石梁呻吟。克拉拉护士长已扶着虚弱的范斯教授赶到中枢廊口，正焦急地等待你的号令。\n\n此刻你面前铺开着四条截然不同的生路与终局——也可随时点开「撤离方案」面板核对每一条路径的装备与线索条件。最后一步，不容犹豫！\n\n中枢廊道四通八达，此刻每一条通道尽头都映着暴雨与双日交错的奇异冷光：下方沉降剧场是破釜沉舟的驱逐阵眼，屋顶钟楼停机坪回荡着直升机涡轴引擎的待命嘶鸣，西侧车库停着加满油的钢铁装甲救护车，后山绝壁则挂着悄无声息的旧岩钉索道。\n\n检查你一路搜集的线索、特勤工具与残余体力——无论哪一条路，都是你亲手赢来的最终答卷。",
+   "choices": [
+    {
+     "label": "【终局路线四 · 驱逐仪式】携旧印与完整逆序祝词重返剧场，亲手缝合双日裂隙！",
+     "to": "finale_ritual_start",
+     "minutes": 5,
+     "requires_tool_tag": "occult_ward",
+     "requires": "《黄衣之王》第二幕完整残卷与逆序驱逐祝词"
+    },
+    {
+     "label": "【终局路线一 · 屋顶包机】凭军用短波呼通雷诺兹，携教授冲上停机坪强起撤离！",
+     "to": "evac_helipad_launch",
+     "minutes": 5,
+     "requires_tool_tag": "radio",
+     "requires": "屋顶停机坪联络频段与包机暗号"
+    },
+    {
+     "label": "【终局路线二 · 铁甲突围】携撬锁具冲进西侧车库，发动装甲救护车撞断院门！",
+     "to": "evac_van_breakthrough",
+     "minutes": 5,
+     "requires_tool_tag": "lockpick",
+     "requires": "车库装甲救护车备用钥匙位与封锁闸门电路图"
+    },
+    {
+     "label": "【终局路线三 · 绝壁绳降】凭攀岩装具与测绘图，由克拉拉引路沿后山悬崖悄然脱险！",
+     "to": "evac_cliff_descent",
+     "minutes": 5,
+     "requires_tool_tag": "climbing",
+     "requires": "后山峭壁旧岩钉索道测绘图"
+    },
+    {
+     "label": "【应急强突】不顾装备短缺，拼死沿后山悬崖或车库硬闯脱身",
+     "to": "evac_cliff_storm_gust",
+     "minutes": 8
+    },
+    {
+     "label": "走向崩塌侧廊，考虑马伦留下的封口密约与通行证",
+     "to": "finale_pact_choice",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "finale_ritual_start",
+   "title": "逆序驱逐星阵",
+   "place": "沉降黄印剧场舞台中心",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_yellow_amphitheater",
+   "cg": "bg2_cg_carcosa_eclipse",
+   "mood": "danger",
+   "required_tool_tag": "occult_ward",
+   "text": "[[cg:bg2_cg_carcosa_eclipse]] [[bgm:bell_theme]]你没有逃。你让克拉拉护着范斯退守石拱之后，独自踏上震颤欲裂的赭金舞台中心。\n\n旧印护符稳稳压入舞台裂纹正中，黑木共振镇石敲出低沉浑厚的反相音波。你展开《黄衣之王》第二幕完整残卷，顶着头顶双黑日砸下的冷白强压，一字一顿高声倒诵起范斯教授写下的逆序驱逐祝词！\n\n[[sfx:spell_cast]]剧场地面裂开蛛网般的深缝，狂暴的冷风卷着残破黄纸拍打你的面颊。范斯教授在石拱后死死握拳替你默数节拍，古铜旧印在你的掌心滚烫发光，五芒星纹路顺着石砖裂缝急速蔓延成一座耀眼金阵。\n\n黑木共振镇石发出的反相低鸣顶住了双日砸下的精神威压。深吸最后一口冷雨，迎着苍穹念出决定生死的逆序真言！",
+   "choices": [
+    {
+     "label": "灌注全部意志与秘术之力，合拢旧印星芒斩断双日锚点！",
+     "to": "ending_banish_eclipse",
+     "minutes": 8,
+     "repeatable": true,
+     "complete_task": "storm_eclipse_countdown",
+     "check": {
+      "skill": "occult",
+      "difficulty": "regular",
+      "fail": "finale_ritual_backlash",
+      "pushable": true,
+      "push_fail": "finale_ritual_backlash",
+      "great": {
+       "to": "ending_banish_eclipse",
+       "text": "金色旧印星芒如烈日般直贯雷云，双日裂隙应声化作漫天星尘彻底合拢，连带山腹残留黑木根系一并化为冷灰！"
+      },
+      "alternatives": [
+       {
+        "skill": "pow",
+        "difficulty": "regular",
+        "label": "以绝对意志硬抗双日压迫完成倒诵"
+       },
+       {
+        "skill": "cthulhu_mythos",
+        "difficulty": "regular",
+        "label": "精准篡改卡尔克萨音节节拍"
+       },
+       {
+        "skill": "resolve",
+        "difficulty": "regular",
+        "label": "以铁石心志死守星阵阵眼"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "finale_ritual_backlash",
+   "title": "星阵反噬",
+   "place": "沉降黄印剧场舞台中心",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_yellow_amphitheater",
+   "mood": "danger",
+   "hp_delta": -3,
+   "text": "[[cg:clear]] [[sfx:hurt]] [[shake:strong]] [[flash:red]]第三节拉丁逆诵刚出口，双日冷焰猛地反卷而下！护符滚烫如炭，灼穿你的掌心皮肉，冲击波将你狠狠掀翻在石阶上。\n\n但裂隙已被撕偏了半寸——趁最后三分钟，你还能咬牙拼上性命补完最后一句收尾真言，或是立刻转头改走其他三条撤离通道！\n\n焦黑的血顺着掌纹滴在滚烫的旧印护符上，发出滋滋轻响。你单膝撑地剧烈咳嗽，抬头却看见天穹那两轮漆黑太阳的边缘已经开始剧烈抖动——方才那一轮倒诵终究撕裂了仪式的同步节奏！\n\n此刻是拿最后一口气死磕到底完成合印，还是趁裂隙尚未彻底吞没山峰立刻改走撤离退路，全在你一念之间！",
+   "choices": [
+    {
+     "label": "满手焦血爬回阵眼，以最后一口气念完逆序终句！",
+     "to": "ending_banish_eclipse",
+     "minutes": 5,
+     "complete_task": "storm_eclipse_countdown",
+     "check": {
+      "skill": "resolve",
+      "difficulty": "regular",
+      "fail": "ending_timeout_convergence",
+      "alternatives": [
+       {
+        "skill": "luck",
+        "difficulty": "regular",
+        "label": "凭最后一线天命合上星阵"
+       }
+      ]
+     }
+    },
+    {
+     "label": "仪式已不可强求，拉起众人退回廊道改走其他撤离路线！",
+     "to": "finale_decision_hub",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "id": "evac_helipad_launch",
+   "title": "屋顶风暴强起",
+   "place": "圣院屋顶暴风停机坪",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "cg_v5_sanatorium_eclipse",
+   "cg": "cg_v5_sanatorium_eclipse",
+   "mood": "danger",
+   "speaker": "雷诺兹·克劳",
+   "required_tool_tag": "radio",
+   "text": "[[show:npc_bg2_pilot:left]] [[expr:npc_bg2_pilot:tense]] [[bgm:task_timer]] [[amb:bell_wind]]你攥紧短波步话机冲破天台铁门，喊出暗号“黑松折翼”！撕裂雨幕的涡轴引擎轰鸣瞬间由远及近，深灰直升机的强光探照灯劈开浓雾，旋翼卷起狂暴水雾稳稳压近停机坪！\n\n雷诺兹推开舱门吼声盖过雷鸣：“把老教授和证物箱先扔进来！上面那两个见鬼的黑太阳正在拉扯气压，我们只有三十秒离地窗口！”\n\n[[sfx:evac_heli]]暴风雨在旋翼下被搅成翻腾的白墙，雷诺兹探出半个身子拉起范斯教授的手臂一把拽进机舱，克拉拉紧随其后翻身上舱，死死按住那箱贴着封条的脑缸录音与残卷证物。\n\n停机坪边缘的石护栏在双日引力下成块崩飞入雾渊。你抓住结满冰雨的起落滑橇纵身跃入机舱，大吼一声拉上舱门锁扣！",
+   "choices": [
+    {
+     "label": "先推范斯教授与克拉拉入舱，最后跃上滑橇拉紧舱门强行升空！",
+     "to": "evac_helipad_turbulence",
+     "minutes": 5,
+     "complete_task": "helipad_fuel_window"
+    }
+   ]
+  },
+  {
+   "id": "evac_helipad_turbulence",
+   "title": "旋翼冲破雷云",
+   "place": "灰岭峰上空机舱",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_helipad_storm",
+   "mood": "danger",
+   "text": "[[shake:strong]]直升机刚刚拉离停机坪十米，钟楼尖顶骤然轰然垮塌！一股裹挟着黑松孢子与淡黄电弧的上升乱流狠拍机身，敞开的侧舱门剧烈晃动，证物箱险些滑出机舱！\n\n机身猛地朝左侧倾斜近四十度，仪表盘红灯乱闪，雷诺兹青筋暴起死死压住总距杆：“抓紧了！山顶那鬼东西在吸我们的升力！帮我锁死舱门别让证物箱甩出去！”\n\n冷风顺着舱门缝隙灌进机舱，你双手死扣证物箱提手，顶着失重感竭尽全力稳住众人重心冲向雷云缺口！",
+   "choices": [
+    {
+     "label": "死死扣住证物箱并协助雷诺兹稳住机身冲出灰岭风暴眼！",
+     "to": "ending_evac_helipad",
+     "minutes": 6,
+     "complete_task": "storm_eclipse_countdown",
+     "check": {
+      "skill": "agility",
+      "difficulty": "regular",
+      "fail": "ending_evac_helipad",
+      "pushable": true,
+      "push_fail": "ending_evac_helipad",
+      "alternatives": [
+       {
+        "skill": "str",
+        "difficulty": "regular",
+        "label": "凭臂力硬生生拽回证物箱并合死舱门"
+       },
+       {
+        "skill": "pilot",
+        "difficulty": "regular",
+        "label": "报出侧风切变数据协助修正航向"
+       },
+       {
+        "skill": "navigate",
+        "difficulty": "regular",
+        "label": "指明低云缺口避开雷暴中心"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evac_van_breakthrough",
+   "title": "装甲救护车点火",
+   "place": "圣院西侧车库中庭",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_garage_courtyard",
+   "mood": "danger",
+   "required_tool_tag": "lockpick",
+   "text": "[[bgm:task_timer]] [[amb:echo_rain]]你带着范斯教授与克拉拉冲进暴雨车库，飞快取出暗盒备用钥匙拧动点火开关！重型柴油机低吼着苏醒，两道惨白大灯刺穿翻滚的黑松孢子浓雾。\n\n然而通往盘山道的铸铁院门已被粗黑树根死死缠绕，几名失神狂奔的邪教护工正提着铁撬朝车窗扑来！\n\n重型柴油引擎爆发出震耳轰鸣，四只防滑越野胎在湿滑鹅卵石上狠狠刨出白烟。克拉拉反手锁死后排防弹钢门，替范斯教授系紧安全带，车顶防爆铁网瞬间挡下两根砸落的铁撬。\n\n你一手拉下闸机应急跳线开关，一手挂入低速四驱挡，眼神冷硬地盯住前方缠满黑松藤蔓的铸铁院门，一脚将油门踩到底！",
+   "choices": [
+    {
+     "label": "拉下红色备用闸刀，踩死油门驾着装甲救护车硬生生撞碎院门！",
+     "to": "evac_van_roadblock",
+     "minutes": 5
+    }
+   ]
+  },
+  {
+   "id": "evac_van_roadblock",
+   "title": "七号盘山道突围",
+   "place": "灰岭七号盘山公路",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_garage_courtyard",
+   "mood": "danger",
+   "text": "[[sfx:hurt]] [[shake:strong]]钢铁防撞架轰然撞断铸铁链门，藤蔓与火星顺着车顶飞溅！驶出三百米后，一棵被雷劈断的巨型黑松正横倒在泥泞弯道中央，后视镜里大片黑雾紧追不舍！\n\n钢铁防撞架与倒卧的黑松巨干剧烈摩擦，爆出刺目火星！泥泞弯道外侧就是漆黑悬崖，车尾在湿泥里骤然甩出一个惊险弧度，后视镜里翻滚的黑绿孢子雾正像活浪般扑来。\n\n紧握方向盘死死咬住内侧岩壁护坡，利用重型装甲车的自重与马力，硬生生碾碎这最后一道死亡路障！",
+   "choices": [
+    {
+     "label": "猛打方向借护坡冲过倒树缺口，全速杀下灰岭山隘！",
+     "to": "ending_evac_van",
+     "minutes": 6,
+     "complete_task": "storm_eclipse_countdown",
+     "check": {
+      "skill": "drive_auto",
+      "difficulty": "regular",
+      "fail": "ending_evac_van",
+      "pushable": true,
+      "push_fail": "ending_evac_van",
+      "alternatives": [
+       {
+        "skill": "mechanical_repair",
+        "difficulty": "regular",
+        "label": "切入低速四驱强行碾过松枝路障"
+       },
+       {
+        "skill": "firearms",
+        "difficulty": "hard",
+        "label": "探窗轰断阻路的黑木藤索开辟通道"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "evac_cliff_descent",
+   "title": "绝壁雨夜绳降",
+   "place": "后山峭壁锚点",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_cliff_path",
+   "mood": "danger",
+   "speaker": "克拉拉·维斯护士长",
+   "required_tool_tag": "climbing",
+   "text": "[[show:npc_bg2_nurse:left]] [[expr:npc_bg2_nurse:tense]] [[bgm:task_timer]] [[amb:bell_wind]]克拉拉替你掩上后院铁门，将晕厥的范斯教授牢牢绑在背负式救生索上：“主路和天台都已被封死，只有后山这道旧岩钉索道能绕开滑坡带！”\n\n暴雨将花岗岩壁冲刷得滑如冰面，你扣紧八字环与静力主绳，迎着下方深不见底的白色雾渊翻身滑下崖缘。\n\n双日蚀的冷光照在花岗岩峭壁上，让湿漉漉的岩面泛出惨白冷光。你先帮克拉拉扣好双保险下降器，确认范斯教授在救生背带里呼吸平稳，随即亲自断后挂上八字环。\n\n耳边只有狂风呼啸与绳索穿过金属环的沙沙轻响。上方黑松圣院传来的沉闷崩塌声越来越远，下方雾海深处的松林轮廓终于隐约浮现。",
+   "choices": [
+    {
+     "label": "护住范斯教授与证物袋，分段速降至下方避风岩棚！",
+     "to": "evac_cliff_storm_gust",
+     "minutes": 6
+    }
+   ]
+  },
+  {
+   "id": "evac_cliff_storm_gust",
+   "title": "峭壁强风横切",
+   "place": "灰岭峭壁中段岩棚",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_cliff_path",
+   "mood": "danger",
+   "text": "[[shake]]降到半崖时，上方山体震落大片碎石，一股冰冷强风险些把主绳掀离第二枚岩钉！脚下二十米便是山脚松林缓坡，只要咬牙稳住最后一段抓点，便能彻底脱离灰岭死地。\n\n碎石擦着你的耳畔呼啸坠落，砸在下方岩棚上啪啪炸裂。强风把静力主绳吹得像弓弦般绷直，第二枚旧岩钉在岩缝里发出一声令人心惊的脆响！\n\n下方二十米便是厚实的松针缓坡。你咬紧牙关调整重心，凭双腿蹬壁卸力并死锁制动环，拼尽全力带着众人滑过这最后一段生死绝壁！",
+   "choices": [
+    {
+     "label": "双腿蹬壁死锁制动环，带众人滑降落入山脚松林！",
+     "to": "ending_evac_cliff",
+     "minutes": 6,
+     "repeatable": true,
+     "complete_task": "storm_eclipse_countdown",
+     "check": {
+      "skill": "climb",
+      "difficulty": "regular",
+      "fail": "ending_evac_cliff",
+      "pushable": true,
+      "push_fail": "ending_evac_cliff",
+      "alternatives": [
+       {
+        "skill": "str",
+        "difficulty": "regular",
+        "label": "以臂力硬拉主绳稳住落点"
+       },
+       {
+        "skill": "dex",
+        "difficulty": "regular",
+        "label": "灵巧借岩缝卸力滑至松林缓坡"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "finale_pact_choice",
+   "title": "崩塌侧廊的火漆密约",
+   "place": "圣院北侧崩塌廊道",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_foyer_hall",
+   "mood": "eerie",
+   "speaker": "维克托·马伦院长",
+   "text": "[[show:npc_bg2_director:right]] [[expr:npc_bg2_director:smirk]]碎石与冷灰不断自穹顶砸落。维克托·马伦撑着渗血的左肋靠在铁门旁，手里举着一份盖有神秘财团暗红火漆的保密契约，以及一张盖妥封山放行章的秘密通道卡。\n\n“别做无谓的烈士。”他声音沙哑，镜片裂出一道细纹，“把《黄衣之王》残卷与录音投进旁边的焚毁炉，签下你的名字。山脚下会有完好的轿车和足以买下半条街的封口汇票等你——而灰岭峰今晚发生的一切，只是一场普通的山体滑坡。”\n\n北侧侧廊的铁门后隐约可见一条通往半山腰私家车库的完好暗阶，马伦早在多年前就替自己留好了退路。火炉里燃着暗红炭火，足够在十秒内把整本《黄衣之王》残卷与所有脑缸磁带烧成灰烬。\n\n马伦冷笑着将那份暗红火漆契约又往前递了半寸：“范斯活不了几年了，而你还有大好余生。毁掉证据，拿走汇票，今晚你从未到过灰岭峰。”",
+   "choices": [
+    {
+     "label": "沉默地将残卷与磁带投入炉火，接过封口契约与放行卡独自下山",
+     "to": "ending_pact_ash",
+     "minutes": 5,
+     "complete_task": "storm_eclipse_countdown"
+    },
+    {
+     "label": "冷然拒绝这份沾满脑髓与鲜血的契约，转身返回廊道另选终局！",
+     "to": "finale_decision_hub",
+     "minutes": 4
+    }
+   ]
+  },
+  {
+   "id": "ending_banish_eclipse",
+   "title": "终局 · 苍穹合印",
+   "place": "灰岭峰 · 破晓废墟",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_cg_carcosa_eclipse",
+   "ending": "真结局：苍穹合印",
+   "tone": "good",
+   "text": "[[hide:all]] [[cg:clear]] [[bgm:ending_good]] [[amb:echo_morning]] [[flash:white]]\n\n最后一个逆序拉丁音节脱口而出的瞬间，古铜旧印与黑木共振镇石同时发出清越长鸣。一道炽亮如破晓晨曦的金色五芒星弧自沉降剧场直刺云霄，硬生生卡进了两轮漆黑太阳即将重叠的缝隙！\n\n剧场内漫天飞舞的赭黄绸带与星外共振阵列齐齐崩碎成冷白星尘，地底深处传来黑山羊幼崽主根彻底焦枯断裂的沉闷回响。云层重新合拢，冷冽而真实的深秋晨雨浇透了你的额发。\n\n天亮时分，阿卡姆的山地搜救车队终于凿开滑坡抵达山顶。亚瑟·范斯教授在克拉拉护士长的照料下保住了神智与性命，米-戈脑缸清单与圣院黑账悉数封入绝密档案。你站在断壁前远眺散雾的群峰——苍穹已被亲手合上，这一次，哈利湖没能带走人间的一寸土地。\n\n搜救队的担架抬走虚弱却已脱离险境的范斯教授时，老人隔着羊毛毯向你郑重点了点头。克拉拉脱下沾满泥泞与碘伏渍的护士长制服外衣，递给你一杯滚烫的黑咖啡：“这六年里，灰岭峰第一次在天亮时没有起黑雾。”\n\n你在结案卷宗的封底签下日期，将那枚微微发暗的古铜旧印收回内袋。星海之外的凝视或许永远不会真正闭眼，但至少在这座群峰环抱的人间，你亲手替生者合上了门。",
+   "choices": [],
+   "vo": "black_goat_sanatorium/ending_banish_eclipse_p0"
+  },
+  {
+   "id": "ending_evac_helipad",
+   "title": "终局 · 风暴航线",
+   "place": "阿卡姆北境空域 · 黎明",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "cg_v5_sanatorium_eclipse",
+   "cg": "cg_v5_sanatorium_eclipse",
+   "ending": "结局二：风暴航线",
+   "tone": "good",
+   "text": "[[hide:all]] [[cg:clear]] [[bgm:ending_good]] [[amb:echo_morning]]\n\n深灰多用途直升机在雷诺兹·克劳近乎疯狂的拉杆操作下侧倾冲出雷暴眼。你死死扣住装有《黄衣之王》残卷、09 号录音磁带与马伦交易账单的防水箱，透过布满雨痕的舷窗向下望去。\n\n那座孤悬崖顶的哥特钟楼与黑松圣院正缓缓坍入翻涌的灰白浓雾之中，云端那两轮畸变黑影也在失去残卷锚点后悄然黯淡散去。机舱里，虚弱的范斯教授靠在克拉拉肩头沉沉睡去。\n\n四十分钟后，起落架稳稳触上阿卡姆郊区停机坪的湿沥青。雷诺兹摘下耳机吹了声长哨：“这趟买命钱值回票价。”只是几天后的某个深夜，你书房那台关着电源的短波电台，仍极轻地跳出过半秒苍白湖风般的静电杂音。\n\n阿卡姆机场的晨雾冰冷而踏实。警车与特勤调查组迅速接管了防水证物箱，09 号脑缸磁带与米-戈交易账单第一时间被封存移交。尽管黑松圣院主楼在随后的山体滑坡中被深埋地下，马伦的秘密产业链已彻底断绝。\n\n雷诺兹拍了拍你的肩膀，收好尾款支票潇洒离去。你抬头望向渐渐放晴的灰蓝天际，暗自庆幸那一夜在雨檐下替所有人买断了这条风暴航线。",
+   "choices": [],
+   "vo": "black_goat_sanatorium/ending_evac_helipad_p0"
+  },
+  {
+   "id": "ending_evac_van",
+   "title": "终局 · 铁甲破雾",
+   "place": "灰岭七号盘山隘口 · 晨雾",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_garage_courtyard",
+   "ending": "结局三：铁甲破雾",
+   "tone": "neutral",
+   "text": "[[hide:all]] [[cg:clear]] [[bgm:ending_good]] [[amb:echo_rain]]\n\n重型装甲救护车顶着满身黑松藤蔓刮痕与凹陷的车头保险杠，轰鸣着碾碎断枝冲出了七号盘山隘口。车轮终于咬住山脚柏油公路的那一刻，身后的灰岭半山腰轰然发生大面积塌方，彻底截断了上山通道。\n\n你摇下钢网车窗，大口呼吸着没有黑松孢子苦味的冰凉晨风。后排座椅上，范斯教授紧抱着密封证物袋，克拉拉正在替你重新包扎渗血的虎口。\n\n天亮后，州警封锁了整条灰岭山道，马伦的对外冷链转运网连根拔起。但你翻看山体塌方航拍图时很清楚：地底深窟里那片烧不尽的黑木根须，只是暂时蛰伏进了更深的岩层之下。\n\n警笛声与救护车的红蓝顶灯终于在七号公路山脚汇合。那辆浑身刮痕、前防撞架缠满焦黑松根的装甲救护车停在警戒线旁，成为这场深秋山顶异变最冷硬的铁证。\n\n范斯教授在市立医院恢复了稳定意识，你递交的证词与残卷副本足以让州府永久封锁灰岭峰。只是每当深秋冷雨敲打玻璃，你仍会想起山腹溶洞深处那片尚未燃尽的黑木根系。",
+   "choices": [],
+   "vo": "black_goat_sanatorium/ending_evac_van_p0"
+  },
+  {
+   "id": "ending_evac_cliff",
+   "title": "终局 · 绝壁孤绳",
+   "place": "灰岭山脚冷杉林 · 拂晓",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_cliff_path",
+   "ending": "结局四：绝壁孤绳",
+   "tone": "neutral",
+   "text": "[[hide:all]] [[cg:clear]] [[bgm:eerie]] [[amb:bell_forest]]\n\n最后一段静力主绳在头顶崩断时，你与众人刚好重重跌进山脚厚软的湿松针地里。浑身泥浆与划伤让你几乎站不起身，但胸口防水袋里半册焦边残卷与脑缸证词磁带仍完好无损。\n\n晨雾中回望灰岭峰顶，黑松圣院的尖顶已被早降的大雪与浓雾吞没。克拉拉扶起筋疲力尽的范斯教授，三道狼狈的身影沿着林间泥道蹒跚走向远处亮起微光的山脚驿站。\n\n你们活着带出了足以震动学界与警方的一角真相，却也没能亲手斩断山腹里的所有触须。来年雪融之时，或许还会有人听到灰岭钟楼无风自鸣的十三声响。\n\n山脚驿站的煤火烤干了你们湿透的大衣，手掌被岩绳磨破的血痕隐隐作痛。你把抢出的半册残卷与 09 号录音磁带摆在木桌上，透过起雾的窗玻璃远远望向白雪封顶的灰岭。\n\n没有直升机的轰鸣，也没有震动苍穹的合印金光，你们像三名从深渊边缘悄悄爬回人间的幸存者。真相已经带出了一角，而下一次雪融之前，总得有人重返那片黑松林。",
+   "choices": [],
+   "vo": "black_goat_sanatorium/ending_evac_cliff_p0"
+  },
+  {
+   "id": "ending_pact_ash",
+   "title": "终局 · 焦灰密约",
+   "place": "阿卡姆旧寓所 · 深秋雨夜",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_archive_library",
+   "ending": "结局五：焦灰密约",
+   "tone": "bad",
+   "text": "[[hide:all]] [[cg:clear]] [[bgm:ending_bad]] [[amb:echo_rain]]\n\n赭黄稿纸在铁炉里卷曲成灰时，并没冒出黑烟，只散出几缕淡金色的冷光。你收起那份暗红火漆契约，乘马伦安排的秘密通道完好无损地离开了灰岭峰。\n\n三天后，官方报纸用一小块豆腐干版面报道了黑松圣院因泥石流永久闭院的消息；同一天下午，一笔足以让你余生衣食无忧的匿名汇款准时划入你的海外账户。\n\n你搬进了远离山林的临街高楼，却从此再不敢在雨夜看表——每当午夜十一点五十五分到来，你桌案上每一枚机械表的分针，都会准时发出“咔哒”轻响，逆向回跳半格。\n\n银行账单上的数字体面得令人无可挑剔，阿卡姆的秋日阳光依旧准时照进你新租的高层公寓。范斯教授家系收到了一份措辞严谨的意外失踪结案报告，再没人追问黑松圣院的地下三层。\n\n只有你自己知道，书桌抽屉最深处藏着那份暗红火漆契约的副本。而每逢十月底的暴雨夜，窗外霓虹总会短暂泛起一层病态的淡黄，像遥远哈利湖岸照来的冷光。",
+   "choices": [],
+   "vo": "black_goat_sanatorium/ending_pact_ash_p0"
+  },
+  {
+   "id": "ending_timeout_convergence",
+   "title": "终局 · 双日沉峰",
+   "place": "失落之峰 · 哈利湖畔",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_cg_carcosa_eclipse",
+   "ending": "结局六：双日沉峰",
+   "tone": "bad",
+   "text": "[[hide:all]] [[cg:clear]] [[bgm:ending_bad]] [[amb:ferry_fog]] [[sfx:game_over]]\n\n午夜钟楼敲响第十三声时，一切努力都慢了半拍。灰岭峰上空那两轮漆黑太阳轰然合为一体，没有爆炸，也没有崩塌，整座山峰只是在无声的白雾中向侧方滑出了现实的坐标。\n\n暴雨停了。你推开圣院石门，门外不再是黑松林与盘山公路，而是一望无际、苍白无波的死寂湖水。遥远对岸，尖塔林立的异界古城正倒映在湖心。\n\n第二天清晨，进山的巡林员发现灰岭峰顶只剩一片光秃平整的黑色岩坪。黑松圣院、马伦院长、范斯教授以及你，统统在世界地图上失去了踪迹。\n\n礼拜堂废墟的石阶上不再有雨水滴落的声音。怀表、手电、电台统统在同一秒失去电力，唯有舞台中央摊开的第二幕稿纸仍在微弱自燃般散发着苍白黄光。\n\n远方苍白湖面上漂起无声的薄雾，两轮漆黑太阳悬在静止不动的天穹正中。你终于明白为什么那本禁忌剧本从不写明第四幕——因为所有未能逃离的观众，本身就是永恒的布景。",
+   "choices": [],
+   "vo": "black_goat_sanatorium/ending_timeout_convergence_p0"
+  },
+  {
+   "id": "ending_ko_harvested",
+   "title": "终局 · 银缸余识",
+   "place": "B3 星外外科冷库",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_migo_lab",
+   "ending": "败北结局：银缸余识",
+   "tone": "bad",
+   "text": "[[hide:all]] [[cg:clear]] [[bgm:ending_bad]] [[amb:echo_carrier]] [[sfx:game_over]]\n\n重伤令你的视线彻底坠入墨黑。失去知觉前的最后一点残响，是沉重铁撬拖过石阶的声音，以及马伦院长冷淡而惋惜的叹息：“多么敏锐的一颗头脑，留在脆弱肉身里实在浪费。”\n\n不知过了多久，你在剧烈的冰凉中恢复意识。你没有呼吸，没有心跳，也感受不到四肢的存在；唯有前方一块冰冷的光学透镜被旋紧，照出石拱顶下几双缓缓振动的粉红膜翅。\n\n扬声器里传出自己失真发抖的声音。金属圆筒外壁刻着崭新的编号“10”，而启程前往冥王星外黑暗星海的货舱，才刚刚拉开铅门。\n\n冰冷的营养液在金属腔壁内缓慢循环，取代了血液与心跳的节律。你试图高喊、试图抬手，发声器里却只传出一阵毫无起伏的金属电流嗡鸣。\n\n透过圆筒前方狭小的光学透镜，你看见马伦院长戴着白手套缓缓走过石台，满意地替 10 号金属圆筒贴上星际封运标签。黑暗深空中的漫长旅途，才刚刚拉开序幕。",
+   "choices": [],
+   "vo": "black_goat_sanatorium/ending_ko_harvested_p0"
+  },
+  {
+   "id": "ending_mad_carcosa",
+   "title": "终局 · 苍白登台",
+   "place": "沉降黄印剧场舞台",
+   "chapter": "第四幕：黄印剧场与双日蚀终局",
+   "art": "bg2_yellow_amphitheater",
+   "ending": "疯狂结局：苍白登台",
+   "tone": "bad",
+   "text": "[[hide:all]] [[cg:clear]] [[bgm:ending_bad]] [[amb:dread]] [[sfx:sanity_drop]]\n\n理智的最后一根弦悄然绷断后，困扰你整夜的恐惧反而烟消云散。你看清了那些在墙角游走的锐角并不是怪物，而是通往真正王座的礼仪通道。\n\n你从容拾起阶梯上那张爬满细纹的苍白瓷面按在脸上——它竟不需要任何皮带，便温顺地贴合了你的眉骨与脸颊。破败的赭黄长袍披上肩头，轻得像一层湖岸晚雾。\n\n十二排空无一人的石座响起雷鸣般的静默掌声。你微笑着迈向舞台中央，翻开《黄衣之王》第二幕，开始向苍白双日念出永无终场的台词。\n\n不再有暴雨，不再有疼痛，也不再有凡人狭隘的恐惧。你听懂了铜管共振里隐藏的宏伟乐章，看清了黑松根系与苍白湖岸原是一体两面的神圣纹路。\n\n你对着空荡石座优雅欠身，瓷面裂纹下渗出一滴冰冷淡金的泪光。双日高悬于裂穹之上，而你的声音正乘着永不停息的晚风，向每一座沉睡的城市念出第二幕的开场白。",
+   "choices": [],
+   "vo": "black_goat_sanatorium/ending_mad_carcosa_p0"
+  }
+ ],
+ "evidence_docs": [
+  {
+   "id": "doc_yellow_act2",
+   "title": "《黄衣之王·第二幕残卷》",
+   "category": "禁忌典籍",
+   "clue_trigger": "《黄衣之王》第二幕完整残卷与逆序驱逐祝词",
+   "body": "泛黄脆硬的法文线装手抄残页，边角带焦灼水痕。常规灯光下仅见一段描绘苍白哈利湖与无月双日的荒诞舞台提示，场记页脚被范斯教授以颤抖铅笔反复标注：“切忌正读，仅在旧印五芒星阵眼内反序合诵。”",
+   "hidden_note": "【紫外显影】页隙夹层渗出淡金隐墨，完整浮现三段拉丁逆序驱逐终句——配合古铜旧印与黑木共振镇石，可在午夜双日蚀顶点强行逆转卡尔克萨锚点。",
+   "seal_tag": "禁卷 · LAT-09"
+  },
+  {
+   "id": "doc_maren_brain_ledger",
+   "title": "《马伦院长的脑缸编号账本》",
+   "category": "绝密账册",
+   "clue_trigger": "09号金属脑缸录音与米-戈星外交易清单",
+   "body": "黑松圣院私人冷链交接册，登记名目伪装为“高灵敏低温生物制剂”。近五年共计九笔出库记录均盖有维克托·马伦私印，受货方栏空白，仅手写一枚三翼螺旋暗记与液氮恒温换算表。",
+   "hidden_note": "【提灯透视】纸背压痕显现真实对应姓名：09号为阿卡姆晨报失踪记者埃德加·林克；末行用未干红墨新添预排位——“10号预留：404室 亚瑟·范斯”。",
+   "seal_tag": "B3 · 冷库绝密"
+  },
+  {
+   "id": "doc_helipad_weather_wire",
+   "title": "《灰岭峰停机坪气象密电》",
+   "category": "航空电文",
+   "clue_trigger": "屋顶停机坪联络频段与包机暗号",
+   "body": "折叠在油腻烟盒背面的山地航空气象抄件，列明了十月二十九日夜间灰岭风切变预警、结冰高度与备用降落区坐标，末尾由雷诺兹·克劳草草补注一行“暴风眼闭锁前窗口约五十分钟”。",
+   "hidden_note": "【提灯透视】折痕内侧以防水银笔藏写紧急呼叫协议：主频 VHF 123.45 兆赫，二次暗号“黑松折翼”；点亮屋顶双红信标后可触发三十秒强起撤离。",
+   "seal_tag": "空勤 · 123.45"
+  },
+  {
+   "id": "doc_1894_foundation_blue",
+   "title": "《一八九四黑松圣院蓝晒地基图》",
+   "category": "建筑档案",
+   "clue_trigger": "黑松圣院地基百年测绘与米-戈脑缸交接日志",
+   "body": "世纪末绘制的靛蓝色原始工程蓝晒图，地面层清晰标示前厅、东翼隔离病区与西侧车库坡道，但建筑正下方的山腹石灰岩层却被故意用厚黑蜡笔涂盖抹平，仅留出三条垂直维护井口。",
+   "hidden_note": "【紫外显影】蜡层底下浮现隐藏百年地下三层剖面：礼拜堂正下方为直径二十米沉降黄印剧场，东南岩窟连通黑木根系主祭坛，正对双日交蚀星位。",
+   "seal_tag": "一八九四 · 地基"
+  }
+ ],
+ "map_nodes": [
+  {
+   "id": "mn_bg2_gate",
+   "scene_id": "gate_arrival",
+   "label": "灰岭铁门",
+   "x": 0.16,
+   "y": 0.78,
+   "danger": 1,
+   "is_evac": false,
+   "links": [
+    "mn_bg2_foyer",
+    "mn_bg2_apothecary"
+   ]
+  },
+  {
+   "id": "mn_bg2_foyer",
+   "scene_id": "foyer_hall",
+   "label": "哥特前厅",
+   "x": 0.42,
+   "y": 0.66,
+   "danger": 1,
+   "is_evac": false,
+   "links": [
+    "mn_bg2_gate",
+    "mn_bg2_ward",
+    "mn_bg2_library",
+    "mn_bg2_apothecary"
+   ]
+  },
+  {
+   "id": "mn_bg2_ward",
+   "scene_id": "east_wing_corridor",
+   "label": "东翼病区",
+   "x": 0.72,
+   "y": 0.56,
+   "danger": 2,
+   "is_evac": false,
+   "links": [
+    "mn_bg2_foyer",
+    "mn_bg2_library",
+    "mn_bg2_crypt"
+   ]
+  },
+  {
+   "id": "mn_bg2_apothecary",
+   "scene_id": "apothecary_counter",
+   "label": "黑市药库",
+   "x": 0.22,
+   "y": 0.54,
+   "danger": 1,
+   "is_evac": false,
+   "links": [
+    "mn_bg2_gate",
+    "mn_bg2_foyer",
+    "mn_bg2_crypt"
+   ]
+  },
+  {
+   "id": "mn_bg2_library",
+   "scene_id": "archive_library",
+   "label": "环形档案库",
+   "x": 0.48,
+   "y": 0.42,
+   "danger": 2,
+   "is_evac": false,
+   "links": [
+    "mn_bg2_foyer",
+    "mn_bg2_ward",
+    "mn_bg2_helipad"
+   ]
+  },
+  {
+   "id": "mn_bg2_crypt",
+   "scene_id": "underground_lift_entry",
+   "label": "地下脑缸室",
+   "x": 0.3,
+   "y": 0.3,
+   "danger": 3,
+   "is_evac": false,
+   "links": [
+    "mn_bg2_apothecary",
+    "mn_bg2_ward",
+    "mn_bg2_altar"
+   ]
+  },
+  {
+   "id": "mn_bg2_altar",
+   "scene_id": "blackwood_altar_cavern",
+   "label": "黑木祭坛",
+   "x": 0.58,
+   "y": 0.22,
+   "danger": 3,
+   "is_evac": false,
+   "links": [
+    "mn_bg2_crypt"
+   ]
+  },
+  {
+   "id": "mn_bg2_helipad",
+   "scene_id": "helipad_stair_ascent",
+   "label": "屋顶停机坪",
+   "x": 0.8,
+   "y": 0.26,
+   "danger": 3,
+   "is_evac": true,
+   "links": [
+    "mn_bg2_library"
+   ]
+  }
+ ]
+}

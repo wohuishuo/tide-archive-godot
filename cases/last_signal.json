@@ -228,7 +228,60 @@
           "label": "直接去灯塔发停航警告",
           "to": "lantern"
         }
-      ]
+      ],
+      "shop": {
+        "title": "候潮站夜班值守补给柜",
+        "max_tier": "basic",
+        "price_mult": 1.0,
+        "items": [
+          "防风煤油提灯",
+          "加密对讲机",
+          "高空求救信号弹",
+          "尼龙攀岩绳索",
+          "急救包"
+        ]
+      },
+      "bribe": {
+        "contact": "站务员",
+        "cost": 20,
+        "trust": 15,
+        "difficulty": "regular",
+        "clue": "三短为停航，两短一长为西湾改道"
+      },
+      "psychology": {
+        "speaker": "站务员",
+        "difficulty": "regular",
+        "truth": "站务员并非推诿夜班责任，大潮将至与周雁失联让他慌乱失措，日志里确实留有改道暗号线索。",
+        "lie_tell": "他压低嗓音指向半截签字的灯塔日志时手指轻颤，急盼你尽快查清灯语去救周雁。"
+      },
+      "hotspots": [
+        {
+          "id": "hs_ls_tide_sheet",
+          "x": 0.36,
+          "y": 0.32,
+          "label": "门边大潮预警",
+          "desc": "候潮站玻璃门旁贴着卷角潮汐表，十点半栏画着粗红波浪线，说明大潮再过一刻钟就会彻底漫过内堤石阶。",
+          "clue": "",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        },
+        {
+          "id": "hs_ls_salt_log",
+          "x": 0.62,
+          "y": 0.4,
+          "label": "结盐灯塔日志",
+          "desc": "三本厚壳日志封皮结满粗盐粒，十点整那一栏只签了一半墨迹，夹页纸条写着周雁赶往防波门前未及回传信号。",
+          "clue": "",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
+      ],
+      "cinema_cue": {
+        "intertitle": "序幕 · 大潮漫梯之前",
+        "color_gel": "noir_mono",
+        "match_cut": false
+      },
+      "low_san_alt": "十点整的灯塔日志只签了半笔，窗外平流雾里传来的汽笛声隔十二秒响一次，节奏稳得像有人隔海叩击玻璃。"
     },
     {
       "id": "ledger",
@@ -258,6 +311,18 @@
           "label": "把危险航道先报给渡船",
           "to": "lantern"
         }
+      ],
+      "hotspots": [
+        {
+          "id": "hs_ls_rev_stamp",
+          "x": 0.46,
+          "y": 0.38,
+          "label": "修订簿复核章",
+          "desc": "灯语备案表背面盖着清晰的222号红印，墨字注明三短命令停航、两短一长则引导来船改道水稳的西湾避险。",
+          "clue": "三短为停航，两短一长为西湾改道",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
       ]
     },
     {
@@ -279,7 +344,12 @@
           "label": "带着灯语直奔灯塔",
           "to": "lantern"
         }
-      ]
+      ],
+      "cinema_cue": {
+        "intertitle": "两短一长 · 绕开主航道",
+        "color_gel": "cold_fluorescent",
+        "match_cut": false
+      }
     },
     {
       "id": "ledger_stall",
@@ -326,7 +396,24 @@
           "label": "先登塔，让渡船远离堤口",
           "to": "lantern"
         }
-      ]
+      ],
+      "required_tool_tag": [
+        "light",
+        "rope"
+      ],
+      "hotspots": [
+        {
+          "id": "hs_ls_life_ring",
+          "x": 0.38,
+          "y": 0.42,
+          "label": "界桩红绳救圈",
+          "desc": "退潮石堤缺口边垂着一条绷紧的尼龙红绳，界桩上的救生圈已被人抛下维修井，下方黑水隐约传出微弱敲铁声。",
+          "clue": "周雁在西湾维修梯下，手边有救生圈",
+          "requires_tool_tag": "rope",
+          "san_hint": ""
+        }
+      ],
+      "low_san_alt": "铁梯白盐垢在探照灯光下泛冷光；黑水漫过井沿前一瞬，你听见底下回荡的求救喊声先替你喊了一遍「快上去」。"
     },
     {
       "id": "contact",
@@ -344,7 +431,18 @@
           "label": "登塔，将周雁的位置告诉渡船",
           "to": "lantern"
         }
-      ]
+      ],
+      "psychology": {
+        "speaker": "周雁",
+        "difficulty": "regular",
+        "truth": "周雁左腿卡在维修井铁梯下却仍强作镇定，她最担心的是渡船误闯主航道撞礁。",
+        "lie_tell": "她拉紧救生圈红绳喊出「我踩得住」时刻意拉长换气，分明在强忍冻水与腿伤。"
+      },
+      "cinema_cue": {
+        "intertitle": "维修井底 · 救生圈绷紧",
+        "color_gel": "abyss_emerald",
+        "match_cut": true
+      }
     },
     {
       "id": "missed",
@@ -366,7 +464,7 @@
       "id": "lantern",
       "title": "旋转中的白灯",
       "place": "灯塔 · 信号室",
-      "art": "lighthouse",
+      "art": "cg_v5_last_signal",
       "mood": "danger",
       "chapter": "四 · 灯房信号",
       "speaker": "船长",
@@ -396,7 +494,43 @@
           "label": "抄走线图回档案室复查灯语",
           "to": "ledger"
         }
-      ]
+      ],
+      "psychology": {
+        "speaker": "船长",
+        "difficulty": "regular",
+        "truth": "船长在浓雾里难以辨明主航道水深，只要收到准确灯语或停航指令就会立刻执行。",
+        "lie_tell": "电台杂音里船长的嗓音虽嘶哑紧绷，但报位沉稳克制，并无任何隐瞒意图。"
+      },
+      "required_tool_tag": "radio",
+      "hotspots": [
+        {
+          "id": "hs_ls_brass_shutter",
+          "x": 0.44,
+          "y": 0.3,
+          "label": "黄铜遮光手柄",
+          "desc": "旋转透镜齿轮低沉咬合，控制台前黄铜遮光柄磨得发亮，压合节奏可把白光精确切成三短或两短一长的灯语。",
+          "clue": "三短为停航，两短一长为西湾改道",
+          "requires_tool_tag": "flare",
+          "san_hint": ""
+        },
+        {
+          "id": "hs_ls_vhf_radio",
+          "x": 0.66,
+          "y": 0.44,
+          "label": "港务高频电台",
+          "desc": "铁壳电台滋啦吐出电流白噪，船长嘶哑嗓音断断续续穿透浓雾，正急等着灯塔给出进港主航道还是改道的指令。",
+          "clue": "",
+          "requires_tool_tag": "radio",
+          "san_hint": ""
+        }
+      ],
+      "cinema_cue": {
+        "intertitle": "终局 · 白光切进浓雾",
+        "color_gel": "noir_mono",
+        "match_cut": true
+      },
+      "low_san_alt": "透镜电机平稳咬合，每转完一整圈，光柱扫过港外浓雾的尽头，便有一道极高极细的船影安静立在无风处不动。",
+      "cg": "cg_v5_last_signal"
     },
     {
       "id": "west",
@@ -418,7 +552,8 @@
           "label": "让渡船在湾内待命，把失踪消息交给搜救队",
           "to": "held"
         }
-      ]
+      ],
+      "low_san_alt": "两短一长发出后海面寂静了整整十秒；电台杂音里船长应答声落稳，背后螺旋铁梯却传出一声轻得发冷的关门声。"
     },
     {
       "id": "rescue",
@@ -460,5 +595,146 @@
       "choices": []
     }
   ],
-  "music": "investigation_calm"
+  "music": "investigation_calm",
+  "objectives_checklist": [
+    {
+      "id": "ls_obj_code",
+      "title": "在档案室核实停航与西湾改道灯语暗号",
+      "required_clues": [
+        "三短为停航，两短一长为西湾改道"
+      ]
+    },
+    {
+      "id": "ls_obj_zhou",
+      "title": "沿退潮石堤寻获失联的守灯人周雁",
+      "required_clues": [
+        "周雁在西湾维修梯下，手边有救生圈"
+      ]
+    },
+    {
+      "id": "ls_obj_rescue",
+      "title": "登塔发两短一长灯语引导末班渡船入西湾救人",
+      "required_scene": "rescue"
+    }
+  ],
+  "evacuation_options": [
+    {
+      "id": "ls_evac_west_bay",
+      "title": "发射两短一长信号引导末班船入西湾救人",
+      "method": "渡船救援撤离",
+      "scene_id": "rescue",
+      "requires_tool_tag": "flare",
+      "requires_clue": [
+        "三短为停航，两短一长为西湾改道",
+        "周雁在西湾维修梯下，手边有救生圈"
+      ],
+      "description": "以合规改道信号引渡船避开主航道驶入风平水稳的西湾，由船员从维修梯救起周雁。"
+    },
+    {
+      "id": "ls_evac_hold",
+      "title": "通过高频无线电令末班船退守潮口以外待援",
+      "method": "停航避险待援",
+      "scene_id": "held",
+      "requires_tool_tag": "radio",
+      "requires_clue": "三短为停航，两短一长为西湾改道",
+      "description": "反复用无线电播报三短停航口令，确保末班船避开主航道险情并通知港务搜救队。"
+    },
+    {
+      "id": "ls_evac_dark",
+      "title": "拉闸执行黑灯令封港撤离高处",
+      "method": "封港撤离",
+      "scene_id": "dark",
+      "description": "赶在十点半大潮漫过内堤前果断切断主航道白灯，封港避险并撤回候潮站。"
+    }
+  ],
+  "deductions": [
+    {
+      "id": "ls_ded_west_rescue",
+      "title": "两短一长西湾合围救人",
+      "text": "档案室222号修订表证实两短一长可引导末班船绕开主航道驶入西湾，而石堤缺口下周雁正抓着救生圈卡在维修井铁梯边。双线情报合拢后，只需登塔发出西湾改道灯语即可同时保全船只与守灯人。",
+      "requires_all": [
+        "三短为停航，两短一长为西湾改道",
+        "周雁在西湾维修梯下，手边有救生圈"
+      ],
+      "clue": "推论：向末班渡船发送两短一长灯语入西湾，即可避险并救起周雁",
+      "clue_a": "三短为停航，两短一长为西湾改道",
+      "clue_b": "周雁在西湾维修梯下，手边有救生圈",
+      "insight": "修订灯语与周雁落井位置严丝合缝：切勿盲目拉闸熄灯，发送两短一长引渡船进风平水稳的西湾才能人船双全。",
+      "reward_clue": "推论：向末班渡船发送两短一长灯语入西湾，即可避险并救起周雁"
+    }
+  ],
+  "evidence_docs": [
+    {
+      "id": "doc_ls_code",
+      "title": "222号灯语修订表",
+      "category": "港务档案",
+      "clue_trigger": "三短为停航，两短一长为西湾改道",
+      "body": "受潮卷边的修订簿盖着222号复印红章，清清楚楚列出停航三短与西湾改道两短一长的标准闪光时长。",
+      "hidden_note": "提灯斜照页角附注：『西湾退潮水深三米四，平缓无暗礁，可兼作维修井救援停靠点。』",
+      "seal_tag": "灯语铁证"
+    },
+    {
+      "id": "doc_ls_log",
+      "title": "湿透防波门巡检簿",
+      "category": "值守记录",
+      "clue_trigger": "周雁在西湾维修梯下，手边有救生圈",
+      "body": "被海浪浸透的硬壳巡检簿摊在闸门箱边，最后一笔钢笔记录潦草写着「关门减潮」，后续栏目大片空白。",
+      "hidden_note": "紫外光扫过封底水痕，显现周雁仓促留下的标记：『西湾界桩红绳救生圈 · 维修梯底待援。』",
+      "seal_tag": "落井位置"
+    }
+  ],
+  "map_nodes": [
+    {
+      "id": "ls_n_platform",
+      "scene_id": "platform",
+      "label": "雾夜候潮站",
+      "x": 0.22,
+      "y": 0.44,
+      "danger": 1,
+      "is_evac": false,
+      "links": [
+        "ls_n_ledger",
+        "ls_n_causeway"
+      ]
+    },
+    {
+      "id": "ls_n_ledger",
+      "scene_id": "ledger",
+      "label": "灯语档案室",
+      "x": 0.46,
+      "y": 0.26,
+      "danger": 1,
+      "is_evac": false,
+      "links": [
+        "ls_n_platform",
+        "ls_n_lantern"
+      ]
+    },
+    {
+      "id": "ls_n_causeway",
+      "scene_id": "causeway",
+      "label": "西湾石堤井",
+      "x": 0.48,
+      "y": 0.64,
+      "danger": 2,
+      "is_evac": false,
+      "links": [
+        "ls_n_platform",
+        "ls_n_lantern"
+      ]
+    },
+    {
+      "id": "ls_n_lantern",
+      "scene_id": "lantern",
+      "label": "旋转灯房塔",
+      "x": 0.78,
+      "y": 0.36,
+      "danger": 2,
+      "is_evac": true,
+      "links": [
+        "ls_n_ledger",
+        "ls_n_causeway"
+      ]
+    }
+  ]
 }

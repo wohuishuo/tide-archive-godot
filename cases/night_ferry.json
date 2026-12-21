@@ -367,7 +367,11 @@
         "孟海愿意按完整点名撤离"
       ],
       "clue": "三份时间其实同为午夜",
-      "text": "两只私人钟经偏差校正，均与河务台的00:00重合。孟海不必继续等待另一班零点船。"
+      "text": "两只私人钟经偏差校正，均与河务台的00:00重合。孟海不必继续等待另一班零点船。",
+      "clue_a": "陶芬称靠岸时间为23:48",
+      "clue_b": "腕表慢12分驾驶钟快7分电话报时准确",
+      "insight": "慢十二分的售票腕表、快七分的驾驶钟与准确报时电话一并归零——三人争执的靠岸时刻其实全是同一场午夜零点。",
+      "reward_clue": "三份时间其实同为午夜"
     },
     {
       "id": "missing_worker",
@@ -378,7 +382,11 @@
         "钟绳可用安全钩固定"
       ],
       "clue": "结班遗漏了下层缆工",
-      "text": "整点已靠岸却仍不断重复报工，旧今调度均只核乘客，遗漏了尚在下层的缆工。必须以完整工位点名替代空载结班。"
+      "text": "整点已靠岸却仍不断重复报工，旧今调度均只核乘客，遗漏了尚在下层的缆工。必须以完整工位点名替代空载结班。",
+      "clue_a": "调度漏报了下层缆工",
+      "clue_b": "乔平按河务台称靠岸时间为00:00",
+      "insight": "午夜零点河务台下达空载结班令时直接漏掉了下层缆工丁十九，三十九年来末班船一直是在替那个缺名的人等绳。",
+      "reward_clue": "结班遗漏了下层缆工"
     }
   ],
   "scenes": [
@@ -407,7 +415,32 @@
       ],
       "chapter": "序幕 · 河口来客",
       "mood": "tense",
-      "objective": "挑选一件随身装备"
+      "objective": "挑选一件随身装备",
+      "shop": {
+        "title": "夜班司机后备箱应急补给",
+        "max_tier": "basic",
+        "price_mult": 1.0,
+        "items": [
+          "手电筒",
+          "强光战术手电",
+          "加密对讲机",
+          "重型破门撬棍",
+          "高空求救信号弹",
+          "急救包"
+        ]
+      },
+      "hotspots": [
+        {
+          "id": "hs_nf_red_lamp",
+          "x": 0.36,
+          "y": 0.3,
+          "label": "值班窗小红灯",
+          "desc": "值班窗玻璃凝满冷雨，一枚老式红色警示灯在无人看守的台面微弱亮着，灯座底压着雾浦河务台的退回复核单。",
+          "clue": "调度漏报了下层缆工",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
+      ]
     },
     {
       "id": "arrival",
@@ -511,7 +544,35 @@
       ],
       "chapter": "第一章 · 渡务所查证",
       "mood": "tense",
-      "objective": "排查渡务所证词与旧档"
+      "objective": "排查渡务所证词与旧档",
+      "hotspots": [
+        {
+          "id": "hs_nf_enamel_box",
+          "x": 0.42,
+          "y": 0.42,
+          "label": "三只冷搪瓷盒",
+          "desc": "柜台边排着三只早已凉透的搪瓷饭盒，盖沿漆面磕缺了一角，旁边壁钟的分针卡在十二点前反复轻颤。",
+          "clue": "腕表慢12分驾驶钟快7分电话报时准确",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        },
+        {
+          "id": "hs_nf_wet_wire",
+          "x": 0.66,
+          "y": 0.48,
+          "label": "泡水裸露电线",
+          "desc": "沿着门槛渗进来的黑江水正逼近陶芬脚边的旧电线接头，绝缘胶布起泡开裂，水线再涨半寸便会打火跳闸。",
+          "clue": "",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
+      ],
+      "cinema_cue": {
+        "intertitle": "第一章 · 零点以前先对表",
+        "color_gel": "cold_fluorescent",
+        "match_cut": false
+      },
+      "low_san_alt": "墙钟分针始终停在十二点前，可柜台倒影里那三只搪瓷饭盒旁边，正静静多出第四双泡得发白的湿手套。"
     },
     {
       "id": "tao",
@@ -542,7 +603,33 @@
       "chapter": "第一章 · 渡务所查证",
       "mood": "tense",
       "speaker": "陶芬",
-      "objective": "询问陶芬并取得旧票"
+      "objective": "询问陶芬并取得旧票",
+      "psychology": {
+        "speaker": "陶芬",
+        "difficulty": "regular",
+        "truth": "陶芬确实按未校准的旧腕表报出23:48，她紧守抽屉是为了护住牵涉丁十九旧工位的三张残票。",
+        "lie_tell": "提到三张没收钱的旧票时她右手死抵钱盒拉手，视线反复避开脚边泡在水里的电线。",
+        "clue": "三张旧票同属丁十九"
+      },
+      "bribe": {
+        "contact": "tao",
+        "cost": 25,
+        "trust": 20,
+        "difficulty": "regular",
+        "clue": "三张旧票同属丁十九"
+      },
+      "hotspots": [
+        {
+          "id": "hs_nf_old_tickets",
+          "x": 0.5,
+          "y": 0.36,
+          "label": "抽屉三张旧票",
+          "desc": "磨砂玻璃窗台边铁钱盒缝里露出一截褪色硬纸角，红印章下隐约能辨出注销多年的「丁十九」旧工位编号。",
+          "clue": "三张旧票同属丁十九",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
+      ]
     },
     {
       "id": "tao_help",
@@ -826,7 +913,29 @@
       ],
       "chapter": "第二章 · 栈桥与渡船",
       "mood": "tense",
-      "objective": "联系船长巡堤员或查高路"
+      "objective": "联系船长巡堤员或查高路",
+      "hotspots": [
+        {
+          "id": "hs_nf_double_knot",
+          "x": 0.32,
+          "y": 0.38,
+          "label": "双套结应急绳",
+          "desc": "铁桩上的潮湿粗麻绳打着标准双套结，绳端一直垂向上层检修口方向，显然有老水手早备过一条高位退路。",
+          "clue": "上层应急绳可供撤离",
+          "requires_tool_tag": "climbing",
+          "san_hint": ""
+        },
+        {
+          "id": "hs_nf_white_chalk",
+          "x": 0.64,
+          "y": 0.28,
+          "label": "屋顶白线扶梯",
+          "desc": "通向防汛屋顶的铁扶梯横档涂着醒目防水白漆，刻度高于今夜预测满潮线一尺有余，能避开回流封口。",
+          "clue": "屋顶扶梯高于满潮线",
+          "requires_tool_tag": "light",
+          "san_hint": ""
+        }
+      ]
     },
     {
       "id": "high_route",
@@ -934,7 +1043,29 @@
       ],
       "chapter": "第二章 · 栈桥与渡船",
       "mood": "eerie",
-      "objective": "查明船舱异响与安排撤离"
+      "objective": "查明船舱异响与安排撤离",
+      "hotspots": [
+        {
+          "id": "hs_nf_brass_bell",
+          "x": 0.44,
+          "y": 0.32,
+          "label": "驾驶室快走钟",
+          "desc": "黄铜舱壁钟指针比报时台快了整整七分钟，钟面玻璃起雾，椅背搭着一件领口发霉的旧款河务工装。",
+          "clue": "腕表慢12分驾驶钟快7分电话报时准确",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        },
+        {
+          "id": "hs_nf_bypass_valve",
+          "x": 0.62,
+          "y": 0.46,
+          "label": "排气旁路铁阀",
+          "desc": "舱角锈铁管上缠着一圈油布，旁路手轮被人新刷过黄漆，三短一长的排气闷响隔几秒就顺着管壁顶上来。",
+          "clue": "排气旁路能暂时卸掉水门压力",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
+      ]
     },
     {
       "id": "meng",
@@ -957,7 +1088,25 @@
       "chapter": "第二章 · 栈桥与渡船",
       "mood": "eerie",
       "speaker": "孟海",
-      "objective": "安抚孟海并问清靠岸时刻"
+      "objective": "安抚孟海并问清靠岸时刻",
+      "psychology": {
+        "speaker": "孟海",
+        "difficulty": "regular",
+        "truth": "孟海死守驾驶室门轴并非拖延撤离，而是当年起雾放缆遗落下层缆工的旧疚令他不敢先走。",
+        "lie_tell": "谈及三十九年前那声放缆哨时他左手扣紧夹伤门轴，嗓音低沉紧绷，没有半点伪饰。"
+      },
+      "bribe": {
+        "contact": "meng",
+        "cost": 30,
+        "trust": 20,
+        "difficulty": "regular"
+      },
+      "cinema_cue": {
+        "intertitle": "空椅还在替下层留门",
+        "color_gel": "abyss_emerald",
+        "match_cut": true
+      },
+      "low_san_alt": "孟海转过身擦水雾时，驾驶室那把注销三十九年的工装椅自己朝你滑近了半尺，椅背上的工号与你的调派单相同。"
     },
     {
       "id": "meng_help",
@@ -1041,7 +1190,30 @@
       "chapter": "第二章 · 栈桥与渡船",
       "mood": "tense",
       "speaker": "乔平",
-      "objective": "问清零点报时并解困"
+      "objective": "问清零点报时并解困",
+      "psychology": {
+        "speaker": "乔平",
+        "difficulty": "regular",
+        "truth": "乔平报出的00:00来自河务台准确报时，她死拽钟绳是因为水尺反常下跳且钟锤受阻。",
+        "lie_tell": "话筒早变成忙音她仍夹在肩头不肯放下，神情高度戒备却句句属实。"
+      },
+      "hotspots": [
+        {
+          "id": "hs_nf_hook_rope",
+          "x": 0.38,
+          "y": 0.34,
+          "label": "钟绳安全铁钩",
+          "desc": "青铜钟壁淌着冷雨细线，乔平脚边的废缆旁压着一枚完好钢制安全钩，足以在晃动中死锁钟绳腾出双手。",
+          "clue": "钟绳可用安全钩固定",
+          "requires_tool_tag": "",
+          "san_hint": ""
+        }
+      ],
+      "cinema_cue": {
+        "intertitle": "钟锤被水底之手握住",
+        "color_gel": "noir_mono",
+        "match_cut": false
+      }
     },
     {
       "id": "qiao_help",
@@ -1272,13 +1444,26 @@
       "chapter": "第二章 · 栈桥与渡船",
       "mood": "calm",
       "speaker": "河援七",
-      "objective": "回客舱传达接应窗口"
+      "objective": "回客舱传达接应窗口",
+      "required_tool_tag": "radio",
+      "hotspots": [
+        {
+          "id": "hs_nf_rescue_radio",
+          "x": 0.56,
+          "y": 0.36,
+          "label": "河援七手台频",
+          "desc": "老式手持对讲机刻度停在备用救援频道，扬声器里传出清晰的河援七号报位：00:26前守住上层检修口撤离。",
+          "clue": "河援七已确认上层接应",
+          "requires_tool_tag": "radio",
+          "san_hint": ""
+        }
+      ]
     },
     {
       "id": "decision",
       "title": "钟响之前先数人",
       "place": "钟亭与船舱之间",
-      "art": "ferry_bell",
+      "art": "cg_v5_night_ferry",
       "text": "[[hide:all]][[bgm:danger]][[amb:bell_wind]][[sfx:heartbeat]]你站在钟亭与船舱之间被江水淹没的窄廊里，准备在最后时刻定下全员的退路。头顶灯被风吹晃，水花沿着石阶边缘不断冒出白沫。\n\n水已经盖住最下一阶台阶。陶芬守着柜台，孟海守着驾驶门，乔平守着钟绳；每个人都以为另一处还不能空下来。\n\n你需要让三处同时结束夜班。还来得及的话，可以带齐材料再走；也可以先保住活人。若继续与下层的来客周旋，必须承担错过低位接应的代价。\n\n左边是通往防汛坡的高绳，下面铁门里还响着匀速敲击，腕表秒针正一格一格逼近 00:30。\n\n三盏彼此牵绊的灯都在等你开口。救人、带证，还是亲自下底舱查看，全看你这一声号令。",
       "choices": [
         {
@@ -1348,7 +1533,14 @@
       ],
       "chapter": "第三章 · 潮门与撤离",
       "mood": "danger",
-      "objective": "下令全员撤离或入下层"
+      "objective": "下令全员撤离或入下层",
+      "cinema_cue": {
+        "intertitle": "终局 · 拉绳之前先数齐人名",
+        "color_gel": "crimson_ritual",
+        "match_cut": false
+      },
+      "low_san_alt": "雨帘里同时响起三处值班员的声音，只有一处没问你的票数，却隔着黑水把「丁十九」念成了你的姓名。",
+      "cg": "cg_v5_night_ferry"
     },
     {
       "id": "assembly",
@@ -1444,7 +1636,17 @@
       ],
       "chapter": "第三章 · 潮门与撤离",
       "mood": "eerie",
-      "objective": "脱身或终止下层结班循环"
+      "objective": "脱身或终止下层结班循环",
+      "required_tool_tag": [
+        "light",
+        "diving"
+      ],
+      "cinema_cue": {
+        "intertitle": "门后不是江水的高度",
+        "color_gel": "abyss_emerald",
+        "match_cut": true
+      },
+      "low_san_alt": "水梯每往下爬一格，头顶的江水声便退远一分；手电照见铁门背面贴满无数张打过孔的旧船票，票根全写着今天。"
     },
     {
       "id": "resist",
@@ -1609,7 +1811,11 @@
       ],
       "chapter": "第三章 · 潮门与撤离",
       "mood": "tense",
-      "objective": "发信号等待河援七救援"
+      "objective": "发信号等待河援七救援",
+      "required_tool_tag": [
+        "climbing",
+        "flare"
+      ]
     },
     {
       "id": "ending_record",
@@ -1723,5 +1929,158 @@
     "第三章 · 潮门与撤离": "在 00:30 涨潮封门前查明排气旁路与下层回压机关，汇总全部工位点名或独自突围，决定活人与证据的去向。",
     "终章 · 潮落之后": "潮水与黎明定格了今夜的选择：或是带齐人名与复核卷宗上岸，或是留在阀边与雾中等待下一轮退潮。"
   },
-  "music": "investigation_tense"
+  "music": "investigation_tense",
+  "objectives_checklist": [
+    {
+      "id": "nf_obj_times",
+      "title": "核对陶芬、孟海与乔平三名夜班证人的靠岸时刻",
+      "required_clues": [
+        "陶芬称靠岸时间为23:48",
+        "孟海称靠岸时间为00:07",
+        "乔平按河务台称靠岸时间为00:00"
+      ]
+    },
+    {
+      "id": "nf_obj_midnight",
+      "title": "校准三处钟表误差并推导出同为午夜的真相",
+      "required_clues": [
+        "三份时间其实同为午夜"
+      ]
+    },
+    {
+      "id": "nf_obj_missing",
+      "title": "查明三十九年前调度漏报下层缆工的旧案",
+      "required_clues": [
+        "结班遗漏了下层缆工"
+      ]
+    },
+    {
+      "id": "nf_obj_evac",
+      "title": "联系河援七救援艇或勘明屋顶高位撤离路线",
+      "required_clues": [
+        "河援七已确认上层接应"
+      ],
+      "optional": true
+    }
+  ],
+  "evacuation_options": [
+    {
+      "id": "nf_evac_record",
+      "title": "携完整证词与对时推论改写结班令离岸",
+      "method": "全员核销撤离",
+      "scene_id": "ending_record",
+      "requires_clue": [
+        "三份时间其实同为午夜",
+        "结班遗漏了下层缆工"
+      ],
+      "description": "凭完整点名簿与对时结论令三处夜班同时安全结班，人与防水证词一同上岸。"
+    },
+    {
+      "id": "nf_evac_rescue_boat",
+      "title": "呼叫河援七救援艇经上层检修口接走夜班",
+      "method": "救援艇接应",
+      "scene_id": "ending_rescue",
+      "requires_tool_tag": "radio",
+      "requires_clue": "河援七已确认上层接应",
+      "description": "使用加密无线电锁定河援七呼号，赶在00:26回流封口前由上层检修口全员撤离。"
+    },
+    {
+      "id": "nf_evac_roof_flare",
+      "title": "沿防汛屋顶高位扶梯打信号待援",
+      "method": "高处信号撤离",
+      "scene_id": "ending_roof",
+      "requires_tool_tag": "light",
+      "requires_clue": "屋顶扶梯高于满潮线",
+      "description": "携带强光照明沿高于满潮线的屋顶扶梯登上背风平台，持续标定位置等待天亮搜救。"
+    }
+  ],
+  "evidence_docs": [
+    {
+      "id": "doc_nf_tickets",
+      "title": "丁十九三张旧船票",
+      "category": "物证原件",
+      "clue_trigger": "三张旧票同属丁十九",
+      "body": "三张被潮气浸软的硬纸渡票叠在一起，票面价款栏都是空白，只盖着褪色的雾浦河务所圆形日期戳。",
+      "hidden_note": "紫外光扫过红印边缘，叠印的旧字浮出水面：『工位丁十九 · 下层缆工 · 放缆哨响时未在名册划钩。』",
+      "seal_tag": "旧班遗漏"
+    },
+    {
+      "id": "doc_nf_dispatch",
+      "title": "河务台防水调度副本",
+      "category": "值班账证",
+      "clue_trigger": "调度与旧事故的防水副本",
+      "body": "涂蜡油纸封存的夜间结班指令单清晰记着河援七号接应时刻 00:26，却把上层与下层点名栏合并成了一条横线。",
+      "hidden_note": "提灯背光透视显示纸夹层铅笔批注：『腕表慢十二分，驾驶钟快七分，唯有电话报时归零于午夜。』",
+      "seal_tag": "对时核心"
+    }
+  ],
+  "map_nodes": [
+    {
+      "id": "nf_n_office",
+      "scene_id": "office",
+      "label": "渡务所大堂",
+      "x": 0.22,
+      "y": 0.42,
+      "danger": 1,
+      "is_evac": false,
+      "links": [
+        "nf_n_pier",
+        "nf_n_cabin"
+      ]
+    },
+    {
+      "id": "nf_n_pier",
+      "scene_id": "pier",
+      "label": "涨潮栈桥",
+      "x": 0.42,
+      "y": 0.28,
+      "danger": 2,
+      "is_evac": false,
+      "links": [
+        "nf_n_office",
+        "nf_n_bell",
+        "nf_n_roof"
+      ]
+    },
+    {
+      "id": "nf_n_cabin",
+      "scene_id": "cabin",
+      "label": "末班客舱",
+      "x": 0.48,
+      "y": 0.62,
+      "danger": 2,
+      "is_evac": false,
+      "links": [
+        "nf_n_office",
+        "nf_n_bell"
+      ]
+    },
+    {
+      "id": "nf_n_bell",
+      "scene_id": "bell",
+      "label": "河口钟亭",
+      "x": 0.66,
+      "y": 0.46,
+      "danger": 3,
+      "is_evac": false,
+      "links": [
+        "nf_n_pier",
+        "nf_n_cabin",
+        "nf_n_roof"
+      ]
+    },
+    {
+      "id": "nf_n_roof",
+      "scene_id": "roof",
+      "label": "屋顶接应台",
+      "x": 0.82,
+      "y": 0.26,
+      "danger": 1,
+      "is_evac": true,
+      "links": [
+        "nf_n_pier",
+        "nf_n_bell"
+      ]
+    }
+  ]
 }
