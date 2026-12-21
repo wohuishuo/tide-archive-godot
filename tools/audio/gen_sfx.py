@@ -1,4 +1,4 @@
-"""Procedural SFX generator for Tide Archive (29 OGG effects in audio/sfx/)."""
+"""Procedural SFX generator for Tide Archive (35 OGG effects in audio/sfx/)."""
 
 from __future__ import annotations
 
@@ -532,6 +532,203 @@ def sfx_investigated(seed: int = 3029) -> tuple[np.ndarray, int, bool]:
     return buf, 1, True
 
 
+def _coin_ring(dur_s: float, f0: float, rng: np.random.Generator) -> np.ndarray:
+    """Thin silver/brass coin metallic ring with high inharmonic disc modes."""
+    n = int(round(dur_s * SR))
+    t = np.arange(n) / SR
+    ratios = [(1.0, 0.72, 0.085), (1.58, 0.52, 0.062), (2.29, 0.34, 0.044), (3.11, 0.22, 0.028)]
+    sig = np.zeros(n, dtype=np.float64)
+    for ratio, amp, tau in ratios:
+        f = f0 * ratio * float(rng.uniform(0.996, 1.004))
+        if f >= SR * 0.45:
+            continue
+        sig += amp * np.sin(2.0 * np.pi * f * t + float(rng.uniform(0, 6.28))) * np.exp(-t / tau)
+    clink = biquad_df2t(noise_white(n, rng), "bandpass", min(f0 * 1.4, 7200.0), q=3.2) * np.exp(-t / 0.004)
+    return (sig + 0.48 * clink) * np.minimum(1.0, t / 0.0004)
+
+
+def sfx_coin_bribe(seed: int = 3030) -> tuple[np.ndarray, int, bool]:
+    """Crisp cascade of silver/brass coins tossed onto dark mahogany table."""
+    rng = make_rng(seed)
+    dur = 0.78
+    n = int(round(dur * SR))
+    buf = np.zeros((2, n), dtype=np.float64)
+    # Leather pouch rustle
+    pouch_n = int(0.16 * SR)
+    pouch = biquad_sweep(noise_pink(pouch_n, rng), "bandpass", np.linspace(900.0, 2200.0, pouch_n), q=1.5)
+    pouch *= adsr_env(pouch_n, 0.015, 0.04, 0.35, 0.08)
+    place_event(buf, pan_stereo(pouch, -0.15), 0.0, gain=0.28)
+    # Coin clinks with stereo spread and rapid settle bounces
+    hits = [
+        (0.025, 3180.0, -0.28, 0.82),
+        (0.082, 3620.0, 0.22, 0.90),
+        (0.138, 2940.0, -0.10, 0.78),
+        (0.195, 3890.0, 0.30, 0.85),
+        (0.260, 3410.0, -0.18, 0.62),
+        (0.325, 3760.0, 0.14, 0.48),
+        (0.382, 3300.0, 0.04, 0.34),
+    ]
+    for st, f0, pan, gain in hits:
+        place_event(buf, pan_stereo(_coin_ring(0.26, f0, rng), pan), st, gain=gain)
+        place_event(buf, pan_stereo(_wood_tap(0.04, 480.0, rng, 1500.0), pan), st, gain=gain * 0.28)
+    buf = apply_sox_fx(buf, ["reverb", "28", "52", "62", "100", "12", "-3"], "sfx_coin_bribe")
+    return buf, 2, False
+
+
+def sfx_spell_cast(seed: int = 3031) -> tuple[np.ndarray, int, bool]:
+    """Eldritch dark-gothic arcane incantation surge and crystalline release."""
+    rng = make_rng(seed)
+    dur = 1.40
+    n = int(round(dur * SR))
+    t = np.arange(n) / SR
+    buf = np.zeros((2, n), dtype=np.float64)
+    # Swirling arcane whisper vortex sweeping upward into impact at 0.42s
+    swirl = np.stack([noise_pink(n, rng), noise_pink(n, rng)], axis=0)
+    fc_swirl = np.where(t < 0.44, 320.0 + 3400.0 * (t / 0.44) ** 1.6, 3720.0 * np.exp(-(t - 0.44) / 0.42) + 280.0)
+    swirl = biquad_sweep(swirl, "bandpass", fc_swirl, q=3.4)
+    swirl *= adsr_env(n, 0.28, 0.25, 0.42, 0.55)[None, :]
+    buf += swirl * 0.55
+    # Deep ritual bass surge
+    f_sub = 44.0 + 58.0 * np.exp(-np.maximum(t - 0.38, 0.0) / 0.22)
+    sub = osc_sine(f_sub, n) * adsr_env(n, 0.32, 0.20, 0.45, 0.55)
+    place_event(buf, pan_stereo(sub, 0.0), 0.0, gain=0.68)
+    # Eldritch tritone + octave glass/bell harmonic bloom
+    for st, m, pan, g in [
+        (0.10, 62, -0.40, 0.42),
+        (0.24, 68, 0.42, 0.48),
+        (0.38, 74, -0.20, 0.62),
+        (0.41, 80, 0.24, 0.56),
+        (0.44, 86, 0.0, 0.52),
+    ]:
+        place_event(buf, glass_harmonic_note(m, 0.90, rng, vel=0.72, pan=pan), st, gain=g)
+    place_event(buf, bronze_bell_note(50, 0.95, rng, vel=0.65, pan=0.0, distant=True), 0.38, gain=0.52)
+    buf = stereo_widen(buf, 1.32)
+    buf = apply_sox_fx(buf, ["reverb", "66", "55", "88", "100", "24", "-2"], "sfx_spell_cast")
+    return buf, 2, False
+
+
+def sfx_psych_ping(seed: int = 3032) -> tuple[np.ndarray, int, bool]:
+    """Sharp intuitive psychology-check insight ping with crystalline harmonic focus."""
+    rng = make_rng(seed)
+    dur = 0.76
+    n = int(round(dur * SR))
+    t = np.arange(n) / SR
+    buf = np.zeros((2, n), dtype=np.float64)
+    # Brief inward focus breath
+    focus_n = int(0.14 * SR)
+    focus = biquad_sweep(noise_pink(focus_n, rng), "bandpass", np.linspace(550.0, 2200.0, focus_n), q=2.6)
+    focus *= adsr_env(focus_n, 0.04, 0.03, 0.4, 0.05)
+    place_event(buf, pan_stereo(focus, 0.0), 0.0, gain=0.35)
+    # Crisp insight ping (A5 -> E6 -> B6)
+    place_event(buf, glass_harmonic_note(81, 0.62, rng, vel=0.74, pan=-0.18), 0.055, gain=0.72)
+    place_event(buf, fm_rhodes_note(76, 0.56, rng, vel=0.66, pan=0.14), 0.055, gain=0.62)
+    place_event(buf, glass_harmonic_note(88, 0.58, rng, vel=0.68, pan=0.22), 0.135, gain=0.68)
+    # Subtle resonant tactile pulse
+    ping = osc_sine(1760.0, int(0.28 * SR)) * np.exp(-np.arange(int(0.28 * SR)) / (0.065 * SR))
+    place_event(buf, pan_stereo(ping, 0.0), 0.055, gain=0.32)
+    buf = apply_sox_fx(buf, ["reverb", "48", "58", "80", "100", "20", "-2"], "sfx_psych_ping")
+    return buf, 2, False
+
+
+def sfx_evac_heli(seed: int = 3033) -> tuple[np.ndarray, int, bool]:
+    """Evacuation helicopter rotor blade slap, turbine whine, and radio cue."""
+    rng = make_rng(seed)
+    dur = 1.50
+    n = int(round(dur * SR))
+    t = np.arange(n) / SR
+    buf = np.zeros((2, n), dtype=np.float64)
+    # Brief VHF radio squelch cue at start
+    sq_n = int(0.08 * SR)
+    sq_t = np.arange(sq_n) / SR
+    squelch = (
+        0.55 * biquad_df2t(noise_white(sq_n, rng), "bandpass", 2400.0, q=2.2)
+        + 0.45 * np.sin(2.0 * np.pi * 1420.0 * sq_t)
+    ) * adsr_env(sq_n, 0.004, 0.015, 0.5, 0.02)
+    place_event(buf, pan_stereo(squelch, 0.18), 0.01, gain=0.40)
+    # Rotor blade slap (~13.5 Hz accelerating to 15.5 Hz)
+    rotor_phase = 2.0 * np.pi * np.cumsum(np.linspace(12.8, 15.6, n) / SR)
+    chop_env = (0.5 + 0.5 * np.sin(rotor_phase)) ** 2.6
+    blade_air = biquad_sweep(noise_brown(n, rng), "bandpass", np.linspace(140.0, 290.0, n), q=1.1)
+    blade_slap = biquad_sweep(noise_pink(n, rng), "bandpass", np.linspace(480.0, 820.0, n), q=1.4)
+    rotor_sub = osc_sine(np.linspace(54.0, 68.0, n), n) * chop_env
+    master_env = adsr_env(n, 0.24, 0.18, 0.85, 0.36)
+    rotor_sig = (0.75 * blade_air * chop_env + 0.42 * blade_slap * chop_env + 0.52 * rotor_sub) * master_env
+    # Pan slightly from left toward center-right as chopper approaches
+    pan_l = np.sqrt(np.clip(0.5 - 0.35 * np.linspace(-0.7, 0.5, n), 0.05, 0.95))
+    pan_r = np.sqrt(1.0 - pan_l ** 2)
+    buf[0] += rotor_sig * pan_l
+    buf[1] += rotor_sig * pan_r
+    # Jet turbine whine rising underneath
+    turbine = (
+        0.55 * osc_sine(np.linspace(920.0, 1280.0, n), n)
+        + 0.28 * osc_sine(np.linspace(1840.0, 2560.0, n), n)
+    ) * master_env * 0.16
+    buf += pan_stereo(turbine, 0.05)
+    buf = apply_sox_fx(buf, ["reverb", "36", "44", "68", "100", "14", "-3"], "sfx_evac_heli")
+    return buf, 2, False
+
+
+def sfx_skill_up(seed: int = 3034) -> tuple[np.ndarray, int, bool]:
+    """Post-case skill improvement celebratory warm brass-and-Rhodes arpeggio."""
+    rng = make_rng(seed)
+    dur = 1.25
+    n = int(round(dur * SR))
+    buf = np.zeros((2, n), dtype=np.float64)
+    # Ascending D major 9 celebratory motif
+    notes = [
+        (0.00, 62, -0.28, 0.65),
+        (0.075, 66, 0.24, 0.68),
+        (0.15, 69, -0.18, 0.72),
+        (0.225, 74, 0.18, 0.78),
+        (0.30, 76, 0.0, 0.74),
+    ]
+    for st, m, pan, vel in notes:
+        place_event(buf, fm_rhodes_note(m, 0.82, rng, vel=vel, pan=pan), st, gain=0.68)
+        place_event(buf, bronze_bell_note(m + 12, 0.75, rng, vel=vel * 0.55, pan=-pan, distant=False), st + 0.01, gain=0.38)
+    place_event(buf, glass_harmonic_note(86, 0.85, rng, vel=0.58, pan=0.0), 0.30, gain=0.52)
+    # Warm foundation root
+    sub = osc_sine(midi_to_hz(50), int(0.95 * SR)) * adsr_env(int(0.95 * SR), 0.03, 0.25, 0.4, 0.45)
+    place_event(buf, pan_stereo(sub, 0.0), 0.0, gain=0.45)
+    buf = stereo_widen(buf, 1.22)
+    buf = apply_sox_fx(buf, ["reverb", "52", "55", "82", "100", "22", "-2"], "sfx_skill_up")
+    return buf, 2, False
+
+
+def sfx_monster_roar(seed: int = 3035) -> tuple[np.ndarray, int, bool]:
+    """Lovecraftian Mythos monster roar: guttural formant growl + abyssal sub + shriek."""
+    rng = make_rng(seed)
+    dur = 1.38
+    n = int(round(dur * SR))
+    t = np.arange(n) / SR
+    buf = np.zeros((2, n), dtype=np.float64)
+    # Pitch-dropping guttural vocal cord oscillator with harsh FM modulation
+    f_core = 44.0 + 78.0 * np.exp(-t / 0.42) + 9.0 * np.sin(2.0 * np.pi * 19.0 * t)
+    fm_grit = 2.4 * np.sin(2.0 * np.pi * (f_core * 1.47) * t)
+    phase = 2.0 * np.pi * np.cumsum(f_core / SR)
+    vocal = np.tanh(2.1 * (0.62 * osc_saw(f_core, n) + 0.55 * np.sin(phase + fm_grit)))
+    # Dual throat formant filters sweeping down
+    f1 = biquad_sweep(vocal, "bandpass", np.linspace(420.0, 190.0, n), q=2.4)
+    f2 = biquad_sweep(vocal, "bandpass", np.linspace(1120.0, 520.0, n), q=2.8)
+    # Raspy breathy roar layer
+    rasp = biquad_sweep(noise_pink(n, rng), "bandpass", np.linspace(1450.0, 360.0, n), q=1.5)
+    env = adsr_env(n, 0.08, 0.22, 0.72, 0.46)
+    roar_l = (0.72 * f1 + 0.52 * f2 + 0.48 * rasp) * env
+    roar_r = (0.68 * f1 + 0.56 * f2 + 0.44 * biquad_sweep(noise_pink(n, rng), "bandpass", np.linspace(1320.0, 340.0, n), q=1.5)) * env
+    buf[0] += roar_l
+    buf[1] += roar_r
+    # Abyssal sub punch
+    sub = osc_sine(34.0 + 52.0 * np.exp(-t / 0.26), n) * adsr_env(n, 0.05, 0.28, 0.55, 0.45)
+    buf += pan_stereo(sub, 0.0) * 0.65
+    # Unnatural eldritch overtone shriek
+    shriek = osc_saw(np.linspace(640.0, 410.0, n) + 18.0 * np.sin(2.0 * np.pi * 24.0 * t), n)
+    shriek = biquad_sweep(shriek, "bandpass", np.linspace(1900.0, 920.0, n), q=3.6)
+    shriek *= adsr_env(n, 0.12, 0.28, 0.35, 0.45) * 0.28
+    buf += pan_stereo(shriek, 0.12)
+    buf = stereo_widen(buf, 1.28)
+    buf = apply_sox_fx(buf, ["reverb", "62", "42", "84", "100", "22", "-2"], "sfx_monster_roar")
+    return buf, 2, False
+
+
 SFX_LIST = [
     ("ui_hover", sfx_ui_hover, 3001),
     ("ui_click", sfx_ui_click, 3002),
@@ -562,6 +759,12 @@ SFX_LIST = [
     ("menu_open", sfx_menu_open, 3027),
     ("save_ok", sfx_save_ok, 3028),
     ("investigated", sfx_investigated, 3029),
+    ("coin_bribe", sfx_coin_bribe, 3030),
+    ("spell_cast", sfx_spell_cast, 3031),
+    ("psych_ping", sfx_psych_ping, 3032),
+    ("evac_heli", sfx_evac_heli, 3033),
+    ("skill_up", sfx_skill_up, 3034),
+    ("monster_roar", sfx_monster_roar, 3035),
 ]
 
 
