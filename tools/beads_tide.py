@@ -252,6 +252,120 @@ EPICS = [
              "10 案 × 8 路线黄金轨迹 100% 一致，自动化与截图审核全绿。"),
         ],
     },
+    {
+        "key": "E13",
+        "priority": "P0",
+        "title": "[E13] 作弊调试台与一键 JSON 导出",
+        "spec": "openspec/changes/v6-living-world/specs/cheat-console/spec.md",
+        "adr": "openspec/changes/v6-living-world/design.md",
+        "idea": "用户 2026-12-30 原话：“添加一个 cheatconsole 用来调试游戏里各种东西，越详细越好，同时能从这个一键导出来设置 json 啥的，为了方便给你看我调的各种设置等”。",
+        "accept": "TideDebug 非 Shipping 默认启用（-TideCheats 开关支持 RC 包）；8 大分页命令齐全且经 UTideCheatRegistry 统一注册；tide.export/tide.import tide-debug/1 JSON 往返测试通过；使用作弊的存档标记 cheated=true。",
+        "tasks": [
+            ("E13-02", "新增 TideDebug 模块、UTideCheatRegistry 与 UE 控制台 tide.* 命令（含 tide.help）", "P0", ["E13-01"],
+             "tide.help 枚举全部命令、分页、参数与说明；#if !UE_BUILD_SHIPPING 裁剪，支持 -TideCheats。"),
+            ("E13-03", "手机端 UTideDebugConsoleWidget 覆盖层（4 指轻触/左上角长按 2s、搜索/历史/自动补全、≥144px）", "P0", ["E13-02"],
+             "触控目标 >=144px（1080×1920），具备搜索框、滑块/开关、命令历史与自动补全。"),
+            ("E13-04", "实现 Session、Stats、Dice 三大调试分页与对应 tide.* 命令", "P0", ["E13-02"],
+             "覆盖跳场景/选案/撤销/种子/预览后 10 骰/时钟冻结、全属性/无敌/禁掉 SAN/疯狂、指定骰值/必大成功/重播/0.1-2x 慢动作。"),
+            ("E13-05", "实现 Items、Clues/Deductions/Trust、Companions/Shops/Combat 分页与命令", "P0", ["E13-02"],
+             "覆盖按名/标签刷物/年代过滤开关/FX 预览、线索/推论/信任/旗标图、伙伴/商店/补货/遇怪/一击必杀/详细日志。"),
+            ("E13-06", "实现 Visual/Audio、Content QA 分页与命令", "P0", ["E13-02"],
+             "覆盖 UI 图层开关、69 人偶检视器、FX/音频/闪避表、低 SAN 强度、安全区/包围盒叠加、性能 HUD、连拍、不可达/跑线/黄金对照。"),
+            ("E13-07", "实现 tide.export/tide.import（tide-debug/1 JSON、剪贴板、Saved/TideDebug/、Android Download）", "P0", ["E13-02"],
+             "导出含构建/设置/覆写/会话快照/场景/RNG/近 50 日志/UI 图层/近 20 骰/性能；支持文件或剪贴板导入。"),
+            ("E13-08", "编写 Tide.Cheat.* 自动化测试（含 Tide.Cheat.ExportRoundTrip 往返校验）", "P0", ["E13-04", "E13-05", "E13-06", "E13-07"],
+             "ExportRoundTrip 往返一致且全部注册命令可查可执行。"),
+            ("E13-09", "实现存档 cheated=true 持久标记与 UI 小徽章展示", "P0", ["E13-07"],
+             "调用任意作弊命令后保存，存档 JSON 含 cheated=true 并在读档列表与局内显示徽章。"),
+        ],
+    },
+    {
+        "key": "E14",
+        "priority": "P1",
+        "title": "[E14] 活态世界高自由度沙盒",
+        "spec": "openspec/changes/v6-living-world/specs/living-world-freedom/spec.md",
+        "adr": "openspec/changes/v6-living-world/design.md",
+        "idea": "用户 2026-12-30 原话：“让游戏变得像小说里面游戏的模样超级牛自由度很高等”。",
+        "accept": "每案自由漫游街区、≥3 接近动词、NPC 时钟日程/记忆/流言/谎言、热度警觉后果、世界旗标图、≥3 族多结局与向前失败、推理板、潮汐月相与档案官 NG+；自 reef_oath 试点并建立 v6 黄金轨迹。",
+        "tasks": [
+            ("E14-02", "每案自由漫游街区地图（按线索与时间解锁节点）", "P1", ["E14-01", "E12-09"],
+             "地点按线索/时钟动态解锁，非单一线性跳转。"),
+            ("E14-03", "每地点 ≥3 种接近动词（观察/交谈/潜行/强闯/贿赂/调查/道具/施法）", "P1", ["E14-02"],
+             "主要地点均可选择至少 3 种动词并产生差异化消耗与结果。"),
+            ("E14-04", "系统化 NPC（时钟日程、记忆、信任/恐惧/怀疑值、流言传播、说谎与心理学识破）", "P1", ["E14-01", "E14-11"],
+             "NPC 随时间迁移并传播流言，心理学检定可识破谎言。"),
+            ("E14-05", "声响热度、警觉与邪教警戒后果系统", "P1", ["E14-11"],
+             "闹出动静会抬升热度/警戒并改变后续场景。"),
+            ("E14-06", "世界状态旗标图与文本变体驱动", "P1", ["E14-11"],
+             "关键事件写入 WorldState 旗标图并驱动后续对话/场景变体。"),
+            ("E14-07", "多解法 ≥3 族结局与向前失败（重伤/疯狂替代立即死亡）", "P1", ["E14-06"],
+             "含抽身离开/加入邪教/牺牲伙伴等方向，非致命失败优先向前推进。"),
+            ("E14-08", "自由拖拽推理板与错误假说后果", "P1", ["E14-01", "E12-09"],
+             "可拖拽线索组合假说，错误假说触发NPC质疑或时间/信任代价。"),
+            ("E14-09", "时间成本、限时任务与潮汐月相怪物周期联动", "P1", ["E14-11"],
+             "行动消耗分钟，潮汐/月相周期影响怪物强度与事件。"),
+            ("E14-10", "NG+“档案官”跨周目记忆与 Meta 对话", "P2", ["E14-06"],
+             "完成结局后跨周目解锁元知识与角色轮回记忆台词。"),
+            ("E14-11", "纯 C++17 TideRules WorldState/NPC 日程扩展与 v6 黄金轨迹（从 reef_oath 试点）", "P1", ["E14-01", "E12-09"],
+             "脱离编辑器可 CTest 回归，旧 80/80 基线保持不变且新增 v6 黄金轨迹。"),
+        ],
+    },
+    {
+        "key": "E15",
+        "priority": "P1",
+        "title": "[E15] 高级审美与视听圣美",
+        "spec": "openspec/changes/v6-living-world/specs/art-direction-excellence/spec.md",
+        "adr": "openspec/changes/v6-living-world/design.md",
+        "idea": "用户 2026-12-30 原话：“你需要尽量提出各种要求，各种高级审美等”；结合此前暗黑哥特二次元 VTuber 画风、去 AI PPT、1080p+/2K 与视听融合要求。",
+        "accept": "统一美术圣经、五类材质语言与 8pt/3 字阶、主角 100+ 分块物理人偶、深度视差电影层、全物品检视/独立音效、属性外观联动、4 分轨自适应音频与 1080p+ 资产清查。",
+        "tasks": [
+            ("E15-02", "撰写并固化统一美术圣经（色板/参考画风/禁用清单）", "P1", ["E15-01"],
+             "明确暗黑哥特 × 二次元 VTuber 规范并禁用 AI-PPT 样式。"),
+            ("E15-03", "统一 UI 材质语言（黄铜细框/黑曜石玻璃/羊皮纸/火漆/墨迹转场 + 8pt 网格/3 级字阶）", "P1", ["E15-02", "E12-08"],
+             "全站核心面板统一间距、材质与字阶。"),
+            ("E15-04", "主角 100+ 网格分块、发丝衣物物理、视线追踪与怪物专属待机/攻击动画", "P1", ["E15-02", "E12-11"],
+             "主角分块 >=100 并具备物理摆动/视线追踪/口型同步，怪物独立动作。"),
+            ("E15-05", "电影化演出层（Ken Burns、*_dn 深度视差、雨雾烛火、胶片颗粒、低 SAN 色差、墨迹转场）", "P1", ["E15-02", "E12-13"],
+             "复用意导入 *_dn 深度法线图驱动视差并具备完整转场与颗粒氛围。"),
+            ("E15-06", "全物品拾取动画、独立音效与旋转缩放检视视图", "P2", ["E15-02", "E12-13"],
+             "重要道具均可旋转缩放检视并播报专属音效。"),
+            ("E15-07", "属性→外观与 UI 动态联动（伤病绷带、低 SAN 畸变、财富服饰）", "P2", ["E15-03", "E15-04"],
+             "HP/SAN/财富变化实时体现于人偶与界面质感。"),
+            ("E15-08", "自适应音乐 4 分轨交叉淡入、双耳环境音与情感版全中文配音", "P2", ["E15-01", "E12-12"],
+             "exploration/tension/combat/madness 分轨依状态平滑过渡。"),
+            ("E15-09", "全量 1080p+/4K 源资产审计（清除模糊 720 资源）", "P1", ["E15-02"],
+             "主背景与立绘无未处理 720p 模糊资源。"),
+        ],
+    },
+    {
+        "key": "E16",
+        "priority": "P3",
+        "title": "[E16] 离谱脑洞实验室（全独立特性开关）",
+        "spec": "openspec/changes/v6-living-world/specs/wild-ideas/spec.md",
+        "adr": "openspec/changes/v6-living-world/design.md",
+        "idea": "用户 2026-12-30 原话：“一些很离谱的脑洞大开的想法，写进 spec，beads”。",
+        "accept": "全部 9 项创意均以独立默认关闭的 Feature Flag 隔离，仅在开启时生效且不污染主线黄金轨迹。",
+        "tasks": [
+            ("E16-02", "[Flag: wild.phone_sensors] 手机硬件感知（低电量灯暗、夜晚 SAN 加压、摇晃驱散幻觉）", "P3", ["E16-01"],
+             "默认关闭；开启时读取电量/时间/加速度计驱动氛围。"),
+            ("E16-03", "[Flag: wild.san_haptics] 与 SAN 同步的心跳触觉震动", "P3", ["E16-01"],
+             "默认关闭；低 SAN 时按心率节奏触发手机震动。"),
+            ("E16-04", "[Flag: wild.fourth_wall_cult] 第四面墙邪教（VO 频谱隐藏密码解锁隐藏案）", "P3", ["E16-01"],
+             "默认关闭；输入频谱密码解锁彩蛋案件。"),
+            ("E16-05", "[Flag: wild.unreliable_ui] 低 SAN 不可靠 UI（按钮换字、伪选项、正文句中自改）", "P3", ["E16-01"],
+             "默认关闭；低 SAN 触发错位演出但不破坏结算与存档。"),
+            ("E16-06", "[Flag: wild.self_rewriting_archive] 自我改写的档案（特定结局后旧案卷文字微妙变化）", "P3", ["E16-01"],
+             "默认关闭；特定结局旗标触发已读档案文本改写。"),
+            ("E16-07", "[Flag: wild.reverse_dream] 倒叙梦境章节演出", "P3", ["E16-01"],
+             "默认关闭；支持逆时序叙事章节流程。"),
+            ("E16-08", "[Flag: wild.keeper_coop] 双机局域网守秘人（Keeper）协作模式（远期）", "P3", ["E16-01"],
+             "默认关闭；第二台手机可推送实时事件。"),
+            ("E16-09", "[Flag: wild.rumor_gen] 基于世界旗标图的无 AI 程序化流言生成器", "P3", ["E16-01"],
+             "默认关闭；无外部 API，按世界状态组合流言台词。"),
+            ("E16-10", "[Flag: wild.ouija_console] 通关后解锁的叙事内作弊神器（通灵板控制台）", "P3", ["E16-01"],
+             "默认关闭；首通后解锁 lore-safe 趣味覆写界面。"),
+        ],
+    },
 ]
 
 
@@ -382,7 +496,7 @@ def cmd_sync_epics(args: argparse.Namespace) -> None:
         epic_links = f"- Spec: {ep['spec']}\n- ADR: {ep['adr']}\n- 总设计: game_excellence_master_plan.md"
         if ekey not in by_key:
             eid = create_issue(
-                ep["title"], "epic", "P1",
+                ep["title"], "epic", ep.get("priority", "P1"),
                 make_desc(ep["idea"], f"见 {ep['spec']}", ep["accept"], epic_links),
                 labels=f"epic:{ekey.lower()}"
             )
@@ -443,7 +557,7 @@ def cmd_sync_epics(args: argparse.Namespace) -> None:
                 run_bd(["dep", "add", blocked_id, by_key[bk]["id"]], check=False)
 
     if args.update_tasks:
-        for tmd in (TASKS_MD, ROOT / "openspec" / "changes" / "ue59-port" / "tasks.md"):
+        for tmd in (TASKS_MD, ROOT / "openspec" / "changes" / "ue59-port" / "tasks.md", ROOT / "openspec" / "changes" / "v6-living-world" / "tasks.md"):
             if tmd.exists():
                 text = tmd.read_text(encoding="utf-8")
                 def repl(m: re.Match) -> str:
