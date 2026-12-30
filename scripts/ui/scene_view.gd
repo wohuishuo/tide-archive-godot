@@ -75,8 +75,13 @@ var _last_ending_sig := ""
 var _was_in_combat := false
 var _last_sprite_rect := Rect2()
 var _last_monster_rect := Rect2()
+var _dice_theatre_overlay: Control
+var _dice_slot: VBoxContainer
 var _dice_panel: DicePanel
 var _dice_scrim: ColorRect
+var _roll_seq := 0
+var _active_roll_sig := ""
+var _last_story_id := ""
 var _pending_panel: PanelContainer
 var _ending_panel: PanelContainer
 var _combat_view: UiCombatView
@@ -206,6 +211,9 @@ func reset_for_new_session() -> void:
 	_last_action_mode = ""
 	_last_action_overlay_mode = -1
 	_last_compact_mode = -1
+	_roll_seq = 0
+	_active_roll_sig = ""
+	_last_story_id = ""
 	_was_in_combat = false
 	_last_speaking_sent = false
 	_last_vo_amp_sent = -1.0
@@ -260,8 +268,8 @@ func clear_scene() -> void:
 		_top_banner_stack.visible = false
 	if is_instance_valid(_dice_panel):
 		_dice_panel.visible = false
-	if is_instance_valid(_dice_scrim):
-		_dice_scrim.visible = false
+	_active_roll_sig = ""
+	_sync_dice_scrim()
 	if is_instance_valid(_pending_panel):
 		_pending_panel.visible = false
 		_clear_container(_pending_panel)
@@ -282,7 +290,7 @@ func has_active_intertitle() -> bool:
 	return is_instance_valid(_cinema_director) and _cinema_director.has_method("is_intertitle_active") and bool(_cinema_director.call("is_intertitle_active"))
 
 
-func _teardown_transient_scene_overlays() -> void:
+func _teardown_transient_scene_overlays(hide_dice: bool = true) -> void:
 	if is_instance_valid(_auto_timer):
 		_auto_timer.stop()
 	if is_instance_valid(_skip_timer):
@@ -294,10 +302,11 @@ func _teardown_transient_scene_overlays() -> void:
 	hide_cg(false, false)
 	if is_instance_valid(_hotspot_layer) and _hotspot_layer.has_method("hide_card"):
 		_hotspot_layer.call("hide_card")
-	if is_instance_valid(_dice_panel):
-		_dice_panel.visible = false
-	if is_instance_valid(_dice_scrim):
-		_dice_scrim.visible = false
+	if hide_dice:
+		if is_instance_valid(_dice_panel):
+			_dice_panel.visible = false
+		_active_roll_sig = ""
+		_sync_dice_scrim()
 
 
 func _close_stage_overlays() -> void:
@@ -490,11 +499,15 @@ func refresh(animate_roll: bool = false) -> void:
 	]
 	var is_new_beat := scene_sig != _last_scene_sig
 	var scene_changed := session.scene_id != _last_scene_id
+	var story_id := str(story.get("id", ""))
+	var story_changed := (not _last_story_id.is_empty()) and story_id != _last_story_id
 	_last_scene_sig = scene_sig
 	_last_scene_id = session.scene_id
+	_last_story_id = story_id
 
 	if scene_changed:
-		_teardown_transient_scene_overlays()
+		var keep_dice_for_new_roll := animate_roll and (not story_changed) and (not session.last_result.is_empty())
+		_teardown_transient_scene_overlays(not keep_dice_for_new_roll)
 
 	_hud.refresh(session)
 	_refresh_art_stage(story, scene, session, motion, fx_tier, is_new_beat, scene_changed)
@@ -791,19 +804,54 @@ func _ensure_built() -> void:
 	_action_col.add_theme_constant_override("separation", 10)
 	_action_scroll.add_child(_action_col)
 
+	# Standalone top-level DiceTheatreOverlay (z=16, never reparented, never hidden by _choice_overlay).
+	_dice_theatre_overlay = Control.new()
+	_dice_theatre_overlay.name = "DiceTheatreOverlay"
+	_dice_theatre_overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_dice_theatre_overlay.z_index = 16
+	_dice_theatre_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_dice_theatre_overlay.visible = false
+	_dice_theatre_overlay.gui_input.connect(_on_dice_overlay_gui_input)
+	add_child(_dice_theatre_overlay)
+
 	_dice_scrim = ColorRect.new()
+	_dice_scrim.name = "DiceTheatreScrim"
 	_dice_scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_dice_scrim.color = Color(0.051, 0.047, 0.078, 0.62)
+	_dice_scrim.color = Color(0.051, 0.047, 0.078, 0.64)
 	_dice_scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_dice_scrim.visible = false
-	_middle_stage.add_child(_dice_scrim)
-	_middle_stage.move_child(_dice_scrim, _action_overlay.get_index())
+	_dice_theatre_overlay.add_child(_dice_scrim)
+
+	var dice_margin := MarginContainer.new()
+	dice_margin.name = "DiceTheatreMargin"
+	dice_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	dice_margin.add_theme_constant_override("margin_left", 24)
+	dice_margin.add_theme_constant_override("margin_right", 24)
+	dice_margin.add_theme_constant_override("margin_top", 16)
+	dice_margin.add_theme_constant_override("margin_bottom", 16)
+	dice_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_dice_theatre_overlay.add_child(dice_margin)
+
+	var dice_center := CenterContainer.new()
+	dice_center.name = "DiceTheatreCenter"
+	dice_center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dice_center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	dice_center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dice_margin.add_child(dice_center)
+
+	_dice_slot = VBoxContainer.new()
+	_dice_slot.name = "DiceTheatreSlot"
+	_dice_slot.alignment = BoxContainer.ALIGNMENT_CENTER
+	_dice_slot.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	_dice_slot.custom_minimum_size.x = 560.0
+	_dice_slot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	dice_center.add_child(_dice_slot)
 
 	_dice_panel = DicePanel.new()
 	_dice_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_dice_panel.visible = false
 	_dice_panel.visibility_changed.connect(_sync_dice_scrim)
-	_action_col.add_child(_dice_panel)
+	_dice_slot.add_child(_dice_panel)
 
 	_pending_panel = PanelContainer.new()
 	_pending_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1000,6 +1048,10 @@ func _update_layout() -> void:
 		_monster_stage.position = next_monster_rect.position
 		_monster_stage.size = next_monster_rect.size
 
+	if is_instance_valid(_dice_slot):
+		var target_dice_w := clampf(col_w - side_m * 2.0, 320.0, minf(640.0, view_size.x - side_m * 2.0))
+		if not is_equal_approx(_dice_slot.custom_minimum_size.x, target_dice_w):
+			_dice_slot.custom_minimum_size.x = target_dice_w
 	if is_instance_valid(_art_rect):
 		_art_rect.pivot_offset = view_size * 0.5
 	if is_instance_valid(_onboarding_label):
@@ -1405,19 +1457,58 @@ func _add_status_banner(text: String, fg: Color, bg: Color) -> void:
 	_status_strip.add_child(box)
 
 
+func _on_dice_overlay_gui_input(event: InputEvent) -> void:
+	if not is_instance_valid(_dice_panel) or not _dice_panel.visible:
+		return
+	var is_press := (event is InputEventMouseButton and (event as InputEventMouseButton).pressed) or (event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed)
+	if not is_press:
+		return
+	if _dice_panel.is_rolling():
+		var poly: Variant = _dice_panel.get("_poly_dice")
+		if is_instance_valid(poly) and (poly as Object).has_method("skip_to_end"):
+			(poly as Object).call("skip_to_end")
+		accept_event()
+	elif _dice_panel.has_method("is_holding") and bool(_dice_panel.call("is_holding")):
+		_dice_panel.call("dismiss_now")
+		accept_event()
+
+
 func _refresh_dice(session: StorySession, animate_roll: bool, motion: bool) -> void:
 	var res := session.last_result
 	if res.is_empty():
+		_active_roll_sig = ""
 		_dice_panel.visible = false
+		_sync_dice_scrim()
 		return
 	var pending := session.pending_options()
-	if not animate_roll and not bool(pending.get("active", false)):
+	var has_pending := bool(pending.get("active", false))
+	var panel_active := is_instance_valid(_dice_panel) and _dice_panel.visible and _dice_panel.has_method("is_active") and bool(_dice_panel.call("is_active"))
+	if not animate_roll and not has_pending:
+		# Active-roll guard: never cut off a live roll animation or 0.55s result hold on refresh(false).
+		if panel_active:
+			_sync_dice_scrim()
+			return
+		_active_roll_sig = ""
 		_dice_panel.visible = false
+		_sync_dice_scrim()
 		return
 
+	var roll_sig := "%s|%d|%s|%s|%s|%s" % [
+		_last_story_id,
+		session.history.size(),
+		str(res.get("skill", "")),
+		str(res.get("roll", "")),
+		str(res.get("threshold", "")),
+		str(res.get("pending", false)),
+	]
+	var should_start := (not _dice_panel.visible) or (roll_sig != _active_roll_sig) or (animate_roll and not _dice_panel.is_rolling())
 	_dice_panel.visible = true
-	var skill_key := str(res.get("skill", ""))
-	_dice_panel.show_roll(res, UiThemeBuilder.skill_label(session, skill_key), animate_roll and motion)
+	_sync_dice_scrim()
+	if should_start:
+		_roll_seq += 1
+		_active_roll_sig = roll_sig
+		var skill_key := str(res.get("skill", ""))
+		_dice_panel.show_roll(res, UiThemeBuilder.skill_label(session, skill_key), animate_roll and motion)
 	var lp_pending: Dictionary = {}
 	var raw_lp: Variant = session.get("pending_luck_or_push")
 	if raw_lp is Dictionary and not (raw_lp as Dictionary).is_empty():
@@ -1537,26 +1628,20 @@ func _refresh_action_area(session: StorySession, scene: Dictionary, motion: bool
 	_sync_overlay_visibility(false)
 
 
-func _place_dice_panel(in_action: bool) -> void:
-	if not is_instance_valid(_dice_panel):
-		return
-	var target: Control = _action_col if in_action else _choice_center
-	if not is_instance_valid(target):
-		return
-	if _dice_panel.get_parent() != target:
-		if _dice_panel.get_parent() != null:
-			_dice_panel.get_parent().remove_child(_dice_panel)
-		target.add_child(_dice_panel)
-	target.move_child(_dice_panel, 0)
+func _place_dice_panel(_in_action: bool) -> void:
+	# DicePanel permanently lives inside top-level DiceTheatreOverlay (never reparented).
 	_sync_dice_scrim()
 
 
 func _sync_dice_scrim() -> void:
-	if not is_instance_valid(_dice_scrim) or not is_instance_valid(_dice_panel):
+	if not is_instance_valid(_dice_panel):
 		return
-	# Only show _dice_scrim behind _action_overlay when DicePanel lives in _action_col;
-	# never dim _dice_panel itself when it lives inside _choice_center!
-	_dice_scrim.visible = _dice_panel.visible and is_instance_valid(_action_overlay) and _action_overlay.visible and _dice_panel.get_parent() == _action_col
+	var active := _dice_panel.visible
+	if is_instance_valid(_dice_theatre_overlay):
+		_dice_theatre_overlay.visible = active
+		_dice_theatre_overlay.mouse_filter = Control.MOUSE_FILTER_STOP if active else Control.MOUSE_FILTER_IGNORE
+	if is_instance_valid(_dice_scrim):
+		_dice_scrim.visible = active
 
 
 func _sync_overlay_visibility(do_layout: bool = true) -> void:

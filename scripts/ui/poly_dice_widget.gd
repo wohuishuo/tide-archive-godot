@@ -32,6 +32,9 @@ var _target: int = 55
 var _motion: bool = true
 
 var _rolling: bool = false
+var _first_frame_pending: bool = false
+var _lp_saved: bool = false
+var _saved_low_proc: bool = false
 var _elapsed: float = 0.0
 var _tens_bounced1: bool = false
 var _tens_settled: bool = true
@@ -154,6 +157,7 @@ func roll_to(tens: int, units: int, tier: String, label_text: String, target: in
 		return
 
 	_rolling = true
+	_first_frame_pending = true
 	_elapsed = 0.0
 	_tens_bounced1 = false
 	_tens_settled = false
@@ -165,6 +169,7 @@ func roll_to(tens: int, units: int, tier: String, label_text: String, target: in
 	_seal_root.visible = false
 	_seal_root.modulate.a = 0.0
 
+	_begin_low_proc_guard()
 	_set_vp_active(true)
 	_evaluate_animation(0.0)
 	set_process(true)
@@ -173,6 +178,7 @@ func roll_to(tens: int, units: int, tier: String, label_text: String, target: in
 
 func skip_to_end() -> void:
 	_rolling = false
+	_first_frame_pending = false
 	_elapsed = ROLL_DURATION
 	_tens_bounced1 = true
 	_tens_settled = true
@@ -184,10 +190,38 @@ func skip_to_end() -> void:
 	_sparks.clear()
 	_sync_stamp_content()
 	_apply_settled_pose(true)
+	restore_low_proc_guard()
 	set_process(false)
 	if is_instance_valid(_overlay):
 		_overlay.queue_redraw()
 	finished.emit()
+
+
+func _begin_low_proc_guard() -> void:
+	if not _lp_saved:
+		_saved_low_proc = OS.low_processor_usage_mode
+		_lp_saved = true
+	OS.low_processor_usage_mode = false
+
+
+func restore_low_proc_guard() -> void:
+	if _lp_saved:
+		OS.low_processor_usage_mode = _saved_low_proc
+		_lp_saved = false
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_VISIBILITY_CHANGED:
+		if not is_visible_in_tree():
+			_first_frame_pending = false
+			restore_low_proc_guard()
+			if is_instance_valid(_vp):
+				_vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		elif is_instance_valid(_vp):
+			_vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS if _rolling else SubViewport.UPDATE_ONCE
+	elif what == NOTIFICATION_EXIT_TREE:
+		_first_frame_pending = false
+		restore_low_proc_guard()
 
 
 func set_motion(enabled: bool) -> void:
@@ -209,6 +243,8 @@ func set_preview_state(tens: int, units: int, tier: String, label_text: String, 
 	_label_text = label_text.strip_edges()
 	_target = clampi(target, 0, 100)
 	_rolling = false
+	_first_frame_pending = false
+	restore_low_proc_guard()
 	_tens_settled = true
 	_units_settled = true
 	_sparks.clear()
@@ -238,6 +274,8 @@ func set_preview_state(tens: int, units: int, tier: String, label_text: String, 
 func set_anim_time(t: float) -> void:
 	_ensure_ui()
 	_rolling = false
+	_first_frame_pending = false
+	restore_low_proc_guard()
 	set_process(false)
 	_elapsed = clampf(t, 0.0, ROLL_DURATION)
 	_sparks.clear()
@@ -258,7 +296,12 @@ func _on_gui_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
-	var dt := minf(delta, 0.05)
+	var dt: float
+	if _first_frame_pending:
+		_first_frame_pending = false
+		dt = 0.0
+	else:
+		dt = minf(delta, 0.05)
 	_elapsed += dt
 	_update_sparks(dt)
 	_evaluate_animation(_elapsed)
@@ -267,6 +310,7 @@ func _process(delta: float) -> void:
 	if _elapsed >= ROLL_DURATION and _sparks.is_empty():
 		_rolling = false
 		_apply_settled_pose(true)
+		restore_low_proc_guard()
 		set_process(false)
 		_overlay.queue_redraw()
 		finished.emit()

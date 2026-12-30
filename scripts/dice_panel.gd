@@ -78,7 +78,12 @@ var _cb_push: Callable
 var _cb_accept: Callable
 var _active_result: Dictionary = {}
 var _current_tier: String = "success"
+const RESULT_HOLD_SEC := 0.55
+
 var _rolling := false
+var _holding_result := false
+var _has_pending_choices := false
+var _hold_timer: Timer
 var _motion_enabled := true
 var _pending_shown_once := false
 var _roll_gen := 0
@@ -87,12 +92,72 @@ var _last_mote_preset := ""
 
 func _ready() -> void:
 	_ensure_ui()
+	_ensure_hold_timer()
+	gui_input.connect(_on_panel_gui_input)
 	visibility_changed.connect(_on_visibility_changed)
 	_sync_poly_viewport_mode(visible)
 
 
+func _exit_tree() -> void:
+	_cancel_hold()
+	if is_instance_valid(_poly_dice) and _poly_dice.has_method("restore_low_proc_guard"):
+		_poly_dice.call("restore_low_proc_guard")
+
+
+func _ensure_hold_timer() -> void:
+	if is_instance_valid(_hold_timer):
+		return
+	_hold_timer = Timer.new()
+	_hold_timer.name = "ResultHoldTimer"
+	_hold_timer.one_shot = true
+	_hold_timer.wait_time = RESULT_HOLD_SEC
+	_hold_timer.timeout.connect(_on_hold_timeout)
+	add_child(_hold_timer)
+
+
+func _cancel_hold() -> void:
+	_holding_result = false
+	if is_instance_valid(_hold_timer):
+		_hold_timer.stop()
+
+
+func _on_hold_timeout() -> void:
+	if not _holding_result:
+		return
+	_holding_result = false
+	if _has_pending_choices or (is_instance_valid(_pending_row) and _pending_row.visible):
+		return
+	visible = false
+
+
+func _on_panel_gui_input(event: InputEvent) -> void:
+	if not _holding_result or _has_pending_choices:
+		return
+	if (event is InputEventMouseButton and (event as InputEventMouseButton).pressed) or (event is InputEventScreenTouch and (event as InputEventScreenTouch).pressed):
+		dismiss_now()
+		accept_event()
+
+
+func is_holding() -> bool:
+	return _holding_result
+
+
+func is_active() -> bool:
+	return _rolling or _holding_result
+
+
+func dismiss_now() -> void:
+	_cancel_hold()
+	if is_instance_valid(_poly_dice) and _poly_dice.has_method("restore_low_proc_guard"):
+		_poly_dice.call("restore_low_proc_guard")
+	visible = false
+
+
 func show_roll(result: Dictionary, skill_name: String, motion: bool) -> void:
 	_ensure_ui()
+	_ensure_hold_timer()
+	_cancel_hold()
+	_has_pending_choices = false
 	UiMotion.kill_motion(self)
 	_roll_gen += 1
 	var cur_gen := _roll_gen
@@ -167,7 +232,8 @@ func show_roll(result: Dictionary, skill_name: String, motion: bool) -> void:
 		scale = Vector2.ONE
 		modulate = Color.WHITE
 		UiMotion.set_foil_param(self, &"reveal_01", 1.0)
-		finished.emit.call_deferred()
+		if not is_instance_valid(_poly_dice):
+			finished.emit.call_deferred()
 	elif not visible:
 		UiMotion.animate_modal_in(self, 0.22, true)
 	else:
@@ -195,8 +261,12 @@ func bind_pending_luck_push(pending: Dictionary, on_luck: Callable, on_push: Cal
 	var luck_cost := int(pending.get("luck_cost", 0))
 	var luck_cur := int(pending.get("luck", -1))
 	if not can_luck and not can_push:
+		_has_pending_choices = false
 		_pending_row.visible = false
 		return
+
+	_has_pending_choices = true
+	_cancel_hold()
 
 	if luck_cur >= 0:
 		_pending_hint_label.text = "命运待决 · 当前幸运 %d" % luck_cur
@@ -230,6 +300,8 @@ func _on_visibility_changed() -> void:
 	if not visible:
 		_roll_gen += 1
 		_rolling = false
+		_cancel_hold()
+		_has_pending_choices = false
 		UiMotion.kill_motion(self)
 		scale = Vector2.ONE
 		modulate = Color.WHITE
@@ -264,6 +336,9 @@ func _sync_poly_viewport_mode(active: bool) -> void:
 			vp.render_target_update_mode = SubViewport.UPDATE_DISABLED
 		_poly_dice.set_process(false)
 		_poly_dice.set("_rolling", false)
+		_poly_dice.set("_first_frame_pending", false)
+		if _poly_dice.has_method("restore_low_proc_guard"):
+			_poly_dice.call("restore_low_proc_guard")
 
 
 func _set_ambient_motes_active(active: bool) -> void:
@@ -313,11 +388,29 @@ func _on_poly_finished() -> void:
 					(fx as Object).call("shake", 10.0, 0.35)
 				if tier in ["crit", "fumble"] and (fx as Object).has_method("flash"):
 					(fx as Object).call("flash", OUTCOME_COLORS[tier], 0.24 if tier == "crit" else 0.30, 0.32)
+	if DisplayServer.get_name() != "headless" and is_inside_tree() and visible and not _has_pending_choices:
+		_ensure_hold_timer()
+		_holding_result = true
+		_hold_timer.start(RESULT_HOLD_SEC)
+	elif DisplayServer.get_name() == "headless" and is_inside_tree() and visible and not _has_pending_choices:
+		_headless_auto_hide_if_idle.bind(_roll_gen).call_deferred()
 	finished.emit()
+
+
+func _headless_auto_hide_if_idle(gen: int) -> void:
+	if gen != _roll_gen:
+		return
+	if _rolling or _holding_result or _has_pending_choices:
+		return
+	if is_instance_valid(_pending_row) and _pending_row.visible:
+		return
+	visible = false
 
 
 func _on_luck_pressed() -> void:
 	_play_ui_sfx("luck_burn_chime")
+	_has_pending_choices = false
+	_cancel_hold()
 	if is_instance_valid(_pending_row):
 		_pending_row.visible = false
 	if _cb_luck.is_valid():
@@ -326,6 +419,8 @@ func _on_luck_pressed() -> void:
 
 func _on_push_pressed() -> void:
 	_play_ui_sfx("push_roll_tension")
+	_has_pending_choices = false
+	_cancel_hold()
 	if is_instance_valid(_pending_row):
 		_pending_row.visible = false
 	if _cb_push.is_valid():
@@ -334,6 +429,8 @@ func _on_push_pressed() -> void:
 
 func _on_accept_pressed() -> void:
 	_play_ui_sfx("ui_click")
+	_has_pending_choices = false
+	_cancel_hold()
 	if is_instance_valid(_pending_row):
 		_pending_row.visible = false
 	if _cb_accept.is_valid():
