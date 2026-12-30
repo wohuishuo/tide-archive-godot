@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "TR-001",
+      "topic": "Godot 4.7 GL Compatibility 3D SubViewport + 2D UI 混合",
+      "quadrant": "platforms",
+      "ring": "adopt",
+      "reason": "已在 v4.1 用于 3D 骰子，需遵循图集 UPDATE_ONCE 与动画期退出 low_processor_mode 约束。",
+      "evidence": [{"kind": "project", "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/scripts/ui/poly_dice_widget.gd", "checked_at": "2026-12-30", "note": "现有实现"}],
+      "next_action": "完成 ADR-002 顶层 Overlay 改造并执行 V-002 真 GPU 采帧。",
+      "review_date": "2027-01-15"
+    },
+    {
+      "id": "TR-002",
+      "topic": "Beads (bd 1.4.0) 嵌入 Dolt 任务与血缘治理",
+      "quadrant": "tools",
+      "ring": "trial",
+      "reason": "按用户 2026-12-30 指令替换 Plane，利用原生 parent/comments/provenance/merge-slot/heartbeat/reclaim。",
+      "evidence": [{"kind": "user", "locator": "conversation:2026-12-30", "checked_at": "2026-12-30", "note": "用户明确改用新建 Beads"}],
+      "next_action": "完成 11 个 epic 建库、19 条历史回填与 V-007 多集群演练后评估是否升至 adopt。",
+      "review_date": "2027-01-15"
+    },
+    {
+      "id": "TR-003",
+      "topic": "OpenSpec 2.5.0 规格驱动开发",
+      "quadrant": "techniques",
+      "ring": "adopt",
+      "reason": "结构化需求与 Scenario 可与 Beads 任务和适应度函数一一绑定。",
+      "evidence": [{"kind": "project", "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/openspec/config.yaml", "checked_at": "2026-12-30", "note": "已完成初始化"}],
+      "next_action": "执行 --strict 全量校验。",
+      "review_date": "2027-01-15"
+    },
+    {
+      "id": "TR-004",
+      "topic": "运行时付费语音/大模型 API",
+      "quadrant": "platforms",
+      "ring": "hold",
+      "reason": "违背离线可用与零付费 API 约束。",
+      "evidence": [{"kind": "user", "locator": "conversation:2026-12-30", "checked_at": "2026-12-30", "note": "禁止使用付费 API"}],
+      "next_action": "维持 hold，音频保持离线本地打包。",
+      "review_date": "2027-03-01"
+    }
+  ]
+}

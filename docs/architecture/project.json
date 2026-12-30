@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "status": "baseline-proposed",
+  "title": "Tide Archive v5.0 架构基线",
+  "project_root": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app",
+  "baseline_commit": "240370f",
+  "work_branch": "v5-governance",
+  "task_authority": "Beads (.beads/, prefix: tide)",
+  "spec_authority": "OpenSpec (openspec/)",
+  "created_at": "2026-12-30T08:35:39.087009+00:00"
+}

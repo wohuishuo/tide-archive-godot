@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "R-001",
+      "dimension": "核心体验/动画可靠性",
+      "scenario": "DicePanel 被 reparent 或父级隐藏导致 3D 骰子动画在手机上跳过/静止，玩家误以为结果作弊或卡死。",
+      "node_ids": ["dice_theatre_overlay", "scene_view_ui"],
+      "edge_ids": ["e_ui_dice"],
+      "impact": 3,
+      "likelihood": 3,
+      "score": 9,
+      "basis": "observed-bug-v4.1",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/scripts/dice_panel.gd",
+          "checked_at": "2026-12-30",
+          "note": "_sync_poly_viewport_mode(false) 在 visibility_changed 时关闭视口与 _process"
+        }
+      ],
+      "mitigation": "按 ADR-002 改为独立顶层 DiceTheatreOverlay（z=16），永不 reparent；加 roll_seq 去重、首帧尖峰保护与动画期间关闭 low_processor_mode。",
+      "owner": "E3-DiceCluster",
+      "residual_risk": "中低端 Android GPU 首帧着色器编译耗时仍可能造成短顿，通过预热与首帧 delta 保护缓解。",
+      "related_ids": ["A-003", "V-002"]
+    },
+    {
+      "id": "R-002",
+      "dimension": "首屏留存/内容可见性",
+      "scenario": "玩家进入选案台首先看到 5 个 0 战斗短中篇，误判游戏没有长剧情与 Boss，提前流失。",
+      "node_ids": ["scene_view_ui", "case_json_store"],
+      "edge_ids": ["e_main_ui"],
+      "impact": 3,
+      "likelihood": 3,
+      "score": 9,
+      "basis": "observed-bug-v4.1",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/scripts/case_desk.gd",
+          "checked_at": "2026-12-30",
+          "note": "CASES 前 5 项均为 0 战斗短篇"
+        }
+      ],
+      "mitigation": "试点直接重排 CASES 使 5 大旗舰前置，并增加筛选页签与幕数/Boss/年代/伙伴徽章。",
+      "owner": "E1-CaseCluster",
+      "residual_risk": "旧中篇仍缺少 Boss 演出，待 M1 补齐。",
+      "related_ids": ["V-001"]
+    },
+    {
+      "id": "R-003",
+      "dimension": "性能与内存",
+      "scenario": "同屏叠加 2 名伙伴 Live2D、Boss 人偶、3D 骰盘与粒子后，1080x1920 p95 帧时间超过 20ms 或低端机闪退。",
+      "node_ids": ["live2d_runtime", "dice_theatre_overlay", "fx_layer"],
+      "edge_ids": ["e_ui_live2d", "e_ui_fx"],
+      "impact": 3,
+      "likelihood": 2,
+      "score": 6,
+      "basis": "estimated",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "inference",
+          "locator": "docs/architecture/brief.md",
+          "checked_at": "2026-12-30",
+          "note": "v4.1 单人偶实测 p95=16.77ms，叠加双伙伴后余量收窄"
+        }
+      ],
+      "mitigation": "骰盘关闭时 UPDATE_DISABLED（保留图集 UPDATE_ONCE）；粒子总数<=60；中档特效默认关闭冗余扭曲着色器；仅高光时刻展开伙伴 cut-in。",
+      "owner": "E8-PerfCluster",
+      "residual_risk": "需在 M1/M3 用 perf_ui.gd 与真机复测。",
+      "related_ids": ["C-001", "V-005"]
+    },
+    {
+      "id": "R-004",
+      "dimension": "移动端交互与美学一致性",
+      "scenario": "多个子代理分别修改不同 UI 面板，再次退回 AI-PPT 样式、按钮大小不一或弹窗重叠。",
+      "node_ids": ["scene_view_ui"],
+      "edge_ids": ["e_main_ui"],
+      "impact": 2,
+      "likelihood": 2,
+      "score": 4,
+      "basis": "historical-regression",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "user",
+          "locator": "conversation:2026-12-30",
+          "checked_at": "2026-12-30",
+          "note": "用户曾多次指出不同页面风格割裂、按钮太小与叠字"
+        }
+      ],
+      "mitigation": "按 ADR-005 强制复用 UiThemeBuilder/UiAaaAssets；通过 chaos_transition_audit.gd 与触控最小尺寸检查作为门禁。",
+      "owner": "E4-UiCluster",
+      "residual_risk": "视觉美观度仍需人工/视觉模型终审。",
+      "related_ids": ["C-002", "V-003", "V-006"]
+    },
+    {
+      "id": "R-005",
+      "dimension": "数据完整性/存档",
+      "scenario": "年代封存箱与限购库存上线时误删玩家自带武器或损坏 v4.1 老存档。",
+      "node_ids": ["story_session", "era_rules", "save_store"],
+      "edge_ids": ["e_story_era", "e_story_save"],
+      "impact": 3,
+      "likelihood": 2,
+      "score": 6,
+      "basis": "estimated",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "inference",
+          "locator": "docs/architecture/decisions/ADR-001-case-data-driven.md",
+          "checked_at": "2026-12-30",
+          "note": "新增 _vaulted_items/_shop_stock/companions 存档字段"
+        }
+      ],
+      "mitigation": "禁带物品只移入 _vaulted_items 永不删除；缺省字段安全反序列化；编写老存档迁移单测。",
+      "owner": "E2-SystemCluster",
+      "residual_risk": "需覆盖跨 2 个以上不同年代案件连续切换。",
+      "related_ids": ["C-004", "V-004"]
+    },
+    {
+      "id": "R-006",
+      "dimension": "工程协作/并行冲突",
+      "scenario": "两个集群同时修改热点共享文件（main.gd/story_session.gd/scene_view.gd）或并发跑 Godot 测试导致缓存损坏、合并冲突与 token 空转。",
+      "node_ids": ["main_shell", "story_session", "scene_view_ui"],
+      "edge_ids": ["e_main_story", "e_ui_story"],
+      "impact": 3,
+      "likelihood": 2,
+      "score": 6,
+      "basis": "estimated",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "inference",
+          "locator": "docs/architecture/decisions/ADR-004-multi-cluster-beads-orchestration.md",
+          "checked_at": "2026-12-30",
+          "note": "多集群并行引入的典型结构性风险"
+        }
+      ],
+      "mitigation": "按 ADR-004 强制执行契约先行、独立 worktree、文件租约 pre-commit、热点文件单一接缝负责人、Beads merge-slot 串行合并与最多 2 并发 Godot gate。",
+      "owner": "E11-Orchestration",
+      "residual_risk": "多 worktree 磁盘占用增加，合并后须即时清理。",
+      "related_ids": ["C-006", "A-004", "V-007"]
+    }
+  ]
+}

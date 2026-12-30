@@ -1,0 +1,59 @@
+```mermaid
+flowchart TB
+    %% 依据《软件架构：架构模式、特征及实践指南》组件语义绘制（单量子：离线模块化单体客户端）
+    %% 实线 = 同步/进程内调用；虚线 = 异步事件/回调；圆柱 = 数据权威源
+    %% 状态：提议新增节点以 [提议] 标注，其余为现有模块
+
+    P(["玩家 · Android 竖屏单手"])
+
+    subgraph APK["部署单元 & 唯一架构量子：TideArchive 离线客户端"]
+        MAIN["main.gd 应用外壳"]
+
+        subgraph CORE["领域与规则层"]
+            SS["StorySession 叙事状态机"]
+            CE["CombatEngine 对抗战斗引擎"]
+            ERA["EraRules 年代规则 [提议]"]
+            CC["CompanionCatalog 伙伴目录 [提议]"]
+            IC["ItemCatalog 物品目录"]
+        end
+
+        subgraph PRES["表现与视听层"]
+            UI["SceneView & 移动端统一 UI"]
+            DICE["DiceTheatreOverlay 顶层骰盘 z=16 [提议]"]
+            L2D["Live2D 人偶运行时 (69套)"]
+            FX["FxLayer 串行队列 & VFX"]
+            AUD["AudioDirector (BGM/AMB/SFX/VO)"]
+        end
+
+        subgraph DATA["本地数据层"]
+            JSON[("cases/*.json 只读案件库")]
+            SAVE[("SaveStore 本地存档与缩略图")]
+        end
+    end
+
+    P -->|"触控/手势 (sync)"| MAIN
+    MAIN -->|"启动/决策 (inprocess)"| SS
+    MAIN -->|"路由/刷新 (inprocess)"| UI
+
+    SS -.->|"读场景 (data)"| JSON
+    SS -.->|"持久化/封存箱 (data)"| SAVE
+    SS -->|"发起对抗 (inprocess)"| CE
+    SS -->|"校验携带/封存 (inprocess)"| ERA
+    SS -->|"招募/专长 (inprocess)"| CC
+    ERA -.->|"era_min/max (data)"| IC
+    CE -.->|"原型/被动 (data)"| CC
+    CE -.->|"伤害/减伤 (data)"| IC
+
+    UI -->|"读取快照 (inprocess)"| SS
+    UI -.->|"roll_seq 滚动 (async)"| DICE
+    UI -->|"表情/口型 (inprocess)"| L2D
+    UI -.->|"横幅入队/特效 (async)"| FX
+    UI -.->|"音频指令 (async)"| AUD
+    DICE -.->|"落骰音效 (async)"| AUD
+    DICE -.->|"震屏/闪光 (async)"| FX
+```
+
+## 图例与模型说明
+- 对应模型文件：`docs/architecture/model.json`（`schema_version: 1`，基线 `240370f`）。
+- 本图为可编辑语义图源（非原作手绘风渲染图片验收）。所有模块同属 `dep_android_apk` / `dep_windows_exe` 与唯一量子 `q_client_monolith`。
+- 关键热点共享文件（ADR-004 单一接缝负责人管控）：`main.gd`、`story_session.gd`、`scene_view.gd`。

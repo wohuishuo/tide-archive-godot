@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "A-001",
+      "statement": "所有主案件 JSON 的 scenes 字段均为 list 而非 dict，且未来新增 era_profile/carry_rules/supply_zones/companions 可保持向后兼容。",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/cases/thirteenth_bell.json",
+          "checked_at": "2026-12-30",
+          "note": "已用脚本遍历 13 个 JSON 验证 scenes 为 list"
+        }
+      ],
+      "validation_method": "扩展 tools/validate_cases.py 白名单并校验全部 13 个 JSON",
+      "review_trigger": "任一案件需要改用 dict 或引入二进制剧本格式时重评",
+      "related_ids": ["C-003"]
+    },
+    {
+      "id": "A-002",
+      "statement": "现有 1,892 个音频文件与 69 套 Live2D 人偶均已在仓库离线打包，M1–M2 新增功能无需依赖外部付费 API。",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/audio",
+          "checked_at": "2026-12-30",
+          "note": "本地实测 audio 目录共 1,892 个文件"
+        }
+      ],
+      "validation_method": "运行 tools/audio/verify_audio.py 并抽检离线 APK",
+      "review_trigger": "需要追加大量新角色配音且现有音色不足时重评",
+      "related_ids": ["C-005"]
+    },
+    {
+      "id": "A-003",
+      "statement": "在 GL Compatibility 下临时把 OS.low_processor_usage_mode 设为 false（仅滚动动画期间）可避免 SubViewport 动画被饿死，且结束后恢复不影响待机功耗。",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/project.godot",
+          "checked_at": "2026-12-30",
+          "note": "当前 run/low_processor_mode=true"
+        }
+      ],
+      "validation_method": "真 GPU 采帧测试 t=0.05/0.25/0.55/0.90 像素差并在结束后检查 low_processor_usage_mode 恢复为 true",
+      "review_trigger": "真机 Android 仍出现跳帧或电量异常时重评",
+      "related_ids": ["R-001", "V-002"]
+    },
+    {
+      "id": "A-004",
+      "statement": "Tide 仓库独立 .beads/（Dolt 嵌入引擎，prefix tide）可作为多集群任务、评论历史、merge-slot 与 heartbeat/reclaim 的唯一权威来源。",
+      "status": "open",
+      "evidence": [
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/tools",
+          "checked_at": "2026-12-30",
+          "note": "本机已确认 bd 1.4.0 安装，待实测 init 与子命令"
+        }
+      ],
+      "validation_method": "执行 bd init、tools/beads_tide.py verify 及多集群 lease/merge-slot 演练",
+      "review_trigger": "Dolt 在中文路径或并发写入下不稳定时重评",
+      "related_ids": ["C-006", "R-006", "V-007"]
+    }
+  ]
+}

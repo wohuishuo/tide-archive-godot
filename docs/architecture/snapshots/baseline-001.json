@@ -1,0 +1,22 @@
+{
+  "id": "baseline-001",
+  "created_at": "2026-12-30T08:38:48.720249+00:00",
+  "scope_version": 2,
+  "files": {
+    "brief.md": "301c924cbff2c455a52a4a98f1f6e3b297635ce42bdee67c34dee40d552964c9",
+    "project.json": "a6868c9ed42b1a325fb54bdc7d5dbca0e296ec5d536e9525d80866ec3219255b",
+    "model.json": "6cea4d565035baedf4f2a40f9e105b6f6bceb06fdb9fad977e223c7f1f51bea6",
+    "characteristics.json": "7d7b74ea16c66361d5fd6eb9f4d7dbe08790678ddddef05cce18a53f4e6be4a3",
+    "assumptions.json": "d857b364b0f748bba2e82934fa69f2c7e302a3059a7a65bb6bd5a8019cb4d06c",
+    "risks.json": "982639a8e4d64d8b40bff07c02227065bf537fdb113d6e166bc6b6e0a768d2d1",
+    "validation.json": "cf27f551f7b2df29f6dac641494d2d21533f4c31acc8e699cec763bc4c2fad8e",
+    "decisions/ADR-001-case-data-driven.md": "b698d4d5967175ba5d1a9b0a6a5b421f9589c69b391ab15e31c508fe70de1915",
+    "decisions/ADR-002-dice-theatre-overlay.md": "eacc891f0f0406434f77a1b7f2925734eabca433014d670bcc45b4ece8bb72c2",
+    "decisions/ADR-003-companion-engine-plugin.md": "9ae56dd0f677a29c86fe0b223da5caf5d46e935cf7ba7ac71a0b491314cdf1ed",
+    "decisions/ADR-004-multi-cluster-beads-orchestration.md": "4d7f3ef412e6ae33c01547e2bb8b655850676811c73e289ea0dc60b9835305dc",
+    "decisions/ADR-005-unified-mobile-ui-system.md": "5f132f19eeb479ed44d8349dda98889b5b30e91e0c1b5e1d1a2215445e7dfe21",
+    "learning/radar.json": "1d71e76e6485a95514852d033a1282627d162fd323e445de15fc7795dace169c",
+    "diagrams/architecture.mmd": "2cb3a0fabec1d87b085c83df424c08e7894b26496cb085d99ff3aa042d46f9e8"
+  },
+  "note": "Evidence snapshot covers core state, decisions, learning and diagrams; excludes review outputs and snapshots. Does not accept ADRs or mark validation passed."
+}

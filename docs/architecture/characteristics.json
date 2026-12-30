@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "C-001",
+      "name": "移动端流畅度与稳帧",
+      "business_driver": "暗黑二次元手游品质标杆，滚动卡顿或切场掉帧直接破坏沉浸感",
+      "priority": "critical",
+      "scope": "Android 竖屏与 1080x1920 真 GPU 基准",
+      "scenario": "在含 Live2D、滚动列表、特效与 3D 骰盘切换的典型游戏流程中持续操作",
+      "target": "1080x1920 实测 p95 帧时间 < 20ms；粒子 <= 60；滚动无闪烁",
+      "target_status": "proposed",
+      "evidence": [
+        {
+          "kind": "user",
+          "locator": "conversation:2026-12-30",
+          "checked_at": "2026-12-30",
+          "note": "用户反馈切换卡顿、滚动闪烁"
+        }
+      ],
+      "related_ids": ["R-003", "V-005"]
+    },
+    {
+      "id": "C-002",
+      "name": "移动端单手易用性",
+      "business_driver": "手机玩家而非桌面玩家，按钮过小/重叠导致误触和 AI-PPT 廉价感",
+      "priority": "critical",
+      "scope": "全部 UI 页面（标题、选案、对话、选项、商店、战斗、菜单、骰盘）",
+      "scenario": "在 720x1280 与 1080x1920 竖屏下用拇指完成主流程与极端弹窗切换",
+      "target": "触控目标 >= 48dp（1080w >= 144px / 720w >= 96px）；chaos 切换重叠 HARD=0",
+      "target_status": "proposed",
+      "evidence": [
+        {
+          "kind": "user",
+          "locator": "conversation:2026-12-30",
+          "checked_at": "2026-12-30",
+          "note": "用户要求按 Android 官方规范做大按钮与不重叠 UI"
+        }
+      ],
+      "related_ids": ["R-004", "V-003", "V-006"]
+    },
+    {
+      "id": "C-003",
+      "name": "内容可扩展性（数据驱动）",
+      "business_driver": "持续扩充旗舰案件、Boss、补给区、年代规则与可招伙伴，避免改引擎代码",
+      "priority": "critical",
+      "scope": "cases/*.json 与 tools/validate_cases.py",
+      "scenario": "新增一个带年代禁带、补给区、3 名伙伴与 Boss 三段演出的案件",
+      "target": "新增案件仅改 JSON + 资产，无需改引擎脚本；validate_cases.py 0 ERROR",
+      "target_status": "proposed",
+      "evidence": [
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/tools/validate_cases.py",
+          "checked_at": "2026-12-30",
+          "note": "现有 JSON 白名单校验体系"
+        }
+      ],
+      "related_ids": ["A-001", "V-001", "V-004"]
+    },
+    {
+      "id": "C-004",
+      "name": "存档兼容性与不丢件",
+      "business_driver": "引入年代封存箱与伙伴系统后，玩家老存档与跨年代装备绝不能丢失或崩溃",
+      "priority": "supporting",
+      "scope": "StorySession 与 SaveStore",
+      "scenario": "加载缺少 companions/_vaulted_items/_shop_stock 的 v4.1 存档并切换不同年代案件",
+      "target": "缺省字段平滑补全，封存装备可完整还原，0 崩溃 0 丢件",
+      "target_status": "proposed",
+      "evidence": [
+        {
+          "kind": "inference",
+          "locator": "docs/architecture/decisions/ADR-001-case-data-driven.md",
+          "checked_at": "2026-12-30",
+          "note": "向后兼容存档升级约束"
+        }
+      ],
+      "related_ids": ["R-005", "V-004"]
+    },
+    {
+      "id": "C-005",
+      "name": "完全离线可用与零付费 API",
+      "business_driver": "APK 独立离线运行，无联网依赖且不产生持续 API 费用",
+      "priority": "supporting",
+      "scope": "客户端运行时与资产管线",
+      "scenario": "飞行模式下安装启动 APK 并跑完选案、检定、语音、战斗与存读档",
+      "target": "零运行时网络请求，零付费 API 密钥依赖",
+      "target_status": "proposed",
+      "evidence": [
+        {
+          "kind": "user",
+          "locator": "conversation:2026-12-30",
+          "checked_at": "2026-12-30",
+          "note": "离线单机且不使用付费 API"
+        }
+      ],
+      "related_ids": ["A-002"]
+    },
+    {
+      "id": "C-006",
+      "name": "多集群并行开发可修改性",
+      "business_driver": "允许多个代理集群同时推进不同系统且不踩热点文件、不冲突编译或空转",
+      "priority": "critical",
+      "scope": "Git worktree、.beads/、tools/lease.py、tools/gate.ps1、tools/merge_queue.ps1",
+      "scenario": "两个集群同时各自认领任务并修改非重叠文件，并发触发测试与合并",
+      "target": "争抢同一文件租约 100% 拒绝；并发 Godot gate <= 2；stale 任务可回收接手",
+      "target_status": "proposed",
+      "evidence": [
+        {
+          "kind": "user",
+          "locator": "conversation:2026-12-30",
+          "checked_at": "2026-12-30",
+          "note": "用户明确要求多集群并行防冲突、防空转、崩溃抢回与使用新 Beads"
+        }
+      ],
+      "related_ids": ["R-006", "V-007"]
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "schema_version": 1,
+  "title": "潮痕档案（Tide Archive）逻辑组件模型 — 当前基线与 v5 提议组件（以 evidence 区分）",
+  "nodes": [
+    {
+      "id": "player",
+      "label": "玩家（Android 竖屏单手）",
+      "kind": "actor",
+      "responsibility": "发起选案、探索、检定、招募、交易与战斗操作，体验视听演出。",
+      "evidence": [
+        {
+          "kind": "user",
+          "locator": "conversation:2026-12-30",
+          "checked_at": "2026-12-30",
+          "note": "竖屏单手操作、48dp 触控与真机体验要求"
+        }
+      ]
+    },
+    {
+      "id": "main_shell",
+      "label": "main.gd 应用外壳",
+      "kind": "app",
+      "responsibility": "统筹页面路由、全局生命周期、输入分发、存档读写入口、商店/整备入口编排与音频/特效连接。",
+      "evidence": [
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/scripts/main.gd",
+          "checked_at": "2026-12-30",
+          "note": "现有主入口与热点共享文件"
+        }
+      ]
+    },
+    {
+      "id": "story_session",
+      "label": "StorySession 叙事状态机",
+      "kind": "module",
+      "responsibility": "权威持有当前场景、变量、线索、限时任务、已调查记录、商店库存、年代封存物品、队友状态与 roll_seq。",
+      "evidence": [
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/scripts/story_session.gd",
+          "checked_at": "2026-12-30",
+          "note": "现有核心状态机与热点共享文件"
+        }
+      ]
+    },
+    {
+      "id": "combat_engine",
+      "label": "CombatEngine 对抗战斗引擎",
+      "kind": "module",
+      "responsibility": "执行 CoC 7e 回合制对抗、动作编码（含提议 COMPANION_SKILL_BASE=40）、Boss 阶段与队友被动事件。",
+      "evidence": [
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/scripts/combat_engine.gd",
+          "checked_at": "2026-12-30",
+          "note": "现有动作码 RELOAD=4/COVER=5/RANGE=6/SPELL_ACTION_BASE=20"
+        }
+      ]
+    },
+    {
+      "id": "item_catalog",
+      "label": "ItemCatalog 物品目录",
+      "kind": "module",
+      "responsibility": "提供武器、防具、工具、医疗物品的静态数值与标签（提议补齐 era_min/era_max/weight_class）。",
+      "evidence": [
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/scripts/item_catalog.gd",
+          "checked_at": "2026-12-30",
+          "note": "现有 579 行物品常量表"
+        }
+      ]
+    },
+    {
+      "id": "era_rules",
+      "label": "EraRules 年代规则引擎（提议新增）",
+      "kind": "module",
+      "responsibility": "根据案件 era_profile 与物品年代范围判定允许携带/禁用封存，并驱动档案馆年代封存箱 UI。",
+      "evidence": [
+        {
+          "kind": "inference",
+          "locator": "docs/architecture/decisions/ADR-001-case-data-driven.md",
+          "checked_at": "2026-12-30",
+          "note": "提议新增模块 scripts/era_rules.gd，尚未实现"
+        }
+      ]
+    },
+    {
+      "id": "companion_catalog",
+      "label": "CompanionCatalog 伙伴目录（提议新增）",
+      "kind": "module",
+      "responsibility": "定义 13 名跨案件可招募伙伴的原型（先锋/射手/医者）、专长标签、台词与立绘 ID。",
+      "evidence": [
+        {
+          "kind": "inference",
+          "locator": "docs/architecture/decisions/ADR-003-companion-engine-plugin.md",
+          "checked_at": "2026-12-30",
+          "note": "提议新增模块 scripts/companion_catalog.gd，尚未实现"
+        }
+      ]
+    },
+    {
+      "id": "scene_view_ui",
+      "label": "SceneView 与移动端 UI 层",
+      "kind": "module",
+      "responsibility": "常驻场景视图、统一主题与雕花板材组件（UiThemeBuilder/UiAaaAssets）、选案台、商店、地图、惯性滚动与对话框。",
+      "evidence": [
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/scripts/ui/scene_view.gd",
+          "checked_at": "2026-12-30",
+          "note": "现有场景视图与 hotspots/choices/armory 集成点"
+        },
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/scripts/case_desk.gd",
+          "checked_at": "2026-12-30",
+          "note": "现有选案台，CASES 前 5 项顺序缺陷所在"
+        }
+      ]
+    },
+    {
+      "id": "dice_theatre_overlay",
+      "label": "DiceTheatreOverlay 顶层骰子剧场（提议升级）",
+      "kind": "module",
+      "responsibility": "独立顶层 z=16 的 3D PBR 骰子剧场容器，永不 reparent，动画期间临时关闭 low_processor_mode 并防首帧 delta 尖峰。",
+      "evidence": [
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/scripts/dice_panel.gd",
+          "checked_at": "2026-12-30",
+          "note": "现有 DicePanel，被 reparent 杀动画；试点将解耦"
+        },
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/scripts/ui/poly_dice_widget.gd",
+          "checked_at": "2026-12-30",
+          "note": "现有 3D SubViewport 骰子组件"
+        }
+      ]
+    },
+    {
+      "id": "live2d_runtime",
+      "label": "Live2D 人偶运行时",
+      "kind": "module",
+      "responsibility": "加载并驱动 69 套人偶的呼吸、眨眼、口型、表情与羽化融合着色器，支撑主角/队友/商人/Boss。",
+      "evidence": [
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/scripts/ui/live2d_puppet.gd",
+          "checked_at": "2026-12-30",
+          "note": "现有 Live2D 运行时与 art/puppets/ 69 套人偶"
+        }
+      ]
+    },
+    {
+      "id": "audio_director",
+      "label": "AudioDirector 音频导演",
+      "kind": "module",
+      "responsibility": "管理 BGM、环境音、SFX 对象池与 813 条中文配音的切换、淡入淡出及检定/物品音效联动。",
+      "evidence": [
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/scripts/audio_director.gd",
+          "checked_at": "2026-12-30",
+          "note": "现有音频总控，对应 1,892 个音频文件"
+        }
+      ]
+    },
+    {
+      "id": "fx_layer",
+      "label": "FxLayer 串行演出与特效层",
+      "kind": "module",
+      "responsibility": "串行播放横幅/通知队列（防叠字），承担震屏、闪光、低理智暗角与物品专属 VFX 路由。",
+      "evidence": [
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/scripts/fx_layer.gd",
+          "checked_at": "2026-12-30",
+          "note": "现有特效层，与 item_fx_router.gd 协同"
+        }
+      ]
+    },
+    {
+      "id": "case_json_store",
+      "label": "案件 JSON 资产库（cases/*.json）",
+      "kind": "database",
+      "responsibility": "只读数据权威源：10 主案 + 3 演练案的 scenes 列表、检定、战斗、演出指令与提议新增的年代/补给区/伙伴定义。",
+      "evidence": [
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/cases/reef_oath.json",
+          "checked_at": "2026-12-30",
+          "note": "scenes 为 list 结构，经 tools/validate_cases.py 校验"
+        }
+      ]
+    },
+    {
+      "id": "save_store",
+      "label": "SaveStore 本地存档与缩略图",
+      "kind": "database",
+      "responsibility": "离线持久化调查进度、伙伴、库存、限购余量、年代封存箱与视口缩略图。",
+      "evidence": [
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/scripts/save_store.gd",
+          "checked_at": "2026-12-30",
+          "note": "现有本地存档模块"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {"id": "e_player_main", "source": "player", "target": "main_shell", "mode": "sync", "label": "触控/返回手势"},
+    {"id": "e_main_story", "source": "main_shell", "target": "story_session", "mode": "inprocess", "label": "启动案件/推进决策"},
+    {"id": "e_main_ui", "source": "main_shell", "target": "scene_view_ui", "mode": "inprocess", "label": "路由与状态刷新"},
+    {"id": "e_story_cases", "source": "story_session", "target": "case_json_store", "mode": "data", "label": "只读加载案件 JSON"},
+    {"id": "e_story_save", "source": "story_session", "target": "save_store", "mode": "data", "label": "序列化读写进度"},
+    {"id": "e_story_combat", "source": "story_session", "target": "combat_engine", "mode": "inprocess", "label": "发起对抗/结算结果"},
+    {"id": "e_story_era", "source": "story_session", "target": "era_rules", "mode": "inprocess", "label": "校验携带与封存箱"},
+    {"id": "e_story_companion", "source": "story_session", "target": "companion_catalog", "mode": "inprocess", "label": "招募/专长查表"},
+    {"id": "e_era_items", "source": "era_rules", "target": "item_catalog", "mode": "data", "label": "读取物品年代元数据"},
+    {"id": "e_combat_companion", "source": "combat_engine", "target": "companion_catalog", "mode": "data", "label": "读取伙伴原型与被动"},
+    {"id": "e_combat_items", "source": "combat_engine", "target": "item_catalog", "mode": "data", "label": "武器伤害与防具减伤"},
+    {"id": "e_ui_story", "source": "scene_view_ui", "target": "story_session", "mode": "inprocess", "label": "读取场景/商店/线索快照"},
+    {"id": "e_ui_dice", "source": "scene_view_ui", "target": "dice_theatre_overlay", "mode": "async", "label": "按 roll_seq 触发滚动与回调"},
+    {"id": "e_ui_live2d", "source": "scene_view_ui", "target": "live2d_runtime", "mode": "inprocess", "label": "立绘/表情/口型驱动"},
+    {"id": "e_ui_fx", "source": "scene_view_ui", "target": "fx_layer", "mode": "async", "label": "入队横幅与镜头特效"},
+    {"id": "e_ui_audio", "source": "scene_view_ui", "target": "audio_director", "mode": "async", "label": "BGM/AMB/SFX/VO 指令"},
+    {"id": "e_dice_audio", "source": "dice_theatre_overlay", "target": "audio_director", "mode": "async", "label": "落骰/大成功/大失败音效"},
+    {"id": "e_dice_fx", "source": "dice_theatre_overlay", "target": "fx_layer", "mode": "async", "label": "震屏/闪光反馈"}
+  ],
+  "deployments": [
+    {
+      "id": "dep_android_apk",
+      "label": "Android 单体离线 APK（TideArchive.apk）",
+      "node_ids": [
+        "main_shell", "story_session", "combat_engine", "item_catalog",
+        "era_rules", "companion_catalog", "scene_view_ui", "dice_theatre_overlay",
+        "live2d_runtime", "audio_director", "fx_layer", "case_json_store", "save_store"
+      ]
+    },
+    {
+      "id": "dep_windows_exe",
+      "label": "Windows 本地 QA/桌面包（TideArchive.exe）",
+      "node_ids": [
+        "main_shell", "story_session", "combat_engine", "item_catalog",
+        "era_rules", "companion_catalog", "scene_view_ui", "dice_theatre_overlay",
+        "live2d_runtime", "audio_director", "fx_layer", "case_json_store", "save_store"
+      ]
+    }
+  ],
+  "quanta": [
+    {
+      "id": "q_client_monolith",
+      "label": "离线模块化单体客户端（唯一架构量子）",
+      "node_ids": [
+        "main_shell", "story_session", "combat_engine", "item_catalog",
+        "era_rules", "companion_catalog", "scene_view_ui", "dice_theatre_overlay",
+        "live2d_runtime", "audio_director", "fx_layer", "case_json_store", "save_store"
+      ],
+      "rationale": "全离线单机 RPG，所有模块编译打包进同一 Godot PCK/APK 并共享同一进程与本地存档文件；属于典型模块化单体（单量子），禁止误拆成多服务。可修改性依靠 GDScript 契约边界、数据驱动 JSON 与文件租约实现。",
+      "evidence": [
+        {
+          "kind": "project",
+          "locator": "C:/Users/艾莉/Documents/Codex/2026-11-28/tide-archive-godot-github-log-app/project.godot",
+          "checked_at": "2026-12-30",
+          "note": "单一 Godot 主场景 main.tscn，GL Compatibility 单进程"
+        }
+      ]
+    }
+  ]
+}

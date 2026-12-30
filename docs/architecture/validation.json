@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "V-001",
+      "hypothesis": "F-01：选案台 CASES 前 5 项均为旗舰长篇（场景>=90 且战斗>=3），且无 0 战斗短篇混入前 5。",
+      "method": "静态脚本检查 scripts/case_desk.gd CASES 前 5 项对应 JSON 的场景数与战斗数，并运行 UI 截图核验。",
+      "acceptance": "前 5 项依次为旗舰 5 案（scenes>=90, combats>=3）；validate_cases.py 0 ERROR。",
+      "status": "planned",
+      "evidence": [],
+      "related_ids": ["C-003", "R-002"]
+    },
+    {
+      "id": "V-002",
+      "hypothesis": "F-02：全部检定类型在 DiceTheatreOverlay 下播放真实 3D 滚动动画且不被 reparent/low_processor_mode 中断。",
+      "method": "非无头 GPU 运行采帧脚本，在 t=0.05/0.25/0.55/0.90 采样骰盘区域像素差并目视读取截图，检查动画结束后 low_processor_usage_mode 恢复为 true。",
+      "acceptance": "相邻采样帧均存在显著像素差异，最终定格清晰且数字与结果一致；图集 SubViewport 未空白。",
+      "status": "planned",
+      "evidence": [],
+      "related_ids": ["A-003", "R-001"]
+    },
+    {
+      "id": "V-003",
+      "hypothesis": "F-03：全部主要页面可点按钮触控尺寸达到移动端标准（720w>=96px / 1080w>=144px）。",
+      "method": "在 release_ui.gd 或 v5 巡检脚本中遍历可见交互控件的全局矩形尺寸。",
+      "acceptance": "主操作按钮与菜单行均>=96px（720 逻辑宽）等效>=144px（1080 物理宽）。",
+      "status": "planned",
+      "evidence": [],
+      "related_ids": ["C-002", "R-004"]
+    },
+    {
+      "id": "V-004",
+      "hypothesis": "F-04/F-05：封堵全部无条件商店后门，且按年代过滤携带与封存箱往返零丢件。",
+      "method": "静态检索 pause_menu/loadout_panel/main/objective_drawer 商店调用点 + 运行 v42_systems.gd 与 field_inventory.gd 验证跨年代封存/归还与非补给区拦截。",
+      "acceptance": "无非补给区购买入口；禁带现代物品移入 _vaulted_items 后切回现代案完整还原；0 丢件。",
+      "status": "planned",
+      "evidence": [],
+      "related_ids": ["C-003", "C-004", "R-005"]
+    },
+    {
+      "id": "V-005",
+      "hypothesis": "1080x1920 真 GPU 渲染下包含动画与列表滚动的典型旅程 p95 帧时间 < 20ms。",
+      "method": "执行 Godot tests/perf_ui.gd（非无头，1080x1920），记录 p50/p95/p99 与内存。",
+      "acceptance": "p95 < 20ms 且无持续内存增长。",
+      "status": "planned",
+      "evidence": [],
+      "related_ids": ["C-001", "R-003"]
+    },
+    {
+      "id": "V-006",
+      "hypothesis": "F-06：高并发页面切换与通知触发下无文字重叠或闪烁。",
+      "method": "运行 tests/chaos_transition_audit.gd 与 release_ui.gd (--portrait / --tall)。",
+      "acceptance": "chaos HARD 重叠数 = 0；release_ui 0 错误 0 泄漏。",
+      "status": "planned",
+      "evidence": [],
+      "related_ids": ["C-002", "R-004"]
+    },
+    {
+      "id": "V-007",
+      "hypothesis": "多集群防冲突演练：文件租约拒绝双写、gate.ps1 限制并发 Godot<=2、Beads 任务与历史可追溯。",
+      "method": "在两个临时 worktree 上执行 lease.py 争抢测试、3 并发 gate.ps1 排队测试与 python tools/beads_tide.py verify。",
+      "acceptance": "第二个争抢租约返回非零并拒绝；第 3 个 gate 排队等待；11 个 epic 均含 00/01 且全 issue history>=1。",
+      "status": "planned",
+      "evidence": [],
+      "related_ids": ["C-006", "A-004", "R-006"]
+    }
+  ]
+}
