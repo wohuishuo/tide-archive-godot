@@ -30,8 +30,9 @@ func _run() -> void:
 		r.seed = s
 		var rf := []
 		for _i in 64:
-			# Full IEEE-754 float precision string for exact bit verification
-			rf.append("%.17g" % r.randf_range(0.0, 8.0))
+			# Full IEEE-754 float precision (Godot % supports f/e, not g)
+			var fv := r.randf_range(0.0, 8.0)
+			rf.append("%.17f" % fv)
 		rng_cases.append({
 			"seed": s,
 			"randi": ri,
