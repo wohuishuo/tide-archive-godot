@@ -3,16 +3,16 @@ extends RefCounted
 const Followup = preload("res://scripts/followup_case.gd")
 
 const CASES := [
+	{"path":"res://cases/reef_oath.json", "art":"rf_harbor_fog", "title":"暗礁之下·深潜者之誓", "place":"雾礁港 · 一九二八年深秋", "tag":"深海克苏鲁", "pitch":"退潮后的魔鬼礁露出非人浮雕与古老黄金誓约。在深潜者与修格斯封锁海港前，查明真相并杀出重围。"},
+	{"path":"res://cases/black_goat_sanatorium.json", "art":"bg2_mountain_gate", "title":"黑山羊之院·黄衣残卷", "place":"黑松崖孤山疗养院 · 暴风雨夜", "tag":"暴雪疗养院", "pitch":"狂风切断山道，疯癫学者紧攥的黄衣残卷引来角隅猎犬与黑木母胎。找到生路，或直面群星。"},
+	{"path":"res://cases/thirteenth_bell.json", "art":"bell_square", "title":"第十三声钟", "place":"雾钟镇", "tag":"古镇奇谈", "pitch":"钟楼多敲了一下，镇上就少了一个孩子。"},
+	{"path":"res://cases/beneath_ground.json", "art":"bg_blizzard_trail", "title":"地面之下", "place":"北境黑松林 · 一九九八年寒冬", "tag":"暴雪秘井", "pitch":"暴雪夜的孤立猎人木屋，女探员腰斩爬出四米深井。下潜三十米，在白霜冷库与枯骨王座间追索百年交易。"},
+	{"path":"res://cases/bulltown_revolver.json", "art":"bt_town_board", "title":"爱与左轮诗篇·公牛镇", "place":"公牛镇 · 一九二六年深秋", "tag":"西部怪谈", "pitch":"警局门口贴着无人敢揭的天价悬赏。两辆崭新无泥的黑车与汤姆逊枪声，把你引向矿山深处的献祭排练。"},
 	{"path":"res://cases/night_ferry.json", "art":"ferry_pier", "title":"无人到站", "place":"雾夜渡口", "tag":"雾夜悬疑", "pitch":"三名证人报出三个时间。潮水抵达前，你能把谁带回岸上？"},
 	{"path":"res://cases/glass_negative.json", "art":"glass_shop", "title":"底片里的第四人", "place":"即将歇业的照相馆", "tag":"民国照相", "pitch":"全家福明明只有三个人。有人要最后一张照片，也有人要那块玻璃消失。"},
 	{"path":"res://cases/quiet_ward.json", "art":"ward_lobby", "title":"病区熄灯以后", "place":"江北疗养所", "tag":"医院怪谈", "pitch":"车队签收了七号床。司机记得那个座位上的东西，是一只绑牢的皮箱。"},
 	{"path":"res://cases/zero_echo.json", "art":"echo_arrival", "title":"零点回声", "place":"鹭脊水库", "tag":"暴雨电台", "pitch":"暴雨封路。电台的求救声，比当事人早了十二秒。"},
 	{"path":"res://cases/last_signal.json", "art":"lighthouse", "title":"末班潮讯", "place":"海岸旧站", "tag":"海雾灯塔", "pitch":"最后一班渡船已经解缆，守灯人周雁却没有来换班。"},
-	{"path":"res://cases/thirteenth_bell.json", "art":"bell_square", "title":"第十三声钟", "place":"雾钟镇", "tag":"古镇奇谈", "pitch":"钟楼多敲了一下，镇上就少了一个孩子。"},
-	{"path":"res://cases/bulltown_revolver.json", "art":"bt_town_board", "title":"爱与左轮诗篇·公牛镇", "place":"公牛镇 · 一九二六年深秋", "tag":"西部怪谈", "pitch":"警局门口贴着无人敢揭的天价悬赏。两辆崭新无泥的黑车与汤姆逊枪声，把你引向矿山深处的献祭排练。"},
-	{"path":"res://cases/beneath_ground.json", "art":"bg_blizzard_trail", "title":"地面之下", "place":"北境黑松林 · 一九九八年寒冬", "tag":"暴雪秘井", "pitch":"暴雪夜的孤立猎人木屋，女探员腰斩爬出四米深井。下潜三十米，在白霜冷库与枯骨王座间追索百年交易。"},
-	{"path":"res://cases/reef_oath.json", "art":"rf_harbor_fog", "title":"暗礁之下·深潜者之誓", "place":"雾礁港 · 一九二八年深秋", "tag":"深海克苏鲁", "pitch":"退潮后的魔鬼礁露出非人浮雕与古老黄金誓约。在深潜者与修格斯封锁海港前，查明真相并杀出重围。"},
-	{"path":"res://cases/black_goat_sanatorium.json", "art":"bg2_mountain_gate", "title":"黑山羊之院·黄衣残卷", "place":"黑松崖孤山疗养院 · 暴风雨夜", "tag":"暴雪疗养院", "pitch":"狂风切断山道，疯癫学者紧攥的黄衣残卷引来角隅猎犬与黑木母胎。找到生路，或直面群星。"},
 ]
 
 const FOLDER_W := 680.0
