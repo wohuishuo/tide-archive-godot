@@ -87,15 +87,17 @@ try {
         Run-Step 'rules_v3' @($Godot, '--headless', '--path', $Worktree, '--script', 'res://tests/rules_v3.gd')
         Run-Step 'field_inventory' @($Godot, '--headless', '--path', $Worktree, '--script', 'res://tests/field_inventory.gd') "$profileBase\inventory-test-profile"
         Run-Step 'expedition_soak' @($Godot, '--headless', '--path', $Worktree, '--script', 'res://tests/expedition_soak.gd') "$profileBase\expedition-soak-profile"
-        $uiAd = Join-Path $Worktree '.work\ui-qa-profile'
+        $uiAdPortrait = Join-Path $Worktree '.work\ui-qa-profile\portrait'
+        $uiAdTall = Join-Path $Worktree '.work\ui-qa-profile\tall'
         try {
-            Run-Step 'release_ui_portrait' @($Godot, '--headless', '--path', $Worktree, '--script', 'res://tests/release_ui.gd', '--', '--portrait') $uiAd
-            Run-Step 'release_ui_tall' @($Godot, '--headless', '--path', $Worktree, '--script', 'res://tests/release_ui.gd', '--', '--tall') $uiAd
+            if (Test-Path (Join-Path $Worktree '.work\ui-qa-profile')) { Remove-Item -Recurse -Force (Join-Path $Worktree '.work\ui-qa-profile') -ErrorAction SilentlyContinue }
+            Run-Step 'release_ui_portrait' @($Godot, '--headless', '--path', $Worktree, '--script', 'res://tests/release_ui.gd', '--', '--portrait') $uiAdPortrait
+            Run-Step 'release_ui_tall' @($Godot, '--headless', '--path', $Worktree, '--script', 'res://tests/release_ui.gd', '--', '--tall') $uiAdTall
         } finally {
             $workDir = Join-Path $Worktree '.work'
             if (Test-Path $workDir) { Remove-Item -Recurse -Force $workDir -ErrorAction SilentlyContinue }
         }
-        Run-Step 'chaos_transition_audit' @($Godot, '--headless', '--path', $Worktree, '--script', 'res://tests/chaos_transition_audit.gd')
+        Run-Step 'chaos_transition_audit' @($Godot, '--path', $Worktree, '--script', 'res://tests/chaos_transition_audit.gd')
     }
     Write-Host ("[gate:{0}:{1}] ALL_GREEN" -f $Cluster, $Level)
 } finally {
