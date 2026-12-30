@@ -18,5 +18,6 @@
 - [ADR-003：伙伴系统作为 CombatEngine 插件动作（COMPANION_SKILL_BASE=40）](decisions/ADR-003-companion-engine-plugin.md) — `proposed`
 - [ADR-004：多集群并行开发（契约先行 + worktree + Beads 原生协调）](decisions/ADR-004-multi-cluster-beads-orchestration.md) — `proposed`
 - [ADR-005：统一移动端暗黑哥特 UI 组件库与主题](decisions/ADR-005-unified-mobile-ui-system.md) — `proposed`
+- [ADR-006：全量移植至 Unreal Engine 5.9（Android 竖屏为主）](decisions/ADR-006-migrate-to-ue59.md) — `proposed`
 
 > 说明：依据《软件架构：架构模式、特征及实践指南》原则，接受状态、实现状态与验证状态三者分离；`workbench.py validate` 仅验证档案结构与引用一致性，不代表架构已被批准或测试已通过。

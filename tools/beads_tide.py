@@ -214,6 +214,44 @@ EPICS = [
              "两 worktree 争抢同一文件租约第二个被拒；3 个并发 gate 第 3 个排队；测试后清理 worktree。"),
         ],
     },
+    {
+        "key": "E12",
+        "title": "[E12] UE 5.9 全量移植（Android 竖屏为主）",
+        "spec": "openspec/specs/engine-port-parity/spec.md; openspec/changes/ue59-port/proposal.md",
+        "adr": "docs/architecture/decisions/ADR-006-migrate-to-ue59.md",
+        "idea": "用户 2026-12-30 原话：“你可以开始准备移植到 unreal engine 5.9 我真正在线，godot 还是有点差劲儿”；并确认“android 为主”、“直接一次性把 10 个案件和所有系统全部迁过去”。",
+        "accept": "E:/TideArchiveUE 工程 Win64 Editor 与 Android ASTC 打包通过；10 案 × 8 路线黄金轨迹 100% 一致；25 UI 面板/骰子剧场/69 套 Live2D/1,892 音频/特效全部迁移通过。",
+        "tasks": [
+            ("E12-02", "工具链检查（docs/ue-port/toolchain.md）与 E:\\TideArchiveUE 工程脚手架", "P0", ["E12-01"],
+             "确认 UE 5.9/VS/NDK/JDK 版本与 C 盘空间方案；工程 DDC/Intermediate/输出全放 E 盘 + Git LFS。"),
+            ("E12-03", "Godot 导出 10 案 × 8 路线黄金轨迹 port/golden/*.jsonl", "P0", ["E12-01"],
+             "10 份 JSONL 每份含 8 条确定性路线（scene_id/roll/level/hp/san/mp/luck/clues/inventory/clock/ending）。"),
+            ("E12-04", "TideRules 纯 C++17 核心（StorySession + CoC 检定 + RNG）", "P0", ["E12-03"],
+             "零 UObject 依赖，CMake 可独立构建并回放黄金轨迹核心流程。"),
+            ("E12-05", "TideRules CombatEngine（含 COMPANION_SKILL_BASE=40）+ 物品/年代/伙伴/职业/法术", "P1", ["E12-04"],
+             "完整涵盖战斗/伙伴三原型/年代封存规则与 188 级物品表。"),
+            ("E12-06", "TideRules 存档序列化、封存箱、限购库存与设置", "P1", ["E12-04"],
+             "存档往返零丢件且兼容缺省字段。"),
+            ("E12-07", "数据与资产导入管线（UE Python 导入 1,045 美术 + 1,892 音频 + NonUFS JSON）", "P1", ["E12-02"],
+             "资产全量导入并生成清单校验报告，JSON 原样打包为 NonUFS。"),
+            ("E12-08", "TideUI UMG + CommonUI 统一主题与雕花组件库（1080×1920 触控 ≥144px）", "P1", ["E12-02"],
+             "复用 78 张 ui_aaa 板材与 64 枚图标，统一字号阶梯与触控标准。"),
+            ("E12-09", "TideUI 25 个移动端 UI 面板（修复结局首帧重叠与第 4 行裁剪）", "P1", ["E12-08", "E12-04"],
+             "全流程面板可交互无重叠、无裁剪、无 AI-PPT 样式。"),
+            ("E12-10", "TideFX SceneCapture2D + RenderTarget 顶层骰子剧场（延迟标题卡防遮挡）", "P1", ["E12-08"],
+             "真 3D 滚动 RenderTarget 合成到最高 ZOrder UMG，动画期推迟章节标题卡。"),
+            ("E12-11", "TideUI UMG/Slate 自定义 Live2D Widget（69 套自研人偶）", "P1", ["E12-07", "E12-08"],
+             "FSlateDrawElement::MakeCustomVerts 渲染 69 套人偶的呼吸/眨眼/口型/表情。"),
+            ("E12-12", "TideFX 音频导演（SoundClass/SoundMix/MetaSounds 承载 1,892 音频）", "P1", ["E12-07"],
+             "BGM/AMB/SFX/VO 完整播放切换，零付费 API。"),
+            ("E12-13", "TideFX Niagara UI / UMG 材质粒子与物品反馈 + 属性外观联动", "P2", ["E12-08"],
+             "四大类物品独立反馈，HP/SAN/MP/幸运联动暗角与表情。"),
+            ("E12-14", "Android ASTC 打包、Mobile Forward/Vulkan 配置与真机门禁", "P1", ["E12-09", "E12-10", "E12-11", "E12-12"],
+             "禁用 Lumen/Nanite，ASTC APK 构建成功并输出体积与 SHA-256。"),
+            ("E12-15", "UE Automation Tide 全量测试、黄金轨迹对照与像素初筛+视觉复核认证", "P0", ["E12-05", "E12-06", "E12-14"],
+             "10 案 × 8 路线黄金轨迹 100% 一致，自动化与截图审核全绿。"),
+        ],
+    },
 ]
 
 
@@ -404,14 +442,16 @@ def cmd_sync_epics(args: argparse.Namespace) -> None:
             if bk in by_key:
                 run_bd(["dep", "add", blocked_id, by_key[bk]["id"]], check=False)
 
-    if args.update_tasks and TASKS_MD.exists():
-        text = TASKS_MD.read_text(encoding="utf-8")
-        def repl(m: re.Match) -> str:
-            k = m.group(1)
-            bid = by_key.get(k, {}).get("id", "PENDING_BD")
-            return f"- [ ] {k} [{bid}]"
-        updated = re.sub(r"^- \[[ x]\] (E\d+-\d+) \[[^\]]+\]", repl, text, flags=re.M)
-        TASKS_MD.write_text(updated, encoding="utf-8")
+    if args.update_tasks:
+        for tmd in (TASKS_MD, ROOT / "openspec" / "changes" / "ue59-port" / "tasks.md"):
+            if tmd.exists():
+                text = tmd.read_text(encoding="utf-8")
+                def repl(m: re.Match) -> str:
+                    k = m.group(1)
+                    bid = by_key.get(k, {}).get("id", "PENDING_BD")
+                    return f"- [ ] {k} [{bid}]"
+                updated = re.sub(r"^- \[[ x]\] (E\d+-\d+) \[[^\]]+\]", repl, text, flags=re.M)
+                tmd.write_text(updated, encoding="utf-8")
 
     print(json.dumps({
         "ok": True,
@@ -537,7 +577,7 @@ def cmd_verify(_args: argparse.Namespace) -> None:
             continue
         if not (iss.get("comments") or []):
             missing_history.append(f"{k}({iss['id']})")
-    ok = (len(epics) == 11 and not missing_epics and not missing_00 and not missing_01 and not missing_history)
+    ok = (len(epics) == len(EPICS) and not missing_epics and not missing_00 and not missing_01 and not missing_history)
     report = {
         "ok": ok,
         "epic_count": len(epics),

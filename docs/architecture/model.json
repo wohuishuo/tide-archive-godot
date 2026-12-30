@@ -209,6 +209,48 @@
           "note": "现有本地存档模块"
         }
       ]
+    },
+    {
+      "id": "ue_tide_rules",
+      "label": "TideRules 纯 C++17 核心库 [UE 提议]",
+      "kind": "module",
+      "responsibility": "零 UObject 依赖，移植 StorySession、CombatEngine、ItemCatalog、EraRules、CompanionCatalog、Occupations、骰子与存档序列化，独立 CMake/CTest 对照黄金轨迹。",
+      "evidence": [{"kind": "inference", "locator": "docs/architecture/decisions/ADR-006-migrate-to-ue59.md", "checked_at": "2026-12-30", "note": "提议迁移至 E:/TideArchiveUE/Source/TideRules"}]
+    },
+    {
+      "id": "ue_tide_core",
+      "label": "TideCore UE Subsystem [UE 提议]",
+      "kind": "module",
+      "responsibility": "以 UGameInstanceSubsystem 封装 TideRules，负责 FFileHelper 读取 NonUFS 案件 JSON 与存档路径。",
+      "evidence": [{"kind": "inference", "locator": "docs/architecture/decisions/ADR-006-migrate-to-ue59.md", "checked_at": "2026-12-30", "note": "提议桥接模块"}]
+    },
+    {
+      "id": "ue_tide_ui",
+      "label": "TideUI UMG + CommonUI [UE 提议]",
+      "kind": "module",
+      "responsibility": "移植 25 个移动端竖屏 UI 面板，1080x1920 安全区与 >=144px 触控，沿用雕花板材资产并修复结局首帧重叠/第4行裁剪。",
+      "evidence": [{"kind": "inference", "locator": "docs/architecture/decisions/ADR-006-migrate-to-ue59.md", "checked_at": "2026-12-30", "note": "提议 UI 模块"}]
+    },
+    {
+      "id": "ue_dice_capture",
+      "label": "SceneCapture2D 骰子剧场 [UE 提议]",
+      "kind": "module",
+      "responsibility": "真 3D 骰子渲染至 RenderTarget 并挂入最高 ZOrder UMG Overlay，推迟章节标题卡防遮挡。",
+      "evidence": [{"kind": "inference", "locator": "docs/architecture/decisions/ADR-006-migrate-to-ue59.md", "checked_at": "2026-12-30", "note": "提议骰子剧场"}]
+    },
+    {
+      "id": "ue_live2d_widget",
+      "label": "UMG/Slate 自定义 Live2D Widget [UE 提议]",
+      "kind": "module",
+      "responsibility": "移植自研图集+骨骼格式（69 套人偶），以 FSlateDrawElement::MakeCustomVerts 在 UI 层完成网格变形合成。",
+      "evidence": [{"kind": "inference", "locator": "docs/architecture/decisions/ADR-006-migrate-to-ue59.md", "checked_at": "2026-12-30", "note": "提议默认方案；备选 ProceduralMesh+SceneCapture"}]
+    },
+    {
+      "id": "ue_audio_fx",
+      "label": "MetaSounds + Niagara UI 特效 [UE 提议]",
+      "kind": "module",
+      "responsibility": "SoundClass/SoundMix/MetaSounds 承载 1,892 音频；Niagara UI Renderer（缺省退回 UMG 材质动画）承载粒子与物品反馈。",
+      "evidence": [{"kind": "inference", "locator": "docs/architecture/decisions/ADR-006-migrate-to-ue59.md", "checked_at": "2026-12-30", "note": "提议音画 FX 层"}]
     }
   ],
   "edges": [
@@ -229,7 +271,13 @@
     {"id": "e_ui_fx", "source": "scene_view_ui", "target": "fx_layer", "mode": "async", "label": "入队横幅与镜头特效"},
     {"id": "e_ui_audio", "source": "scene_view_ui", "target": "audio_director", "mode": "async", "label": "BGM/AMB/SFX/VO 指令"},
     {"id": "e_dice_audio", "source": "dice_theatre_overlay", "target": "audio_director", "mode": "async", "label": "落骰/大成功/大失败音效"},
-    {"id": "e_dice_fx", "source": "dice_theatre_overlay", "target": "fx_layer", "mode": "async", "label": "震屏/闪光反馈"}
+    {"id": "e_dice_fx", "source": "dice_theatre_overlay", "target": "fx_layer", "mode": "async", "label": "震屏/闪光反馈"},
+    {"id": "e_ue_core_rules", "source": "ue_tide_core", "target": "ue_tide_rules", "mode": "inprocess", "label": "封装规则调用"},
+    {"id": "e_ue_core_json", "source": "ue_tide_core", "target": "case_json_store", "mode": "data", "label": "FFileHelper 读 NonUFS JSON"},
+    {"id": "e_ue_ui_core", "source": "ue_tide_ui", "target": "ue_tide_core", "mode": "inprocess", "label": "状态快照与交互"},
+    {"id": "e_ue_ui_dice", "source": "ue_tide_ui", "target": "ue_dice_capture", "mode": "async", "label": "RenderTarget 顶层合成"},
+    {"id": "e_ue_ui_l2d", "source": "ue_tide_ui", "target": "ue_live2d_widget", "mode": "inprocess", "label": "UI 层网格变形"},
+    {"id": "e_ue_ui_fx", "source": "ue_tide_ui", "target": "ue_audio_fx", "mode": "async", "label": "MetaSounds/Niagara 联动"}
   ],
   "deployments": [
     {
